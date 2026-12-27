@@ -1,0 +1,21 @@
++ build lean --version
+Lean (version 4.39.0-nightly-2026-12-26, x86_64-unknown-linux-gnu, commit 7ce91483473c10498e939add51e96b26f0008bbb, Release)
+patch e07da57455d5019b121264a71ea4238d6855d2a550c0431167612be7b01214c2
++ build lean -j1 -c Frontend.c Frontend.lean
++ build leanc -O3 -c Frontend.c -o Frontend.o
++ stock lean -j1 -c TryThis.c -o Lean/Meta/Tactic/TryThis.olean Lean/Meta/Tactic/TryThis.lean
++ stock leanc -O3 -DLEAN_EXPORTING -c TryThis.c -o TryThis.o
++ stock leanc -rdynamic -Wl,--threads=1 ../Frontend.o TryThis.o -o driver
+stock Lean/Meta/Tactic/TryThis.lean 4ad9d0d57a0fa6f95a52334c4ef37399a6304395961f87f44d174c286a5bc775
+stock Lean/Meta/Tactic/TryThis.olean ac0370311c9ef6a464a66d4babb7ccb1e1e15db6d609eb193d5a5b0a665a12d2
+stock TryThis.o 9bb633739cd0a84674b1c730f9e2011f1ea315bce667e1936fd2a61ad905c36f
+stock driver 2203d0d887a09edefd1a13f5471ce068c9487695f5cafdcac80f9e0df5e5f334
++ fixed git apply -p2 --check ../TryThis.patch
++ fixed git apply -p2 ../TryThis.patch
++ fixed lean -j1 -c TryThis.c -o Lean/Meta/Tactic/TryThis.olean Lean/Meta/Tactic/TryThis.lean
++ fixed leanc -O3 -DLEAN_EXPORTING -c TryThis.c -o TryThis.o
++ fixed leanc -rdynamic -Wl,--threads=1 ../Frontend.o TryThis.o -o driver
+fixed Lean/Meta/Tactic/TryThis.lean a6afdba4ef6b864281a0d3d5abe6f8c24d5ac7ab6240690821e57117dd11f8ed
+fixed Lean/Meta/Tactic/TryThis.olean 830236c8153a37d9532dd0fc88851c7a381de489d4c9673928e92559d5e13dc2
+fixed TryThis.o 61ee22271306da08cf6d99febe3d36825f2342ab03067b9281184e48277ff9d0
+fixed driver 92cdbfda8fccab9caf42e2537b1fbdddc3ea3154ee14b6582c1b52807d61eb2a

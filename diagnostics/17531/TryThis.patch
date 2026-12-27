@@ -1,0 +1,135 @@
+--- a/src/Lean/Meta/Tactic/TryThis.lean
++++ b/src/Lean/Meta/Tactic/TryThis.lean
+@@ -8,6 +8,7 @@
+ prelude
+ import Lean.Server.CodeActions
+ import Lean.Meta.Tactic.ExposeNames
++import Lean.Elab.Tactic.ElabTerm
+ public import Lean.Widget.UserWidget
+ meta import Lean.Widget.UserWidget
+ 
+@@ -148,22 +149,25 @@
+ 
+ /-! # Tactic-specific widget hooks -/
+ /--
+-Evaluates `tac` in `initialState` without recovery or sorrying on elaboration failure. If
+-`expectedType?` is non-`none`, an error is thrown if the resulting goal type is not equal to the
++Checks `replay` in `initialState` without recovery or sorrying on elaboration failure. If
++`expectedType?` is non-`none`, also checks that the resulting goal type equals the
+ provided type (up to `Expr` equality modulo metavariable instantiation).
+ -/
+-private def evalTacticWithState (initialState : Tactic.SavedState) (tac : TSyntax `tactic)
+-    (expectedType? : Option Expr := none) : TacticM Unit := do
++private def isValidReplay (initialState : Tactic.SavedState) (replay : TacticM Unit)
++    (expectedType? : Option Expr := none) : TacticM Bool := do
+   let currState ← saveState
+   initialState.restore
+   try
+-    Term.withoutErrToSorry <| withoutRecover <| evalTactic tac
++    Term.withoutErrToSorry <| withoutRecover replay
+     if let some expectedType := expectedType? then
+       let type ← (← getMainGoal).getType
+       let type ← instantiateMVars type
+       let expectedType ← instantiateMVars expectedType
+       if type != expectedType then
+-        throwError "Tactic did not produce expected goal"
++        return false
++    return true
++  catch _ =>
++    return false
+   finally
+     currState.restore
+ 
+@@ -172,12 +176,8 @@
+ after the check; elaboration info produced by the replay is retained.
+ -/
+ def isValidTactic (initialState : Tactic.SavedState) (tac : TSyntax `tactic)
+-    (expectedType? : Option Expr := none) : TacticM Bool := do
+-  try
+-    evalTacticWithState initialState tac expectedType?
+-    return true
+-  catch _ =>
+-    return false
++    (expectedType? : Option Expr := none) : TacticM Bool :=
++  isValidReplay initialState (evalTactic tac) expectedType?
+ 
+ /--
+ Returns a possibly modified version of `tac` that succeeds in `initialState`, prepending
+@@ -190,15 +190,19 @@
+ (some inaccessible names may be implicit arguments that do not appear in the delaborated syntax).
+ -/
+ private def mkValidatedTactic (tac : TSyntax `tactic) (msg : MessageData)
+-    (initialState : Tactic.SavedState) (expectedType? : Option Expr := none) :
++    (initialState : Tactic.SavedState) (expectedType? : Option Expr := none)
++    (replay? : Option (TacticM Unit) := none) :
+     TacticM (Option (TSyntax `tactic × MessageData)) := do
+-  if ← isValidTactic initialState tac expectedType? then
++  if ← isValidReplay initialState (replay?.getD (evalTactic tac)) expectedType? then
+     return some (tac, msg)
+   else
+     -- Note: we must use `(expose_names; _)` and not `· expose_names; _` to avoid generating
+     -- spurious tactic-abort exceptions, since these tactics may not close the goal
+     let tac ← `(tactic| (expose_names; $tac))
+-    if ← isValidTactic initialState tac expectedType? then
++    let replay ← match replay? with
++      | some replay => pure <| evalTactic (← `(tactic| expose_names)) *> replay
++      | none => pure <| evalTactic tac
++    if ← isValidReplay initialState replay expectedType? then
+       return some (tac, m!"(expose_names; {msg})")
+     else
+       return none
+@@ -384,13 +388,39 @@
+ open Lean.Parser.Tactic
+ open Lean.Syntax
+ 
++/-- Replay on the first goal alone so that a sibling can never witness success. -/
++private def replayLocalRewrite (tac : TSyntax `tactic) (loc expected : Expr) : TacticM Unit :=
++  Tactic.focus do
++    let `(tactic| rw [$rules,*] at $h:term) := tac | throwUnsupportedSyntax
++    let f ← getFVarId h
++    unless mkFVar f == loc.consumeMData do failure
++    let before ← saveState
++    evalTactic tac
++    if (← getUnsolvedGoals).isEmpty || rules.getElems.size > 1 then
++      -- The final reducible rfl can close the main goal. With multiple rules even
++      -- a single remaining side goal can contain an earlier replacement of h.
++      -- Inspect the state just after rewrite in the standard rw expansion.
++      before.restore
++      let some expanded ← liftMacroM (Macro.expandMacro? tac) | failure
++      let `(tactic| ($rw:tactic; $post:tactic)) := expanded | failure
++      unless rw.raw.isOfKind ``rewriteSeq && post.raw.isOfKind ``withAnnotateState do failure
++      evalTactic rw
++    -- A different rule with the same printed name can leave extra obligations.
++    let [_] ← getUnsolvedGoals | failure
++    let f' ← getFVarId h
++    guard (f' != f)
++    let actual ← instantiateMVars (← withMainContext f'.getType)
++    let expected ← instantiateMVars expected
++    -- replaceLocalDecl introduces the new local via intro1P, which runs headBeta.
++    guard (actual == expected || actual == expected.headBeta)
++
+ /-- Add a suggestion for `rw [h₁, ← h₂] at loc`.
+ 
+ Parameters:
+ * `ref`: the span of the widget diagnostic
+ * `rules`: a list of arguments to `rw`, with the second component `true` if the rewrite is reversed
+-* `type?`: the goal after the suggested rewrite, `.none` if the rewrite closes the goal, or `.undef`
+-  if the resulting goal is unknown
++* `type?`: the new type of the target or specified hypothesis, `.none` if the rewrite closes
++  the goal, or `.undef` if the result is unknown
+ * `loc?`: the hypothesis at which the rewrite is performed, or `none` if the goal is targeted
+ * `origSpan?`: a syntax object whose span is the actual text to be replaced by `suggestion`.
+   If not provided it defaults to `ref`.
+@@ -436,7 +466,11 @@
+     let type? := match type? with
+       | .some type => some type
+       | _ => none
+-    let some (tac', tacMsg') ← mkValidatedTactic tac tacMsg checkState type?
++    let validated ← match loc?, type? with
++      | some loc, some type =>
++        mkValidatedTactic tac tacMsg checkState (replay? := some (replayLocalRewrite tac loc type))
++      | _, _ => mkValidatedTactic tac tacMsg checkState type?
++    let some (tac', tacMsg') := validated
+       | tacMsg := m!"(expose_names; {tacMsg})"
+         logInfo <| mkFailedToMakeTacticMsg "an applicable rewrite lemma" (tacMsg ++ extraMsg)
+         return

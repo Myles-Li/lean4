@@ -1,0 +1,15 @@
+diff --git a/tests/elab/rwAtHyp.lean b/tests/elab/rwAtHyp.lean
+new file mode 100644
+--- /dev/null
++++ b/tests/elab/rwAtHyp.lean
+@@ -0,0 +1,10 @@
++/--
++info: Try this:
++  [apply] rw [e] at h
++  -- Q
++-/
++#guard_msgs in
++example (P Q : Prop) (e : P = Q) (h : P) : Q ∧ Q := by
++  rw? at h
++  guard_hyp h : Q
++  exact ⟨h, h⟩

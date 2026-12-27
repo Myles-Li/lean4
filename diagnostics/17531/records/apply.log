@@ -1,0 +1,4 @@
+4ad9d0d57a0fa6f95a52334c4ef37399a6304395961f87f44d174c286a5bc775  src/Lean/Meta/Tactic/TryThis.lean
+a6afdba4ef6b864281a0d3d5abe6f8c24d5ac7ab6240690821e57117dd11f8ed  src/Lean/Meta/Tactic/TryThis.lean
+72198dcfeefc257525fab0859e808f684acf32b1d5da364edeacf0f602da4281  tests/elab/rwAtHyp.lean
+PASS git apply --check and git apply, source and test identical to compiled inputs
