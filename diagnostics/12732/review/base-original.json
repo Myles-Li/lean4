@@ -1,0 +1,183 @@
+{
+  "source": "https://github.com/leanprover/lean4/issues/12732",
+  "reporter": "thorimur",
+  "config": "name = \"report12732\"\nprecompileModules = false\n\n[[lean_lib]]\nname = \"Fixture\"\nroots = [\"Foo\", \"Bar\", \"Baz\"]\n",
+  "profile": "base",
+  "platform": "Linux x86_64",
+  "lean": "Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)",
+  "lake": "Lake version 5.0.0-src (Lean version 4.39.0, commit )",
+  "toolchain": {
+    "bin/lean": "c3b6191fe68fa3a2d1afd1796c555b5f1410f0d64145016c9a4ebd942a53a5cb",
+    "bin/lake": "522bd75729528df294ae80c78e784d56c990df8734d49f56122c2d2d5ced7e69",
+    "lib/lean/libleanshared.so": "0ea858f8a85c5790e0c4c2dda45369e9c1a756aa56f937fc6e61d3ef22c51045",
+    "lib/lean/libLake_shared.so": "259ce6c9a7ba06b695dc1457b736639128c79c43b0e8aa2d6e67841af36622ed"
+  },
+  "cases": {
+    "Baz": {
+      "sha256": {
+        "Foo": "eaf6e06da9712e959ee97bfbd935795335870a16640dd49141fb34bdcd35ed51",
+        "Bar": "3be81a3519f09624bfa437768d06f6b36131189dfe01276cde96dd77dd843993",
+        "Baz": "630e18ec966324387596b741fdbb35b61ab6d5d6ada2f4abc50fc27f42e42cf5"
+      },
+      "build": {
+        "command": [
+          "lake",
+          "build",
+          "Baz"
+        ],
+        "exit": 1,
+        "output": "info: report12732: no previous manifest, creating one from scratch\ninfo: toolchain not updated; no toolchain information found\n✔ [3/8] Built Foo (506ms)\n✔ [5/8] Built Bar (398ms)\n✖ [7/8] Building Baz (198ms)\ntrace: .> LEAN_PATH=<project>/Baz-build/.lake/build/lib/lean <prefix>/bin/lean <project>/Baz-build/Baz.lean -o <project>/Baz-build/.lake/build/lib/lean/Baz.olean -i <project>/Baz-build/.lake/build/lib/lean/Baz.ilean -c <project>/Baz-build/.lake/build/ir/Baz.c --setup <project>/Baz-build/.lake/build/ir/Baz.setup.json --json\nerror: Baz.lean:4:0: Unknown option `foo`\nSome required targets logged failures:\n- Baz\nerror: build failed\n"
+      },
+      "prep": {
+        "command": [
+          "lake",
+          "build",
+          "Bar"
+        ],
+        "exit": 0,
+        "output": "info: report12732: no previous manifest, creating one from scratch\ninfo: toolchain not updated; no toolchain information found\n✔ [3/6] Built Foo (469ms)\n✔ [5/6] Built Bar (387ms)\nBuild completed successfully (6 jobs).\n"
+      },
+      "launcher": [
+        "lake",
+        "serve"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "watchdog": 252447,
+      "worker": {
+        "pid": 252485,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/Baz-server/Baz.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/Baz-server/Baz.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/Baz-server/Baz.lean",
+        "version": 1
+      },
+      "position": {
+        "line": 3,
+        "character": 12
+      },
+      "hover": {
+        "contents": {
+          "kind": "markdown",
+          "value": "the descr"
+        },
+        "range": {
+          "end": {
+            "character": 14,
+            "line": 3
+          },
+          "start": {
+            "character": 11,
+            "line": 3
+          }
+        }
+      }
+    },
+    "Bar": {
+      "sha256": {
+        "Foo": "eaf6e06da9712e959ee97bfbd935795335870a16640dd49141fb34bdcd35ed51",
+        "Bar": "4e36fc4e370a44bf796b8826aa62d49cc15225f23b233e572934468efa1bb601",
+        "Baz": "630e18ec966324387596b741fdbb35b61ab6d5d6ada2f4abc50fc27f42e42cf5"
+      },
+      "build": {
+        "command": [
+          "lake",
+          "build",
+          "Bar"
+        ],
+        "exit": 0,
+        "output": "info: report12732: no previous manifest, creating one from scratch\ninfo: toolchain not updated; no toolchain information found\n✔ [3/6] Built Foo (518ms)\n✔ [5/6] Built Bar (380ms)\nBuild completed successfully (6 jobs).\n"
+      },
+      "prep": {
+        "command": [
+          "lake",
+          "build",
+          "Foo"
+        ],
+        "exit": 0,
+        "output": "info: report12732: no previous manifest, creating one from scratch\ninfo: toolchain not updated; no toolchain information found\n✔ [3/4] Built Foo (517ms)\nBuild completed successfully (4 jobs).\n"
+      },
+      "launcher": [
+        "lake",
+        "serve"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "watchdog": 252877,
+      "worker": {
+        "pid": 252896,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/Bar-server/Bar.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/Bar-server/Bar.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/Bar-server/Bar.lean",
+        "version": 1
+      },
+      "position": {
+        "line": 3,
+        "character": 12
+      },
+      "hover": {
+        "contents": {
+          "kind": "markdown",
+          "value": "the docstring"
+        },
+        "range": {
+          "end": {
+            "character": 14,
+            "line": 3
+          },
+          "start": {
+            "character": 11,
+            "line": 3
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "lean": "Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)",
+  "sources": {
+    "lakefile.toml": "e2edde6ddc6b583d8497382a10b2b3a9ea91912e601c2d57e9059bb369d44557",
+    "Provider.lean": "076e7ed55f8c53c922b2e99590ba2274585587202d94854a78dfb614d0d9d2cd",
+    "Bridge.lean": "91f347cd2a621e0005d89e6100735778af5a35c354a644c5ebc97a70416e42ec",
+    "PrivateMeta.lean": "e5bf3bb8cb269a834580d35d6594bec5b8f9c5405e6c189d9b565269630b172f",
+    "Allowed.lean": "70b953486b56514f4d6ee254cc7958967a1ea295a060c6d53cd7e4aa03d824b2"
+  },
+  "toolchain": {
+    "bin/lean": "c3b6191fe68fa3a2d1afd1796c555b5f1410f0d64145016c9a4ebd942a53a5cb",
+    "bin/lake": "522bd75729528df294ae80c78e784d56c990df8734d49f56122c2d2d5ced7e69",
+    "lib/lean/libleanshared.so": "f0232309883bd80ae9c5738311762ecd7a15aad6e65f1fea0c457c79f9c037b5",
+    "lib/lean/libLake_shared.so": "259ce6c9a7ba06b695dc1457b736639128c79c43b0e8aa2d6e67841af36622ed"
+  },
+  "prepare": {
+    "command": [
+      "lake",
+      "build",
+      "Bridge"
+    ],
+    "exit": 0,
+    "seconds": 1.8212,
+    "output": "info: repro12732: no previous manifest, creating one from scratch\ninfo: toolchain not updated; no toolchain information found\n✔ [4/9] Built Provider (646ms)\n✔ [6/9] Built Provider:c.o (200ms)\n✔ [7/9] Built Provider:shared (172ms)\n✔ [8/9] Built Bridge (612ms)\nBuild completed successfully (9 jobs).\n"
+  },
+  "rows": [
+    {
+      "module": "PrivateMeta",
+      "lake": {
+        "command": [
+          "lake",
+          "build",
+          "PrivateMeta"
+        ],
+        "exit": 1,
+        "seconds": 0.4371,
+        "output": "✖ [10/11] Building PrivateMeta (219ms)\ntrace: .> LEAN_PATH=<project>/.lake/build/lib/lean <prefix>/bin/lean <project>/PrivateMeta.lean -o <project>/.lake/build/lib/lean/PrivateMeta.olean -i <project>/.lake/build/lib/lean/PrivateMeta.ilean -c <project>/.lake/build/ir/PrivateMeta.c --setup <project>/.lake/build/ir/PrivateMeta.setup.json --json\nerror: PrivateMeta.lean:3:0: Unknown option `ordinary12732`\nSome required targets logged failures:\n- PrivateMeta\nerror: build failed\n"
+      },
+      "plugins": [
+        "libLake_shared.so"
+      ],
+      "dynlibs": [
+        "libAlternate.so"
+      ],
+      "editor": {
+        "watchdog": 483192,
+        "worker": {
+          "pid": 483213,
+          "project_libraries": [
+            ".lake/build/lib/libAlternate.so"
+          ],
+          "verified_files": [
+            "bin/lean",
+            "lib/lean/libleanshared.so"
+          ]
+        },
+        "waitForDiagnostics": {
+          "params": {
+            "uri": "file:///PROJECT/PrivateMeta.lean",
+            "version": 1
+          },
+          "result": {}
+        },
+        "publication_sizes": [
+          0,
+          0,
+          1
+        ],
+        "fileProgress": {
+          "processing": [],
+          "textDocument": {
+            "uri": "file:///PROJECT/PrivateMeta.lean",
+            "version": 1
+          }
+        },
+        "publishDiagnostics": {
+          "diagnostics": [
+            {
+              "fullRange": {
+                "end": {
+                  "character": 29,
+                  "line": 2
+                },
+                "start": {
+                  "character": 0,
+                  "line": 2
+                }
+              },
+              "message": "Unknown option `ordinary12732`",
+              "range": {
+                "end": {
+                  "character": 29,
+                  "line": 2
+                },
+                "start": {
+                  "character": 0,
+                  "line": 2
+                }
+              },
+              "severity": 1,
+              "source": "Lean 4"
+            }
+          ],
+          "uri": "file:///PROJECT/PrivateMeta.lean",
+          "version": 1
+        }
+      },
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "module": "Allowed",
+      "lake": {
+        "command": [
+          "lake",
+          "build",
+          "Allowed"
+        ],
+        "exit": 0,
+        "seconds": 0.7337,
+        "output": "✔ [10/11] Built Allowed (592ms)\nBuild completed successfully (11 jobs).\n"
+      },
+      "plugins": [
+        "libLake_shared.so"
+      ],
+      "dynlibs": [
+        "libAlternate.so"
+      ],
+      "editor": {
+        "watchdog": 483927,
+        "worker": {
+          "pid": 483953,
+          "project_libraries": [
+            ".lake/build/lib/libAlternate.so"
+          ],
+          "verified_files": [
+            "bin/lean",
+            "lib/lean/libleanshared.so"
+          ]
+        },
+        "waitForDiagnostics": {
+          "params": {
+            "uri": "file:///PROJECT/Allowed.lean",
+            "version": 1
+          },
+          "result": {}
+        },
+        "publication_sizes": [
+          0,
+          0
+        ],
+        "fileProgress": {
+          "processing": [],
+          "textDocument": {
+            "uri": "file:///PROJECT/Allowed.lean",
+            "version": 1
+          }
+        },
+        "publishDiagnostics": {
+          "diagnostics": [],
+          "uri": "file:///PROJECT/Allowed.lean",
+          "version": 1
+        }
+      },
+      "exit": 0,
+      "stderr": ""
+    }
+  ],
+  "initializers": [
+    "initialize_repro12732_Provider",
+    "meta_initialize_repro12732_Provider",
+    "runtime_initialize_repro12732_Provider"
+  ]
+}

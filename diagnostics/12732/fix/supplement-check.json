@@ -1,0 +1,218 @@
+{
+  "hybrid": {
+    "passed": 8,
+    "accepted": 2,
+    "rejected": 6
+  },
+  "header_storage": {
+    "pairs": 12,
+    "max_delta_bytes": 1200,
+    "results": [
+      {
+        "header": "import Init",
+        "mode": "batch",
+        "bytes": [
+          14478237,
+          14478237
+        ],
+        "delta_bytes": 0,
+        "entries": [
+          1,
+          1
+        ],
+        "imports": 690,
+        "deps_bytes_both": 187849
+      },
+      {
+        "header": "import Init",
+        "mode": "server",
+        "bytes": [
+          14639837,
+          14639837
+        ],
+        "delta_bytes": 0,
+        "entries": [
+          1,
+          1
+        ],
+        "imports": 690,
+        "deps_bytes_both": 259363
+      },
+      {
+        "header": "import Lean",
+        "mode": "batch",
+        "bytes": [
+          26811789,
+          26812925
+        ],
+        "delta_bytes": 1136,
+        "entries": [
+          5,
+          38
+        ],
+        "imports": 2407,
+        "deps_bytes_both": 571327
+      },
+      {
+        "header": "import Lean",
+        "mode": "server",
+        "bytes": [
+          28656421,
+          28657325
+        ],
+        "delta_bytes": 904,
+        "entries": [
+          14,
+          47
+        ],
+        "imports": 2707,
+        "deps_bytes_both": 980148
+      },
+      {
+        "header": "import InnerMeta",
+        "mode": "batch",
+        "bytes": [
+          14485381,
+          14485389
+        ],
+        "delta_bytes": 8,
+        "entries": [
+          1,
+          2
+        ],
+        "imports": 691,
+        "deps_bytes_both": 187986
+      },
+      {
+        "header": "import InnerMeta",
+        "mode": "server",
+        "bytes": [
+          14748133,
+          14749045
+        ],
+        "delta_bytes": 912,
+        "entries": [
+          2,
+          3
+        ],
+        "imports": 727,
+        "deps_bytes_both": 266261
+      },
+      {
+        "header": "import Relay",
+        "mode": "batch",
+        "bytes": [
+          14485349,
+          14485357
+        ],
+        "delta_bytes": 8,
+        "entries": [
+          1,
+          2
+        ],
+        "imports": 691,
+        "deps_bytes_both": 187978
+      },
+      {
+        "header": "import Relay",
+        "mode": "server",
+        "bytes": [
+          14749637,
+          14750549
+        ],
+        "delta_bytes": 912,
+        "entries": [
+          2,
+          3
+        ],
+        "imports": 728,
+        "deps_bytes_both": 266370
+      },
+      {
+        "header": "import Marked",
+        "mode": "batch",
+        "bytes": [
+          14490965,
+          14490965
+        ],
+        "delta_bytes": 0,
+        "entries": [
+          2,
+          2
+        ],
+        "imports": 691,
+        "deps_bytes_both": 187980
+      },
+      {
+        "header": "import Marked",
+        "mode": "server",
+        "bytes": [
+          14748141,
+          14749045
+        ],
+        "delta_bytes": 904,
+        "entries": [
+          3,
+          3
+        ],
+        "imports": 727,
+        "deps_bytes_both": 266249
+      },
+      {
+        "header": "import all Bridge",
+        "mode": "batch",
+        "bytes": [
+          14866749,
+          14867949
+        ],
+        "delta_bytes": 1200,
+        "entries": [
+          2,
+          3
+        ],
+        "imports": 727,
+        "deps_bytes_both": 198118
+      },
+      {
+        "header": "import all Bridge",
+        "mode": "server",
+        "bytes": [
+          15007853,
+          15009053
+        ],
+        "delta_bytes": 1200,
+        "entries": [
+          2,
+          3
+        ],
+        "imports": 727,
+        "deps_bytes_both": 273524
+      }
+    ]
+  },
+  "upstream": {
+    "base": {
+      "passed": 3,
+      "tests": [
+        "incr_header_positions",
+        "incr_header_mismatch",
+        "incr_cli_snapshot"
+      ]
+    },
+    "patched": {
+      "passed": 3,
+      "tests": [
+        "incr_header_positions",
+        "incr_header_mismatch",
+        "incr_cli_snapshot"
+      ]
+    }
+  },
+  "sha256": {
+    "hybrid-snapshots-patched.json": "17092455ec8f38d027723ade08b7c313339e29f4bac5c23598f4bfb437d17930",
+    "snapshot-sizes-equal-base.json": "21fc8ffb3fd9d6a683eec7d9d9ccf56277290bae208ed3779c416a68b5207aa6",
+    "snapshot-sizes-equal-patched.json": "a8d01c24b0516dee82f7a71b59016d11ade6a8d88cdf04b3045ef337b3db6143",
+    "snapshot-upstream-base.json": "c91945ac0ee1067961d8c9360358c1bc9872aa36debb97f7b6ec56fdbce0cec8",
+    "snapshot-upstream-patched.json": "c91945ac0ee1067961d8c9360358c1bc9872aa36debb97f7b6ec56fdbce0cec8"
+  }
+}

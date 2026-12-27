@@ -1,0 +1,427 @@
+{
+  "revision": "10a199ed5bdc1a997d2c8f9775cda8db49d1159e",
+  "fixture": "tests/lake/tests/builtin-lint-module",
+  "upstream_sha256": {
+    "Clean.lean": "9a0b971aeb306e82fa79ded44b21da2dc136deaaf141bda11085cfa578ca3b82",
+    "Linters.lean": "8bb89ad9d7b679c6cdbd5bc26fed9687f516e29d2545614a1f05c582f3067920",
+    "Main.lean": "2ed4349fcb8e5f0bf70f20706536faa2be134b8f842bc31069fddcf3320e957a",
+    "lakefile.toml": "e4ac6650a2791c3573b39bb5f99504da058696e0b664912fd063e4832806f16c"
+  },
+  "additional_files": {
+    "Bridge.lean": "module\nimport Linters\n",
+    "ViaPrivate.lean": "module\nimport Bridge\nset_option linter.dummyMarker false\n#check Nat\n",
+    "ViaMeta.lean": "module\nmeta import Bridge\nset_option linter.dummyMarker false\n#check Nat\n",
+    "Direct.lean": "module\nimport Linters\nset_option linter.dummyMarker false\n#check Nat\n",
+    "ViaPublic.lean": "module\nimport Main\nset_option linter.dummyMarker false\n#check Nat\n"
+  },
+  "lakefile_append": "\n[[lean_lib]]\nname = \"Bridge\"\n\n[[lean_lib]]\nname = \"ViaPrivate\"\n\n[[lean_lib]]\nname = \"ViaMeta\"\n\n[[lean_lib]]\nname = \"Direct\"\n\n[[lean_lib]]\nname = \"ViaPublic\"\n",
+  "system": "Linux x86_64",
+  "cpus": [
+    22,
+    23
+  ],
+  "LEAN_NUM_THREADS": "2",
+  "tools": {
+    "lean": "Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)",
+    "lake": "Lake version 5.0.0-src (Lean version 4.39.0, commit )"
+  },
+  "tool_sha256": {
+    "bin/lean": "c3b6191fe68fa3a2d1afd1796c555b5f1410f0d64145016c9a4ebd942a53a5cb",
+    "bin/lake": "522bd75729528df294ae80c78e784d56c990df8734d49f56122c2d2d5ced7e69",
+    "lib/lean/libleanshared.so": "f0232309883bd80ae9c5738311762ecd7a15aad6e65f1fea0c457c79f9c037b5",
+    "lib/lean/Lean/Compiler/InitAttr.olean": "9877eae45ba92a21bcab54ee9292ab602363a633931808ab4655b7a360867b9d",
+    "lib/lean/Lean/Data/Options.olean": "c3c8afcf569088339fda461b439fa46050608a5b6bd823cded5f4c98eedd6b99"
+  },
+  "candidate_sha256": "f822a6d69f35f6f921840863e0d5ee2157970dcb384c3cf2f1577da40970042c",
+  "prepare": {
+    "builds": {
+      "command": [
+        "lake",
+        "build",
+        "Clean",
+        "Main",
+        "Linters",
+        "Bridge"
+      ],
+      "exit": 0,
+      "output": "info: lint-module: no previous manifest, creating one from scratch\ninfo: toolchain not updated; no toolchain information found\n✔ [6/17] Built Clean (414ms)\n✔ [9/17] Built Linters (822ms)\n✔ [12/17] Built Bridge (804ms)\n⚠ [15/17] Built Main (860ms)\nwarning: Main.lean:10:6: Variable name `publicUnusedLet` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _publicUnusedLet\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: Main.lean:14:6: Variable name `privateUnusedLet` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _privateUnusedLet\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nBuild completed successfully (17 jobs).\n"
+    },
+    "servers": {
+      "command": [
+        "lake",
+        "build",
+        "Clean",
+        "Main",
+        "Linters",
+        "Bridge"
+      ],
+      "exit": 0,
+      "output": "info: lint-module: no previous manifest, creating one from scratch\ninfo: toolchain not updated; no toolchain information found\n✔ [6/17] Built Clean (708ms)\n✔ [9/17] Built Linters (993ms)\n✔ [12/17] Built Bridge (670ms)\n⚠ [15/17] Built Main (843ms)\nwarning: Main.lean:10:6: Variable name `publicUnusedLet` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _publicUnusedLet\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: Main.lean:14:6: Variable name `privateUnusedLet` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _privateUnusedLet\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nBuild completed successfully (17 jobs).\n"
+    }
+  },
+  "lint": {
+    "Clean": {
+      "command": [
+        "lake",
+        "lint",
+        "--builtin-only",
+        "Clean"
+      ],
+      "exit": 0,
+      "output": "-- No environment linters were run for Clean.\n"
+    },
+    "Main": {
+      "command": [
+        "lake",
+        "lint",
+        "--builtin-only",
+        "Main"
+      ],
+      "exit": 1,
+      "output": "-- Text linter diagnostics in Main:\n<project>/builds/Main.lean:10:6: warning: Variable name `publicUnusedLet` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _publicUnusedLet\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n<project>/builds/Main.lean:14:6: warning: Variable name `privateUnusedLet` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _privateUnusedLet\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n-- Found 1 error in 2 declarations (plus 0 automatically generated ones) in Main with 1 linters\n\n/- The `linter.dummyMarker` linter reports:\nDUMMY LINTER VIOLATIONS: -/\n-- Main\n./Main.lean:5:1: error: shouldBeFlaggedDummyMarker name ends with 'DummyMarker'\n"
+    }
+  },
+  "builds": {
+    "ViaPrivate": {
+      "command": [
+        "lake",
+        "build",
+        "ViaPrivate"
+      ],
+      "exit": 1,
+      "output": "✖ [9/11] Building ViaPrivate (436ms)\ntrace: .> LEAN_PATH=<project>/builds/.lake/build/lib/lean <prefix>/bin/lean <project>/builds/ViaPrivate.lean -o <project>/builds/.lake/build/lib/lean/ViaPrivate.olean -i <project>/builds/.lake/build/lib/lean/ViaPrivate.ilean -c <project>/builds/.lake/build/ir/ViaPrivate.c --setup <project>/builds/.lake/build/ir/ViaPrivate.setup.json --json\nerror: ViaPrivate.lean:3:0: Unknown option `linter.dummyMarker`\ninfo: ViaPrivate.lean:4:0: Nat : Type\nSome required targets logged failures:\n- ViaPrivate\nerror: build failed\n",
+      "sha256": "8c0684657b877bd8e7b492bfafcd5a90264020b5a4742931a19dd3db39dfea33"
+    },
+    "ViaMeta": {
+      "command": [
+        "lake",
+        "build",
+        "ViaMeta"
+      ],
+      "exit": 0,
+      "output": "ℹ [9/11] Built ViaMeta (510ms)\ninfo: ViaMeta.lean:4:0: Nat : Type\nBuild completed successfully (11 jobs).\n",
+      "sha256": "8f26176a81fa550e7e53faef629a7e37a4610f146e4f99262bc6aab6d9ce2970"
+    },
+    "Direct": {
+      "command": [
+        "lake",
+        "build",
+        "Direct"
+      ],
+      "exit": 0,
+      "output": "ℹ [6/8] Built Direct (721ms)\ninfo: Direct.lean:4:0: Nat : Type\nBuild completed successfully (8 jobs).\n",
+      "sha256": "8a0bd4db9c677db141d9146d4ad0c0c7e8bad3e016f47be711985b92cbddeda0"
+    },
+    "ViaPublic": {
+      "command": [
+        "lake",
+        "build",
+        "ViaPublic"
+      ],
+      "exit": 0,
+      "output": "⚠ [7/11] Replayed Main\nwarning: Main.lean:10:6: Variable name `publicUnusedLet` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _publicUnusedLet\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: Main.lean:14:6: Variable name `privateUnusedLet` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _privateUnusedLet\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nℹ [9/11] Built ViaPublic (448ms)\ninfo: ViaPublic.lean:4:0: Nat : Type\nBuild completed successfully (11 jobs).\n",
+      "sha256": "ca1710ddb9d30a2cb97a92a13efb07b5e546fb2ff49544a8c6f74931e5144b59"
+    }
+  },
+  "launcher": [
+    "lake",
+    "serve"
+  ],
+  "servers": {
+    "ViaPrivate": {
+      "watchdog": 470791,
+      "worker": {
+        "pid": 470838,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/servers/ViaPrivate.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/servers/ViaPrivate.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 35,
+                "line": 2
+              },
+              "start": {
+                "character": 0,
+                "line": 2
+              }
+            },
+            "message": "Unknown option `linter.dummyMarker`",
+            "range": {
+              "end": {
+                "character": 35,
+                "line": 2
+              },
+              "start": {
+                "character": 0,
+                "line": 2
+              }
+            },
+            "severity": 1,
+            "source": "Lean 4"
+          },
+          {
+            "fullRange": {
+              "end": {
+                "character": 6,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "message": "Nat : Type",
+            "range": {
+              "end": {
+                "character": 6,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          }
+        ],
+        "uri": "file:///PROJECT/servers/ViaPrivate.lean",
+        "version": 1
+      },
+      "exit": 0,
+      "stderr": "",
+      "sha256": "8c0684657b877bd8e7b492bfafcd5a90264020b5a4742931a19dd3db39dfea33"
+    },
+    "ViaMeta": {
+      "watchdog": 471155,
+      "worker": {
+        "pid": 471165,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/servers/ViaMeta.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0,
+        1
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/servers/ViaMeta.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 6,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "message": "Nat : Type",
+            "range": {
+              "end": {
+                "character": 6,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          }
+        ],
+        "uri": "file:///PROJECT/servers/ViaMeta.lean",
+        "version": 1
+      },
+      "exit": 0,
+      "stderr": "",
+      "sha256": "8f26176a81fa550e7e53faef629a7e37a4610f146e4f99262bc6aab6d9ce2970"
+    },
+    "Direct": {
+      "watchdog": 471439,
+      "worker": {
+        "pid": 471461,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/servers/Direct.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0,
+        1
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/servers/Direct.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 6,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "message": "Nat : Type",
+            "range": {
+              "end": {
+                "character": 6,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          }
+        ],
+        "uri": "file:///PROJECT/servers/Direct.lean",
+        "version": 1
+      },
+      "exit": 0,
+      "stderr": "",
+      "sha256": "8a0bd4db9c677db141d9146d4ad0c0c7e8bad3e016f47be711985b92cbddeda0"
+    },
+    "ViaPublic": {
+      "watchdog": 471710,
+      "worker": {
+        "pid": 471736,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/servers/ViaPublic.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/servers/ViaPublic.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 6,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "message": "Nat : Type",
+            "range": {
+              "end": {
+                "character": 6,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          }
+        ],
+        "uri": "file:///PROJECT/servers/ViaPublic.lean",
+        "version": 1
+      },
+      "exit": 0,
+      "stderr": "",
+      "sha256": "ca1710ddb9d30a2cb97a92a13efb07b5e546fb2ff49544a8c6f74931e5144b59"
+    }
+  }
+}

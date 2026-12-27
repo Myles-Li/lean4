@@ -1,0 +1,1619 @@
+{
+  "mode": "ir",
+  "sources": {
+    "OAbsent.lean": "9baebb18fd02643fbb4081eab0ae779e8468131bf1b5dc7482bbf052ccec1ead",
+    "ODirect.lean": "01d4141fcc03620cccfec061a18c88c8ea80ef5a28d4cb81c7ef1d89dcf0ff89",
+    "OHidden.lean": "42555e94ff8c4a0dd0d7cdafca978eae849b8484e4338319d316c5be1702da5f",
+    "OMeta.lean": "ed52b31f7924df6d7867646869a7e6c6967851f2e1694cb31bc30fc1c2398182",
+    "OOpen.lean": "f7547f8ee87fed73c3d50e094f5055fc5ee51362a7019123bd97aaeffe54b565",
+    "OOrdinary.lean": "452ca73929da3b67cfb2bd92d49b7f8ac64beb1d6cde8c54ee5949f86179d261",
+    "OProvider.lean": "a05328ef04aa2cfd5c127b81f7462e058dbbcbd4a4c6d5e151bf89e1df3e2045",
+    "OPublic.lean": "9aee5126c14f03b705539c532d025054520fae4ddb73d1759cc87f0398654e42",
+    "lakefile.toml": "3889637721ab1a10a5765cd6f0b9ef13f3ec61c4c32a2dc11f98dcf8b0e9ed77"
+  },
+  "lean": "Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)",
+  "lake": "Lake version 5.0.0-src (Lean version 4.39.0, commit )",
+  "cases": [
+    {
+      "module": "OOrdinary",
+      "import": "import OHidden",
+      "worker": {
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "rows": [
+        {
+          "option": "z12732Meta",
+          "value": "true",
+          "lake": "unknown",
+          "lsp": "accepted",
+          "offered": true,
+          "option_hover": true,
+          "hover": "DESC direct 12732."
+        },
+        {
+          "option": "z12732Key",
+          "value": "true",
+          "lake": "unknown",
+          "lsp": "accepted",
+          "offered": true,
+          "option_hover": true,
+          "hover": "DESC namespace 12732."
+        },
+        {
+          "option": "z12732Runtime",
+          "value": "true",
+          "lake": "unknown",
+          "lsp": "accepted",
+          "offered": true,
+          "option_hover": true,
+          "hover": "DESC runtime 12732."
+        },
+        {
+          "option": "z12732Raw",
+          "value": "true",
+          "lake": "unknown",
+          "lsp": "accepted",
+          "offered": true,
+          "option_hover": true,
+          "hover": "DESC manual 12732."
+        },
+        {
+          "option": "trace.z12732Trace",
+          "value": "true",
+          "lake": "unknown",
+          "lsp": "accepted",
+          "offered": true,
+          "option_hover": true,
+          "hover": "enable/disable tracing for the given module and submodules"
+        },
+        {
+          "option": "Inner12732.z12732Key",
+          "value": "true",
+          "lake": "unknown",
+          "lsp": "unknown",
+          "offered": false,
+          "option_hover": false,
+          "hover": "<generic set_option command help>"
+        },
+        {
+          "option": "z12732Missing",
+          "value": "true",
+          "lake": "unknown",
+          "lsp": "unknown",
+          "offered": false,
+          "option_hover": false,
+          "hover": "<generic set_option command help>"
+        },
+        {
+          "option": "pp.universes",
+          "value": "true",
+          "lake": "accepted",
+          "lsp": "accepted",
+          "offered": true,
+          "option_hover": true,
+          "hover": "(pretty printer) display universe"
+        },
+        {
+          "option": "z12732Meta",
+          "value": "7",
+          "lake": "unknown",
+          "lsp": "mistyped",
+          "offered": true,
+          "option_hover": true,
+          "hover": "DESC direct 12732."
+        }
+      ],
+      "checks_lake_lsp": {
+        "z12732Meta": [
+          "unresolved",
+          "unresolved"
+        ],
+        "Inner12732.z12732Key": [
+          "unresolved",
+          "unresolved"
+        ],
+        "z12732Key": [
+          "unresolved",
+          "unresolved"
+        ],
+        "z12732Runtime": [
+          "unresolved",
+          "unresolved"
+        ],
+        "z12732Raw": [
+          "unresolved",
+          "unresolved"
+        ],
+        "Nat": [
+          "accepted",
+          "accepted"
+        ]
+      },
+      "items": {
+        "z12732Runtime": {
+          "detail": "(true), DESC runtime 12732.",
+          "textEdit": {
+            "insert": {
+              "end": {
+                "character": 17,
+                "line": 12
+              },
+              "start": {
+                "character": 11,
+                "line": 12
+              }
+            },
+            "newText": "z12732Runtime",
+            "replace": {
+              "end": {
+                "character": 17,
+                "line": 12
+              },
+              "start": {
+                "character": 11,
+                "line": 12
+              }
+            }
+          },
+          "kind": 10
+        },
+        "z12732Key": {
+          "detail": "(true), DESC namespace 12732.",
+          "textEdit": {
+            "insert": {
+              "end": {
+                "character": 17,
+                "line": 12
+              },
+              "start": {
+                "character": 11,
+                "line": 12
+              }
+            },
+            "newText": "z12732Key",
+            "replace": {
+              "end": {
+                "character": 17,
+                "line": 12
+              },
+              "start": {
+                "character": 11,
+                "line": 12
+              }
+            }
+          },
+          "kind": 10
+        },
+        "z12732Raw": {
+          "detail": "(true), DESC manual 12732.",
+          "textEdit": {
+            "insert": {
+              "end": {
+                "character": 17,
+                "line": 12
+              },
+              "start": {
+                "character": 11,
+                "line": 12
+              }
+            },
+            "newText": "z12732Raw",
+            "replace": {
+              "end": {
+                "character": 17,
+                "line": 12
+              },
+              "start": {
+                "character": 11,
+                "line": 12
+              }
+            }
+          },
+          "kind": 10
+        },
+        "trace.z12732Trace": {
+          "detail": "(true), enable/disable tracing for the given module and submodules",
+          "textEdit": {
+            "insert": {
+              "end": {
+                "character": 17,
+                "line": 12
+              },
+              "start": {
+                "character": 11,
+                "line": 12
+              }
+            },
+            "newText": "trace.z12732Trace",
+            "replace": {
+              "end": {
+                "character": 17,
+                "line": 12
+              },
+              "start": {
+                "character": 11,
+                "line": 12
+              }
+            }
+          },
+          "kind": 10
+        },
+        "z12732Meta": {
+          "detail": "(true), DESC direct 12732.",
+          "textEdit": {
+            "insert": {
+              "end": {
+                "character": 17,
+                "line": 12
+              },
+              "start": {
+                "character": 11,
+                "line": 12
+              }
+            },
+            "newText": "z12732Meta",
+            "replace": {
+              "end": {
+                "character": 17,
+                "line": 12
+              },
+              "start": {
+                "character": 11,
+                "line": 12
+              }
+            }
+          },
+          "kind": 10
+        },
+        "pp.universes": {
+          "detail": "(true), (pretty printer) display universe",
+          "textEdit": {
+            "insert": {
+              "end": {
+                "character": 20,
+                "line": 13
+              },
+              "start": {
+                "character": 11,
+                "line": 13
+              }
+            },
+            "newText": "pp.universes",
+            "replace": {
+              "end": {
+                "character": 20,
+                "line": 13
+              },
+              "start": {
+                "character": 11,
+                "line": 13
+              }
+            }
+          },
+          "kind": 10
+        }
+      },
+      "lake_error_headers": [
+        "error: OOrdinary.lean:4:0: Unknown option `z12732Meta`",
+        "error: OOrdinary.lean:5:0: Unknown option `z12732Key`",
+        "error: OOrdinary.lean:6:0: Unknown option `z12732Runtime`",
+        "error: OOrdinary.lean:7:0: Unknown option `z12732Raw`",
+        "error: OOrdinary.lean:8:0: Unknown option `trace.z12732Trace`",
+        "error: OOrdinary.lean:9:0: Unknown option `Inner12732.z12732Key`",
+        "error: OOrdinary.lean:10:0: Unknown option `z12732Missing`",
+        "error: OOrdinary.lean:12:0: Unknown option `z12732Meta`",
+        "error: OOrdinary.lean:13:0: Unknown option `z12732`",
+        "error: OOrdinary.lean:14:0: Unknown option `pp.univer`",
+        "error: OOrdinary.lean:15:7: Unknown identifier `z12732Meta`",
+        "error: OOrdinary.lean:16:7: Unknown identifier `Inner12732.z12732Key`",
+        "error: OOrdinary.lean:17:7: Unknown identifier `z12732Key`",
+        "error: OOrdinary.lean:18:7: Unknown identifier `z12732Runtime`",
+        "error: OOrdinary.lean:19:7: Unknown identifier `z12732Raw`"
+      ],
+      "lsp_errors": [
+        {
+          "line": 9,
+          "message": "Unknown option `Inner12732.z12732Key`"
+        },
+        {
+          "line": 10,
+          "message": "Unknown option `z12732Missing`"
+        },
+        {
+          "line": 12,
+          "message": "set_option value type mismatch: The value\n  7\nhas type\n  Nat\nbut the option `z12732Meta` expects a value of type\n  Bool"
+        },
+        {
+          "line": 13,
+          "message": "Unknown option `z12732`"
+        },
+        {
+          "line": 14,
+          "message": "Unknown option `pp.univer`"
+        },
+        {
+          "line": 15,
+          "message": "Unknown identifier `z12732Meta`"
+        },
+        {
+          "line": 16,
+          "message": "Unknown identifier `Inner12732.z12732Key`"
+        },
+        {
+          "line": 17,
+          "message": "Unknown identifier `z12732Key`"
+        },
+        {
+          "line": 18,
+          "message": "Unknown identifier `z12732Runtime`"
+        },
+        {
+          "line": 19,
+          "message": "Unknown identifier `z12732Raw`"
+        }
+      ]
+    },
+    {
+      "module": "OMeta",
+      "import": "meta import OHidden",
+      "worker": {
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "rows": [
+        {
+          "option": "z12732Meta",
+          "value": "true",
+          "lake": "accepted",
+          "lsp": "accepted",
+          "offered": true,
+          "option_hover": true,
+          "hover": "DESC direct 12732."
+        },
+        {
+          "option": "z12732Key",
+          "value": "true",
+          "lake": "accepted",
+          "lsp": "accepted",
+          "offered": true,
+          "option_hover": true,
+          "hover": "DESC namespace 12732."
+        },
+        {
+          "option": "z12732Runtime",
+          "value": "true",
+          "lake": "accepted",
+          "lsp": "accepted",
+          "offered": true,
+          "option_hover": true,
+          "hover": "DESC runtime 12732."
+        },
+        {
+          "option": "z12732Raw",
+          "value": "true",
+          "lake": "accepted",
+          "lsp": "accepted",
+          "offered": true,
+          "option_hover": true,
+          "hover": "DESC manual 12732."
+        },
+        {
+          "option": "trace.z12732Trace",
+          "value": "true",
+          "lake": "accepted",
+          "lsp": "accepted",
+          "offered": true,
+          "option_hover": true,
+          "hover": "enable/disable tracing for the given module and submodules"
+        },
+        {
+          "option": "Inner12732.z12732Key",
+          "value": "true",
+          "lake": "unknown",
+          "lsp": "unknown",
+          "offered": false,
+          "option_hover": false,
+          "hover": "<generic set_option command help>"
+        },
+        {
+          "option": "z12732Missing",
+          "value": "true",
+          "lake": "unknown",
+          "lsp": "unknown",
+          "offered": false,
+          "option_hover": false,
+          "hover": "<generic set_option command help>"
+        },
+        {
+          "option": "pp.universes",
+          "value": "true",
+          "lake": "accepted",
+          "lsp": "accepted",
+          "offered": true,
+          "option_hover": true,
+          "hover": "(pretty printer) display universe"
+        },
+        {
+          "option": "z12732Meta",
+          "value": "7",
+          "lake": "mistyped",
+          "lsp": "mistyped",
+          "offered": true,
+          "option_hover": true,
+          "hover": "DESC direct 12732."
+        }
+      ],
+      "checks_lake_lsp": {
+        "z12732Meta": [
+          "unresolved",
+          "unresolved"
+        ],
+        "Inner12732.z12732Key": [
+          "unresolved",
+          "unresolved"
+        ],
+        "z12732Key": [
+          "unresolved",
+          "unresolved"
+        ],
+        "z12732Runtime": [
+          "unresolved",
+          "unresolved"
+        ],
+        "z12732Raw": [
+          "unresolved",
+          "unresolved"
+        ],
+        "Nat": [
+          "accepted",
+          "accepted"
+        ]
+      },
+      "items": {
+        "z12732Runtime": {
+          "detail": "(true), DESC runtime 12732.",
+          "textEdit": {
+            "insert": {
+              "end": {
+                "character": 17,
+                "line": 12
+              },
+              "start": {
+                "character": 11,
+                "line": 12
+              }
+            },
+            "newText": "z12732Runtime",
+            "replace": {
+              "end": {
+                "character": 17,
+                "line": 12
+              },
+              "start": {
+                "character": 11,
+                "line": 12
+              }
+            }
+          },
+          "kind": 10
+        },
+        "z12732Key": {
+          "detail": "(true), DESC namespace 12732.",
+          "textEdit": {
+            "insert": {
+              "end": {
+                "character": 17,
+                "line": 12
+              },
+              "start": {
+                "character": 11,
+                "line": 12
+              }
+            },
+            "newText": "z12732Key",
+            "replace": {
+              "end": {
+                "character": 17,
+                "line": 12
+              },
+              "start": {
+                "character": 11,
+                "line": 12
+              }
+            }
+          },
+          "kind": 10
+        },
+        "z12732Raw": {
+          "detail": "(true), DESC manual 12732.",
+          "textEdit": {
+            "insert": {
+              "end": {
+                "character": 17,
+                "line": 12
+              },
+              "start": {
+                "character": 11,
+                "line": 12
+              }
+            },
+            "newText": "z12732Raw",
+            "replace": {
+              "end": {
+                "character": 17,
+                "line": 12
+              },
+              "start": {
+                "character": 11,
+                "line": 12
+              }
+            }
+          },
+          "kind": 10
+        },
+        "trace.z12732Trace": {
+          "detail": "(true), enable/disable tracing for the given module and submodules",
+          "textEdit": {
+            "insert": {
+              "end": {
+                "character": 17,
+                "line": 12
+              },
+              "start": {
+                "character": 11,
+                "line": 12
+              }
+            },
+            "newText": "trace.z12732Trace",
+            "replace": {
+              "end": {
+                "character": 17,
+                "line": 12
+              },
+              "start": {
+                "character": 11,
+                "line": 12
+              }
+            }
+          },
+          "kind": 10
+        },
+        "z12732Meta": {
+          "detail": "(true), DESC direct 12732.",
+          "textEdit": {
+            "insert": {
+              "end": {
+                "character": 17,
+                "line": 12
+              },
+              "start": {
+                "character": 11,
+                "line": 12
+              }
+            },
+            "newText": "z12732Meta",
+            "replace": {
+              "end": {
+                "character": 17,
+                "line": 12
+              },
+              "start": {
+                "character": 11,
+                "line": 12
+              }
+            }
+          },
+          "kind": 10
+        },
+        "pp.universes": {
+          "detail": "(true), (pretty printer) display universe",
+          "textEdit": {
+            "insert": {
+              "end": {
+                "character": 20,
+                "line": 13
+              },
+              "start": {
+                "character": 11,
+                "line": 13
+              }
+            },
+            "newText": "pp.universes",
+            "replace": {
+              "end": {
+                "character": 20,
+                "line": 13
+              },
+              "start": {
+                "character": 11,
+                "line": 13
+              }
+            }
+          },
+          "kind": 10
+        }
+      },
+      "lake_error_headers": [
+        "error: OMeta.lean:9:0: Unknown option `Inner12732.z12732Key`",
+        "error: OMeta.lean:10:0: Unknown option `z12732Missing`",
+        "error: OMeta.lean:12:0: set_option value type mismatch: The value",
+        "error: OMeta.lean:13:0: Unknown option `z12732`",
+        "error: OMeta.lean:14:0: Unknown option `pp.univer`",
+        "error: OMeta.lean:15:7: Unknown identifier `z12732Meta`",
+        "error: OMeta.lean:16:7: Unknown identifier `Inner12732.z12732Key`",
+        "error: OMeta.lean:17:7: Unknown identifier `z12732Key`",
+        "error: OMeta.lean:18:7: Unknown identifier `z12732Runtime`",
+        "error: OMeta.lean:19:7: Unknown identifier `z12732Raw`"
+      ],
+      "lsp_errors": [
+        {
+          "line": 9,
+          "message": "Unknown option `Inner12732.z12732Key`"
+        },
+        {
+          "line": 10,
+          "message": "Unknown option `z12732Missing`"
+        },
+        {
+          "line": 12,
+          "message": "set_option value type mismatch: The value\n  7\nhas type\n  Nat\nbut the option `z12732Meta` expects a value of type\n  Bool"
+        },
+        {
+          "line": 13,
+          "message": "Unknown option `z12732`"
+        },
+        {
+          "line": 14,
+          "message": "Unknown option `pp.univer`"
+        },
+        {
+          "line": 15,
+          "message": "Unknown identifier `z12732Meta`"
+        },
+        {
+          "line": 16,
+          "message": "Unknown identifier `Inner12732.z12732Key`"
+        },
+        {
+          "line": 17,
+          "message": "Unknown identifier `z12732Key`"
+        },
+        {
+          "line": 18,
+          "message": "Unknown identifier `z12732Runtime`"
+        },
+        {
+          "line": 19,
+          "message": "Unknown identifier `z12732Raw`"
+        }
+      ]
+    },
+    {
+      "module": "ODirect",
+      "import": "import OProvider",
+      "worker": {
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "rows": [
+        {
+          "option": "z12732Meta",
+          "value": "true",
+          "lake": "accepted",
+          "lsp": "accepted",
+          "offered": true,
+          "option_hover": true,
+          "hover": "DOC direct 12732."
+        },
+        {
+          "option": "z12732Key",
+          "value": "true",
+          "lake": "accepted",
+          "lsp": "accepted",
+          "offered": true,
+          "option_hover": true,
+          "hover": "DOC namespace 12732."
+        },
+        {
+          "option": "z12732Runtime",
+          "value": "true",
+          "lake": "unknown",
+          "lsp": "accepted",
+          "offered": true,
+          "option_hover": true,
+          "hover": "DOC runtime 12732."
+        },
+        {
+          "option": "z12732Raw",
+          "value": "true",
+          "lake": "accepted",
+          "lsp": "accepted",
+          "offered": true,
+          "option_hover": true,
+          "hover": "DESC manual 12732."
+        },
+        {
+          "option": "trace.z12732Trace",
+          "value": "true",
+          "lake": "accepted",
+          "lsp": "accepted",
+          "offered": true,
+          "option_hover": true,
+          "hover": "enable/disable tracing for the given module and submodules"
+        },
+        {
+          "option": "Inner12732.z12732Key",
+          "value": "true",
+          "lake": "unknown",
+          "lsp": "unknown",
+          "offered": false,
+          "option_hover": false,
+          "hover": "<generic set_option command help>"
+        },
+        {
+          "option": "z12732Missing",
+          "value": "true",
+          "lake": "unknown",
+          "lsp": "unknown",
+          "offered": false,
+          "option_hover": false,
+          "hover": "<generic set_option command help>"
+        },
+        {
+          "option": "pp.universes",
+          "value": "true",
+          "lake": "accepted",
+          "lsp": "accepted",
+          "offered": true,
+          "option_hover": true,
+          "hover": "(pretty printer) display universe"
+        },
+        {
+          "option": "z12732Meta",
+          "value": "7",
+          "lake": "mistyped",
+          "lsp": "mistyped",
+          "offered": true,
+          "option_hover": true,
+          "hover": "DOC direct 12732."
+        }
+      ],
+      "checks_lake_lsp": {
+        "z12732Meta": [
+          "accepted",
+          "accepted"
+        ],
+        "Inner12732.z12732Key": [
+          "accepted",
+          "accepted"
+        ],
+        "z12732Key": [
+          "unresolved",
+          "unresolved"
+        ],
+        "z12732Runtime": [
+          "accepted",
+          "accepted"
+        ],
+        "z12732Raw": [
+          "unresolved",
+          "unresolved"
+        ],
+        "Nat": [
+          "accepted",
+          "accepted"
+        ]
+      },
+      "items": {
+        "z12732Runtime": {
+          "detail": "(true), DESC runtime 12732.",
+          "textEdit": {
+            "insert": {
+              "end": {
+                "character": 17,
+                "line": 12
+              },
+              "start": {
+                "character": 11,
+                "line": 12
+              }
+            },
+            "newText": "z12732Runtime",
+            "replace": {
+              "end": {
+                "character": 17,
+                "line": 12
+              },
+              "start": {
+                "character": 11,
+                "line": 12
+              }
+            }
+          },
+          "kind": 10
+        },
+        "z12732Key": {
+          "detail": "(true), DESC namespace 12732.",
+          "textEdit": {
+            "insert": {
+              "end": {
+                "character": 17,
+                "line": 12
+              },
+              "start": {
+                "character": 11,
+                "line": 12
+              }
+            },
+            "newText": "z12732Key",
+            "replace": {
+              "end": {
+                "character": 17,
+                "line": 12
+              },
+              "start": {
+                "character": 11,
+                "line": 12
+              }
+            }
+          },
+          "kind": 10
+        },
+        "z12732Raw": {
+          "detail": "(true), DESC manual 12732.",
+          "textEdit": {
+            "insert": {
+              "end": {
+                "character": 17,
+                "line": 12
+              },
+              "start": {
+                "character": 11,
+                "line": 12
+              }
+            },
+            "newText": "z12732Raw",
+            "replace": {
+              "end": {
+                "character": 17,
+                "line": 12
+              },
+              "start": {
+                "character": 11,
+                "line": 12
+              }
+            }
+          },
+          "kind": 10
+        },
+        "trace.z12732Trace": {
+          "detail": "(true), enable/disable tracing for the given module and submodules",
+          "textEdit": {
+            "insert": {
+              "end": {
+                "character": 17,
+                "line": 12
+              },
+              "start": {
+                "character": 11,
+                "line": 12
+              }
+            },
+            "newText": "trace.z12732Trace",
+            "replace": {
+              "end": {
+                "character": 17,
+                "line": 12
+              },
+              "start": {
+                "character": 11,
+                "line": 12
+              }
+            }
+          },
+          "kind": 10
+        },
+        "z12732Meta": {
+          "detail": "(true), DESC direct 12732.",
+          "textEdit": {
+            "insert": {
+              "end": {
+                "character": 17,
+                "line": 12
+              },
+              "start": {
+                "character": 11,
+                "line": 12
+              }
+            },
+            "newText": "z12732Meta",
+            "replace": {
+              "end": {
+                "character": 17,
+                "line": 12
+              },
+              "start": {
+                "character": 11,
+                "line": 12
+              }
+            }
+          },
+          "kind": 10
+        },
+        "pp.universes": {
+          "detail": "(true), (pretty printer) display universe",
+          "textEdit": {
+            "insert": {
+              "end": {
+                "character": 20,
+                "line": 13
+              },
+              "start": {
+                "character": 11,
+                "line": 13
+              }
+            },
+            "newText": "pp.universes",
+            "replace": {
+              "end": {
+                "character": 20,
+                "line": 13
+              },
+              "start": {
+                "character": 11,
+                "line": 13
+              }
+            }
+          },
+          "kind": 10
+        }
+      },
+      "lake_error_headers": [
+        "error: ODirect.lean:6:0: Unknown option `z12732Runtime`",
+        "error: ODirect.lean:9:0: Unknown option `Inner12732.z12732Key`",
+        "error: ODirect.lean:10:0: Unknown option `z12732Missing`",
+        "error: ODirect.lean:12:0: set_option value type mismatch: The value",
+        "error: ODirect.lean:13:0: Unknown option `z12732`",
+        "error: ODirect.lean:14:0: Unknown option `pp.univer`",
+        "error: ODirect.lean:17:7: Unknown identifier `z12732Key`",
+        "error: ODirect.lean:19:7: Unknown identifier `z12732Raw`"
+      ],
+      "lsp_errors": [
+        {
+          "line": 9,
+          "message": "Unknown option `Inner12732.z12732Key`"
+        },
+        {
+          "line": 10,
+          "message": "Unknown option `z12732Missing`"
+        },
+        {
+          "line": 12,
+          "message": "set_option value type mismatch: The value\n  7\nhas type\n  Nat\nbut the option `z12732Meta` expects a value of type\n  Bool"
+        },
+        {
+          "line": 13,
+          "message": "Unknown option `z12732`"
+        },
+        {
+          "line": 14,
+          "message": "Unknown option `pp.univer`"
+        },
+        {
+          "line": 17,
+          "message": "Unknown identifier `z12732Key`"
+        },
+        {
+          "line": 19,
+          "message": "Unknown identifier `z12732Raw`"
+        }
+      ]
+    },
+    {
+      "module": "OPublic",
+      "import": "import OOpen",
+      "worker": {
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "rows": [
+        {
+          "option": "z12732Meta",
+          "value": "true",
+          "lake": "accepted",
+          "lsp": "accepted",
+          "offered": true,
+          "option_hover": true,
+          "hover": "DOC direct 12732."
+        },
+        {
+          "option": "z12732Key",
+          "value": "true",
+          "lake": "accepted",
+          "lsp": "accepted",
+          "offered": true,
+          "option_hover": true,
+          "hover": "DOC namespace 12732."
+        },
+        {
+          "option": "z12732Runtime",
+          "value": "true",
+          "lake": "unknown",
+          "lsp": "accepted",
+          "offered": true,
+          "option_hover": true,
+          "hover": "DOC runtime 12732."
+        },
+        {
+          "option": "z12732Raw",
+          "value": "true",
+          "lake": "accepted",
+          "lsp": "accepted",
+          "offered": true,
+          "option_hover": true,
+          "hover": "DESC manual 12732."
+        },
+        {
+          "option": "trace.z12732Trace",
+          "value": "true",
+          "lake": "accepted",
+          "lsp": "accepted",
+          "offered": true,
+          "option_hover": true,
+          "hover": "enable/disable tracing for the given module and submodules"
+        },
+        {
+          "option": "Inner12732.z12732Key",
+          "value": "true",
+          "lake": "unknown",
+          "lsp": "unknown",
+          "offered": false,
+          "option_hover": false,
+          "hover": "<generic set_option command help>"
+        },
+        {
+          "option": "z12732Missing",
+          "value": "true",
+          "lake": "unknown",
+          "lsp": "unknown",
+          "offered": false,
+          "option_hover": false,
+          "hover": "<generic set_option command help>"
+        },
+        {
+          "option": "pp.universes",
+          "value": "true",
+          "lake": "accepted",
+          "lsp": "accepted",
+          "offered": true,
+          "option_hover": true,
+          "hover": "(pretty printer) display universe"
+        },
+        {
+          "option": "z12732Meta",
+          "value": "7",
+          "lake": "mistyped",
+          "lsp": "mistyped",
+          "offered": true,
+          "option_hover": true,
+          "hover": "DOC direct 12732."
+        }
+      ],
+      "checks_lake_lsp": {
+        "z12732Meta": [
+          "accepted",
+          "accepted"
+        ],
+        "Inner12732.z12732Key": [
+          "accepted",
+          "accepted"
+        ],
+        "z12732Key": [
+          "unresolved",
+          "unresolved"
+        ],
+        "z12732Runtime": [
+          "accepted",
+          "accepted"
+        ],
+        "z12732Raw": [
+          "unresolved",
+          "unresolved"
+        ],
+        "Nat": [
+          "accepted",
+          "accepted"
+        ]
+      },
+      "items": {
+        "z12732Runtime": {
+          "detail": "(true), DESC runtime 12732.",
+          "textEdit": {
+            "insert": {
+              "end": {
+                "character": 17,
+                "line": 12
+              },
+              "start": {
+                "character": 11,
+                "line": 12
+              }
+            },
+            "newText": "z12732Runtime",
+            "replace": {
+              "end": {
+                "character": 17,
+                "line": 12
+              },
+              "start": {
+                "character": 11,
+                "line": 12
+              }
+            }
+          },
+          "kind": 10
+        },
+        "z12732Key": {
+          "detail": "(true), DESC namespace 12732.",
+          "textEdit": {
+            "insert": {
+              "end": {
+                "character": 17,
+                "line": 12
+              },
+              "start": {
+                "character": 11,
+                "line": 12
+              }
+            },
+            "newText": "z12732Key",
+            "replace": {
+              "end": {
+                "character": 17,
+                "line": 12
+              },
+              "start": {
+                "character": 11,
+                "line": 12
+              }
+            }
+          },
+          "kind": 10
+        },
+        "z12732Raw": {
+          "detail": "(true), DESC manual 12732.",
+          "textEdit": {
+            "insert": {
+              "end": {
+                "character": 17,
+                "line": 12
+              },
+              "start": {
+                "character": 11,
+                "line": 12
+              }
+            },
+            "newText": "z12732Raw",
+            "replace": {
+              "end": {
+                "character": 17,
+                "line": 12
+              },
+              "start": {
+                "character": 11,
+                "line": 12
+              }
+            }
+          },
+          "kind": 10
+        },
+        "trace.z12732Trace": {
+          "detail": "(true), enable/disable tracing for the given module and submodules",
+          "textEdit": {
+            "insert": {
+              "end": {
+                "character": 17,
+                "line": 12
+              },
+              "start": {
+                "character": 11,
+                "line": 12
+              }
+            },
+            "newText": "trace.z12732Trace",
+            "replace": {
+              "end": {
+                "character": 17,
+                "line": 12
+              },
+              "start": {
+                "character": 11,
+                "line": 12
+              }
+            }
+          },
+          "kind": 10
+        },
+        "z12732Meta": {
+          "detail": "(true), DESC direct 12732.",
+          "textEdit": {
+            "insert": {
+              "end": {
+                "character": 17,
+                "line": 12
+              },
+              "start": {
+                "character": 11,
+                "line": 12
+              }
+            },
+            "newText": "z12732Meta",
+            "replace": {
+              "end": {
+                "character": 17,
+                "line": 12
+              },
+              "start": {
+                "character": 11,
+                "line": 12
+              }
+            }
+          },
+          "kind": 10
+        },
+        "pp.universes": {
+          "detail": "(true), (pretty printer) display universe",
+          "textEdit": {
+            "insert": {
+              "end": {
+                "character": 20,
+                "line": 13
+              },
+              "start": {
+                "character": 11,
+                "line": 13
+              }
+            },
+            "newText": "pp.universes",
+            "replace": {
+              "end": {
+                "character": 20,
+                "line": 13
+              },
+              "start": {
+                "character": 11,
+                "line": 13
+              }
+            }
+          },
+          "kind": 10
+        }
+      },
+      "lake_error_headers": [
+        "error: OPublic.lean:6:0: Unknown option `z12732Runtime`",
+        "error: OPublic.lean:9:0: Unknown option `Inner12732.z12732Key`",
+        "error: OPublic.lean:10:0: Unknown option `z12732Missing`",
+        "error: OPublic.lean:12:0: set_option value type mismatch: The value",
+        "error: OPublic.lean:13:0: Unknown option `z12732`",
+        "error: OPublic.lean:14:0: Unknown option `pp.univer`",
+        "error: OPublic.lean:17:7: Unknown identifier `z12732Key`",
+        "error: OPublic.lean:19:7: Unknown identifier `z12732Raw`"
+      ],
+      "lsp_errors": [
+        {
+          "line": 9,
+          "message": "Unknown option `Inner12732.z12732Key`"
+        },
+        {
+          "line": 10,
+          "message": "Unknown option `z12732Missing`"
+        },
+        {
+          "line": 12,
+          "message": "set_option value type mismatch: The value\n  7\nhas type\n  Nat\nbut the option `z12732Meta` expects a value of type\n  Bool"
+        },
+        {
+          "line": 13,
+          "message": "Unknown option `z12732`"
+        },
+        {
+          "line": 14,
+          "message": "Unknown option `pp.univer`"
+        },
+        {
+          "line": 17,
+          "message": "Unknown identifier `z12732Key`"
+        },
+        {
+          "line": 19,
+          "message": "Unknown identifier `z12732Raw`"
+        }
+      ]
+    },
+    {
+      "module": "OAbsent",
+      "import": "import Init",
+      "worker": {
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "rows": [
+        {
+          "option": "z12732Meta",
+          "value": "true",
+          "lake": "unknown",
+          "lsp": "unknown",
+          "offered": false,
+          "option_hover": false,
+          "hover": "<generic set_option command help>"
+        },
+        {
+          "option": "z12732Key",
+          "value": "true",
+          "lake": "unknown",
+          "lsp": "unknown",
+          "offered": false,
+          "option_hover": false,
+          "hover": "<generic set_option command help>"
+        },
+        {
+          "option": "z12732Runtime",
+          "value": "true",
+          "lake": "unknown",
+          "lsp": "unknown",
+          "offered": false,
+          "option_hover": false,
+          "hover": "<generic set_option command help>"
+        },
+        {
+          "option": "z12732Raw",
+          "value": "true",
+          "lake": "unknown",
+          "lsp": "unknown",
+          "offered": false,
+          "option_hover": false,
+          "hover": "<generic set_option command help>"
+        },
+        {
+          "option": "trace.z12732Trace",
+          "value": "true",
+          "lake": "unknown",
+          "lsp": "unknown",
+          "offered": false,
+          "option_hover": false,
+          "hover": "<generic set_option command help>"
+        },
+        {
+          "option": "Inner12732.z12732Key",
+          "value": "true",
+          "lake": "unknown",
+          "lsp": "unknown",
+          "offered": false,
+          "option_hover": false,
+          "hover": "<generic set_option command help>"
+        },
+        {
+          "option": "z12732Missing",
+          "value": "true",
+          "lake": "unknown",
+          "lsp": "unknown",
+          "offered": false,
+          "option_hover": false,
+          "hover": "<generic set_option command help>"
+        },
+        {
+          "option": "pp.universes",
+          "value": "true",
+          "lake": "accepted",
+          "lsp": "accepted",
+          "offered": true,
+          "option_hover": true,
+          "hover": "(pretty printer) display universe"
+        },
+        {
+          "option": "z12732Meta",
+          "value": "7",
+          "lake": "unknown",
+          "lsp": "unknown",
+          "offered": false,
+          "option_hover": false,
+          "hover": "<generic set_option command help>"
+        }
+      ],
+      "checks_lake_lsp": {
+        "z12732Meta": [
+          "unresolved",
+          "unresolved"
+        ],
+        "Inner12732.z12732Key": [
+          "unresolved",
+          "unresolved"
+        ],
+        "z12732Key": [
+          "unresolved",
+          "unresolved"
+        ],
+        "z12732Runtime": [
+          "unresolved",
+          "unresolved"
+        ],
+        "z12732Raw": [
+          "unresolved",
+          "unresolved"
+        ],
+        "Nat": [
+          "accepted",
+          "accepted"
+        ]
+      },
+      "items": {
+        "pp.universes": {
+          "detail": "(true), (pretty printer) display universe",
+          "textEdit": {
+            "insert": {
+              "end": {
+                "character": 20,
+                "line": 13
+              },
+              "start": {
+                "character": 11,
+                "line": 13
+              }
+            },
+            "newText": "pp.universes",
+            "replace": {
+              "end": {
+                "character": 20,
+                "line": 13
+              },
+              "start": {
+                "character": 11,
+                "line": 13
+              }
+            }
+          },
+          "kind": 10
+        }
+      },
+      "lake_error_headers": [
+        "error: OAbsent.lean:4:0: Unknown option `z12732Meta`",
+        "error: OAbsent.lean:5:0: Unknown option `z12732Key`",
+        "error: OAbsent.lean:6:0: Unknown option `z12732Runtime`",
+        "error: OAbsent.lean:7:0: Unknown option `z12732Raw`",
+        "error: OAbsent.lean:8:0: Unknown option `trace.z12732Trace`",
+        "error: OAbsent.lean:9:0: Unknown option `Inner12732.z12732Key`",
+        "error: OAbsent.lean:10:0: Unknown option `z12732Missing`",
+        "error: OAbsent.lean:12:0: Unknown option `z12732Meta`",
+        "error: OAbsent.lean:13:0: Unknown option `z12732`",
+        "error: OAbsent.lean:14:0: Unknown option `pp.univer`",
+        "error: OAbsent.lean:15:7: Unknown identifier `z12732Meta`",
+        "error: OAbsent.lean:16:7: Unknown identifier `Inner12732.z12732Key`",
+        "error: OAbsent.lean:17:7: Unknown identifier `z12732Key`",
+        "error: OAbsent.lean:18:7: Unknown identifier `z12732Runtime`",
+        "error: OAbsent.lean:19:7: Unknown identifier `z12732Raw`"
+      ],
+      "lsp_errors": [
+        {
+          "line": 4,
+          "message": "Unknown option `z12732Meta`"
+        },
+        {
+          "line": 5,
+          "message": "Unknown option `z12732Key`"
+        },
+        {
+          "line": 6,
+          "message": "Unknown option `z12732Runtime`"
+        },
+        {
+          "line": 7,
+          "message": "Unknown option `z12732Raw`"
+        },
+        {
+          "line": 8,
+          "message": "Unknown option `trace.z12732Trace`"
+        },
+        {
+          "line": 9,
+          "message": "Unknown option `Inner12732.z12732Key`"
+        },
+        {
+          "line": 10,
+          "message": "Unknown option `z12732Missing`"
+        },
+        {
+          "line": 12,
+          "message": "Unknown option `z12732Meta`"
+        },
+        {
+          "line": 13,
+          "message": "Unknown option `z12732`"
+        },
+        {
+          "line": 14,
+          "message": "Unknown option `pp.univer`"
+        },
+        {
+          "line": 15,
+          "message": "Unknown identifier `z12732Meta`"
+        },
+        {
+          "line": 16,
+          "message": "Unknown identifier `Inner12732.z12732Key`"
+        },
+        {
+          "line": 17,
+          "message": "Unknown identifier `z12732Key`"
+        },
+        {
+          "line": 18,
+          "message": "Unknown identifier `z12732Runtime`"
+        },
+        {
+          "line": 19,
+          "message": "Unknown identifier `z12732Raw`"
+        }
+      ]
+    }
+  ],
+  "discrepancies": [
+    [
+      "OOrdinary",
+      "z12732Meta",
+      "true"
+    ],
+    [
+      "OOrdinary",
+      "z12732Key",
+      "true"
+    ],
+    [
+      "OOrdinary",
+      "z12732Runtime",
+      "true"
+    ],
+    [
+      "OOrdinary",
+      "z12732Raw",
+      "true"
+    ],
+    [
+      "OOrdinary",
+      "trace.z12732Trace",
+      "true"
+    ],
+    [
+      "OOrdinary",
+      "z12732Meta",
+      "7"
+    ],
+    [
+      "ODirect",
+      "z12732Runtime",
+      "true"
+    ],
+    [
+      "OPublic",
+      "z12732Runtime",
+      "true"
+    ]
+  ],
+  "expectation": "baseline",
+  "failures": []
+}

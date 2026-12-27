@@ -1,0 +1,47 @@
+--- a/src/Lean/Compiler/InitAttr.lean
++++ b/src/Lean/Compiler/InitAttr.lean
+@@ -312,8 +312,8 @@
+ 
+ /--
+ Like `runInitAttrs`, but walks only the given module indices. Used by `--incr-load`: the indices
+-identify modules with non-empty `regularInitAttr` entries, so the loader skips page-faulting
+-dep-region pages for modules without `[init]` work. Assumes the host process has already
++identify modules with `regularInitAttr` entries or possible calls to additional native runtime
++initializers. This avoids reading dependency pages for unrelated modules. Assumes the host process has already
+ initialized the saved env's native `builtin_initialize` side effects (typically because the
+ statically-linked Lean runtime ran them at startup) and skips `runModInit` for the omitted modules.
+ -/
+@@ -327,15 +327,29 @@
+       discard <| runInitAttrForMod env opts env.header.modules[modIdx] modIdx nativeDeps
+ 
+ /--
+-Returns the indices of modules in `env.header.modules` whose `regularInitAttr` has non-empty
+-entries. Computed at `--incr-(header-)save` time and consumed by `runInitAttrsForModules` on
+-`--incr-load`.
++An initializer with no local entries can still run the native runtime initializer of
++a dependency missing from the header or loaded only for the runtime phase. Keep this
++caller in the replay list. See `LCNF.emitInitFn` for the edges selected by each phase.
++-/
++private def mayInitNativeDependency (env : Environment) (modIdx : Nat) : Bool :=
++  env.header.isModule && Id.run do
++    let mod := env.header.modules[modIdx]!
++    for imp in env.header.moduleData[modIdx]!.imports do
++      if mod.irPhases != .runtime || (mod.hasData && imp.isMeta) then
++        let some dep := env.getModuleIdx? imp.module | return true
++        if env.header.modules[dep.toNat]!.irPhases == .runtime then return true
++    return false
++
++/--
++Returns module indices with regular initializers or possible calls to extra native runtime
++initializers. Computed at `--incr-(header-)save` time and consumed by `runInitAttrsForModules`.
+ -/
+ def getRegularInitAttrModIdxs (env : Environment) : Array Nat := Id.run do
+   let mut idxs := Array.emptyWithCapacity env.header.modules.size
+   for modIdx in 0...env.header.modules.size do
+     if !(regularInitAttr.ext.getModuleEntries env modIdx).isEmpty
+-        || !(regularInitAttr.ext.getModuleIREntries env modIdx).isEmpty then
++        || !(regularInitAttr.ext.getModuleIREntries env modIdx).isEmpty
++        || mayInitNativeDependency env modIdx then
+       idxs := idxs.push modIdx
+   idxs
+ 

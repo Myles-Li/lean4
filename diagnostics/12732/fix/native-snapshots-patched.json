@@ -1,0 +1,2453 @@
+{
+  "policy": "revised",
+  "sources": {
+    "Provider": "module\npublic import Lean.Data.Options\npublic meta import Lean.Data.Options\npublic meta register_option snapshot12732Meta : Bool := { defValue := false }\npublic register_option snapshot12732Run : Bool := { defValue := false }\n",
+    "Bridge": "module\nimport Provider\n",
+    "InnerMeta": "module\nmeta import Provider\n",
+    "Marked": "module\nmeta import Provider\nmeta initialize pure ()\n",
+    "Relay": "module\nmeta import Bridge\n",
+    "Stop": "module\nmeta import InnerMeta\n"
+  },
+  "tail": "set_option snapshot12732Run true\n#check Unit\n",
+  "modules": [
+    {
+      "name": "Provider",
+      "initializers": [
+        "LEAN_EXPORT lean_object* runtime_initialize_Provider(uint8_t builtin) {",
+        "res = runtime_initialize_Init(builtin);",
+        "res = runtime_initialize_Lean_Data_Options(builtin);",
+        "LEAN_EXPORT lean_object* meta_initialize_Provider(uint8_t builtin) {",
+        "res = runtime_initialize_Init(builtin);",
+        "res = runtime_initialize_Lean_Data_Options(builtin);",
+        "LEAN_EXPORT lean_object* initialize_Provider(uint8_t builtin) {",
+        "res = initialize_Init(builtin);",
+        "res = initialize_Init(builtin);",
+        "res = initialize_Lean_Data_Options(builtin);",
+        "res = initialize_Lean_Data_Options(builtin);",
+        "res = runtime_initialize_Provider(builtin);",
+        "res = meta_initialize_Provider(builtin);"
+      ],
+      "args": [
+        "-j2",
+        "--json",
+        "-o",
+        "Provider.olean",
+        "-c",
+        "Provider.c",
+        "Provider.lean"
+      ],
+      "exit": 0,
+      "messages": []
+    },
+    {
+      "name": "Bridge",
+      "initializers": [
+        "LEAN_EXPORT lean_object* runtime_initialize_Bridge(uint8_t builtin) {",
+        "res = runtime_initialize_Init(builtin);",
+        "res = runtime_initialize_Provider(builtin);",
+        "LEAN_EXPORT lean_object* meta_initialize_Bridge(uint8_t builtin) {",
+        "res = runtime_initialize_Init(builtin);",
+        "LEAN_EXPORT lean_object* initialize_Bridge(uint8_t builtin) {",
+        "res = initialize_Init(builtin);",
+        "res = initialize_Init(builtin);",
+        "res = initialize_Provider(builtin);",
+        "res = runtime_initialize_Bridge(builtin);",
+        "res = meta_initialize_Bridge(builtin);"
+      ],
+      "args": [
+        "-j2",
+        "--json",
+        "-o",
+        "Bridge.olean",
+        "-c",
+        "Bridge.c",
+        "Bridge.lean"
+      ],
+      "exit": 0,
+      "messages": []
+    },
+    {
+      "name": "InnerMeta",
+      "initializers": [
+        "LEAN_EXPORT lean_object* runtime_initialize_InnerMeta(uint8_t builtin) {",
+        "res = runtime_initialize_Init(builtin);",
+        "LEAN_EXPORT lean_object* meta_initialize_InnerMeta(uint8_t builtin) {",
+        "res = runtime_initialize_Init(builtin);",
+        "res = runtime_initialize_Provider(builtin);",
+        "LEAN_EXPORT lean_object* initialize_InnerMeta(uint8_t builtin) {",
+        "res = initialize_Init(builtin);",
+        "res = initialize_Init(builtin);",
+        "res = initialize_Provider(builtin);",
+        "res = runtime_initialize_InnerMeta(builtin);",
+        "res = meta_initialize_InnerMeta(builtin);"
+      ],
+      "args": [
+        "-j2",
+        "--json",
+        "-o",
+        "InnerMeta.olean",
+        "-c",
+        "InnerMeta.c",
+        "InnerMeta.lean"
+      ],
+      "exit": 0,
+      "messages": []
+    },
+    {
+      "name": "Marked",
+      "initializers": [
+        "LEAN_EXPORT lean_object* runtime_initialize_Marked(uint8_t builtin) {",
+        "res = runtime_initialize_Init(builtin);",
+        "LEAN_EXPORT lean_object* meta_initialize_Marked(uint8_t builtin) {",
+        "res = runtime_initialize_Init(builtin);",
+        "res = runtime_initialize_Provider(builtin);",
+        "LEAN_EXPORT lean_object* initialize_Marked(uint8_t builtin) {",
+        "res = initialize_Init(builtin);",
+        "res = initialize_Init(builtin);",
+        "res = initialize_Provider(builtin);",
+        "res = runtime_initialize_Marked(builtin);",
+        "res = meta_initialize_Marked(builtin);"
+      ],
+      "args": [
+        "-j2",
+        "--json",
+        "-o",
+        "Marked.olean",
+        "-c",
+        "Marked.c",
+        "Marked.lean"
+      ],
+      "exit": 0,
+      "messages": []
+    },
+    {
+      "name": "Relay",
+      "initializers": [
+        "LEAN_EXPORT lean_object* runtime_initialize_Relay(uint8_t builtin) {",
+        "res = runtime_initialize_Init(builtin);",
+        "LEAN_EXPORT lean_object* meta_initialize_Relay(uint8_t builtin) {",
+        "res = runtime_initialize_Init(builtin);",
+        "res = runtime_initialize_Bridge(builtin);",
+        "LEAN_EXPORT lean_object* initialize_Relay(uint8_t builtin) {",
+        "res = initialize_Init(builtin);",
+        "res = initialize_Init(builtin);",
+        "res = initialize_Bridge(builtin);",
+        "res = runtime_initialize_Relay(builtin);",
+        "res = meta_initialize_Relay(builtin);"
+      ],
+      "args": [
+        "-j2",
+        "--json",
+        "-o",
+        "Relay.olean",
+        "-c",
+        "Relay.c",
+        "Relay.lean"
+      ],
+      "exit": 0,
+      "messages": []
+    },
+    {
+      "name": "Stop",
+      "initializers": [
+        "LEAN_EXPORT lean_object* runtime_initialize_Stop(uint8_t builtin) {",
+        "res = runtime_initialize_Init(builtin);",
+        "LEAN_EXPORT lean_object* meta_initialize_Stop(uint8_t builtin) {",
+        "res = runtime_initialize_Init(builtin);",
+        "res = runtime_initialize_InnerMeta(builtin);",
+        "LEAN_EXPORT lean_object* initialize_Stop(uint8_t builtin) {",
+        "res = initialize_Init(builtin);",
+        "res = initialize_Init(builtin);",
+        "res = initialize_InnerMeta(builtin);",
+        "res = runtime_initialize_Stop(builtin);",
+        "res = meta_initialize_Stop(builtin);"
+      ],
+      "args": [
+        "-j2",
+        "--json",
+        "-o",
+        "Stop.olean",
+        "-c",
+        "Stop.c",
+        "Stop.lean"
+      ],
+      "exit": 0,
+      "messages": []
+    }
+  ],
+  "cases": [
+    {
+      "header": "import Bridge",
+      "mode": "batch",
+      "batch_ok": false,
+      "fresh": {
+        "args": [
+          "-j2",
+          "--json",
+          "--load-dynlib=./libprobe.so",
+          "Check.lean"
+        ],
+        "exit": 1,
+        "messages": [
+          {
+            "caption": "",
+            "data": "Unknown option `snapshot12732Run`",
+            "endPos": {
+              "column": 32,
+              "line": 3
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 3
+            },
+            "severity": "error"
+          },
+          {
+            "caption": "",
+            "data": "Unit : Type",
+            "endPos": {
+              "column": 6,
+              "line": 4
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 4
+            },
+            "severity": "information"
+          }
+        ]
+      },
+      "loads": [
+        {
+          "kind": "header",
+          "save": {
+            "args": [
+              "-j2",
+              "--json",
+              "--load-dynlib=./libprobe.so",
+              "--incr-header-save=cache.snap",
+              "Check.lean"
+            ],
+            "exit": 0,
+            "messages": []
+          },
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "--load-dynlib=./libprobe.so",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 1,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Run`",
+              "endPos": {
+                "column": 32,
+                "line": 3
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 3
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 4
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 4
+              },
+              "severity": "information"
+            }
+          ]
+        },
+        {
+          "kind": "full",
+          "save": {
+            "args": [
+              "-j2",
+              "--json",
+              "--load-dynlib=./libprobe.so",
+              "--incr-save=cache.snap",
+              "Check.lean"
+            ],
+            "exit": 0,
+            "messages": []
+          },
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "--load-dynlib=./libprobe.so",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 1,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Run`",
+              "endPos": {
+                "column": 32,
+                "line": 3
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 3
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 4
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 4
+              },
+              "severity": "information"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "header": "import Bridge",
+      "mode": "server",
+      "batch_ok": false,
+      "fresh": {
+        "args": [
+          "-j2",
+          "--json",
+          "-DElab.inServer=true",
+          "--load-dynlib=./libprobe.so",
+          "Check.lean"
+        ],
+        "exit": 1,
+        "messages": [
+          {
+            "caption": "",
+            "data": "Unknown option `snapshot12732Run`",
+            "endPos": {
+              "column": 32,
+              "line": 3
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 3
+            },
+            "severity": "error"
+          },
+          {
+            "caption": "",
+            "data": "Unit : Type",
+            "endPos": {
+              "column": 6,
+              "line": 4
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 4
+            },
+            "severity": "information"
+          }
+        ]
+      },
+      "loads": [
+        {
+          "kind": "header",
+          "save": {
+            "args": [
+              "-j2",
+              "--json",
+              "-DElab.inServer=true",
+              "--load-dynlib=./libprobe.so",
+              "--incr-header-save=cache.snap",
+              "Check.lean"
+            ],
+            "exit": 0,
+            "messages": []
+          },
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "-DElab.inServer=true",
+            "--load-dynlib=./libprobe.so",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 1,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Run`",
+              "endPos": {
+                "column": 32,
+                "line": 3
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 3
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 4
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 4
+              },
+              "severity": "information"
+            }
+          ]
+        },
+        {
+          "kind": "full",
+          "save": {
+            "args": [
+              "-j2",
+              "--json",
+              "-DElab.inServer=true",
+              "--load-dynlib=./libprobe.so",
+              "--incr-save=cache.snap",
+              "Check.lean"
+            ],
+            "exit": 0,
+            "messages": []
+          },
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "-DElab.inServer=true",
+            "--load-dynlib=./libprobe.so",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 1,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Run`",
+              "endPos": {
+                "column": 32,
+                "line": 3
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 3
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 4
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 4
+              },
+              "severity": "information"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "header": "import InnerMeta",
+      "mode": "batch",
+      "batch_ok": true,
+      "fresh": {
+        "args": [
+          "-j2",
+          "--json",
+          "--load-dynlib=./libprobe.so",
+          "Check.lean"
+        ],
+        "exit": 0,
+        "messages": [
+          {
+            "caption": "",
+            "data": "Unit : Type",
+            "endPos": {
+              "column": 6,
+              "line": 4
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 4
+            },
+            "severity": "information"
+          }
+        ]
+      },
+      "loads": [
+        {
+          "kind": "header",
+          "save": {
+            "args": [
+              "-j2",
+              "--json",
+              "--load-dynlib=./libprobe.so",
+              "--incr-header-save=cache.snap",
+              "Check.lean"
+            ],
+            "exit": 0,
+            "messages": []
+          },
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "--load-dynlib=./libprobe.so",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 0,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 4
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 4
+              },
+              "severity": "information"
+            }
+          ]
+        },
+        {
+          "kind": "full",
+          "save": {
+            "args": [
+              "-j2",
+              "--json",
+              "--load-dynlib=./libprobe.so",
+              "--incr-save=cache.snap",
+              "Check.lean"
+            ],
+            "exit": 0,
+            "messages": []
+          },
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "--load-dynlib=./libprobe.so",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 0,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 4
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 4
+              },
+              "severity": "information"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "header": "import InnerMeta",
+      "mode": "server",
+      "batch_ok": true,
+      "fresh": {
+        "args": [
+          "-j2",
+          "--json",
+          "-DElab.inServer=true",
+          "--load-dynlib=./libprobe.so",
+          "Check.lean"
+        ],
+        "exit": 0,
+        "messages": [
+          {
+            "caption": "",
+            "data": "Unit : Type",
+            "endPos": {
+              "column": 6,
+              "line": 4
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 4
+            },
+            "severity": "information"
+          }
+        ]
+      },
+      "loads": [
+        {
+          "kind": "header",
+          "save": {
+            "args": [
+              "-j2",
+              "--json",
+              "-DElab.inServer=true",
+              "--load-dynlib=./libprobe.so",
+              "--incr-header-save=cache.snap",
+              "Check.lean"
+            ],
+            "exit": 0,
+            "messages": []
+          },
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "-DElab.inServer=true",
+            "--load-dynlib=./libprobe.so",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 0,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 4
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 4
+              },
+              "severity": "information"
+            }
+          ]
+        },
+        {
+          "kind": "full",
+          "save": {
+            "args": [
+              "-j2",
+              "--json",
+              "-DElab.inServer=true",
+              "--load-dynlib=./libprobe.so",
+              "--incr-save=cache.snap",
+              "Check.lean"
+            ],
+            "exit": 0,
+            "messages": []
+          },
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "-DElab.inServer=true",
+            "--load-dynlib=./libprobe.so",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 0,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 4
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 4
+              },
+              "severity": "information"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "header": "import Marked",
+      "mode": "batch",
+      "batch_ok": true,
+      "fresh": {
+        "args": [
+          "-j2",
+          "--json",
+          "--load-dynlib=./libprobe.so",
+          "Check.lean"
+        ],
+        "exit": 0,
+        "messages": [
+          {
+            "caption": "",
+            "data": "Unit : Type",
+            "endPos": {
+              "column": 6,
+              "line": 4
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 4
+            },
+            "severity": "information"
+          }
+        ]
+      },
+      "loads": [
+        {
+          "kind": "header",
+          "save": {
+            "args": [
+              "-j2",
+              "--json",
+              "--load-dynlib=./libprobe.so",
+              "--incr-header-save=cache.snap",
+              "Check.lean"
+            ],
+            "exit": 0,
+            "messages": []
+          },
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "--load-dynlib=./libprobe.so",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 0,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 4
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 4
+              },
+              "severity": "information"
+            }
+          ]
+        },
+        {
+          "kind": "full",
+          "save": {
+            "args": [
+              "-j2",
+              "--json",
+              "--load-dynlib=./libprobe.so",
+              "--incr-save=cache.snap",
+              "Check.lean"
+            ],
+            "exit": 0,
+            "messages": []
+          },
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "--load-dynlib=./libprobe.so",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 0,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 4
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 4
+              },
+              "severity": "information"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "header": "import Marked",
+      "mode": "server",
+      "batch_ok": true,
+      "fresh": {
+        "args": [
+          "-j2",
+          "--json",
+          "-DElab.inServer=true",
+          "--load-dynlib=./libprobe.so",
+          "Check.lean"
+        ],
+        "exit": 0,
+        "messages": [
+          {
+            "caption": "",
+            "data": "Unit : Type",
+            "endPos": {
+              "column": 6,
+              "line": 4
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 4
+            },
+            "severity": "information"
+          }
+        ]
+      },
+      "loads": [
+        {
+          "kind": "header",
+          "save": {
+            "args": [
+              "-j2",
+              "--json",
+              "-DElab.inServer=true",
+              "--load-dynlib=./libprobe.so",
+              "--incr-header-save=cache.snap",
+              "Check.lean"
+            ],
+            "exit": 0,
+            "messages": []
+          },
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "-DElab.inServer=true",
+            "--load-dynlib=./libprobe.so",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 0,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 4
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 4
+              },
+              "severity": "information"
+            }
+          ]
+        },
+        {
+          "kind": "full",
+          "save": {
+            "args": [
+              "-j2",
+              "--json",
+              "-DElab.inServer=true",
+              "--load-dynlib=./libprobe.so",
+              "--incr-save=cache.snap",
+              "Check.lean"
+            ],
+            "exit": 0,
+            "messages": []
+          },
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "-DElab.inServer=true",
+            "--load-dynlib=./libprobe.so",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 0,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 4
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 4
+              },
+              "severity": "information"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "header": "import Relay",
+      "mode": "batch",
+      "batch_ok": true,
+      "fresh": {
+        "args": [
+          "-j2",
+          "--json",
+          "--load-dynlib=./libprobe.so",
+          "Check.lean"
+        ],
+        "exit": 0,
+        "messages": [
+          {
+            "caption": "",
+            "data": "Unit : Type",
+            "endPos": {
+              "column": 6,
+              "line": 4
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 4
+            },
+            "severity": "information"
+          }
+        ]
+      },
+      "loads": [
+        {
+          "kind": "header",
+          "save": {
+            "args": [
+              "-j2",
+              "--json",
+              "--load-dynlib=./libprobe.so",
+              "--incr-header-save=cache.snap",
+              "Check.lean"
+            ],
+            "exit": 0,
+            "messages": []
+          },
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "--load-dynlib=./libprobe.so",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 0,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 4
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 4
+              },
+              "severity": "information"
+            }
+          ]
+        },
+        {
+          "kind": "full",
+          "save": {
+            "args": [
+              "-j2",
+              "--json",
+              "--load-dynlib=./libprobe.so",
+              "--incr-save=cache.snap",
+              "Check.lean"
+            ],
+            "exit": 0,
+            "messages": []
+          },
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "--load-dynlib=./libprobe.so",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 0,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 4
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 4
+              },
+              "severity": "information"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "header": "import Relay",
+      "mode": "server",
+      "batch_ok": true,
+      "fresh": {
+        "args": [
+          "-j2",
+          "--json",
+          "-DElab.inServer=true",
+          "--load-dynlib=./libprobe.so",
+          "Check.lean"
+        ],
+        "exit": 0,
+        "messages": [
+          {
+            "caption": "",
+            "data": "Unit : Type",
+            "endPos": {
+              "column": 6,
+              "line": 4
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 4
+            },
+            "severity": "information"
+          }
+        ]
+      },
+      "loads": [
+        {
+          "kind": "header",
+          "save": {
+            "args": [
+              "-j2",
+              "--json",
+              "-DElab.inServer=true",
+              "--load-dynlib=./libprobe.so",
+              "--incr-header-save=cache.snap",
+              "Check.lean"
+            ],
+            "exit": 0,
+            "messages": []
+          },
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "-DElab.inServer=true",
+            "--load-dynlib=./libprobe.so",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 0,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 4
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 4
+              },
+              "severity": "information"
+            }
+          ]
+        },
+        {
+          "kind": "full",
+          "save": {
+            "args": [
+              "-j2",
+              "--json",
+              "-DElab.inServer=true",
+              "--load-dynlib=./libprobe.so",
+              "--incr-save=cache.snap",
+              "Check.lean"
+            ],
+            "exit": 0,
+            "messages": []
+          },
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "-DElab.inServer=true",
+            "--load-dynlib=./libprobe.so",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 0,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 4
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 4
+              },
+              "severity": "information"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "header": "import Stop",
+      "mode": "batch",
+      "batch_ok": false,
+      "fresh": {
+        "args": [
+          "-j2",
+          "--json",
+          "--load-dynlib=./libprobe.so",
+          "Check.lean"
+        ],
+        "exit": 1,
+        "messages": [
+          {
+            "caption": "",
+            "data": "Unknown option `snapshot12732Run`",
+            "endPos": {
+              "column": 32,
+              "line": 3
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 3
+            },
+            "severity": "error"
+          },
+          {
+            "caption": "",
+            "data": "Unit : Type",
+            "endPos": {
+              "column": 6,
+              "line": 4
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 4
+            },
+            "severity": "information"
+          }
+        ]
+      },
+      "loads": [
+        {
+          "kind": "header",
+          "save": {
+            "args": [
+              "-j2",
+              "--json",
+              "--load-dynlib=./libprobe.so",
+              "--incr-header-save=cache.snap",
+              "Check.lean"
+            ],
+            "exit": 0,
+            "messages": []
+          },
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "--load-dynlib=./libprobe.so",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 1,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Run`",
+              "endPos": {
+                "column": 32,
+                "line": 3
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 3
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 4
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 4
+              },
+              "severity": "information"
+            }
+          ]
+        },
+        {
+          "kind": "full",
+          "save": {
+            "args": [
+              "-j2",
+              "--json",
+              "--load-dynlib=./libprobe.so",
+              "--incr-save=cache.snap",
+              "Check.lean"
+            ],
+            "exit": 0,
+            "messages": []
+          },
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "--load-dynlib=./libprobe.so",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 1,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Run`",
+              "endPos": {
+                "column": 32,
+                "line": 3
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 3
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 4
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 4
+              },
+              "severity": "information"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "header": "import Stop",
+      "mode": "server",
+      "batch_ok": false,
+      "fresh": {
+        "args": [
+          "-j2",
+          "--json",
+          "-DElab.inServer=true",
+          "--load-dynlib=./libprobe.so",
+          "Check.lean"
+        ],
+        "exit": 1,
+        "messages": [
+          {
+            "caption": "",
+            "data": "Unknown option `snapshot12732Run`",
+            "endPos": {
+              "column": 32,
+              "line": 3
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 3
+            },
+            "severity": "error"
+          },
+          {
+            "caption": "",
+            "data": "Unit : Type",
+            "endPos": {
+              "column": 6,
+              "line": 4
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 4
+            },
+            "severity": "information"
+          }
+        ]
+      },
+      "loads": [
+        {
+          "kind": "header",
+          "save": {
+            "args": [
+              "-j2",
+              "--json",
+              "-DElab.inServer=true",
+              "--load-dynlib=./libprobe.so",
+              "--incr-header-save=cache.snap",
+              "Check.lean"
+            ],
+            "exit": 0,
+            "messages": []
+          },
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "-DElab.inServer=true",
+            "--load-dynlib=./libprobe.so",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 1,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Run`",
+              "endPos": {
+                "column": 32,
+                "line": 3
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 3
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 4
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 4
+              },
+              "severity": "information"
+            }
+          ]
+        },
+        {
+          "kind": "full",
+          "save": {
+            "args": [
+              "-j2",
+              "--json",
+              "-DElab.inServer=true",
+              "--load-dynlib=./libprobe.so",
+              "--incr-save=cache.snap",
+              "Check.lean"
+            ],
+            "exit": 0,
+            "messages": []
+          },
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "-DElab.inServer=true",
+            "--load-dynlib=./libprobe.so",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 1,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Run`",
+              "endPos": {
+                "column": 32,
+                "line": 3
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 3
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 4
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 4
+              },
+              "severity": "information"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "header": "import all Bridge",
+      "mode": "batch",
+      "batch_ok": true,
+      "fresh": {
+        "args": [
+          "-j2",
+          "--json",
+          "--load-dynlib=./libprobe.so",
+          "Check.lean"
+        ],
+        "exit": 0,
+        "messages": [
+          {
+            "caption": "",
+            "data": "Unit : Type",
+            "endPos": {
+              "column": 6,
+              "line": 4
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 4
+            },
+            "severity": "information"
+          }
+        ]
+      },
+      "loads": [
+        {
+          "kind": "header",
+          "save": {
+            "args": [
+              "-j2",
+              "--json",
+              "--load-dynlib=./libprobe.so",
+              "--incr-header-save=cache.snap",
+              "Check.lean"
+            ],
+            "exit": 0,
+            "messages": []
+          },
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "--load-dynlib=./libprobe.so",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 0,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 4
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 4
+              },
+              "severity": "information"
+            }
+          ]
+        },
+        {
+          "kind": "full",
+          "save": {
+            "args": [
+              "-j2",
+              "--json",
+              "--load-dynlib=./libprobe.so",
+              "--incr-save=cache.snap",
+              "Check.lean"
+            ],
+            "exit": 0,
+            "messages": []
+          },
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "--load-dynlib=./libprobe.so",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 0,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 4
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 4
+              },
+              "severity": "information"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "header": "import all Bridge",
+      "mode": "server",
+      "batch_ok": true,
+      "fresh": {
+        "args": [
+          "-j2",
+          "--json",
+          "-DElab.inServer=true",
+          "--load-dynlib=./libprobe.so",
+          "Check.lean"
+        ],
+        "exit": 0,
+        "messages": [
+          {
+            "caption": "",
+            "data": "Unit : Type",
+            "endPos": {
+              "column": 6,
+              "line": 4
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 4
+            },
+            "severity": "information"
+          }
+        ]
+      },
+      "loads": [
+        {
+          "kind": "header",
+          "save": {
+            "args": [
+              "-j2",
+              "--json",
+              "-DElab.inServer=true",
+              "--load-dynlib=./libprobe.so",
+              "--incr-header-save=cache.snap",
+              "Check.lean"
+            ],
+            "exit": 0,
+            "messages": []
+          },
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "-DElab.inServer=true",
+            "--load-dynlib=./libprobe.so",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 0,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 4
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 4
+              },
+              "severity": "information"
+            }
+          ]
+        },
+        {
+          "kind": "full",
+          "save": {
+            "args": [
+              "-j2",
+              "--json",
+              "-DElab.inServer=true",
+              "--load-dynlib=./libprobe.so",
+              "--incr-save=cache.snap",
+              "Check.lean"
+            ],
+            "exit": 0,
+            "messages": []
+          },
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "-DElab.inServer=true",
+            "--load-dynlib=./libprobe.so",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 0,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 4
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 4
+              },
+              "severity": "information"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "header": "meta import Bridge",
+      "mode": "batch",
+      "batch_ok": true,
+      "fresh": {
+        "args": [
+          "-j2",
+          "--json",
+          "--load-dynlib=./libprobe.so",
+          "Check.lean"
+        ],
+        "exit": 0,
+        "messages": [
+          {
+            "caption": "",
+            "data": "Unit : Type",
+            "endPos": {
+              "column": 6,
+              "line": 4
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 4
+            },
+            "severity": "information"
+          }
+        ]
+      },
+      "loads": [
+        {
+          "kind": "header",
+          "save": {
+            "args": [
+              "-j2",
+              "--json",
+              "--load-dynlib=./libprobe.so",
+              "--incr-header-save=cache.snap",
+              "Check.lean"
+            ],
+            "exit": 0,
+            "messages": []
+          },
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "--load-dynlib=./libprobe.so",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 0,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 4
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 4
+              },
+              "severity": "information"
+            }
+          ]
+        },
+        {
+          "kind": "full",
+          "save": {
+            "args": [
+              "-j2",
+              "--json",
+              "--load-dynlib=./libprobe.so",
+              "--incr-save=cache.snap",
+              "Check.lean"
+            ],
+            "exit": 0,
+            "messages": []
+          },
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "--load-dynlib=./libprobe.so",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 0,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 4
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 4
+              },
+              "severity": "information"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "header": "meta import Bridge",
+      "mode": "server",
+      "batch_ok": true,
+      "fresh": {
+        "args": [
+          "-j2",
+          "--json",
+          "-DElab.inServer=true",
+          "--load-dynlib=./libprobe.so",
+          "Check.lean"
+        ],
+        "exit": 0,
+        "messages": [
+          {
+            "caption": "",
+            "data": "Unit : Type",
+            "endPos": {
+              "column": 6,
+              "line": 4
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 4
+            },
+            "severity": "information"
+          }
+        ]
+      },
+      "loads": [
+        {
+          "kind": "header",
+          "save": {
+            "args": [
+              "-j2",
+              "--json",
+              "-DElab.inServer=true",
+              "--load-dynlib=./libprobe.so",
+              "--incr-header-save=cache.snap",
+              "Check.lean"
+            ],
+            "exit": 0,
+            "messages": []
+          },
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "-DElab.inServer=true",
+            "--load-dynlib=./libprobe.so",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 0,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 4
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 4
+              },
+              "severity": "information"
+            }
+          ]
+        },
+        {
+          "kind": "full",
+          "save": {
+            "args": [
+              "-j2",
+              "--json",
+              "-DElab.inServer=true",
+              "--load-dynlib=./libprobe.so",
+              "--incr-save=cache.snap",
+              "Check.lean"
+            ],
+            "exit": 0,
+            "messages": []
+          },
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "-DElab.inServer=true",
+            "--load-dynlib=./libprobe.so",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 0,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 4
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 4
+              },
+              "severity": "information"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "header": "import Provider",
+      "mode": "batch",
+      "batch_ok": false,
+      "fresh": {
+        "args": [
+          "-j2",
+          "--json",
+          "--load-dynlib=./libprobe.so",
+          "Check.lean"
+        ],
+        "exit": 1,
+        "messages": [
+          {
+            "caption": "",
+            "data": "Unknown option `snapshot12732Run`",
+            "endPos": {
+              "column": 32,
+              "line": 3
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 3
+            },
+            "severity": "error"
+          },
+          {
+            "caption": "",
+            "data": "Unit : Type",
+            "endPos": {
+              "column": 6,
+              "line": 4
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 4
+            },
+            "severity": "information"
+          }
+        ]
+      },
+      "loads": [
+        {
+          "kind": "header",
+          "save": {
+            "args": [
+              "-j2",
+              "--json",
+              "--load-dynlib=./libprobe.so",
+              "--incr-header-save=cache.snap",
+              "Check.lean"
+            ],
+            "exit": 0,
+            "messages": []
+          },
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "--load-dynlib=./libprobe.so",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 1,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Run`",
+              "endPos": {
+                "column": 32,
+                "line": 3
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 3
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 4
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 4
+              },
+              "severity": "information"
+            }
+          ]
+        },
+        {
+          "kind": "full",
+          "save": {
+            "args": [
+              "-j2",
+              "--json",
+              "--load-dynlib=./libprobe.so",
+              "--incr-save=cache.snap",
+              "Check.lean"
+            ],
+            "exit": 0,
+            "messages": []
+          },
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "--load-dynlib=./libprobe.so",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 1,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Run`",
+              "endPos": {
+                "column": 32,
+                "line": 3
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 3
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 4
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 4
+              },
+              "severity": "information"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "header": "import Provider",
+      "mode": "server",
+      "batch_ok": false,
+      "fresh": {
+        "args": [
+          "-j2",
+          "--json",
+          "-DElab.inServer=true",
+          "--load-dynlib=./libprobe.so",
+          "Check.lean"
+        ],
+        "exit": 1,
+        "messages": [
+          {
+            "caption": "",
+            "data": "Unknown option `snapshot12732Run`",
+            "endPos": {
+              "column": 32,
+              "line": 3
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 3
+            },
+            "severity": "error"
+          },
+          {
+            "caption": "",
+            "data": "Unit : Type",
+            "endPos": {
+              "column": 6,
+              "line": 4
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 4
+            },
+            "severity": "information"
+          }
+        ]
+      },
+      "loads": [
+        {
+          "kind": "header",
+          "save": {
+            "args": [
+              "-j2",
+              "--json",
+              "-DElab.inServer=true",
+              "--load-dynlib=./libprobe.so",
+              "--incr-header-save=cache.snap",
+              "Check.lean"
+            ],
+            "exit": 0,
+            "messages": []
+          },
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "-DElab.inServer=true",
+            "--load-dynlib=./libprobe.so",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 1,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Run`",
+              "endPos": {
+                "column": 32,
+                "line": 3
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 3
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 4
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 4
+              },
+              "severity": "information"
+            }
+          ]
+        },
+        {
+          "kind": "full",
+          "save": {
+            "args": [
+              "-j2",
+              "--json",
+              "-DElab.inServer=true",
+              "--load-dynlib=./libprobe.so",
+              "--incr-save=cache.snap",
+              "Check.lean"
+            ],
+            "exit": 0,
+            "messages": []
+          },
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "-DElab.inServer=true",
+            "--load-dynlib=./libprobe.so",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 1,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Run`",
+              "endPos": {
+                "column": 32,
+                "line": 3
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 3
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 4
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 4
+              },
+              "severity": "information"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "link": {
+    "args": [
+      "-shared",
+      "-fPIC",
+      "-O1",
+      "-DLEAN_EXPORTING",
+      "Provider.c",
+      "Bridge.c",
+      "InnerMeta.c",
+      "Marked.c",
+      "Relay.c",
+      "Stop.c",
+      "-o",
+      "libprobe.so"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  "lean_sha256": "c3b6191fe68fa3a2d1afd1796c555b5f1410f0d64145016c9a4ebd942a53a5cb",
+  "native_snapshots.py_sha256": "f8606d65bcfa629ecbda241a5a7017218eaa087d5476e191f39c77f023ed573a",
+  "snapshots.py_sha256": "a0ef7bc88e21069a52250eeec6d469a25c1fb74da9f216148a303c910f583d9c",
+  "loads": 32,
+  "mismatches": []
+}

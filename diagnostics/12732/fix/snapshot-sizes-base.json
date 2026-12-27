@@ -1,0 +1,170 @@
+{
+  "reader": "module\nimport all Lean.Elab.Frontend\nimport Lean\n\nopen Lean Lean.Elab\n\npublic unsafe def main (args : List String) : IO Unit := do\n  let [path] := args | throw (IO.userError \"expected one snapshot path\")\n  let incr \u2190 loadIncrSnapshot path\n  let some result := incr.snap.processedResult.get | throw (IO.userError \"missing header\")\n  let h := result.cmdState.env.header\n  let indices := incr.initModIdxs\n  let modules := indices.map fun i => h.modules[i]!.module.toString\n  IO.println (Json.compress <| Json.mkObj [(\"imports\", toJson h.modules.size),\n    (\"count\", toJson indices.size), (\"modules\", toJson modules)])\n",
+  "sources": {
+    "Provider": "module\npublic import Lean.Data.Options\npublic meta import Lean.Data.Options\npublic meta register_option snapshot12732Meta : Bool := { defValue := false }\npublic register_option snapshot12732Run : Bool := { defValue := false }\n",
+    "Bridge": "module\nimport Provider\n",
+    "InnerMeta": "module\nmeta import Provider\n",
+    "Marked": "module\nmeta import Provider\nmeta initialize pure ()\n",
+    "Relay": "module\nmeta import Bridge\n",
+    "Stop": "module\nmeta import InnerMeta\n"
+  },
+  "script_sha256": "31d34442002e124b0554390bdf8989ebce26f78179caac9bd654002ce4944633",
+  "cases": [
+    {
+      "header": "import Init",
+      "mode": "batch",
+      "bytes": 14439482,
+      "deps_bytes": 148709,
+      "count": 1,
+      "imports": 690,
+      "modules": [
+        "Init.Data.Random"
+      ]
+    },
+    {
+      "header": "import Init",
+      "mode": "server",
+      "bytes": 14588490,
+      "deps_bytes": 207303,
+      "count": 1,
+      "imports": 690,
+      "modules": [
+        "Init.Data.Random"
+      ]
+    },
+    {
+      "header": "import Lean",
+      "mode": "batch",
+      "bytes": 26697114,
+      "deps_bytes": 456054,
+      "count": 5,
+      "imports": 2407,
+      "modules": [
+        "Init.Data.Random",
+        "Lean.Compiler.ModPkgExt",
+        "Lean.Meta.CoeAttr",
+        "Lean.Server.Test.Cancel",
+        "Lean.PostprocessTraces.StoredTraces"
+      ]
+    },
+    {
+      "header": "import Lean",
+      "mode": "server",
+      "bytes": 28465794,
+      "deps_bytes": 788590,
+      "count": 14,
+      "imports": 2707,
+      "modules": [
+        "Init.Data.Random",
+        "Lean.Compiler.ModPkgExt",
+        "Lean.Meta.CoeAttr",
+        "Lean.Elab.Tactic.RCases",
+        "Lean.Elab.Tactic.Omega.Core",
+        "Lean.Meta.Tactic.SolveByElim",
+        "Lean.Meta.Tactic.Rfl",
+        "Lean.Elab.Tactic.Do.ProofMode.Specialize",
+        "Lean.Elab.Tactic.Do.ProofMode.Cases",
+        "Lean.Elab.Deriving.TypeName",
+        "Lean.PostprocessTraces.StoredTraces",
+        "Lean.Server.Test.Cancel",
+        "Lean.Server.Rpc.Deriving",
+        "Lean.Linter.Extra.UnreachableTactic"
+      ]
+    },
+    {
+      "header": "import InnerMeta",
+      "mode": "batch",
+      "bytes": 14446626,
+      "deps_bytes": 148846,
+      "count": 1,
+      "imports": 691,
+      "modules": [
+        "Init.Data.Random"
+      ]
+    },
+    {
+      "header": "import InnerMeta",
+      "mode": "server",
+      "bytes": 14695514,
+      "deps_bytes": 212871,
+      "count": 2,
+      "imports": 727,
+      "modules": [
+        "Init.Data.Random",
+        "Provider"
+      ]
+    },
+    {
+      "header": "import Relay",
+      "mode": "batch",
+      "bytes": 14446594,
+      "deps_bytes": 148838,
+      "count": 1,
+      "imports": 691,
+      "modules": [
+        "Init.Data.Random"
+      ]
+    },
+    {
+      "header": "import Relay",
+      "mode": "server",
+      "bytes": 14697018,
+      "deps_bytes": 212980,
+      "count": 2,
+      "imports": 728,
+      "modules": [
+        "Init.Data.Random",
+        "Provider"
+      ]
+    },
+    {
+      "header": "import Marked",
+      "mode": "batch",
+      "bytes": 14452210,
+      "deps_bytes": 148840,
+      "count": 2,
+      "imports": 691,
+      "modules": [
+        "Init.Data.Random",
+        "Marked"
+      ]
+    },
+    {
+      "header": "import Marked",
+      "mode": "server",
+      "bytes": 14695522,
+      "deps_bytes": 212859,
+      "count": 3,
+      "imports": 727,
+      "modules": [
+        "Init.Data.Random",
+        "Provider",
+        "Marked"
+      ]
+    },
+    {
+      "header": "import all Bridge",
+      "mode": "batch",
+      "bytes": 14826066,
+      "deps_bytes": 156983,
+      "count": 2,
+      "imports": 727,
+      "modules": [
+        "Init.Data.Random",
+        "Provider"
+      ]
+    },
+    {
+      "header": "import all Bridge",
+      "mode": "server",
+      "bytes": 14953914,
+      "deps_bytes": 218804,
+      "count": 2,
+      "imports": 727,
+      "modules": [
+        "Init.Data.Random",
+        "Provider"
+      ]
+    }
+  ]
+}

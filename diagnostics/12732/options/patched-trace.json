@@ -1,0 +1,118 @@
+{
+  "lean": "Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)",
+  "lake": "Lake version 5.0.0-src (Lean version 4.39.0, commit )",
+  "ir": [
+    {
+      "module": "DOrdinary",
+      "lake_exit": 1,
+      "lake_messages": [
+        "error: DOrdinary.lean:4:0: Unknown option `z12732On`",
+        "info: DOrdinary.lean:6:0: Nat : Type"
+      ],
+      "watchdog_exit": 0,
+      "project_libraries": [],
+      "verified_files": [
+        "bin/lean",
+        "lib/lean/libleanshared.so"
+      ],
+      "lsp": [
+        {
+          "line": 5,
+          "severity": 1,
+          "message": "Unknown option `z12732Off`"
+        },
+        {
+          "line": 6,
+          "severity": 3,
+          "message": "Nat : Type"
+        }
+      ]
+    },
+    {
+      "module": "DMeta",
+      "lake_exit": 1,
+      "lake_messages": [
+        "error: DMeta.lean:5:0: Unknown option `z12732Off`",
+        "info: DMeta.lean:6:0: Nat : Type"
+      ],
+      "watchdog_exit": 0,
+      "project_libraries": [],
+      "verified_files": [
+        "bin/lean",
+        "lib/lean/libleanshared.so"
+      ],
+      "lsp": [
+        {
+          "line": 5,
+          "severity": 1,
+          "message": "Unknown option `z12732Off`"
+        },
+        {
+          "line": 6,
+          "severity": 3,
+          "message": "Nat : Type"
+        }
+      ]
+    }
+  ],
+  "native": [
+    {
+      "module": "DOrdinary",
+      "lake_exit": 1,
+      "lake_messages": [
+        "error: DOrdinary.lean:5:0: Unknown option `z12732Off`",
+        "info: DOrdinary.lean:6:0: Nat : Type"
+      ],
+      "watchdog_exit": 0,
+      "project_libraries": [
+        ".lake/build/lib/lean/tracedependent_DObserver.so",
+        ".lake/build/lib/lean/tracedependent_DProvider.so"
+      ],
+      "verified_files": [
+        "bin/lean",
+        "lib/lean/libleanshared.so"
+      ],
+      "lsp": [
+        {
+          "line": 5,
+          "severity": 1,
+          "message": "Unknown option `z12732Off`"
+        },
+        {
+          "line": 6,
+          "severity": 3,
+          "message": "Nat : Type"
+        }
+      ]
+    },
+    {
+      "module": "DMeta",
+      "lake_exit": 1,
+      "lake_messages": [
+        "error: DMeta.lean:5:0: Unknown option `z12732Off`",
+        "info: DMeta.lean:6:0: Nat : Type"
+      ],
+      "watchdog_exit": 0,
+      "project_libraries": [
+        ".lake/build/lib/lean/tracedependent_DObserver.so",
+        ".lake/build/lib/lean/tracedependent_DProvider.so"
+      ],
+      "verified_files": [
+        "bin/lean",
+        "lib/lean/libleanshared.so"
+      ],
+      "lsp": [
+        {
+          "line": 5,
+          "severity": 1,
+          "message": "Unknown option `z12732Off`"
+        },
+        {
+          "line": 6,
+          "severity": 3,
+          "message": "Nat : Type"
+        }
+      ]
+    }
+  ]
+}

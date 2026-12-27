@@ -1,0 +1,442 @@
+{
+  "platform": "Linux x86_64",
+  "toolchain": {
+    "bin/lean": "c3b6191fe68fa3a2d1afd1796c555b5f1410f0d64145016c9a4ebd942a53a5cb",
+    "bin/lake": "522bd75729528df294ae80c78e784d56c990df8734d49f56122c2d2d5ced7e69",
+    "lib/lean/libleanshared.so": "0ea858f8a85c5790e0c4c2dda45369e9c1a756aa56f937fc6e61d3ef22c51045",
+    "lib/lean/libLake_shared.so": "259ce6c9a7ba06b695dc1457b736639128c79c43b0e8aa2d6e67841af36622ed"
+  },
+  "lean": "Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)",
+  "lake": "Lake version 5.0.0-src (Lean version 4.39.0, commit )",
+  "dependencies": {
+    "Foo": "d59e9fd0c011764159baadc6babd61642f4e91f9a4258e909bcec4ec97d97b32",
+    "Bar": "3be81a3519f09624bfa437768d06f6b36131189dfe01276cde96dd77dd843993",
+    "OtherBar": "3be81a3519f09624bfa437768d06f6b36131189dfe01276cde96dd77dd843993",
+    "Pub": "45fa9628e2e9546958d10a407b71bde757805a87761bee7513da9e0178c71fbc",
+    "ViaMeta": "918663bf0990ff4bb8e815999decd8a99d4d9f40ea6a92ac8f7375064ba6dedb",
+    "ViaPubMeta": "28c20ffa2812dead5a5beff0ea3edf7aa22a4e6a60dbc0718051043343d3118d"
+  },
+  "configs": {
+    "native": "51b7e45ed5041567ea8353efe240e3f47ed0974a13f1deb100d5b10db726bd82"
+  },
+  "prepare": {
+    "native": {
+      "command": [
+        "lake",
+        "build",
+        "Foo",
+        "Bar",
+        "OtherBar",
+        "Pub",
+        "ViaMeta",
+        "ViaPubMeta"
+      ],
+      "exit": 0,
+      "seconds": 3.2498,
+      "output": "info: repro12732: no previous manifest, creating one from scratch\ninfo: toolchain not updated; no toolchain information found\n✔ [3/16] Built Foo (579ms)\n✔ [5/16] Built Foo:c.o (181ms)\n✔ [6/16] Built Foo:dynlib (163ms)\n✔ [7/16] Built ViaPubMeta (637ms)\n✔ [8/16] Built ViaMeta (973ms)\n✔ [9/16] Built Pub (901ms)\n✔ [10/16] Built OtherBar (857ms)\n✔ [15/16] Built Bar (651ms)\nBuild completed successfully (16 jobs).\n"
+    }
+  },
+  "results": [
+    {
+      "command": [
+        "lake",
+        "build",
+        "Baz"
+      ],
+      "exit": 0,
+      "seconds": 0.7132,
+      "output": "✔ [9/12] Built Bar:c.o (148ms)\n✔ [10/12] Built Bar:dynlib (156ms)\n✔ [11/12] Built Baz (238ms)\nBuild completed successfully (12 jobs).\n",
+      "mode": "native",
+      "module": "Baz",
+      "sha256": "630e18ec966324387596b741fdbb35b61ab6d5d6ada2f4abc50fc27f42e42cf5",
+      "errors": [],
+      "setup": {
+        "imports": [
+          "Bar"
+        ],
+        "foo_files": [],
+        "plugins": [
+          "libLake_shared.so",
+          "repro12732_Foo.so",
+          "repro12732_Bar.so"
+        ],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "PrivateBadValue"
+      ],
+      "exit": 1,
+      "seconds": 0.6251,
+      "output": "✖ [11/12] Building PrivateBadValue (439ms)\ntrace: .> LEAN_PATH=<project>/.lake/build/lib/lean <prefix>/bin/lean <project>/PrivateBadValue.lean -o <project>/.lake/build/lib/lean/PrivateBadValue.olean -i <project>/.lake/build/lib/lean/PrivateBadValue.ilean -c <project>/.lake/build/ir/PrivateBadValue.c --setup <project>/.lake/build/ir/PrivateBadValue.setup.json --json\nerror: PrivateBadValue.lean:4:0: set_option value type mismatch: The value\n  7\nhas type\n  Nat\nbut the option `foo` expects a value of type\n  Bool\nSome required targets logged failures:\n- PrivateBadValue\nerror: build failed\n",
+      "mode": "native",
+      "module": "PrivateBadValue",
+      "sha256": "bc9ee0c09f89d0db192d8eb58fd2af6eed518336266f549b1eecfc242bde4218",
+      "errors": [
+        {
+          "line": 4,
+          "column": 0,
+          "message": "set_option value type mismatch: The value"
+        }
+      ],
+      "setup": {
+        "imports": [
+          "Bar"
+        ],
+        "foo_files": [],
+        "plugins": [
+          "libLake_shared.so",
+          "repro12732_Foo.so",
+          "repro12732_Bar.so"
+        ],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "PrivateCheck"
+      ],
+      "exit": 1,
+      "seconds": 0.45,
+      "output": "✖ [11/12] Building PrivateCheck (275ms)\ntrace: .> LEAN_PATH=<project>/.lake/build/lib/lean <prefix>/bin/lean <project>/PrivateCheck.lean -o <project>/.lake/build/lib/lean/PrivateCheck.olean -i <project>/.lake/build/lib/lean/PrivateCheck.ilean -c <project>/.lake/build/ir/PrivateCheck.c --setup <project>/.lake/build/ir/PrivateCheck.setup.json --json\nerror: PrivateCheck.lean:4:7: Unknown identifier `foo`\nSome required targets logged failures:\n- PrivateCheck\nerror: build failed\n",
+      "mode": "native",
+      "module": "PrivateCheck",
+      "sha256": "84d0280a509fd3e0ae14fa87daad10ede3091c3c452ac5249cb2043206be0b57",
+      "errors": [
+        {
+          "line": 4,
+          "column": 7,
+          "message": "Unknown identifier `foo`"
+        }
+      ],
+      "setup": {
+        "imports": [
+          "Bar"
+        ],
+        "foo_files": [],
+        "plugins": [
+          "libLake_shared.so",
+          "repro12732_Foo.so",
+          "repro12732_Bar.so"
+        ],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "Meta"
+      ],
+      "exit": 0,
+      "seconds": 0.7079,
+      "output": "✔ [11/12] Built Meta (577ms)\nBuild completed successfully (12 jobs).\n",
+      "mode": "native",
+      "module": "Meta",
+      "sha256": "9dce680e989c63c4ac121dad51d3ebba063871f20b50eb180dc1fd21e353a46b",
+      "errors": [],
+      "setup": {
+        "imports": [
+          "Bar",
+          "Foo"
+        ],
+        "foo_files": [
+          "Foo.olean",
+          "Foo.olean.server",
+          "Foo.ir.sig",
+          "Foo.ir"
+        ],
+        "plugins": [
+          "libLake_shared.so",
+          "repro12732_Foo.so",
+          "repro12732_Bar.so"
+        ],
+        "dynlibs": []
+      }
+    }
+  ],
+  "interventions": [
+    {
+      "command": [
+        "lean",
+        "--setup",
+        "probe.setup.json",
+        "--json",
+        "Baz.lean"
+      ],
+      "exit": 0,
+      "seconds": 0.423,
+      "output": "",
+      "module": "Baz",
+      "plugins": [
+        "libLake_shared.so",
+        "repro12732_Foo.so",
+        "repro12732_Bar.so"
+      ],
+      "fixed_setup_sha256": "a46abb1a7a53e4f9f7bd1cac5e3bfc9dc3d1f30853e71ff1619f25cc0af29430"
+    },
+    {
+      "command": [
+        "lean",
+        "--setup",
+        "probe.setup.json",
+        "--json",
+        "Baz.lean"
+      ],
+      "exit": 0,
+      "seconds": 0.2973,
+      "output": "",
+      "module": "Baz",
+      "plugins": [
+        "libLake_shared.so",
+        "repro12732_Foo.so"
+      ],
+      "fixed_setup_sha256": "a46abb1a7a53e4f9f7bd1cac5e3bfc9dc3d1f30853e71ff1619f25cc0af29430"
+    },
+    {
+      "command": [
+        "lean",
+        "--setup",
+        "probe.setup.json",
+        "--json",
+        "Baz.lean"
+      ],
+      "exit": 1,
+      "seconds": 0.3129,
+      "output": "{\"caption\":\"\",\"data\":\"Unknown option `foo`\",\"endPos\":{\"column\":19,\"line\":4},\"fileName\":\"Baz.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":4},\"severity\":\"error\"}\n",
+      "module": "Baz",
+      "plugins": [
+        "libLake_shared.so"
+      ],
+      "fixed_setup_sha256": "a46abb1a7a53e4f9f7bd1cac5e3bfc9dc3d1f30853e71ff1619f25cc0af29430"
+    },
+    {
+      "command": [
+        "lean",
+        "--setup",
+        "probe.setup.json",
+        "--json",
+        "Baz.lean"
+      ],
+      "exit": 1,
+      "seconds": 0.3121,
+      "output": "{\"caption\":\"\",\"data\":\"Unknown option `foo`\",\"endPos\":{\"column\":19,\"line\":4},\"fileName\":\"Baz.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":4},\"severity\":\"error\"}\n",
+      "module": "Baz",
+      "plugins": [],
+      "fixed_setup_sha256": "a46abb1a7a53e4f9f7bd1cac5e3bfc9dc3d1f30853e71ff1619f25cc0af29430"
+    },
+    {
+      "command": [
+        "lean",
+        "--setup",
+        "probe.setup.json",
+        "--json",
+        "PrivateBadValue.lean"
+      ],
+      "exit": 1,
+      "seconds": 0.2222,
+      "output": "{\"caption\":\"\",\"data\":\"set_option value type mismatch: The value\\n  7\\nhas type\\n  Nat\\nbut the option `foo` expects a value of type\\n  Bool\",\"endPos\":{\"column\":16,\"line\":4},\"fileName\":\"PrivateBadValue.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":4},\"severity\":\"error\"}\n",
+      "module": "PrivateBadValue",
+      "plugins": [
+        "libLake_shared.so",
+        "repro12732_Foo.so",
+        "repro12732_Bar.so"
+      ],
+      "fixed_setup_sha256": "c1f988314d30be41080fbc86542f6fa80f01e5e9a44395d1d79b76401e482f3e"
+    },
+    {
+      "command": [
+        "lean",
+        "--setup",
+        "probe.setup.json",
+        "--json",
+        "PrivateBadValue.lean"
+      ],
+      "exit": 1,
+      "seconds": 0.2574,
+      "output": "{\"caption\":\"\",\"data\":\"set_option value type mismatch: The value\\n  7\\nhas type\\n  Nat\\nbut the option `foo` expects a value of type\\n  Bool\",\"endPos\":{\"column\":16,\"line\":4},\"fileName\":\"PrivateBadValue.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":4},\"severity\":\"error\"}\n",
+      "module": "PrivateBadValue",
+      "plugins": [
+        "libLake_shared.so",
+        "repro12732_Foo.so"
+      ],
+      "fixed_setup_sha256": "c1f988314d30be41080fbc86542f6fa80f01e5e9a44395d1d79b76401e482f3e"
+    },
+    {
+      "command": [
+        "lean",
+        "--setup",
+        "probe.setup.json",
+        "--json",
+        "PrivateBadValue.lean"
+      ],
+      "exit": 1,
+      "seconds": 0.2904,
+      "output": "{\"caption\":\"\",\"data\":\"Unknown option `foo`\",\"endPos\":{\"column\":16,\"line\":4},\"fileName\":\"PrivateBadValue.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":4},\"severity\":\"error\"}\n",
+      "module": "PrivateBadValue",
+      "plugins": [
+        "libLake_shared.so"
+      ],
+      "fixed_setup_sha256": "c1f988314d30be41080fbc86542f6fa80f01e5e9a44395d1d79b76401e482f3e"
+    },
+    {
+      "command": [
+        "lean",
+        "--setup",
+        "probe.setup.json",
+        "--json",
+        "PrivateBadValue.lean"
+      ],
+      "exit": 1,
+      "seconds": 0.1916,
+      "output": "{\"caption\":\"\",\"data\":\"Unknown option `foo`\",\"endPos\":{\"column\":16,\"line\":4},\"fileName\":\"PrivateBadValue.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":4},\"severity\":\"error\"}\n",
+      "module": "PrivateBadValue",
+      "plugins": [],
+      "fixed_setup_sha256": "c1f988314d30be41080fbc86542f6fa80f01e5e9a44395d1d79b76401e482f3e"
+    },
+    {
+      "command": [
+        "lean",
+        "--setup",
+        "probe.setup.json",
+        "--json",
+        "PrivateCheck.lean"
+      ],
+      "exit": 1,
+      "seconds": 0.2204,
+      "output": "{\"caption\":\"\",\"data\":\"Unknown identifier `foo`\",\"endPos\":{\"column\":10,\"line\":4},\"fileName\":\"PrivateCheck.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"lean.unknownIdentifier._namedError\",\"pos\":{\"column\":7,\"line\":4},\"severity\":\"error\"}\n",
+      "module": "PrivateCheck",
+      "plugins": [
+        "libLake_shared.so",
+        "repro12732_Foo.so",
+        "repro12732_Bar.so"
+      ],
+      "fixed_setup_sha256": "f1b4817c3248961cc6e5b8fe6964c673ccab48e6f7cd95dc1bc157938c5099ef"
+    },
+    {
+      "command": [
+        "lean",
+        "--setup",
+        "probe.setup.json",
+        "--json",
+        "PrivateCheck.lean"
+      ],
+      "exit": 1,
+      "seconds": 0.2302,
+      "output": "{\"caption\":\"\",\"data\":\"Unknown identifier `foo`\",\"endPos\":{\"column\":10,\"line\":4},\"fileName\":\"PrivateCheck.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"lean.unknownIdentifier._namedError\",\"pos\":{\"column\":7,\"line\":4},\"severity\":\"error\"}\n",
+      "module": "PrivateCheck",
+      "plugins": [
+        "libLake_shared.so",
+        "repro12732_Foo.so"
+      ],
+      "fixed_setup_sha256": "f1b4817c3248961cc6e5b8fe6964c673ccab48e6f7cd95dc1bc157938c5099ef"
+    },
+    {
+      "command": [
+        "lean",
+        "--setup",
+        "probe.setup.json",
+        "--json",
+        "PrivateCheck.lean"
+      ],
+      "exit": 1,
+      "seconds": 0.2907,
+      "output": "{\"caption\":\"\",\"data\":\"Unknown identifier `foo`\",\"endPos\":{\"column\":10,\"line\":4},\"fileName\":\"PrivateCheck.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"lean.unknownIdentifier._namedError\",\"pos\":{\"column\":7,\"line\":4},\"severity\":\"error\"}\n",
+      "module": "PrivateCheck",
+      "plugins": [
+        "libLake_shared.so"
+      ],
+      "fixed_setup_sha256": "f1b4817c3248961cc6e5b8fe6964c673ccab48e6f7cd95dc1bc157938c5099ef"
+    },
+    {
+      "command": [
+        "lean",
+        "--setup",
+        "probe.setup.json",
+        "--json",
+        "PrivateCheck.lean"
+      ],
+      "exit": 1,
+      "seconds": 0.3563,
+      "output": "{\"caption\":\"\",\"data\":\"Unknown identifier `foo`\",\"endPos\":{\"column\":10,\"line\":4},\"fileName\":\"PrivateCheck.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"lean.unknownIdentifier._namedError\",\"pos\":{\"column\":7,\"line\":4},\"severity\":\"error\"}\n",
+      "module": "PrivateCheck",
+      "plugins": [],
+      "fixed_setup_sha256": "f1b4817c3248961cc6e5b8fe6964c673ccab48e6f7cd95dc1bc157938c5099ef"
+    },
+    {
+      "command": [
+        "lean",
+        "--setup",
+        "probe.setup.json",
+        "--json",
+        "Meta.lean"
+      ],
+      "exit": 0,
+      "seconds": 0.5648,
+      "output": "",
+      "module": "Meta",
+      "plugins": [
+        "libLake_shared.so",
+        "repro12732_Foo.so",
+        "repro12732_Bar.so"
+      ],
+      "fixed_setup_sha256": "a232c63d06b78ed2184018bfb4c8f5e67ab50ea0c4c4f4f510e615af672604f4"
+    },
+    {
+      "command": [
+        "lean",
+        "--setup",
+        "probe.setup.json",
+        "--json",
+        "Meta.lean"
+      ],
+      "exit": 0,
+      "seconds": 0.5518,
+      "output": "",
+      "module": "Meta",
+      "plugins": [
+        "libLake_shared.so",
+        "repro12732_Foo.so"
+      ],
+      "fixed_setup_sha256": "a232c63d06b78ed2184018bfb4c8f5e67ab50ea0c4c4f4f510e615af672604f4"
+    },
+    {
+      "command": [
+        "lean",
+        "--setup",
+        "probe.setup.json",
+        "--json",
+        "Meta.lean"
+      ],
+      "exit": 0,
+      "seconds": 0.6736,
+      "output": "",
+      "module": "Meta",
+      "plugins": [
+        "libLake_shared.so"
+      ],
+      "fixed_setup_sha256": "a232c63d06b78ed2184018bfb4c8f5e67ab50ea0c4c4f4f510e615af672604f4"
+    },
+    {
+      "command": [
+        "lean",
+        "--setup",
+        "probe.setup.json",
+        "--json",
+        "Meta.lean"
+      ],
+      "exit": 0,
+      "seconds": 0.5263,
+      "output": "",
+      "module": "Meta",
+      "plugins": [],
+      "fixed_setup_sha256": "a232c63d06b78ed2184018bfb4c8f5e67ab50ea0c4c4f4f510e615af672604f4"
+    }
+  ],
+  "inputs_and_build_products_unchanged": true
+}

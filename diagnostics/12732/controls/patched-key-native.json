@@ -1,0 +1,362 @@
+{
+  "lean": {
+    "command": [
+      "lean",
+      "--version"
+    ],
+    "exit": 0,
+    "stdout": "Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)\n",
+    "stderr": ""
+  },
+  "lake": {
+    "command": [
+      "lake",
+      "--version"
+    ],
+    "exit": 0,
+    "stdout": "Lake version 5.0.0-src (Lean version 4.39.0, commit )\n",
+    "stderr": ""
+  },
+  "config": "name = \"controls12732\"\n[[lean_lib]]\nname = \"Controls\"\nprecompileModules = true\n",
+  "providers": {
+    "Child": "module\npublic import Lean\nmeta initialize Lean.registerTraceClass `key12732.inner (inherited := true)\n",
+    "PrivateEdge": "module\nimport Controls.Child\n",
+    "PublicKey": "module\npublic import Lean\nmeta initialize Lean.registerTraceClass `key12732\nmeta initialize Lean.registerTraceClass `key12732.inner (inherited := false)\n"
+  },
+  "cases": {
+    "JustVisible": {
+      "source": "module\nimport Controls.PublicKey\nimport Lean\nset_option trace.key12732 true\nrun_cmd do\n  let child ← Lean.isTracingEnabledFor `key12732.inner\n  Lean.logInfo m!\"child enabled={child}\"\n  if child then\n    throwError \"shadowed registration changed trace inheritance\"\nset_option trace.key12732.inner true in\nrun_cmd do\n  unless ← Lean.isTracingEnabledFor `key12732.inner do\n    throwError \"direct child setting failed\"\n  Lean.logInfo \"direct child enabled\"\n#eval 19003\n",
+      "build": {
+        "command": [
+          "lake",
+          "build",
+          "Controls.JustVisible"
+        ],
+        "exit": 0,
+        "stdout": "✔ [3/8] Built Controls.PublicKey (473ms)\n✔ [5/8] Built Controls.PublicKey:c.o (121ms)\n✔ [6/8] Built Controls.PublicKey:dynlib (120ms)\nℹ [7/8] Built Controls.JustVisible (1.1s)\ninfo: Controls/JustVisible.lean:5:0: child enabled=false\ninfo: Controls/JustVisible.lean:11:0: direct child enabled\ninfo: Controls/JustVisible.lean:15:0: 19003\nBuild completed successfully (8 jobs).\n",
+        "stderr": "info: controls12732: no previous manifest, creating one from scratch\ninfo: toolchain not updated; no toolchain information found\n"
+      },
+      "lsp": {
+        "command": [
+          "lake",
+          "serve"
+        ],
+        "exit": 0,
+        "uri": "file://<pkg>/Controls/JustVisible.lean",
+        "version": 1,
+        "notices": [],
+        "stderr": "",
+        "wait": {},
+        "progress": [],
+        "publications": 5,
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 7,
+                "line": 4
+              },
+              "start": {
+                "character": 0,
+                "line": 4
+              }
+            },
+            "message": "child enabled=false",
+            "range": {
+              "end": {
+                "character": 7,
+                "line": 4
+              },
+              "start": {
+                "character": 0,
+                "line": 4
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          },
+          {
+            "fullRange": {
+              "end": {
+                "character": 7,
+                "line": 10
+              },
+              "start": {
+                "character": 0,
+                "line": 10
+              }
+            },
+            "message": "direct child enabled",
+            "range": {
+              "end": {
+                "character": 7,
+                "line": 10
+              },
+              "start": {
+                "character": 0,
+                "line": 10
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          },
+          {
+            "fullRange": {
+              "end": {
+                "character": 5,
+                "line": 14
+              },
+              "start": {
+                "character": 0,
+                "line": 14
+              }
+            },
+            "message": "19003",
+            "range": {
+              "end": {
+                "character": 5,
+                "line": 14
+              },
+              "start": {
+                "character": 0,
+                "line": 14
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          }
+        ],
+        "worker_libraries": [
+          [
+            "<pkg>/.lake/build/lib/lean/controls12732_Controls_PublicKey.so"
+          ]
+        ]
+      }
+    },
+    "PrivateFirst": {
+      "source": "module\nimport Controls.PrivateEdge\nimport Controls.PublicKey\nimport Lean\nset_option trace.key12732 true\nrun_cmd do\n  let child ← Lean.isTracingEnabledFor `key12732.inner\n  Lean.logInfo m!\"child enabled={child}\"\n  if child then\n    throwError \"shadowed registration changed trace inheritance\"\nset_option trace.key12732.inner true in\nrun_cmd do\n  unless ← Lean.isTracingEnabledFor `key12732.inner do\n    throwError \"direct child setting failed\"\n  Lean.logInfo \"direct child enabled\"\n#eval 19003\n",
+      "build": {
+        "command": [
+          "lake",
+          "build",
+          "Controls.PrivateFirst"
+        ],
+        "exit": 1,
+        "stdout": "✔ [7/16] Built Controls.Child (655ms)\n✔ [9/16] Built Controls.Child:c.o (137ms)\n✔ [10/16] Built Controls.Child:dynlib (233ms)\n✔ [11/16] Built Controls.PrivateEdge (850ms)\n✔ [13/16] Built Controls.PrivateEdge:c.o (144ms)\n✔ [14/16] Built Controls.PrivateEdge:dynlib (188ms)\n✖ [15/16] Building Controls.PrivateFirst (115ms)\ntrace: .> LEAN_PATH=<pkg>/.lake/build/lib/lean <toolchain>/bin/lean <pkg>/Controls/PrivateFirst.lean -o <pkg>/.lake/build/lib/lean/Controls/PrivateFirst.olean -i <pkg>/.lake/build/lib/lean/Controls/PrivateFirst.ilean -c <pkg>/.lake/build/ir/Controls/PrivateFirst.c --setup <pkg>/.lake/build/ir/Controls/PrivateFirst.setup.json --json\nerror: Controls/PrivateFirst.lean:1:0: Invalid option declaration `trace.key12732.inner`: Option already exists\nSome required targets logged failures:\n- Controls.PrivateFirst\n",
+        "stderr": "error: build failed\n"
+      },
+      "lsp": {
+        "command": [
+          "lake",
+          "serve"
+        ],
+        "exit": 0,
+        "uri": "file://<pkg>/Controls/PrivateFirst.lean",
+        "version": 1,
+        "notices": [],
+        "stderr": "",
+        "wait": {},
+        "progress": [
+          {
+            "kind": 2,
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 16
+              },
+              "start": {
+                "character": 0,
+                "line": 0
+              }
+            }
+          }
+        ],
+        "publications": 3,
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 0,
+                "line": 0
+              },
+              "start": {
+                "character": 0,
+                "line": 0
+              }
+            },
+            "message": "Invalid option declaration `trace.key12732.inner`: Option already exists",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 0
+              },
+              "start": {
+                "character": 0,
+                "line": 0
+              }
+            },
+            "severity": 1,
+            "source": "Lean 4"
+          }
+        ],
+        "worker_libraries": [
+          [
+            "<pkg>/.lake/build/lib/lean/controls12732_Controls_Child.so",
+            "<pkg>/.lake/build/lib/lean/controls12732_Controls_PrivateEdge.so",
+            "<pkg>/.lake/build/lib/lean/controls12732_Controls_PublicKey.so"
+          ]
+        ]
+      }
+    },
+    "VisibleFirst": {
+      "source": "module\nimport Controls.PublicKey\nimport Controls.PrivateEdge\nimport Lean\nset_option trace.key12732 true\nrun_cmd do\n  let child ← Lean.isTracingEnabledFor `key12732.inner\n  Lean.logInfo m!\"child enabled={child}\"\n  if child then\n    throwError \"shadowed registration changed trace inheritance\"\nset_option trace.key12732.inner true in\nrun_cmd do\n  unless ← Lean.isTracingEnabledFor `key12732.inner do\n    throwError \"direct child setting failed\"\n  Lean.logInfo \"direct child enabled\"\n#eval 19003\n",
+      "build": {
+        "command": [
+          "lake",
+          "build",
+          "Controls.VisibleFirst"
+        ],
+        "exit": 1,
+        "stdout": "✖ [15/16] Building Controls.VisibleFirst (101ms)\ntrace: .> LEAN_PATH=<pkg>/.lake/build/lib/lean <toolchain>/bin/lean <pkg>/Controls/VisibleFirst.lean -o <pkg>/.lake/build/lib/lean/Controls/VisibleFirst.olean -i <pkg>/.lake/build/lib/lean/Controls/VisibleFirst.ilean -c <pkg>/.lake/build/ir/Controls/VisibleFirst.c --setup <pkg>/.lake/build/ir/Controls/VisibleFirst.setup.json --json\nerror: Controls/VisibleFirst.lean:1:0: Invalid option declaration `trace.key12732.inner`: Option already exists\nSome required targets logged failures:\n- Controls.VisibleFirst\n",
+        "stderr": "error: build failed\n"
+      },
+      "lsp": {
+        "command": [
+          "lake",
+          "serve"
+        ],
+        "exit": 0,
+        "uri": "file://<pkg>/Controls/VisibleFirst.lean",
+        "version": 1,
+        "notices": [],
+        "stderr": "",
+        "wait": {},
+        "progress": [
+          {
+            "kind": 2,
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 16
+              },
+              "start": {
+                "character": 0,
+                "line": 0
+              }
+            }
+          }
+        ],
+        "publications": 3,
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 0,
+                "line": 0
+              },
+              "start": {
+                "character": 0,
+                "line": 0
+              }
+            },
+            "message": "Invalid option declaration `trace.key12732.inner`: Option already exists",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 0
+              },
+              "start": {
+                "character": 0,
+                "line": 0
+              }
+            },
+            "severity": 1,
+            "source": "Lean 4"
+          }
+        ],
+        "worker_libraries": [
+          [
+            "<pkg>/.lake/build/lib/lean/controls12732_Controls_Child.so",
+            "<pkg>/.lake/build/lib/lean/controls12732_Controls_PublicKey.so"
+          ]
+        ]
+      }
+    },
+    "BothVisible": {
+      "source": "module\nimport Controls.PublicKey\nmeta import Controls.PrivateEdge\nimport Lean\nset_option trace.key12732 true\nrun_cmd do\n  let child ← Lean.isTracingEnabledFor `key12732.inner\n  Lean.logInfo m!\"child enabled={child}\"\n  if child then\n    throwError \"shadowed registration changed trace inheritance\"\nset_option trace.key12732.inner true in\nrun_cmd do\n  unless ← Lean.isTracingEnabledFor `key12732.inner do\n    throwError \"direct child setting failed\"\n  Lean.logInfo \"direct child enabled\"\n#eval 19003\n",
+      "build": {
+        "command": [
+          "lake",
+          "build",
+          "Controls.BothVisible"
+        ],
+        "exit": 1,
+        "stdout": "✖ [15/16] Building Controls.BothVisible (174ms)\ntrace: .> LEAN_PATH=<pkg>/.lake/build/lib/lean <toolchain>/bin/lean <pkg>/Controls/BothVisible.lean -o <pkg>/.lake/build/lib/lean/Controls/BothVisible.olean -i <pkg>/.lake/build/lib/lean/Controls/BothVisible.ilean -c <pkg>/.lake/build/ir/Controls/BothVisible.c --setup <pkg>/.lake/build/ir/Controls/BothVisible.setup.json --json\nerror: Controls/BothVisible.lean:1:0: Invalid option declaration `trace.key12732.inner`: Option already exists\nSome required targets logged failures:\n- Controls.BothVisible\n",
+        "stderr": "error: build failed\n"
+      },
+      "lsp": {
+        "command": [
+          "lake",
+          "serve"
+        ],
+        "exit": 0,
+        "uri": "file://<pkg>/Controls/BothVisible.lean",
+        "version": 1,
+        "notices": [],
+        "stderr": "",
+        "wait": {},
+        "progress": [
+          {
+            "kind": 2,
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 16
+              },
+              "start": {
+                "character": 0,
+                "line": 0
+              }
+            }
+          }
+        ],
+        "publications": 3,
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 0,
+                "line": 0
+              },
+              "start": {
+                "character": 0,
+                "line": 0
+              }
+            },
+            "message": "Invalid option declaration `trace.key12732.inner`: Option already exists",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 0
+              },
+              "start": {
+                "character": 0,
+                "line": 0
+              }
+            },
+            "severity": 1,
+            "source": "Lean 4"
+          }
+        ],
+        "worker_libraries": [
+          [
+            "<pkg>/.lake/build/lib/lean/controls12732_Controls_Child.so",
+            "<pkg>/.lake/build/lib/lean/controls12732_Controls_PublicKey.so"
+          ]
+        ]
+      }
+    }
+  },
+  "controls.py": "3373c9cdee40cfc44a9864b58e6ef30a5fec4197753f7673df4b23c467d92f13",
+  "same_key.py": "965c6970849ea59b5ed59225c636525d37a9e5cbc6f9fa412f0bbada75b4935d"
+}

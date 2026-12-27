@@ -1,0 +1,1013 @@
+{
+  "profile": "patched",
+  "patch": "f822a6d69f35f6f921840863e0d5ee2157970dcb384c3cf2f1577da40970042c",
+  "compiler": {
+    "bin/lean": "c3b6191fe68fa3a2d1afd1796c555b5f1410f0d64145016c9a4ebd942a53a5cb",
+    "bin/lake": "522bd75729528df294ae80c78e784d56c990df8734d49f56122c2d2d5ced7e69",
+    "lib/lean/libleanshared.so": "f0232309883bd80ae9c5738311762ecd7a15aad6e65f1fea0c457c79f9c037b5",
+    "lib/lean/libLake_shared.so": "259ce6c9a7ba06b695dc1457b736639128c79c43b0e8aa2d6e67841af36622ed"
+  },
+  "source": {
+    "src/Lean/Compiler/InitAttr.lean": "0f40a8fcc6278440f2681570c8ef6bd954a72c6cd75aa18cb83f4a4d0c9f75ad",
+    "src/Lean/Data/Options.lean": "bfa73aa2592186349244bfdc77e3069337ab43a98cbba7c5e715d94d4e3b9beb",
+    "src/Lean/Elab/BuiltinCommand.lean": "92202ca02c357caa11dbcd9b802a57b2e4011ad0ebeba3ff34ee665f4ca1f2c4",
+    "src/Lean/Elab/ConfigEval/Extra.lean": "716d22adddc815610501f7880a4ae37633fca6ac2fe2a041766e579386ed66ab",
+    "src/Lean/Elab/DocString/Builtin.lean": "edb06d3ae791210b50394248f4780053d7d38886345969ad387ef4fcaa98f0be",
+    "src/Lean/Elab/Frontend.lean": "bfe3eeb212e9899f9d32508e4ea3ff493a9d02f0366371e2e5d55b305436f25d",
+    "src/Lean/Elab/InfoTree/Util.lean": "587d750fd40d1c4f6e2b3ea8d2222d50e5b3cd514eadbfa0334bf6109ef587ea",
+    "src/Lean/Elab/SetOption.lean": "212a779dae8fad66717f53aef23763bfffd8e6d340fb018ed6c9f72b6866fdd4",
+    "src/Lean/Language/Lean.lean": "e9dc13417c1f70ea33b6c7fefdfe6d403469976dadea719ff98f0fa3389478bf",
+    "src/Lean/Server/Completion/CompletionCollectors.lean": "56d6e54b525a8f2930edd41708290cb9b33773e995c1fc6483e32322cf484e42",
+    "src/Lean/Util/Trace.lean": "717362f8e7e561831a3f15e29fad9d9b1ef91f942cf90c692d1480d06c59f5cf",
+    "src/library/ir_interpreter.cpp": "6fee624445f85689c0a2ea3c61ca85b1c08e928aff676fdeb6d213e0e0b42785"
+  },
+  "ct": [
+    {
+      "name": "deprecated/elab/eqnOptions.lean",
+      "seconds": 0.531879,
+      "status": "run"
+    },
+    {
+      "name": "elab/deprecate_option_meta.lean",
+      "seconds": 0.714544,
+      "status": "run"
+    },
+    {
+      "name": "elab/deprecatedOptions.lean",
+      "seconds": 0.488216,
+      "status": "run"
+    },
+    {
+      "name": "elab/diagnosticsMsgOptional.lean",
+      "seconds": 0.492995,
+      "status": "run"
+    },
+    {
+      "name": "elab/eqnTypesCallerOptions.lean",
+      "seconds": 0.887953,
+      "status": "run"
+    },
+    {
+      "name": "elab/grind_norm_sym_option.lean",
+      "seconds": 0.90725,
+      "status": "run"
+    },
+    {
+      "name": "elab/grind_option.lean",
+      "seconds": 1.13513,
+      "status": "run"
+    },
+    {
+      "name": "elab/initializeNonemptyErrorMsg.lean",
+      "seconds": 0.552527,
+      "status": "run"
+    },
+    {
+      "name": "elab/lspOptionalVersion.lean",
+      "seconds": 0.796533,
+      "status": "run"
+    },
+    {
+      "name": "elab/optionDecEq.lean",
+      "seconds": 0.551234,
+      "status": "run"
+    },
+    {
+      "name": "elab/optionGetD.lean",
+      "seconds": 0.678967,
+      "status": "run"
+    },
+    {
+      "name": "elab/setOptionErrors.lean",
+      "seconds": 0.523757,
+      "status": "run"
+    },
+    {
+      "name": "elab/setOptionTermTactic.lean",
+      "seconds": 0.604461,
+      "status": "run"
+    },
+    {
+      "name": "elab/tc_cache_options.lean",
+      "seconds": 1.02065,
+      "status": "run"
+    },
+    {
+      "name": "elab/tc_cache_options_key.lean",
+      "seconds": 0.594332,
+      "status": "run"
+    },
+    {
+      "name": "elab/traceClassScopes.lean",
+      "seconds": 1.35629,
+      "status": "run"
+    },
+    {
+      "name": "elab/versoDocSetOptionIn.lean",
+      "seconds": 0.94977,
+      "status": "run"
+    },
+    {
+      "name": "elab/withSetOptionIn.lean",
+      "seconds": 1.59892,
+      "status": "run"
+    },
+    {
+      "name": "misc/lean_unknown_option.sh",
+      "seconds": 0.57289,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/1018unknowMVarIssue.lean",
+      "seconds": 1.62996,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/1031.lean",
+      "seconds": 1.34351,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/10898.lean",
+      "seconds": 1.41164,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/12369.lean",
+      "seconds": 1.75879,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/1265.lean",
+      "seconds": 2.08644,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/1403.lean",
+      "seconds": 1.51746,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/15053.lean",
+      "seconds": 1.83558,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/15108.lean",
+      "seconds": 1.71866,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/1525.lean",
+      "seconds": 1.54951,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/1659.lean",
+      "seconds": 1.2263,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/2058.lean",
+      "seconds": 1.64465,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/2881.lean",
+      "seconds": 1.70615,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/4078.lean",
+      "seconds": 1.38882,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/4880.lean",
+      "seconds": 1.68355,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/533.lean",
+      "seconds": 1.3294,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/5659.lean",
+      "seconds": 1.53075,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/6594.lean",
+      "seconds": 1.59167,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/8108.lean",
+      "seconds": 2.00826,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/863.lean",
+      "seconds": 1.28392,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/Diff.lean",
+      "seconds": 1.63282,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/amb.lean",
+      "seconds": 1.73814,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/anonHyp.lean",
+      "seconds": 1.37758,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/autoBoundIssue.lean",
+      "seconds": 2.00439,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/builtinCodeactions.lean",
+      "seconds": 1.34906,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/cancellation.lean",
+      "seconds": 14.5495,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/cancellation_empty_by.lean",
+      "seconds": 2.28314,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/cancellation_par.lean",
+      "seconds": 4.16633,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/cancellation_try_plain.lean",
+      "seconds": 9.02789,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/catHover.lean",
+      "seconds": 2.22435,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/codeActions.lean",
+      "seconds": 2.95134,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/codeaction.lean",
+      "seconds": 2.95233,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/compHeader.lean",
+      "seconds": 2.02268,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/compNamespace.lean",
+      "seconds": 2.82859,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/completion.lean",
+      "seconds": 3.04244,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/completion2.lean",
+      "seconds": 2.4525,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/completion3.lean",
+      "seconds": 2.28143,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/completion4.lean",
+      "seconds": 2.6992,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/completion5.lean",
+      "seconds": 1.95543,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/completion6.lean",
+      "seconds": 2.32998,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/completion7.lean",
+      "seconds": 1.38128,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/completionAtPrint.lean",
+      "seconds": 2.18443,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/completionBracketedDot.lean",
+      "seconds": 1.52062,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/completionCheck.lean",
+      "seconds": 2.41218,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/completionDanglingDot.lean",
+      "seconds": 2.38633,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/completionDeprecation.lean",
+      "seconds": 2.39897,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/completionEOF.lean",
+      "seconds": 1.36401,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/completionEmptyBy.lean",
+      "seconds": 1.41441,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/completionEmptyByBracketed.lean",
+      "seconds": 1.40872,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/completionEndSection.lean",
+      "seconds": 1.6591,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/completionFallback.lean",
+      "seconds": 2.63263,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/completionFromExpectedType.lean",
+      "seconds": 2.20422,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/completionIStr.lean",
+      "seconds": 2.81476,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/completionOpenNamespaces.lean",
+      "seconds": 2.15329,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/completionOption.lean",
+      "seconds": 1.68464,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/completionPrefixIssue.lean",
+      "seconds": 2.24838,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/completionPrivateTypes.lean",
+      "seconds": 2.04249,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/completionPrv.lean",
+      "seconds": 2.91254,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/completionStructureInstance.lean",
+      "seconds": 3.4606,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/completionTactics.lean",
+      "seconds": 1.94454,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/definition.lean",
+      "seconds": 13.9761,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/deprecatedSyntaxCodeAction.lean",
+      "seconds": 3.014,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/discrsIssue.lean",
+      "seconds": 1.9541,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/docstringLinksExamples.lean",
+      "seconds": 2.64963,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/documentSymbols.lean",
+      "seconds": 1.55465,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/dotIdCompletion.lean",
+      "seconds": 2.37902,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/dottedIdentNotation.lean",
+      "seconds": 2.7442,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/editAfterError.lean",
+      "seconds": 1.39125,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/editCompletion.lean",
+      "seconds": 2.12332,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/errorExplanationInteractive.lean",
+      "seconds": 1.7062,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/expectedTypeAsGoal.lean",
+      "seconds": 1.62215,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/explicitAppInstHole.lean",
+      "seconds": 1.59974,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/findReferences.lean",
+      "seconds": 15.0205,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/foldingRange.lean",
+      "seconds": 2.1241,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/foldingRangePrivate.lean",
+      "seconds": 1.81364,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/foldingRangePrivateNonModule.lean",
+      "seconds": 1.38147,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/foldingRangeProofs.lean",
+      "seconds": 2.55188,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/foldingRangeProofsModule.lean",
+      "seconds": 1.35958,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/fvarIdCollision.lean",
+      "seconds": 13.9775,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/ghostGoals.lean",
+      "seconds": 1.54083,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/goTo.lean",
+      "seconds": 14.9794,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/goTo2.lean",
+      "seconds": 13.1575,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/goToMutVarAfterFor.lean",
+      "seconds": 14.9761,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/goalEOF.lean",
+      "seconds": 1.50127,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/goalIssue.lean",
+      "seconds": 1.44158,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/goalsAccomplished.lean",
+      "seconds": 1.4879,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/guardMsgsCodeAction.lean",
+      "seconds": 1.46025,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/haveInfo.lean",
+      "seconds": 1.59024,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/highlight.lean",
+      "seconds": 1.84525,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/highlightMatches.lean",
+      "seconds": 3.35302,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/hover.lean",
+      "seconds": 14.2503,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/hoverAt.lean",
+      "seconds": 1.55412,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/hoverBinderUnderscore.lean",
+      "seconds": 1.36318,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/hoverDoForIn.lean",
+      "seconds": 1.37717,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/hoverDot.lean",
+      "seconds": 1.53124,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/hoverException.lean",
+      "seconds": 1.39834,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/hoverMatch.lean",
+      "seconds": 1.4955,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/hoverMutVarInDiagnostic.lean",
+      "seconds": 1.358,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/hoverTacticExt.lean",
+      "seconds": 1.92773,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/hoverTacticHoleSibling.lean",
+      "seconds": 1.58257,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/importCompletion.lean",
+      "seconds": 1.16988,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/impossibleTactic.lean",
+      "seconds": 1.55323,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/inWordCompletion.lean",
+      "seconds": 1.27081,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/incomingCallHierarchy.lean",
+      "seconds": 13.9178,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/incomingCallHierarchyWhere.lean",
+      "seconds": 15.4421,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/incrementalCombinator.lean",
+      "seconds": 10.9133,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/incrementalCommand.lean",
+      "seconds": 11.4394,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/incrementalDeprecatedIn.lean",
+      "seconds": 2.68415,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/incrementalInduction.lean",
+      "seconds": 7.21248,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/incrementalMutual.lean",
+      "seconds": 10.7016,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/incrementalTactic.lean",
+      "seconds": 10.3653,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/inductionStructIndexGoal.lean",
+      "seconds": 1.72449,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/infoIssues.lean",
+      "seconds": 2.16014,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/inlayHints.lean",
+      "seconds": 1.51387,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/interactiveDiagnostics.lean",
+      "seconds": 1.59106,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/interactiveGoalGoToLoc.lean",
+      "seconds": 1.80921,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/interactiveGoalPopups.lean",
+      "seconds": 1.44802,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/interactiveTermGoals.lean",
+      "seconds": 1.50268,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/interactiveTraces.lean",
+      "seconds": 3.32776,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/internalNamesIssue.lean",
+      "seconds": 2.1214,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/invalidSyntaxUnusedVariable.lean",
+      "seconds": 1.56944,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/isRflParallel.lean",
+      "seconds": 1.44037,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/issue13705.lean",
+      "seconds": 2.0438,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/issue13705_exact.lean",
+      "seconds": 4.81998,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/issue14218.lean",
+      "seconds": 2.66384,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/issue4527.lean",
+      "seconds": 1.5805,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/issue5021.lean",
+      "seconds": 1.42628,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/issue5597.lean",
+      "seconds": 1.40743,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/jumpMutual.lean",
+      "seconds": 14.4919,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/keywordCompletion.lean",
+      "seconds": 1.2308,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/lean3HoverIssue.lean",
+      "seconds": 1.42513,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/linterCodeAction.lean",
+      "seconds": 2.52462,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/macroGoalIssue.lean",
+      "seconds": 1.59911,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/match.lean",
+      "seconds": 1.89907,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/matchPatternHover.lean",
+      "seconds": 1.85745,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/matchStxCompletion.lean",
+      "seconds": 2.2829,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/moduleHierarchyImports.lean",
+      "seconds": 13.1527,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/outgoingCallHierarchy.lean",
+      "seconds": 14.3596,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/partialNamespace.lean",
+      "seconds": 1.7452,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/plainGoal.lean",
+      "seconds": 2.62711,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/plainGoalEmptyBy.lean",
+      "seconds": 1.55415,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/plainGoalEmptyByNested.lean",
+      "seconds": 1.60237,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/plainTermGoal.lean",
+      "seconds": 1.69724,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/postprocess_traces_hover.lean",
+      "seconds": 13.9463,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/ppShowLetValues.lean",
+      "seconds": 1.78728,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/rawTermTacHole.lean",
+      "seconds": 1.6159,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/rename.lean",
+      "seconds": 1.51804,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/rwElabConst.lean",
+      "seconds": 2.43367,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/semanticTokens.lean",
+      "seconds": 1.73722,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/semanticTokensMarkdownDocs.lean",
+      "seconds": 1.5579,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/semanticTokensMarkdownIndent.lean",
+      "seconds": 1.36341,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/semanticTokensVersoDocs.lean",
+      "seconds": 1.80041,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/semanticTokensVersoDocument.lean",
+      "seconds": 3.19757,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/signatureHelp.lean",
+      "seconds": 2.10967,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/stdOutput.lean",
+      "seconds": 2.74504,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/strInterpSynthError.lean",
+      "seconds": 1.64679,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/structGoTo.lean",
+      "seconds": 1.53538,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/structInstFieldHints.lean",
+      "seconds": 3.0348,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/structNameParentProj.lean",
+      "seconds": 1.5045,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/tacticInduction.lean",
+      "seconds": 1.52899,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/terminationBySuggestion.lean",
+      "seconds": 1.77722,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/travellingCompletions.lean",
+      "seconds": 8.39573,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/tryThisCodeAction.lean",
+      "seconds": 1.50986,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/unknownIdentifierCodeActions.lean",
+      "seconds": 82.4384,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/unterminatedDocComment.lean",
+      "seconds": 1.38474,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/userWidget.lean",
+      "seconds": 2.09158,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/vcgenInfoTree.lean",
+      "seconds": 2.40679,
+      "status": "run"
+    },
+    {
+      "name": "server_interactive/workspaceSymbols.lean",
+      "seconds": 15.8259,
+      "status": "run"
+    },
+    {
+      "name": "pkg/deprecated_option",
+      "seconds": 4.86524,
+      "status": "run"
+    },
+    {
+      "name": "pkg/initialize",
+      "seconds": 1.62122,
+      "status": "run"
+    },
+    {
+      "name": "pkg/module",
+      "seconds": 13.9752,
+      "status": "run"
+    },
+    {
+      "name": "pkg/user_attr",
+      "seconds": 6.77862,
+      "status": "run"
+    },
+    {
+      "name": "pkg/user_attr_app",
+      "seconds": 36.318,
+      "status": "run"
+    }
+  ],
+  "x": [
+    {
+      "name": "pkg/internal_module_linter",
+      "seconds": 1.55751,
+      "status": "run"
+    },
+    {
+      "name": "pkg/linter_set",
+      "seconds": 1.78784,
+      "status": "run"
+    },
+    {
+      "name": "pkg/module_linter",
+      "seconds": 1.38981,
+      "status": "run"
+    },
+    {
+      "name": "pkg/stateful_linter",
+      "seconds": 5.82387,
+      "status": "run"
+    },
+    {
+      "name": "pkg/user_opt",
+      "seconds": 2.03105,
+      "status": "run"
+    },
+    {
+      "name": "pkg/user_plugin",
+      "seconds": 3.82587,
+      "status": "run"
+    }
+  ]
+}

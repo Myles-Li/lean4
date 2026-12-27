@@ -1,0 +1,531 @@
+diff --git a/src/Lean/Compiler/InitAttr.lean b/src/Lean/Compiler/InitAttr.lean
+index fbe951052dad2445d22d2a1378456dfc2c116708..219170a47c32792161c94ed292b85a3043c43d67 100644
+--- a/src/Lean/Compiler/InitAttr.lean
++++ b/src/Lean/Compiler/InitAttr.lean
+@@ -195,13 +195,68 @@ private def hasNonNativeImport (env : Environment) (noNative : Array Bool) (modI
+         return true
+   return false
+ 
++@[extern "lean_has_mod_init_core"]
++private opaque hasModInitCore (sym : @& String) : BaseIO Bool
++
++/--
++Additional runtime initializers reached by the native calls of a batch import. See
++`LCNF.emitInitFn`: the comptime entry calls the runtime entries of meta imports, and
++the runtime entry calls those of ordinary imports. These calls can cross a private
++import even when the dependency has no module data in the batch environment.
++
++The server visits dependencies first. Compute reachability in reverse order so that a
++native dependency can register its options on its first (and possibly only) execution.
++-/
++private def nativeRuntimeDeps (env : Environment) (opts : Options)
++    (modIdxs? : Option (Array Nat) := none) : BaseIO (Array Bool) := do
++  unless env.header.isModule && Elab.inServer.get opts do return #[]
++  let mods := env.header.modules
++  let mut scheduled := Array.replicate mods.size modIdxs?.isNone
++  if let some modIdxs := modIdxs? then
++    for i in modIdxs do
++      if h : i < scheduled.size then
++        scheduled := scheduled.set i true
++  let mut reached := Array.replicate mods.size false
++  for k in 0...mods.size do
++    let i := mods.size - 1 - k
++    let mod := mods[i]!
++    let runtime := reached[i]! || (scheduled[i]! && mod.irPhases != .runtime)
++    let comptime := scheduled[i]! && (mod.hasData || mod.irPhases != .runtime)
++    unless runtime || comptime do continue
++    -- Probe a phase only if it could promote a dependency. An entry called by
++    -- another native module must already exist.
++    let mut hasRuntime? := if reached[i]! then some true else none
++    let mut hasComptime? := none
++    for imp in env.header.moduleData[i]!.imports do
++      unless (if imp.isMeta then comptime else runtime) do continue
++      let some j := env.getModuleIdx? imp.module | continue
++      if reached[j]! || (scheduled[j]! && mods[j]!.irPhases != .runtime) then continue
++      if imp.isMeta then
++        if hasComptime?.isNone then
++          hasComptime? := some (← hasInit mod i .comptime)
++        unless hasComptime?.getD false do continue
++      else
++        if hasRuntime?.isNone then
++          hasRuntime? := some (← hasInit mod i .runtime)
++        unless hasRuntime?.getD false do continue
++      reached := reached.set! j.toNat true
++  return reached
++where
++  hasInit (mod : EffectiveImport) (idx : Nat) (phase : IRPhases) : BaseIO Bool :=
++    hasModInitCore (mkModuleInitializationFunctionName mod.module (env.getModulePackageByIdx? idx) phase)
++
++@[inline] private def withOptionScope (serverOnly : Bool) (x : IO α) : IO α :=
++  if serverOnly then withServerOnlyOptions x else x
++
+ /--
+ Runs the initializers of the given imported module. {name}`noNative` marks the modules with a
+ lower index known to have no native code; returns whether this module has none either.
+ -/
+ private unsafe def runInitAttrForMod
+     (env : Environment) (opts : Options) (mod : EffectiveImport) (modIdx : Nat)
+-    (noNative : Array Bool := #[]) : IO Bool := do
++    (nativeDeps : Array Bool) (noNative : Array Bool := #[]) : IO Bool := do
++  let extraRuntime := !nativeDeps.isEmpty && mod.irPhases == .runtime
++  let extraComptime := extraRuntime && !mod.hasData
+   let initRuntime := Elab.inServer.get opts || mod.irPhases != .runtime
+ 
+   -- any native Lean code reachable by the interpreter (i.e. from shared
+@@ -212,8 +267,9 @@ private unsafe def runInitAttrForMod
+   if Internal.isStage0 () || !hasNonNativeImport env noNative modIdx then
+     let pkg? := env.getModulePackageByIdx? modIdx
+     if env.header.isModule then
+-      let initializedRuntime ← pure initRuntime <&&> runModInit (phases := .runtime) mod.module pkg?
+-      let initializedComptime ← runModInit (phases := .comptime) mod.module pkg?
++      let initializedRuntime ← pure initRuntime <&&>
++        withOptionScope (extraRuntime && !nativeDeps[modIdx]!) (runModInit mod.module pkg? .runtime)
++      let initializedComptime ← withOptionScope extraComptime (runModInit mod.module pkg? .comptime)
+       if initializedRuntime || initializedComptime then
+         return false
+     else
+@@ -234,28 +290,30 @@ private unsafe def runInitAttrForMod
+   -- non-`meta` initialize should not have interdependencies.
+   let modEntries := modEntries ++ (regularInitAttr.ext.getModuleIREntries env modIdx).filter (!modEntries.contains ·)
+   for (decl, initDecl) in modEntries do
+-    if !initRuntime && getIRPhases env decl (some modIdx) == .runtime then
+-      continue
+-    if initDecl.isAnonymous then
++    let runtime := mod.irPhases == .runtime && getIRPhases env decl (some modIdx) == .runtime
++    if !initRuntime && runtime then continue
++    withOptionScope (extraComptime || (extraRuntime && runtime)) do
++      if initDecl.isAnonymous then
+         -- Don't check `meta` again as it would not respect `Elab.inServer`
+-      let initFn ← IO.ofExcept <| evalInitIn env opts mod.module decl
+-      initFn
+-    else
+-      runInit env opts mod.module decl initDecl
++        let initFn ← IO.ofExcept <| evalInitIn env opts mod.module decl
++        initFn
++      else
++        runInit env opts mod.module decl initDecl
+   return true
+ 
+ @[export lean_run_init_attrs]
+ private unsafe def runInitAttrs (env : Environment) (opts : Options) : IO Unit := do
+   if !(← isInitializerExecutionEnabled) then
+     throw <| IO.userError "`enableInitializersExecution` must be run before calling `importModules (loadExts := true)`"
++  let nativeDeps ← nativeRuntimeDeps env opts
+   let mut noNative := Array.emptyWithCapacity env.header.modules.size
+   for mod in env.header.modules, modIdx in 0...* do
+-    noNative := noNative.push (← runInitAttrForMod env opts mod modIdx noNative)
++    noNative := noNative.push (← runInitAttrForMod env opts mod modIdx nativeDeps noNative)
+ 
+ /--
+ Like `runInitAttrs`, but walks only the given module indices. Used by `--incr-load`: the indices
+-identify modules with non-empty `regularInitAttr` entries, so the loader skips page-faulting
+-dep-region pages for modules without `[init]` work. Assumes the host process has already
++identify modules with `regularInitAttr` entries or possible calls to additional native runtime
++initializers. This avoids reading dependency pages for unrelated modules. Assumes the host process has already
+ initialized the saved env's native `builtin_initialize` side effects (typically because the
+ statically-linked Lean runtime ran them at startup) and skips `runModInit` for the omitted modules.
+ -/
+@@ -263,20 +321,35 @@ unsafe def runInitAttrsForModules
+     (env : Environment) (modIdxs : Array Nat) (opts : Options) : IO Unit := do
+   if !(← isInitializerExecutionEnabled) then
+     throw <| IO.userError "`enableInitializersExecution` must be run before reusing a `--incr-load` snapshot"
++  let nativeDeps ← nativeRuntimeDeps env opts (some modIdxs)
+   for modIdx in modIdxs do
+     if h : modIdx < env.header.modules.size then
+-      discard <| runInitAttrForMod env opts env.header.modules[modIdx] modIdx
++      discard <| runInitAttrForMod env opts env.header.modules[modIdx] modIdx nativeDeps
++
++/--
++An initializer with no local entries can still run the native runtime initializer of
++a dependency missing from the header or loaded only for the runtime phase. Keep this
++caller in the replay list. See `LCNF.emitInitFn` for the edges selected by each phase.
++-/
++private def mayInitNativeDependency (env : Environment) (modIdx : Nat) : Bool :=
++  env.header.isModule && Id.run do
++    let mod := env.header.modules[modIdx]!
++    for imp in env.header.moduleData[modIdx]!.imports do
++      if mod.irPhases != .runtime || (mod.hasData && imp.isMeta) then
++        let some dep := env.getModuleIdx? imp.module | return true
++        if env.header.modules[dep.toNat]!.irPhases == .runtime then return true
++    return false
+ 
+ /--
+-Returns the indices of modules in `env.header.modules` whose `regularInitAttr` has non-empty
+-entries. Computed at `--incr-(header-)save` time and consumed by `runInitAttrsForModules` on
+-`--incr-load`.
++Returns module indices with regular initializers or possible calls to extra native runtime
++initializers. Computed at `--incr-(header-)save` time and consumed by `runInitAttrsForModules`.
+ -/
+ def getRegularInitAttrModIdxs (env : Environment) : Array Nat := Id.run do
+   let mut idxs := Array.emptyWithCapacity env.header.modules.size
+   for modIdx in 0...env.header.modules.size do
+     if !(regularInitAttr.ext.getModuleEntries env modIdx).isEmpty
+-        || !(regularInitAttr.ext.getModuleIREntries env modIdx).isEmpty then
++        || !(regularInitAttr.ext.getModuleIREntries env modIdx).isEmpty
++        || mayInitNativeDependency env modIdx then
+       idxs := idxs.push modIdx
+   idxs
+ 
+diff --git a/src/Lean/Data/Options.lean b/src/Lean/Data/Options.lean
+index 38c41cc6485e32165789046c88ff33526fb4a9dc..493a0a67114066049c8a913e189588c4484cad65 100644
+--- a/src/Lean/Data/Options.lean
++++ b/src/Lean/Data/Options.lean
+@@ -112,23 +112,77 @@ def OptionDecl.fullDescr (self : OptionDecl) : String := Id.run do
+ 
+ instance : Inhabited OptionDecls := ⟨({} : NameMap OptionDecl)⟩
+ 
+-private builtin_initialize optionDeclsRef : IO.Ref OptionDecls ← IO.mkRef (mkNameMap OptionDecl)
++/-- Inherited trace options must follow the winning registration of their key. -/
++builtin_initialize inheritedTraceOptions : IO.Ref (Std.HashSet Name) ← IO.mkRef ∅
++
++private structure OptionRegistry where
++  all : OptionDecls := mkNameMap OptionDecl
++  /-- Populated on the first server-only registration. Until then, both views agree. -/
++  configurable? : Option OptionDecls := none
++  serverOnly : Bool := false
++  deriving Inhabited
+ 
+-@[export lean_register_option]
+-def registerOption (name : Name) (decl : OptionDecl) : IO Unit := do
++private def OptionRegistry.configurable (r : OptionRegistry) : OptionDecls :=
++  r.configurable?.getD r.all
++
++private builtin_initialize optionDeclsRef : IO.Ref OptionRegistry ← IO.mkRef {}
++
++/--
++Tag registrations from extra initializers needed to run code in the server. Like
++`withImporting`, this assumes exclusive access during import. Never switch views around
++`#eval`, which may run concurrently with elaboration.
++-/
++def withServerOnlyOptions (x : IO α) : IO α := do
++  let prev := (← optionDeclsRef.get).serverOnly
++  optionDeclsRef.modify fun r => { r with serverOnly := true }
++  try
++    x
++  finally
++    optionDeclsRef.modify fun r => { r with serverOnly := prev }
++
++/-- Return false if a server-only registration would shadow an existing key. -/
++def registerOptionCore (name : Name) (decl : OptionDecl) : IO Bool := do
+   unless (← initializing) do
+     throw (IO.userError "Failed to register option: Options can only be registered during initialization")
+-  let decls ← optionDeclsRef.get
+-  if decls.contains name then
+-    throw $ IO.userError s!"Invalid option declaration `{name}`: Option already exists"
+-  optionDeclsRef.set $ decls.insert name decl
++  let r ← optionDeclsRef.get
++  if r.serverOnly then
++    if r.all.contains name then return false
++    optionDeclsRef.set { r with all := r.all.insert name decl, configurable? := some r.configurable }
++  else
++    if r.configurable.contains name then
++      throw $ IO.userError s!"Invalid option declaration `{name}`: Option already exists"
++    -- A build-visible option can replace a server-only trace class of the same name.
++    if r.all.contains name then
++      inheritedTraceOptions.modify (·.erase name)
++    optionDeclsRef.set { r with
++      all := r.all.insert name decl
++      configurable? := r.configurable?.map (·.insert name decl) }
++  return true
+ 
+-def getOptionDecls : IO OptionDecls := optionDeclsRef.get
++@[export lean_register_option]
++def registerOption (name : Name) (decl : OptionDecl) : IO Unit :=
++  discard <| registerOptionCore name decl
++
++/-- All registered keys, including those used by runtime code in the server. -/
++def getOptionDecls : IO OptionDecls := do
++  let r ← optionDeclsRef.get
++  -- A build-visible initializer must not branch on the extra registrations.
++  if r.configurable?.isSome && !r.serverOnly && (← initializing) then
++    return r.configurable
++  return r.all
++
++/-- Keys available for elaborating settings in the current frontend. -/
++def getConfigurableOptionDecls : IO OptionDecls := return (← optionDeclsRef.get).configurable
++
++private def lookupOptionDecl (decls : OptionDecls) (name : Name) : IO OptionDecl := do
++  let some decl := decls.find? name | throw $ IO.userError s!"Unknown option `{name}`"
++  pure decl
+ 
+ def getOptionDecl (name : Name) : IO OptionDecl := do
+-  let decls ← getOptionDecls
+-  let (some decl) ← pure (decls.find? name) | throw $ IO.userError s!"Unknown option `{name}`"
+-  pure decl
++  lookupOptionDecl (← getOptionDecls) name
++
++def getConfigurableOptionDecl (name : Name) : IO OptionDecl := do
++  lookupOptionDecl (← getConfigurableOptionDecls) name
+ 
+ def getOptionDefaultValue (name : Name) : IO DataValue := do
+   let decl ← getOptionDecl name
+diff --git a/src/Lean/Elab/BuiltinCommand.lean b/src/Lean/Elab/BuiltinCommand.lean
+index a7e5a04a143c2a217ddf8c040c1adfba3ba161a0..26c58d17d47ee7dc2d6fec0b908840b53a5e604d 100644
+--- a/src/Lean/Elab/BuiltinCommand.lean
++++ b/src/Lean/Elab/BuiltinCommand.lean
+@@ -728,7 +728,7 @@ where
+ 
+   describeOptions (opts : Options) : CommandElabM (Option MessageData) := do
+     let mut lines : Array MessageData := #[]
+-    let decls ← getOptionDecls
++    let decls ← getConfigurableOptionDecls
+     for (name, val) in opts do
+       -- `#guard_msgs` sets this option internally, we don't want it to end up in its output
+       if name == `Elab.async then
+diff --git a/src/Lean/Elab/ConfigEval/Extra.lean b/src/Lean/Elab/ConfigEval/Extra.lean
+index c5acd33639e23c144b84b4c3d8cdcd11ecc1db49..4e20a13021d70c8a04cad326edd049d06a92a5f0 100644
+--- a/src/Lean/Elab/ConfigEval/Extra.lean
++++ b/src/Lean/Elab/ConfigEval/Extra.lean
+@@ -22,7 +22,7 @@ def EvalConfigItem.evalSetOptions (optionPrefix : Name) (opts : Options) (item :
+   let optName := optionPrefix ++ item.getCurrOptionName
+   -- TODO(kmill): record `optionPrefix` so that LSP can make correct suggestions
+   addCompletionInfo <| CompletionInfo.option (mkNullNode #[item.prevRoot, mkNullNode item.optionComps.toArray])
+-  let decl ← getOptionDecl optName
++  let decl ← getConfigurableOptionDecl optName
+   pushInfoLeaf <| .ofOptionInfo { stx := item.option, optionName := optName, declName := decl.declName }
+   let set (α : Type) [EvalTerm α] [EvalExpr α] [KVMap.Value α] : TermElabM Options := do
+     let value : α ← evalTermOrExprWithElab ⟨item.value⟩
+diff --git a/src/Lean/Elab/DocString/Builtin.lean b/src/Lean/Elab/DocString/Builtin.lean
+index 96e20d2870ad3571e15dcbf3f1ff95aead289873..9ac2ff7692bd21709f0bac87786ccd3a1151a48b 100644
+--- a/src/Lean/Elab/DocString/Builtin.lean
++++ b/src/Lean/Elab/DocString/Builtin.lean
+@@ -1188,7 +1188,7 @@ def option (xs : TSyntaxArray ``Parser.inline) : DocM (Inline ElabInline) := do
+       addCompletionInfo <| CompletionInfo.option (stx.setArgs (stx.getArgs[*...3]))
+       let optionName := id.getId.eraseMacroScopes
+       try
+-        let decl ← getOptionDecl optionName
++        let decl ← getConfigurableOptionDecl optionName
+         pushInfoLeaf <| .ofOptionInfo { stx := id, optionName, declName := decl.declName }
+         validateOptionValue optionName decl val
+         let valStr :=
+@@ -1219,7 +1219,7 @@ def option (xs : TSyntaxArray ``Parser.inline) : DocM (Inline ElabInline) := do
+     | .inr stx =>
+       let optionName := stx.getId.eraseMacroScopes
+       try
+-        let decl ← getOptionDecl optionName
++        let decl ← getConfigurableOptionDecl optionName
+         pushInfoLeaf <| .ofOptionInfo { stx, optionName, declName := decl.declName }
+ 
+         return .custom (Data.Option.mk optionName decl.declName) #[
+@@ -1333,7 +1333,7 @@ Sets the specified option to the specified value for the remainder of the commen
+ def «set_option» (option : Ident) (value : DataValue) : DocM (Block ElabInline ElabBlock) := do
+   addCompletionInfo <| CompletionInfo.option option
+   let optionName := option.getId
+-  let decl ← withRef option <| getOptionDecl optionName
++  let decl ← withRef option <| getConfigurableOptionDecl optionName
+   pushInfoLeaf <| .ofOptionInfo { stx := option, optionName, declName := decl.declName }
+   validateOptionValue optionName decl value
+   let o ← getOptions
+@@ -1509,7 +1509,7 @@ def suggestOption (code : VersoCode) : DocM (Array CodeSuggestion) := do
+     try
+       let stx ← parseVersoCode rawIdentFn code
+       let name := stx.getId.eraseMacroScopes
+-      discard <| getOptionDecl name
++      discard <| getConfigurableOptionDecl name
+       return #[CodeSuggestion.mk ``option none none]
+     catch
+     | _ =>
+diff --git a/src/Lean/Elab/Frontend.lean b/src/Lean/Elab/Frontend.lean
+index 8dde25d5c9b43e76ca82de0a986d3fec1d5ccb1d..86bb423c74d019c91bf2dfb12d53f1c8b55ab7d9 100644
+--- a/src/Lean/Elab/Frontend.lean
++++ b/src/Lean/Elab/Frontend.lean
+@@ -267,28 +267,25 @@ private def setMainModule (snap : Language.Lean.InitialSnapshot) (m : Name) :
+       processedSnap := .finished none newProcessed } }
+ 
+ /--
+-Replaces the header syntax of the loaded snapshot `snap` with that of the new input if the two
+-differ in source info only, e.g. because of a comment above the imports, so that
+-`Language.Lean.process` reuses the imported environment instead of importing again. The commands
+-of `snap` are dropped in that case.
++Decide whether to reuse the imported environment before running its initializers.
++A header change can require different phases of a module whose initializer runs only once.
++If only the source positions differ, adopt the new syntax and drop the old commands.
+ -/
+-private def adoptHeaderSyntax (snap : Language.Lean.InitialSnapshot)
+-    (inputCtx : Parser.InputContext) : IO Language.Lean.InitialSnapshot := do
+-  let some parsed := snap.result? | return snap
++private def adoptHeaderSyntax? (snap : Language.Lean.InitialSnapshot)
++    (inputCtx : Parser.InputContext) : IO (Option Language.Lean.InitialSnapshot) := do
++  let some parsed := snap.result? | return none
+   let processed := parsed.processedSnap.get
+-  -- diagnostics would keep the positions of the old header
+-  unless processed.result?.isSome &&
+-      processed.diagnostics.msgLog.reportedPlusUnreported.isEmpty do
+-    return snap
++  unless processed.result?.isSome do return none
+   let (stx, _, msgLog) ← Parser.parseHeader inputCtx
+-  if msgLog.hasErrors then
+-    return snap
++  if msgLog.hasErrors then return none
+   let stx := stx.raw.unsetTrailing
+-  if stx.eqWithInfo snap.stx.unsetTrailing || !stx.structEq snap.stx then
+-    return snap
++  if stx.eqWithInfo snap.stx.unsetTrailing then return some snap
++  -- Diagnostics would keep the positions of the old header.
++  unless stx.structEq snap.stx && processed.diagnostics.msgLog.reportedPlusUnreported.isEmpty do
++    return none
+   -- The text above the commands changed, so their messages may hold stale line numbers even
+   -- where their own positions are unchanged.
+-  return Language.Lean.truncateToHeader { snap with stx }
++  return some (Language.Lean.truncateToHeader { snap with stx })
+ 
+ def runFrontend
+     (input : String)
+@@ -318,6 +315,9 @@ def runFrontend
+   -- default to async elaboration; see also `Elab.async` docs
+   let opts := Elab.async.setIfNotSet opts true
+   let ctx := { inputCtx with }
++  let importOpts := if let some setup := setup? then
++    opts.mergeBy (fun _ _ hOpt => hOpt) setup.options.toOptions
++  else opts
+   let setup stx := do
+     if let some setup := setup? then
+       liftM <| setup.dynlibs.forM Lean.loadDynlib
+@@ -329,8 +329,7 @@ def runFrontend
+         imports := setup.imports?.getD stx.imports
+         plugins := plugins ++ setup.plugins
+         importArts := setup.importArts
+-        -- override cmdline options with setup options
+-        opts := opts.mergeBy (fun _ _ hOpt => hOpt) setup.options.toOptions
++        opts := importOpts
+       }
+     else
+       return .ok {
+@@ -338,14 +337,22 @@ def runFrontend
+         isModule := stx.isModule
+         mainModuleName, opts, trustLevel, plugins
+       }
+-  let old? ← incrLoadFileName?.mapM fun incrFile => do
++  let old? ← incrLoadFileName?.bindM fun incrFile => do
+     let incr ← unsafe loadIncrSnapshot incrFile
+     -- A loaded snapshot may have been saved from a different file (e.g. via `--incr-header-save`
+     -- on stdin) and so bake in a different `mainModule`. Patch it to match this invocation
+     -- so generated names like `_private.<mainModule>.<hash>...` stay consistent.
+     let snap := setMainModule incr.snap mainModuleName
+-    let snap ← adoptHeaderSyntax snap inputCtx
++    let some snap ← adoptHeaderSyntax? snap inputCtx | return none
+     if let some res := snap.processedResult.get then
++      -- A setup file may override the imports or the module mode without changing the text.
++      let stx : HeaderSyntax := ⟨snap.stx⟩
++      let header := res.cmdState.env.header
++      if header.isModule != (stx.isModule || setup?.any (·.isModule)) ||
++          header.imports != ((setup?.bind (·.imports?)).getD stx.imports) then
++        return none
++      if Elab.inServer.get res.cmdState.scopes[0]!.opts != Elab.inServer.get importOpts then
++        return none
+       withImporting do
+         -- The central incr HACK:
+         -- Initializers roughly perform one of two functions: initializing their own variable, or
+@@ -354,12 +361,10 @@ def runFrontend
+         -- initialize global vars used even after the environment is assembled, so we run all
+         -- initializers. This works in practice but at least in theory, it could lead to some
+         -- divergence in behavior when strange initializers are involved.
+-        unsafe Lean.runInitAttrsForModules res.cmdState.env incr.initModIdxs opts
+-      -- `withImporting` resets the initializer-execution flag in `finally`, but the slow path in
+-      -- `Language.Lean.process` (taken when the loaded header doesn't match the new file's
+-      -- imports) calls `importModules`, which in turn requires the flag to be set. Restore it.
++        unsafe Lean.runInitAttrsForModules res.cmdState.env incr.initModIdxs importOpts
++      -- Restore the flag reset by `withImporting` in case the frontend imports again.
+       unsafe enableInitializersExecution
+-    return snap
++    return some snap
+   let processor := Language.Lean.process
+   let snap ← processor setup old? ctx
+   let snaps := Language.toSnapshotTree snap
+diff --git a/src/Lean/Elab/InfoTree/Util.lean b/src/Lean/Elab/InfoTree/Util.lean
+index 8257c7a75c5d361d9f3d128d7b4e62c2b3e46adb..bbe07d3d72f24cec0f03eca991724cd31b8b629c 100644
+--- a/src/Lean/Elab/InfoTree/Util.lean
++++ b/src/Lean/Elab/InfoTree/Util.lean
+@@ -320,7 +320,7 @@ def Info.docString? (i : Info) : MetaM (Option String) := do
+   | .ofOptionInfo oi =>
+     if let some doc ← findMarkdownDocString? oi.declName then
+       return doc
+-    if let some decl := (← getOptionDecls).find? oi.optionName then
++    if let some decl := (← getConfigurableOptionDecls).find? oi.optionName then
+       return decl.fullDescr
+     return none
+   | .ofErrorNameInfo eni => do
+diff --git a/src/Lean/Elab/SetOption.lean b/src/Lean/Elab/SetOption.lean
+index 5358a52bbdd806cd46581f2f0df008172b915f6d..fa5c48428aeb155803bff25f14684423b4b362a3 100644
+--- a/src/Lean/Elab/SetOption.lean
++++ b/src/Lean/Elab/SetOption.lean
+@@ -61,7 +61,7 @@ def elabSetOption (id : Syntax) (val : Syntax) : m (Options × OptionDecl) := do
+   -- We include the first argument (the keyword) for position information in case `id` is `missing`.
+   addCompletionInfo <| CompletionInfo.option (ref.setArgs (ref.getArgs[*...3]))
+   let optionName := id.getId.eraseMacroScopes
+-  let decl ← IO.toEIO (fun (ex : IO.Error) => Exception.error ref ex.toString) (getOptionDecl optionName)
++  let decl ← IO.toEIO (fun (ex : IO.Error) => Exception.error ref ex.toString) (getConfigurableOptionDecl optionName)
+   pushInfoLeaf <| .ofOptionInfo { stx := id, optionName, declName := decl.declName }
+   if optionName == meta.restrict.name then
+     throwUnconfigurable optionName
+diff --git a/src/Lean/Language/Lean.lean b/src/Lean/Language/Lean.lean
+index 7e8e3f2612b414fb6c0bc989a7ad9756213f449c..534dd8105991262f72ac6806f88d29263d8e245f 100644
+--- a/src/Lean/Language/Lean.lean
++++ b/src/Lean/Language/Lean.lean
+@@ -332,7 +332,7 @@ unknown.
+ -/
+ def reparseOptions (opts : Options) : IO Options := do
+   let mut opts' := {}
+-  let decls ← getOptionDecls
++  let decls ← getConfigurableOptionDecls
+   for (name, val) in opts do
+     -- Options can be prefixed with `weak` in order to turn off the error when the option is not
+     -- defined
+diff --git a/src/Lean/Server/Completion/CompletionCollectors.lean b/src/Lean/Server/Completion/CompletionCollectors.lean
+index 7852a42a9629f849e246fab11ea89cc5868eb41a..1a7810265a13262d7435df07ab144a3fde633d43 100644
+--- a/src/Lean/Server/Completion/CompletionCollectors.lean
++++ b/src/Lean/Server/Completion/CompletionCollectors.lean
+@@ -545,7 +545,7 @@ def optionCompletion
+     : IO (Array ResolvableCompletionItem) :=
+   ctx.runMetaM {} do
+     -- HACK(WN): unfold the type so ForIn works
+-    let (decls : Std.TreeMap _ _ _) ← getOptionDecls
++    let (decls : Std.TreeMap _ _ _) ← getConfigurableOptionDecls
+     let opts ← getOptions
+     -- `stx` is from `"set_option " >> ident`
+     return trailingDotCompletion decls stx[1] caps ctx fun name decl textEdit? => {
+diff --git a/src/Lean/Util/Trace.lean b/src/Lean/Util/Trace.lean
+index d9dcd8c57f06a9732b399442dbd3ad63e68b52b8..687d3a0e4080b923df5432b0a9bfeb0925c94262 100644
+--- a/src/Lean/Util/Trace.lean
++++ b/src/Lean/Util/Trace.lean
+@@ -74,8 +74,6 @@ structure TraceState where
+   traces  : PersistentArray TraceElem := {}
+   deriving Inhabited
+ 
+-builtin_initialize inheritedTraceOptions : IO.Ref (Std.HashSet Name) ← IO.mkRef ∅
+-
+ class MonadTrace (m : Type → Type) where
+   modifyTraceState : (TraceState → TraceState) → m Unit
+   getTraceState    : m TraceState
+@@ -383,13 +381,13 @@ on an opt-in basis.
+ -/
+ def registerTraceClass (traceClassName : Name) (inherited := false) (ref : Name := by exact decl_name%) : IO Unit := do
+   let optionName := `trace ++ traceClassName
+-  registerOption optionName {
++  let registered ← registerOptionCore optionName {
+     name := optionName
+     declName := ref
+     defValue := false
+     descr := "enable/disable tracing for the given module and submodules"
+   }
+-  if inherited then
++  if registered && inherited then
+     inheritedTraceOptions.modify (·.insert optionName)
+ 
+ private meta def expandTraceMacro (id : Syntax) (s : Syntax) : MacroM DoElem := do
+diff --git a/src/library/ir_interpreter.cpp b/src/library/ir_interpreter.cpp
+index 8975fcacfadade562f2035cf43138cce221d153e..b1fdfce4ad4a122383f8bca691c2f50ca2755976 100644
+--- a/src/library/ir_interpreter.cpp
++++ b/src/library/ir_interpreter.cpp
+@@ -1579,6 +1579,11 @@ extern "C" LEAN_EXPORT object * lean_eval_const(object * env, object * opts, obj
+     }
+ }
+ 
++/* hasModInitCore (sym : @& String) : BaseIO Bool */
++extern "C" LEAN_EXPORT uint8_t lean_has_mod_init_core(b_obj_arg sym) {
++    return lookup_symbol_in_cur_exe(string_cstr(sym)) != nullptr;
++}
++
+ /* runModInitCore (sym : @& String) : IO Bool */
+ extern "C" LEAN_EXPORT obj_res lean_run_mod_init_core(b_obj_arg  sym) {
+     if (void * init = lookup_symbol_in_cur_exe(string_cstr(sym))) {

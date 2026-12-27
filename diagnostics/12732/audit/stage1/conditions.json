@@ -1,0 +1,33 @@
+{
+  "affinity": [
+    24,
+    25
+  ],
+  "kernel": "6.18.58.1-microsoft-standard-WSL2",
+  "pairs": 6,
+  "model": "13th Gen Intel(R) Core(TM) i9-13900HX",
+  "tools": {
+    "stock": {
+      "bin/lean": "c3b6191fe68fa3a2d1afd1796c555b5f1410f0d64145016c9a4ebd942a53a5cb",
+      "bin/lake": "522bd75729528df294ae80c78e784d56c990df8734d49f56122c2d2d5ced7e69",
+      "lib/lean/libleanshared.so": "0ea858f8a85c5790e0c4c2dda45369e9c1a756aa56f937fc6e61d3ef22c51045",
+      "lib/lean/libLake_shared.so": "259ce6c9a7ba06b695dc1457b736639128c79c43b0e8aa2d6e67841af36622ed"
+    },
+    "candidate": {
+      "bin/lean": "c3b6191fe68fa3a2d1afd1796c555b5f1410f0d64145016c9a4ebd942a53a5cb",
+      "bin/lake": "522bd75729528df294ae80c78e784d56c990df8734d49f56122c2d2d5ced7e69",
+      "lib/lean/libleanshared.so": "f0232309883bd80ae9c5738311762ecd7a15aad6e65f1fea0c457c79f9c037b5",
+      "lib/lean/libLake_shared.so": "259ce6c9a7ba06b695dc1457b736639128c79c43b0e8aa2d6e67841af36622ed"
+    }
+  },
+  "comparison.json": {
+    "started": "2026-12-27T16:30:52.960029+00:00",
+    "finished": "2026-12-27T16:32:05.637417+00:00",
+    "sha256": "8830eba001ebd9466a32fd02b6406d835ed04d5c76181b7f77f29e74f5a912b2"
+  },
+  "stress-comparison.json": {
+    "started": "2026-12-27T16:32:05.778818+00:00",
+    "finished": "2026-12-27T16:32:35.946153+00:00",
+    "sha256": "be4b0f02492745942a94df62f4fea3378b28c7d5d418c7e164d45879cb82aaf1"
+  }
+}

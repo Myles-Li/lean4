@@ -1,0 +1,412 @@
+{
+  "platform": "Linux x86_64",
+  "launcher": [
+    "lake",
+    "serve"
+  ],
+  "toolchain": {
+    "bin/lean": "3e0d0d3d801675359f2d4cf9815bfdb417b20b92fdd9d48b3b14c95bbae28bbf",
+    "bin/lake": "a608ff084d7e2af228b92a29d7c2fd083ba0580e46889175ec74a81678c98359",
+    "lib/lean/libleanshared.so": "ec630255ff70c2c41fdfdb6ec674fb5ec3a8d08f57a96827730f9f36112c682d",
+    "lib/lean/libLake_shared.so": "e7e23ab794e0496fd3e3e1eabde8bb984b3f807578f398a13db5e26dfb9c3879"
+  },
+  "lean": "Lean (version 4.29.0-rc2, x86_64-unknown-linux-gnu, commit 83e54b65b65d1d3ce31d99d820a7bd5f3e219295, Release)",
+  "lake": "Lake version 5.0.0-src+83e54b6 (Lean version 4.29.0-rc2)",
+  "dependencies": {
+    "Foo": "d59e9fd0c011764159baadc6babd61642f4e91f9a4258e909bcec4ec97d97b32",
+    "Bar": "3be81a3519f09624bfa437768d06f6b36131189dfe01276cde96dd77dd843993",
+    "OtherBar": "3be81a3519f09624bfa437768d06f6b36131189dfe01276cde96dd77dd843993",
+    "Pub": "45fa9628e2e9546958d10a407b71bde757805a87761bee7513da9e0178c71fbc",
+    "ViaMeta": "918663bf0990ff4bb8e815999decd8a99d4d9f40ea6a92ac8f7375064ba6dedb",
+    "ViaPubMeta": "28c20ffa2812dead5a5beff0ea3edf7aa22a4e6a60dbc0718051043343d3118d"
+  },
+  "configs": {
+    "ir": "d0059da9ef88735388c62fae0b7603cb5ad199e0bc640057a8f20dc292c49b36"
+  },
+  "prepare": {
+    "ir": {
+      "command": [
+        "lake",
+        "build",
+        "Foo",
+        "Bar",
+        "OtherBar",
+        "Pub",
+        "ViaMeta",
+        "ViaPubMeta"
+      ],
+      "exit": 0,
+      "output": "info: repro12732: no previous manifest, creating one from scratch\ninfo: toolchain not updated; no toolchain information found\n✔ [2/7] Built Foo (1.2s)\n✔ [3/7] Built ViaMeta (1.4s)\n✔ [4/7] Built ViaPubMeta (1.4s)\n✔ [5/7] Built OtherBar (1.1s)\n✔ [6/7] Built Pub (1.1s)\n✔ [7/7] Built Bar (888ms)\nBuild completed successfully (7 jobs)."
+    }
+  },
+  "results": [
+    {
+      "mode": "ir",
+      "module": "Baz",
+      "sha256": "630e18ec966324387596b741fdbb35b61ab6d5d6ada2f4abc50fc27f42e42cf5",
+      "version": 1,
+      "errors": [],
+      "watchdog": 51317,
+      "worker": {
+        "pid": 51322,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/ir/Baz.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/ir/Baz.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/ir/Baz.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "ir",
+      "module": "Meta",
+      "sha256": "9dce680e989c63c4ac121dad51d3ebba063871f20b50eb180dc1fd21e353a46b",
+      "version": 1,
+      "errors": [],
+      "watchdog": 51460,
+      "worker": {
+        "pid": 51473,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/ir/Meta.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/ir/Meta.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/ir/Meta.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "ir",
+      "module": "Direct",
+      "sha256": "4e36fc4e370a44bf796b8826aa62d49cc15225f23b233e572934468efa1bb601",
+      "version": 1,
+      "errors": [],
+      "watchdog": 51616,
+      "worker": {
+        "pid": 51631,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/ir/Direct.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/ir/Direct.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/ir/Direct.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "ir",
+      "module": "PrivateCheck",
+      "sha256": "84d0280a509fd3e0ae14fa87daad10ede3091c3c452ac5249cb2043206be0b57",
+      "version": 1,
+      "errors": [
+        {
+          "line": 4,
+          "column": 7,
+          "message": "Unknown identifier `foo`"
+        }
+      ],
+      "watchdog": 51823,
+      "worker": {
+        "pid": 51831,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/ir/PrivateCheck.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0,
+        1
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/ir/PrivateCheck.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [
+          {
+            "code": "lean.unknownIdentifier",
+            "fullRange": {
+              "end": {
+                "character": 10,
+                "line": 3
+              },
+              "start": {
+                "character": 7,
+                "line": 3
+              }
+            },
+            "message": "Unknown identifier `foo`",
+            "range": {
+              "end": {
+                "character": 10,
+                "line": 3
+              },
+              "start": {
+                "character": 7,
+                "line": 3
+              }
+            },
+            "severity": 1,
+            "source": "Lean 4"
+          }
+        ],
+        "uri": "file:///PROJECT/ir/PrivateCheck.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "ir",
+      "module": "MetaCheck",
+      "sha256": "94baefc6122d89090e03f3ec70de1807c79b6c56ebfb7a69adcf52f2c9185da7",
+      "version": 1,
+      "errors": [
+        {
+          "line": 4,
+          "column": 7,
+          "message": "Unknown identifier `foo`"
+        }
+      ],
+      "watchdog": 52198,
+      "worker": {
+        "pid": 52232,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/ir/MetaCheck.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0,
+        1
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/ir/MetaCheck.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [
+          {
+            "code": "lean.unknownIdentifier",
+            "fullRange": {
+              "end": {
+                "character": 10,
+                "line": 3
+              },
+              "start": {
+                "character": 7,
+                "line": 3
+              }
+            },
+            "message": "Unknown identifier `foo`",
+            "range": {
+              "end": {
+                "character": 10,
+                "line": 3
+              },
+              "start": {
+                "character": 7,
+                "line": 3
+              }
+            },
+            "severity": 1,
+            "source": "Lean 4"
+          }
+        ],
+        "uri": "file:///PROJECT/ir/MetaCheck.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "ir",
+      "module": "Builtin",
+      "sha256": "fc9b426237a7a02c9d42b2afe4a2ae2c7cb8ff376c09d27a4d67872632082bbc",
+      "version": 1,
+      "errors": [],
+      "watchdog": 52604,
+      "worker": {
+        "pid": 52616,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/ir/Builtin.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0,
+        1
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/ir/Builtin.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 5,
+                "line": 4
+              },
+              "start": {
+                "character": 0,
+                "line": 4
+              }
+            },
+            "message": "5",
+            "range": {
+              "end": {
+                "character": 5,
+                "line": 4
+              },
+              "start": {
+                "character": 0,
+                "line": 4
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          }
+        ],
+        "uri": "file:///PROJECT/ir/Builtin.lean",
+        "version": 1
+      }
+    }
+  ],
+  "edits": [],
+  "sessions": [
+    {
+      "watchdog": 51317,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 1.2338
+    },
+    {
+      "watchdog": 51460,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 1.3065
+    },
+    {
+      "watchdog": 51616,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 1.7649
+    },
+    {
+      "watchdog": 51823,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 2.2738
+    },
+    {
+      "watchdog": 52198,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 2.4825
+    },
+    {
+      "watchdog": 52604,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 2.4496
+    }
+  ]
+}

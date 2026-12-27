@@ -1,0 +1,1511 @@
+{
+  "lean": {
+    "command": [
+      "lean",
+      "--version"
+    ],
+    "exit": 0,
+    "stdout": "Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)\n",
+    "stderr": ""
+  },
+  "lake": {
+    "command": [
+      "lake",
+      "--version"
+    ],
+    "exit": 0,
+    "stdout": "Lake version 5.0.0-src (Lean version 4.39.0, commit )\n",
+    "stderr": ""
+  },
+  "script_sha256": "3373c9cdee40cfc44a9864b58e6ef30a5fec4197753f7673df4b23c467d92f13",
+  "config": "name = \"controls12732\"\n[[lean_lib]]\nname = \"Controls\"\n",
+  "providers": {
+    "Provider": "module\npublic import Lean\nnamespace First\npublic meta register_option pair12732 : Bool := { defValue := false }\npublic register_option run12732 : Bool := { defValue := false }\npublic meta initialize alt12732 : Lean.Option Nat ←\n  Lean.Option.register `other12732 { defValue := 0 }\nmeta initialize Lean.registerTraceClass `controls12732\nmeta initialize Lean.registerTraceClass `parent12732.child (inherited := true)\nmeta initialize\n  Lean.registerOption `manual12732 {\n    name := `manual12732, declName := `absent12732, defValue := .ofString \"\"\n  }\npublic initialize stored12732 : Nat ← do\n  let d ← Lean.getOptionDecl `run12732\n  if d.name != `run12732 then\n    throw (IO.userError \"runtime option missing during initialization\")\n  pure 12732\nend First\n",
+    "Bridge": "module\nimport Controls.Provider\npublic def fromBridge : Nat := First.stored12732\npublic def lateLookup : IO Nat := do\n  let d ← Lean.getOptionDecl `run12732\n  pure (if d.name == `run12732 then 12733 else 0)\n",
+    "Parent": "module\npublic import Lean\nmeta initialize Lean.registerTraceClass `parent12732\n",
+    "Second": "module\npublic import Lean\nnamespace Second\npublic meta register_option pair12732 : Nat := { defValue := 11 }\nend Second\n"
+  },
+  "cases": {
+    "Scope": {
+      "source": "module\nimport Controls.Provider\nimport Lean\nset_option pair12732 true\nset_option pair12732 false in\nrun_cmd do\n  unless (← Lean.getOptions).get? (α := Bool) `pair12732 == some false do\n    throwError \"wrong scoped value\"\n  Lean.logInfo \"scoped=false\"\nrun_cmd do\n  unless (← Lean.getOptions).get? (α := Bool) `pair12732 == some true do\n    throwError \"option leaked out of scope\"\n  Lean.logInfo \"restored=true\"\nset_option other12732 771\nset_option manual12732 \"manual\"\nset_option trace.controls12732 true\nrun_cmd do\n  unless (← Lean.getOptions).get? (α := Nat) `other12732 == some 771 do\n    throwError \"alias missing\"\n  unless (← Lean.getOptions).get? (α := String) `manual12732 == some \"manual\" do\n    throwError \"manual option missing\"\n  unless ← Lean.isTracingEnabledFor `controls12732 do\n    throwError \"trace class missing\"\n  Lean.logInfo \"alias and manual OK\"\n#eval 19003\n",
+      "build": {
+        "command": [
+          "lake",
+          "build",
+          "Controls.Scope"
+        ],
+        "exit": 0,
+        "stdout": "ℹ [5/6] Built Controls.Scope (861ms)\ninfo: Controls/Scope.lean:6:0: scoped=false\ninfo: Controls/Scope.lean:10:0: restored=true\ninfo: Controls/Scope.lean:17:0: alias and manual OK\ninfo: Controls/Scope.lean:25:0: 19003\nBuild completed successfully (6 jobs).\n",
+        "stderr": ""
+      },
+      "dynlibs": [],
+      "plugins": [],
+      "lsp": {
+        "command": [
+          "lake",
+          "serve"
+        ],
+        "exit": 0,
+        "uri": "file://<pkg>/Controls/Scope.lean",
+        "version": 1,
+        "notices": [],
+        "stderr": "",
+        "wait": {},
+        "progress": [],
+        "publications": 6,
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 7,
+                "line": 5
+              },
+              "start": {
+                "character": 0,
+                "line": 5
+              }
+            },
+            "message": "scoped=false",
+            "range": {
+              "end": {
+                "character": 7,
+                "line": 5
+              },
+              "start": {
+                "character": 0,
+                "line": 5
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          },
+          {
+            "fullRange": {
+              "end": {
+                "character": 7,
+                "line": 9
+              },
+              "start": {
+                "character": 0,
+                "line": 9
+              }
+            },
+            "message": "restored=true",
+            "range": {
+              "end": {
+                "character": 7,
+                "line": 9
+              },
+              "start": {
+                "character": 0,
+                "line": 9
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          },
+          {
+            "fullRange": {
+              "end": {
+                "character": 7,
+                "line": 16
+              },
+              "start": {
+                "character": 0,
+                "line": 16
+              }
+            },
+            "message": "alias and manual OK",
+            "range": {
+              "end": {
+                "character": 7,
+                "line": 16
+              },
+              "start": {
+                "character": 0,
+                "line": 16
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          },
+          {
+            "fullRange": {
+              "end": {
+                "character": 5,
+                "line": 24
+              },
+              "start": {
+                "character": 0,
+                "line": 24
+              }
+            },
+            "message": "19003",
+            "range": {
+              "end": {
+                "character": 5,
+                "line": 24
+              },
+              "start": {
+                "character": 0,
+                "line": 24
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          }
+        ],
+        "worker_libraries": [
+          []
+        ]
+      }
+    },
+    "MetaScope": {
+      "source": "module\nmeta import Controls.Bridge\nimport Lean\nset_option pair12732 true\nset_option pair12732 false in\nrun_cmd do\n  unless (← Lean.getOptions).get? (α := Bool) `pair12732 == some false do\n    throwError \"wrong scoped value\"\n  Lean.logInfo \"scoped=false\"\nrun_cmd do\n  unless (← Lean.getOptions).get? (α := Bool) `pair12732 == some true do\n    throwError \"option leaked out of scope\"\n  Lean.logInfo \"restored=true\"\nset_option other12732 771\nset_option manual12732 \"manual\"\nset_option trace.controls12732 true\nrun_cmd do\n  unless (← Lean.getOptions).get? (α := Nat) `other12732 == some 771 do\n    throwError \"alias missing\"\n  unless (← Lean.getOptions).get? (α := String) `manual12732 == some \"manual\" do\n    throwError \"manual option missing\"\n  unless ← Lean.isTracingEnabledFor `controls12732 do\n    throwError \"trace class missing\"\n  Lean.logInfo \"alias and manual OK\"\n#eval 19003\n",
+      "build": {
+        "command": [
+          "lake",
+          "build",
+          "Controls.MetaScope"
+        ],
+        "exit": 0,
+        "stdout": "ℹ [7/8] Built Controls.MetaScope (1.6s)\ninfo: Controls/MetaScope.lean:6:0: scoped=false\ninfo: Controls/MetaScope.lean:10:0: restored=true\ninfo: Controls/MetaScope.lean:17:0: alias and manual OK\ninfo: Controls/MetaScope.lean:25:0: 19003\nBuild completed successfully (8 jobs).\n",
+        "stderr": ""
+      },
+      "dynlibs": [],
+      "plugins": [],
+      "lsp": {
+        "command": [
+          "lake",
+          "serve"
+        ],
+        "exit": 0,
+        "uri": "file://<pkg>/Controls/MetaScope.lean",
+        "version": 1,
+        "notices": [],
+        "stderr": "",
+        "wait": {},
+        "progress": [],
+        "publications": 6,
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 7,
+                "line": 5
+              },
+              "start": {
+                "character": 0,
+                "line": 5
+              }
+            },
+            "message": "scoped=false",
+            "range": {
+              "end": {
+                "character": 7,
+                "line": 5
+              },
+              "start": {
+                "character": 0,
+                "line": 5
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          },
+          {
+            "fullRange": {
+              "end": {
+                "character": 7,
+                "line": 9
+              },
+              "start": {
+                "character": 0,
+                "line": 9
+              }
+            },
+            "message": "restored=true",
+            "range": {
+              "end": {
+                "character": 7,
+                "line": 9
+              },
+              "start": {
+                "character": 0,
+                "line": 9
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          },
+          {
+            "fullRange": {
+              "end": {
+                "character": 7,
+                "line": 16
+              },
+              "start": {
+                "character": 0,
+                "line": 16
+              }
+            },
+            "message": "alias and manual OK",
+            "range": {
+              "end": {
+                "character": 7,
+                "line": 16
+              },
+              "start": {
+                "character": 0,
+                "line": 16
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          },
+          {
+            "fullRange": {
+              "end": {
+                "character": 5,
+                "line": 24
+              },
+              "start": {
+                "character": 0,
+                "line": 24
+              }
+            },
+            "message": "19003",
+            "range": {
+              "end": {
+                "character": 5,
+                "line": 24
+              },
+              "start": {
+                "character": 0,
+                "line": 24
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          }
+        ],
+        "worker_libraries": [
+          []
+        ]
+      }
+    },
+    "LegacyScope": {
+      "source": "import Controls.Bridge\nimport Lean\nset_option pair12732 true\nset_option pair12732 false in\nrun_cmd do\n  unless (← Lean.getOptions).get? (α := Bool) `pair12732 == some false do\n    throwError \"wrong scoped value\"\n  Lean.logInfo \"scoped=false\"\nrun_cmd do\n  unless (← Lean.getOptions).get? (α := Bool) `pair12732 == some true do\n    throwError \"option leaked out of scope\"\n  Lean.logInfo \"restored=true\"\nset_option other12732 771\nset_option manual12732 \"manual\"\nset_option trace.controls12732 true\nrun_cmd do\n  unless (← Lean.getOptions).get? (α := Nat) `other12732 == some 771 do\n    throwError \"alias missing\"\n  unless (← Lean.getOptions).get? (α := String) `manual12732 == some \"manual\" do\n    throwError \"manual option missing\"\n  unless ← Lean.isTracingEnabledFor `controls12732 do\n    throwError \"trace class missing\"\n  Lean.logInfo \"alias and manual OK\"\n#eval 19003\n",
+      "build": {
+        "command": [
+          "lake",
+          "build",
+          "Controls.LegacyScope"
+        ],
+        "exit": 0,
+        "stdout": "ℹ [7/8] Built Controls.LegacyScope (2.1s)\ninfo: Controls/LegacyScope.lean:5:0: scoped=false\ninfo: Controls/LegacyScope.lean:9:0: restored=true\ninfo: Controls/LegacyScope.lean:16:0: alias and manual OK\ninfo: Controls/LegacyScope.lean:24:0: 19003\nBuild completed successfully (8 jobs).\n",
+        "stderr": ""
+      },
+      "dynlibs": [],
+      "plugins": [],
+      "lsp": {
+        "command": [
+          "lake",
+          "serve"
+        ],
+        "exit": 0,
+        "uri": "file://<pkg>/Controls/LegacyScope.lean",
+        "version": 1,
+        "notices": [],
+        "stderr": "",
+        "wait": {},
+        "progress": [],
+        "publications": 6,
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 7,
+                "line": 4
+              },
+              "start": {
+                "character": 0,
+                "line": 4
+              }
+            },
+            "message": "scoped=false",
+            "range": {
+              "end": {
+                "character": 7,
+                "line": 4
+              },
+              "start": {
+                "character": 0,
+                "line": 4
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          },
+          {
+            "fullRange": {
+              "end": {
+                "character": 7,
+                "line": 8
+              },
+              "start": {
+                "character": 0,
+                "line": 8
+              }
+            },
+            "message": "restored=true",
+            "range": {
+              "end": {
+                "character": 7,
+                "line": 8
+              },
+              "start": {
+                "character": 0,
+                "line": 8
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          },
+          {
+            "fullRange": {
+              "end": {
+                "character": 7,
+                "line": 15
+              },
+              "start": {
+                "character": 0,
+                "line": 15
+              }
+            },
+            "message": "alias and manual OK",
+            "range": {
+              "end": {
+                "character": 7,
+                "line": 15
+              },
+              "start": {
+                "character": 0,
+                "line": 15
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          },
+          {
+            "fullRange": {
+              "end": {
+                "character": 5,
+                "line": 23
+              },
+              "start": {
+                "character": 0,
+                "line": 23
+              }
+            },
+            "message": "19003",
+            "range": {
+              "end": {
+                "character": 5,
+                "line": 23
+              },
+              "start": {
+                "character": 0,
+                "line": 23
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          }
+        ],
+        "worker_libraries": [
+          []
+        ]
+      }
+    },
+    "Mixed": {
+      "source": "module\nimport Controls.Provider\nimport Lean\nset_option pair12732 true\nset_option run12732 true\n#eval 19003\n",
+      "build": {
+        "command": [
+          "lake",
+          "build",
+          "Controls.Mixed"
+        ],
+        "exit": 1,
+        "stdout": "✖ [5/6] Building Controls.Mixed (531ms)\ntrace: .> LEAN_PATH=<pkg>/.lake/build/lib/lean <toolchain>/bin/lean <pkg>/Controls/Mixed.lean -o <pkg>/.lake/build/lib/lean/Controls/Mixed.olean -i <pkg>/.lake/build/lib/lean/Controls/Mixed.ilean -c <pkg>/.lake/build/ir/Controls/Mixed.c --setup <pkg>/.lake/build/ir/Controls/Mixed.setup.json --json\nerror: Controls/Mixed.lean:5:0: Unknown option `run12732`\ninfo: Controls/Mixed.lean:6:0: 19003\nSome required targets logged failures:\n- Controls.Mixed\n",
+        "stderr": "error: build failed\n"
+      },
+      "dynlibs": [],
+      "plugins": [],
+      "lsp": {
+        "command": [
+          "lake",
+          "serve"
+        ],
+        "exit": 0,
+        "uri": "file://<pkg>/Controls/Mixed.lean",
+        "version": 1,
+        "notices": [],
+        "stderr": "",
+        "wait": {},
+        "progress": [],
+        "publications": 3,
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 5,
+                "line": 5
+              },
+              "start": {
+                "character": 0,
+                "line": 5
+              }
+            },
+            "message": "19003",
+            "range": {
+              "end": {
+                "character": 5,
+                "line": 5
+              },
+              "start": {
+                "character": 0,
+                "line": 5
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          }
+        ],
+        "worker_libraries": [
+          []
+        ]
+      }
+    },
+    "MixedMeta": {
+      "source": "module\nmeta import Controls.Provider\nimport Lean\nset_option pair12732 true\nset_option run12732 true\n#eval 19003\n",
+      "build": {
+        "command": [
+          "lake",
+          "build",
+          "Controls.MixedMeta"
+        ],
+        "exit": 0,
+        "stdout": "ℹ [5/6] Built Controls.MixedMeta (755ms)\ninfo: Controls/MixedMeta.lean:6:0: 19003\nBuild completed successfully (6 jobs).\n",
+        "stderr": ""
+      },
+      "dynlibs": [],
+      "plugins": [],
+      "lsp": {
+        "command": [
+          "lake",
+          "serve"
+        ],
+        "exit": 0,
+        "uri": "file://<pkg>/Controls/MixedMeta.lean",
+        "version": 1,
+        "notices": [],
+        "stderr": "",
+        "wait": {},
+        "progress": [],
+        "publications": 3,
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 5,
+                "line": 5
+              },
+              "start": {
+                "character": 0,
+                "line": 5
+              }
+            },
+            "message": "19003",
+            "range": {
+              "end": {
+                "character": 5,
+                "line": 5
+              },
+              "start": {
+                "character": 0,
+                "line": 5
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          }
+        ],
+        "worker_libraries": [
+          []
+        ]
+      }
+    },
+    "Hidden": {
+      "source": "module\nimport Controls.Bridge\nimport Lean\nset_option pair12732 true\nset_option run12732 true\nset_option other12732 771\nset_option manual12732 \"manual\"\nset_option trace.controls12732 true\n#eval 19003\n",
+      "build": {
+        "command": [
+          "lake",
+          "build",
+          "Controls.Hidden"
+        ],
+        "exit": 1,
+        "stdout": "✖ [7/8] Building Controls.Hidden (1.1s)\ntrace: .> LEAN_PATH=<pkg>/.lake/build/lib/lean <toolchain>/bin/lean <pkg>/Controls/Hidden.lean -o <pkg>/.lake/build/lib/lean/Controls/Hidden.olean -i <pkg>/.lake/build/lib/lean/Controls/Hidden.ilean -c <pkg>/.lake/build/ir/Controls/Hidden.c --setup <pkg>/.lake/build/ir/Controls/Hidden.setup.json --json\nerror: Controls/Hidden.lean:4:0: Unknown option `pair12732`\nerror: Controls/Hidden.lean:5:0: Unknown option `run12732`\nerror: Controls/Hidden.lean:6:0: Unknown option `other12732`\nerror: Controls/Hidden.lean:7:0: Unknown option `manual12732`\nerror: Controls/Hidden.lean:8:0: Unknown option `trace.controls12732`\ninfo: Controls/Hidden.lean:9:0: 19003\nSome required targets logged failures:\n- Controls.Hidden\n",
+        "stderr": "error: build failed\n"
+      },
+      "dynlibs": [],
+      "plugins": [],
+      "lsp": {
+        "command": [
+          "lake",
+          "serve"
+        ],
+        "exit": 0,
+        "uri": "file://<pkg>/Controls/Hidden.lean",
+        "version": 1,
+        "notices": [],
+        "stderr": "",
+        "wait": {},
+        "progress": [],
+        "publications": 3,
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 5,
+                "line": 8
+              },
+              "start": {
+                "character": 0,
+                "line": 8
+              }
+            },
+            "message": "19003",
+            "range": {
+              "end": {
+                "character": 5,
+                "line": 8
+              },
+              "start": {
+                "character": 0,
+                "line": 8
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          }
+        ],
+        "worker_libraries": [
+          []
+        ]
+      }
+    },
+    "Guard": {
+      "source": "module\nimport Controls.Bridge\nimport Lean\n/-- error: Unknown option `pair12732` -/\n#guard_msgs in\nset_option pair12732 true\n#eval 19003\n",
+      "build": {
+        "command": [
+          "lake",
+          "build",
+          "Controls.Guard"
+        ],
+        "exit": 0,
+        "stdout": "ℹ [7/8] Built Controls.Guard (1.1s)\ninfo: Controls/Guard.lean:7:0: 19003\nBuild completed successfully (8 jobs).\n",
+        "stderr": ""
+      },
+      "dynlibs": [],
+      "plugins": [],
+      "lsp": {
+        "command": [
+          "lake",
+          "serve"
+        ],
+        "exit": 0,
+        "uri": "file://<pkg>/Controls/Guard.lean",
+        "version": 1,
+        "notices": [],
+        "stderr": "",
+        "wait": {},
+        "progress": [],
+        "publications": 4,
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 11,
+                "line": 4
+              },
+              "start": {
+                "character": 0,
+                "line": 4
+              }
+            },
+            "message": "❌️ Docstring on `#guard_msgs` does not match generated message:\n\n- error: Unknown option `pair12732`\n+\n",
+            "range": {
+              "end": {
+                "character": 11,
+                "line": 4
+              },
+              "start": {
+                "character": 0,
+                "line": 4
+              }
+            },
+            "severity": 1,
+            "source": "Lean 4"
+          },
+          {
+            "fullRange": {
+              "end": {
+                "character": 5,
+                "line": 6
+              },
+              "start": {
+                "character": 0,
+                "line": 6
+              }
+            },
+            "message": "19003",
+            "range": {
+              "end": {
+                "character": 5,
+                "line": 6
+              },
+              "start": {
+                "character": 0,
+                "line": 6
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          }
+        ],
+        "worker_libraries": [
+          []
+        ]
+      }
+    },
+    "Eval": {
+      "source": "module\nimport Controls.Bridge\nimport Lean\n#eval fromBridge\n#eval 19003\n",
+      "build": {
+        "command": [
+          "lake",
+          "build",
+          "Controls.Eval"
+        ],
+        "exit": 1,
+        "stdout": "✖ [7/8] Building Controls.Eval (531ms)\ntrace: .> LEAN_PATH=<pkg>/.lake/build/lib/lean <toolchain>/bin/lean <pkg>/Controls/Eval.lean -o <pkg>/.lake/build/lib/lean/Controls/Eval.olean -i <pkg>/.lake/build/lib/lean/Controls/Eval.ilean -c <pkg>/.lake/build/ir/Controls/Eval.c --setup <pkg>/.lake/build/ir/Controls/Eval.setup.json --json\nerror: Controls/Eval.lean:4:0: Invalid `meta` definition `_eval`, `fromBridge` is not accessible here; consider adding `public meta import Controls.Bridge`\ninfo: Controls/Eval.lean:5:0: 19003\nSome required targets logged failures:\n- Controls.Eval\n",
+        "stderr": "error: build failed\n"
+      },
+      "dynlibs": [],
+      "plugins": [],
+      "lsp": {
+        "command": [
+          "lake",
+          "serve"
+        ],
+        "exit": 0,
+        "uri": "file://<pkg>/Controls/Eval.lean",
+        "version": 1,
+        "notices": [],
+        "stderr": "",
+        "wait": {},
+        "progress": [],
+        "publications": 4,
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 5,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "message": "12732",
+            "range": {
+              "end": {
+                "character": 5,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          },
+          {
+            "fullRange": {
+              "end": {
+                "character": 5,
+                "line": 4
+              },
+              "start": {
+                "character": 0,
+                "line": 4
+              }
+            },
+            "message": "19003",
+            "range": {
+              "end": {
+                "character": 5,
+                "line": 4
+              },
+              "start": {
+                "character": 0,
+                "line": 4
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          }
+        ],
+        "worker_libraries": [
+          []
+        ]
+      }
+    },
+    "EvalMeta": {
+      "source": "module\nmeta import Controls.Bridge\nimport Lean\n#eval fromBridge\n#eval 19003\n",
+      "build": {
+        "command": [
+          "lake",
+          "build",
+          "Controls.EvalMeta"
+        ],
+        "exit": 0,
+        "stdout": "ℹ [7/8] Built Controls.EvalMeta (826ms)\ninfo: Controls/EvalMeta.lean:4:0: 12732\ninfo: Controls/EvalMeta.lean:5:0: 19003\nBuild completed successfully (8 jobs).\n",
+        "stderr": ""
+      },
+      "dynlibs": [],
+      "plugins": [],
+      "lsp": {
+        "command": [
+          "lake",
+          "serve"
+        ],
+        "exit": 0,
+        "uri": "file://<pkg>/Controls/EvalMeta.lean",
+        "version": 1,
+        "notices": [],
+        "stderr": "",
+        "wait": {},
+        "progress": [],
+        "publications": 4,
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 5,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "message": "12732",
+            "range": {
+              "end": {
+                "character": 5,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          },
+          {
+            "fullRange": {
+              "end": {
+                "character": 5,
+                "line": 4
+              },
+              "start": {
+                "character": 0,
+                "line": 4
+              }
+            },
+            "message": "19003",
+            "range": {
+              "end": {
+                "character": 5,
+                "line": 4
+              },
+              "start": {
+                "character": 0,
+                "line": 4
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          }
+        ],
+        "worker_libraries": [
+          []
+        ]
+      }
+    },
+    "Late": {
+      "source": "module\nimport Controls.Bridge\nimport Lean\n#eval lateLookup\n#eval 19003\n",
+      "build": {
+        "command": [
+          "lake",
+          "build",
+          "Controls.Late"
+        ],
+        "exit": 1,
+        "stdout": "✖ [7/8] Building Controls.Late (615ms)\ntrace: .> LEAN_PATH=<pkg>/.lake/build/lib/lean <toolchain>/bin/lean <pkg>/Controls/Late.lean -o <pkg>/.lake/build/lib/lean/Controls/Late.olean -i <pkg>/.lake/build/lib/lean/Controls/Late.ilean -c <pkg>/.lake/build/ir/Controls/Late.c --setup <pkg>/.lake/build/ir/Controls/Late.setup.json --json\nerror: Controls/Late.lean:4:0: Invalid `meta` definition `_eval`, `lateLookup` is not accessible here; consider adding `public meta import Controls.Bridge`\ninfo: Controls/Late.lean:5:0: 19003\nSome required targets logged failures:\n- Controls.Late\n",
+        "stderr": "error: build failed\n"
+      },
+      "dynlibs": [],
+      "plugins": [],
+      "lsp": {
+        "command": [
+          "lake",
+          "serve"
+        ],
+        "exit": 0,
+        "uri": "file://<pkg>/Controls/Late.lean",
+        "version": 1,
+        "notices": [],
+        "stderr": "",
+        "wait": {},
+        "progress": [],
+        "publications": 4,
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 5,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "message": "12733",
+            "range": {
+              "end": {
+                "character": 5,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          },
+          {
+            "fullRange": {
+              "end": {
+                "character": 5,
+                "line": 4
+              },
+              "start": {
+                "character": 0,
+                "line": 4
+              }
+            },
+            "message": "19003",
+            "range": {
+              "end": {
+                "character": 5,
+                "line": 4
+              },
+              "start": {
+                "character": 0,
+                "line": 4
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          }
+        ],
+        "worker_libraries": [
+          []
+        ]
+      }
+    },
+    "LateMeta": {
+      "source": "module\nmeta import Controls.Bridge\nimport Lean\n#eval lateLookup\n#eval 19003\n",
+      "build": {
+        "command": [
+          "lake",
+          "build",
+          "Controls.LateMeta"
+        ],
+        "exit": 0,
+        "stdout": "ℹ [7/8] Built Controls.LateMeta (628ms)\ninfo: Controls/LateMeta.lean:4:0: 12733\ninfo: Controls/LateMeta.lean:5:0: 19003\nBuild completed successfully (8 jobs).\n",
+        "stderr": ""
+      },
+      "dynlibs": [],
+      "plugins": [],
+      "lsp": {
+        "command": [
+          "lake",
+          "serve"
+        ],
+        "exit": 0,
+        "uri": "file://<pkg>/Controls/LateMeta.lean",
+        "version": 1,
+        "notices": [],
+        "stderr": "",
+        "wait": {},
+        "progress": [],
+        "publications": 4,
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 5,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "message": "12733",
+            "range": {
+              "end": {
+                "character": 5,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          },
+          {
+            "fullRange": {
+              "end": {
+                "character": 5,
+                "line": 4
+              },
+              "start": {
+                "character": 0,
+                "line": 4
+              }
+            },
+            "message": "19003",
+            "range": {
+              "end": {
+                "character": 5,
+                "line": 4
+              },
+              "start": {
+                "character": 0,
+                "line": 4
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          }
+        ],
+        "worker_libraries": [
+          []
+        ]
+      }
+    },
+    "Trace": {
+      "source": "module\nimport Controls.Parent\nimport Controls.Bridge\nimport Lean\nset_option trace.parent12732 true\nrun_cmd do\n  let registered := (← Lean.getOptionDecls).contains `trace.parent12732.child\n  let enabled ← Lean.isTracingEnabledFor `parent12732.child\n  Lean.logInfo m!\"child registered={registered}, enabled={enabled}\"\n  if registered != enabled then\n    throwError \"inherited trace class outlived its registration\"\n#eval 19003\n",
+      "build": {
+        "command": [
+          "lake",
+          "build",
+          "Controls.Trace"
+        ],
+        "exit": 0,
+        "stdout": "✔ [7/10] Built Controls.Parent (895ms)\nℹ [9/10] Built Controls.Trace (887ms)\ninfo: Controls/Trace.lean:6:0: child registered=false, enabled=false\ninfo: Controls/Trace.lean:12:0: 19003\nBuild completed successfully (10 jobs).\n",
+        "stderr": ""
+      },
+      "dynlibs": [],
+      "plugins": [],
+      "lsp": {
+        "command": [
+          "lake",
+          "serve"
+        ],
+        "exit": 0,
+        "uri": "file://<pkg>/Controls/Trace.lean",
+        "version": 1,
+        "notices": [],
+        "stderr": "",
+        "wait": {},
+        "progress": [],
+        "publications": 4,
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 7,
+                "line": 5
+              },
+              "start": {
+                "character": 0,
+                "line": 5
+              }
+            },
+            "message": "child registered=true, enabled=true",
+            "range": {
+              "end": {
+                "character": 7,
+                "line": 5
+              },
+              "start": {
+                "character": 0,
+                "line": 5
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          },
+          {
+            "fullRange": {
+              "end": {
+                "character": 5,
+                "line": 11
+              },
+              "start": {
+                "character": 0,
+                "line": 11
+              }
+            },
+            "message": "19003",
+            "range": {
+              "end": {
+                "character": 5,
+                "line": 11
+              },
+              "start": {
+                "character": 0,
+                "line": 11
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          }
+        ],
+        "worker_libraries": [
+          []
+        ]
+      }
+    },
+    "TraceMeta": {
+      "source": "module\nimport Controls.Parent\nmeta import Controls.Bridge\nimport Lean\nset_option trace.parent12732 true\nrun_cmd do\n  let registered := (← Lean.getOptionDecls).contains `trace.parent12732.child\n  let enabled ← Lean.isTracingEnabledFor `parent12732.child\n  Lean.logInfo m!\"child registered={registered}, enabled={enabled}\"\n  if registered != enabled then\n    throwError \"inherited trace class outlived its registration\"\n#eval 19003\n",
+      "build": {
+        "command": [
+          "lake",
+          "build",
+          "Controls.TraceMeta"
+        ],
+        "exit": 0,
+        "stdout": "ℹ [9/10] Built Controls.TraceMeta (1.3s)\ninfo: Controls/TraceMeta.lean:6:0: child registered=true, enabled=true\ninfo: Controls/TraceMeta.lean:12:0: 19003\nBuild completed successfully (10 jobs).\n",
+        "stderr": ""
+      },
+      "dynlibs": [],
+      "plugins": [],
+      "lsp": {
+        "command": [
+          "lake",
+          "serve"
+        ],
+        "exit": 0,
+        "uri": "file://<pkg>/Controls/TraceMeta.lean",
+        "version": 1,
+        "notices": [],
+        "stderr": "",
+        "wait": {},
+        "progress": [],
+        "publications": 4,
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 7,
+                "line": 5
+              },
+              "start": {
+                "character": 0,
+                "line": 5
+              }
+            },
+            "message": "child registered=true, enabled=true",
+            "range": {
+              "end": {
+                "character": 7,
+                "line": 5
+              },
+              "start": {
+                "character": 0,
+                "line": 5
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          },
+          {
+            "fullRange": {
+              "end": {
+                "character": 5,
+                "line": 11
+              },
+              "start": {
+                "character": 0,
+                "line": 11
+              }
+            },
+            "message": "19003",
+            "range": {
+              "end": {
+                "character": 5,
+                "line": 11
+              },
+              "start": {
+                "character": 0,
+                "line": 11
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          }
+        ],
+        "worker_libraries": [
+          []
+        ]
+      }
+    },
+    "SecondOnly": {
+      "source": "module\nimport Controls.Second\nimport Lean\nset_option pair12732 23\nrun_cmd do\n  unless (← Lean.getOptions).get? (α := Nat) `pair12732 == some 23 do\n    throwError \"wrong registration\"\n  Lean.logInfo \"second=23\"\n#eval 19003\n",
+      "build": {
+        "command": [
+          "lake",
+          "build",
+          "Controls.SecondOnly"
+        ],
+        "exit": 0,
+        "stdout": "ℹ [5/6] Built Controls.SecondOnly (941ms)\ninfo: Controls/SecondOnly.lean:5:0: second=23\ninfo: Controls/SecondOnly.lean:9:0: 19003\nBuild completed successfully (6 jobs).\n",
+        "stderr": ""
+      },
+      "dynlibs": [],
+      "plugins": [],
+      "lsp": {
+        "command": [
+          "lake",
+          "serve"
+        ],
+        "exit": 0,
+        "uri": "file://<pkg>/Controls/SecondOnly.lean",
+        "version": 1,
+        "notices": [],
+        "stderr": "",
+        "wait": {},
+        "progress": [],
+        "publications": 4,
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 7,
+                "line": 4
+              },
+              "start": {
+                "character": 0,
+                "line": 4
+              }
+            },
+            "message": "second=23",
+            "range": {
+              "end": {
+                "character": 7,
+                "line": 4
+              },
+              "start": {
+                "character": 0,
+                "line": 4
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          },
+          {
+            "fullRange": {
+              "end": {
+                "character": 5,
+                "line": 8
+              },
+              "start": {
+                "character": 0,
+                "line": 8
+              }
+            },
+            "message": "19003",
+            "range": {
+              "end": {
+                "character": 5,
+                "line": 8
+              },
+              "start": {
+                "character": 0,
+                "line": 8
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          }
+        ],
+        "worker_libraries": [
+          []
+        ]
+      }
+    },
+    "Collision": {
+      "source": "module\nimport Controls.Bridge\nimport Controls.Second\nimport Lean\nset_option pair12732 23\nrun_cmd do\n  unless (← Lean.getOptions).get? (α := Nat) `pair12732 == some 23 do\n    throwError \"wrong registration\"\n  Lean.logInfo \"second=23\"\n#eval 19003\n",
+      "build": {
+        "command": [
+          "lake",
+          "build",
+          "Controls.Collision"
+        ],
+        "exit": 0,
+        "stdout": "ℹ [9/10] Built Controls.Collision (614ms)\ninfo: Controls/Collision.lean:6:0: second=23\ninfo: Controls/Collision.lean:10:0: 19003\nBuild completed successfully (10 jobs).\n",
+        "stderr": ""
+      },
+      "dynlibs": [],
+      "plugins": [],
+      "lsp": {
+        "command": [
+          "lake",
+          "serve"
+        ],
+        "exit": 0,
+        "uri": "file://<pkg>/Controls/Collision.lean",
+        "version": 1,
+        "notices": [],
+        "stderr": "",
+        "wait": {},
+        "progress": [
+          {
+            "kind": 2,
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 10
+              },
+              "start": {
+                "character": 0,
+                "line": 0
+              }
+            }
+          }
+        ],
+        "publications": 3,
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 0,
+                "line": 0
+              },
+              "start": {
+                "character": 0,
+                "line": 0
+              }
+            },
+            "message": "Invalid option declaration `pair12732`: Option already exists",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 0
+              },
+              "start": {
+                "character": 0,
+                "line": 0
+              }
+            },
+            "severity": 1,
+            "source": "Lean 4"
+          }
+        ],
+        "worker_libraries": [
+          []
+        ]
+      }
+    },
+    "Reverse": {
+      "source": "module\nimport Controls.Second\nimport Controls.Bridge\nimport Lean\nset_option pair12732 23\nrun_cmd do\n  unless (← Lean.getOptions).get? (α := Nat) `pair12732 == some 23 do\n    throwError \"wrong registration\"\n  Lean.logInfo \"second=23\"\n#eval 19003\n",
+      "build": {
+        "command": [
+          "lake",
+          "build",
+          "Controls.Reverse"
+        ],
+        "exit": 0,
+        "stdout": "ℹ [9/10] Built Controls.Reverse (821ms)\ninfo: Controls/Reverse.lean:6:0: second=23\ninfo: Controls/Reverse.lean:10:0: 19003\nBuild completed successfully (10 jobs).\n",
+        "stderr": ""
+      },
+      "dynlibs": [],
+      "plugins": [],
+      "lsp": {
+        "command": [
+          "lake",
+          "serve"
+        ],
+        "exit": 0,
+        "uri": "file://<pkg>/Controls/Reverse.lean",
+        "version": 1,
+        "notices": [],
+        "stderr": "",
+        "wait": {},
+        "progress": [
+          {
+            "kind": 2,
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 10
+              },
+              "start": {
+                "character": 0,
+                "line": 0
+              }
+            }
+          }
+        ],
+        "publications": 3,
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 0,
+                "line": 0
+              },
+              "start": {
+                "character": 0,
+                "line": 0
+              }
+            },
+            "message": "Invalid option declaration `pair12732`: Option already exists",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 0
+              },
+              "start": {
+                "character": 0,
+                "line": 0
+              }
+            },
+            "severity": 1,
+            "source": "Lean 4"
+          }
+        ],
+        "worker_libraries": [
+          []
+        ]
+      }
+    },
+    "Both": {
+      "source": "module\nimport Controls.Provider\nimport Controls.Second\nimport Lean\nset_option pair12732 23\nrun_cmd do\n  unless (← Lean.getOptions).get? (α := Nat) `pair12732 == some 23 do\n    throwError \"wrong registration\"\n  Lean.logInfo \"second=23\"\n#eval 19003\n",
+      "build": {
+        "command": [
+          "lake",
+          "build",
+          "Controls.Both"
+        ],
+        "exit": 1,
+        "stdout": "✖ [7/8] Building Controls.Both (505ms)\ntrace: .> LEAN_PATH=<pkg>/.lake/build/lib/lean <toolchain>/bin/lean <pkg>/Controls/Both.lean -o <pkg>/.lake/build/lib/lean/Controls/Both.olean -i <pkg>/.lake/build/lib/lean/Controls/Both.ilean -c <pkg>/.lake/build/ir/Controls/Both.c --setup <pkg>/.lake/build/ir/Controls/Both.setup.json --json\nerror: Controls/Both.lean:1:0: Invalid option declaration `pair12732`: Option already exists\nSome required targets logged failures:\n- Controls.Both\n",
+        "stderr": "error: build failed\n"
+      },
+      "dynlibs": [],
+      "plugins": [],
+      "lsp": {
+        "command": [
+          "lake",
+          "serve"
+        ],
+        "exit": 0,
+        "uri": "file://<pkg>/Controls/Both.lean",
+        "version": 1,
+        "notices": [],
+        "stderr": "",
+        "wait": {},
+        "progress": [
+          {
+            "kind": 2,
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 10
+              },
+              "start": {
+                "character": 0,
+                "line": 0
+              }
+            }
+          }
+        ],
+        "publications": 3,
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 0,
+                "line": 0
+              },
+              "start": {
+                "character": 0,
+                "line": 0
+              }
+            },
+            "message": "Invalid option declaration `pair12732`: Option already exists",
+            "range": {
+              "end": {
+                "character": 0,
+                "line": 0
+              },
+              "start": {
+                "character": 0,
+                "line": 0
+              }
+            },
+            "severity": 1,
+            "source": "Lean 4"
+          }
+        ],
+        "worker_libraries": [
+          []
+        ]
+      }
+    }
+  },
+  "prep": {
+    "command": [
+      "lake",
+      "build",
+      "Controls.Bridge",
+      "Controls.Second"
+    ],
+    "exit": 0,
+    "stdout": "✔ [3/8] Built Controls.Provider (1.7s)\n✔ [5/8] Built Controls.Second (1.9s)\n✔ [7/8] Built Controls.Bridge (1.2s)\nBuild completed successfully (8 jobs).\n",
+    "stderr": "info: controls12732: no previous manifest, creating one from scratch\ninfo: toolchain not updated; no toolchain information found\n"
+  }
+}

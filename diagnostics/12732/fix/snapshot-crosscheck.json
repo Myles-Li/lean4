@@ -1,0 +1,92 @@
+{
+  "recomputed": {
+    "snapshots-base": {
+      "loads": 38,
+      "matches": 29,
+      "marker_mismatches": 2
+    },
+    "snapshots-trial": {
+      "loads": 38,
+      "matches": 38,
+      "marker_mismatches": 0
+    },
+    "snapshots-patched": {
+      "loads": 38,
+      "matches": 38,
+      "marker_mismatches": 0
+    },
+    "setup-snapshots-base": {
+      "loads": 40,
+      "matches": 14,
+      "marker_mismatches": 13
+    },
+    "setup-snapshots-trial": {
+      "loads": 40,
+      "matches": 40,
+      "marker_mismatches": 0
+    },
+    "setup-snapshots-patched": {
+      "loads": 40,
+      "matches": 40,
+      "marker_mismatches": 0
+    },
+    "native-snapshots-base": {
+      "loads": 32,
+      "matches": 26,
+      "marker_mismatches": 0
+    },
+    "native-snapshots-trial": {
+      "loads": 32,
+      "matches": 20,
+      "marker_mismatches": 0
+    },
+    "native-snapshots-patched": {
+      "loads": 32,
+      "matches": 32,
+      "marker_mismatches": 0
+    }
+  },
+  "new_trial_false_rejections": [
+    [
+      "import InnerMeta",
+      "server",
+      "header"
+    ],
+    [
+      "import InnerMeta",
+      "server",
+      "full"
+    ],
+    [
+      "import Relay",
+      "server",
+      "header"
+    ],
+    [
+      "import Relay",
+      "server",
+      "full"
+    ],
+    [
+      "import all Bridge",
+      "server",
+      "header"
+    ],
+    [
+      "import all Bridge",
+      "server",
+      "full"
+    ]
+  ],
+  "sha256": {
+    "snapshots-base.json": "6d513838bfbb01690bb4ca476bf8949bd2af91d47949bb394ad9d0c06cf5f29f",
+    "snapshots-trial.json": "a835b99e2a60af288e5fd23040a0be238ed91f02a475a93a72ece5fceb34fa39",
+    "snapshots-patched.json": "8226ed359f65cddaebefb514e024662566064ddc66f2d98451acbba5598426b6",
+    "setup-snapshots-base.json": "d5a9eae15f1eedbe401d29c42f8f80b243a231121c1c7a2fe854331f614a9851",
+    "setup-snapshots-trial.json": "52fe0f741027fc64dbdf16219380134f3f71adbd92877e20e56afc966ffd303f",
+    "setup-snapshots-patched.json": "52fe0f741027fc64dbdf16219380134f3f71adbd92877e20e56afc966ffd303f",
+    "native-snapshots-base.json": "699d869eab8b5c4e568cf8d9179f4cc8cf55264909ef25fd667306ea7a8e9899",
+    "native-snapshots-trial.json": "05ad2a560509a22217395e1108eee8c9bec3a6b5bd427a6c5727fbbf2ccf1601",
+    "native-snapshots-patched.json": "98b613c8866da102ce693d6e4fef82898e605e231595e281cf7bf6dd445a42a2"
+  }
+}

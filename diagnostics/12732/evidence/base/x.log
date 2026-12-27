@@ -1,0 +1,17 @@
+Test project <work>/run/main/build/release/stage1
+    Start 5346: pkg/internal_module_linter
+    Start 5353: pkg/linter_set
+    Start 5358: pkg/module_linter
+1/6 Test #5358: pkg/module_linter ................   Passed    1.96 sec
+    Start 5367: pkg/stateful_linter
+2/6 Test #5346: pkg/internal_module_linter .......   Passed    2.08 sec
+    Start 5374: pkg/user_opt
+3/6 Test #5353: pkg/linter_set ...................   Passed    2.09 sec
+    Start 5375: pkg/user_plugin
+4/6 Test #5374: pkg/user_opt .....................   Passed    4.59 sec
+5/6 Test #5375: pkg/user_plugin ..................   Passed    6.89 sec
+6/6 Test #5367: pkg/stateful_linter ..............   Passed    9.39 sec
+
+100% tests passed, 0 tests failed out of 6
+
+Total Test time (real) =  11.81 sec

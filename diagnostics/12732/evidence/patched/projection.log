@@ -1,0 +1,5 @@
+Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)
+6d96af88c5edf2d055b8307c8a750fc91e765de1813d4c2031d7112f62b317c5  Projection.lean
+'Projection12732.project_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+2f7d8ba5c3e20994dbfc56b3c1552e03f056c87baf699a406b64e63a02f297d2  theorem.export
+Lean default kernel accepts the solution

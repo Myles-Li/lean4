@@ -1,0 +1,18 @@
+{
+  "purpose": "Discarded incremental pilot drivers. These results do not count towards the matched stage1 comparisons.",
+  "driver": "module\nimport Lean\nimport all Lean.Shell\n\npublic unsafe def main (args : List String) : IO UInt32 := do\n  Lean.initSearchPath \"<nightly-sysroot>\"\n  Lean.enableInitializersExecution\n  let mut opts : Lean.ShellOptions := {}\n  for arg in args.dropLast do\n    let (k, v) \u2190\n      if arg.startsWith \"--incr-header-save=\" then pure ('H', (arg.drop \"--incr-header-save=\".length).copy)\n      else if arg.startsWith \"--incr-save=\" then pure ('Y', (arg.drop \"--incr-save=\".length).copy)\n      else if arg.startsWith \"--incr-load=\" then pure ('Z', (arg.drop \"--incr-load=\".length).copy)\n      else if arg == \"--json\" then pure ('J', \"\")\n      else if arg.startsWith \"-D\" then pure ('D', (arg.drop 2).copy)\n      else if arg.startsWith \"-j\" then pure ('j', (arg.drop 2).copy)\n      else throw (IO.userError s!\"unexpected {arg}\")\n    match \u2190 (opts.process k (some v)).toBaseIO with\n    | .ok updated => opts := updated\n    | .error code => return code\n  Lean.shellMain [args.getLast!] opts\n",
+  "platform": "Linux x86-64, custom drivers using nightly 7ce91483473c10498e939add51e96b26f0008bbb",
+  "result": "Both matrices terminated during a load with SIGSEGV. The transitions and cause are unresolved.",
+  "drivers": [
+    {
+      "label": "v3",
+      "sha256": "e3f33f41b7a0371d963a8b2c3dd98bfb166f80a697439b69af0f8d2f1e13f1a4",
+      "last_line": "RuntimeError: (['-DElab.inServer=true', '--incr-load=cache.snap', 'Check.lean'], -11, '', '')"
+    },
+    {
+      "label": "v4",
+      "sha256": "21cf48874cd4b02d49a86478883aef117ec5ac30856168c4dd76cc0cb3d93ad4",
+      "last_line": "RuntimeError: (['--incr-load=cache.snap', 'Check.lean'], -11, '', '')"
+    }
+  ]
+}

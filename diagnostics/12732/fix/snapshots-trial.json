@@ -1,0 +1,5801 @@
+{
+  "sources": {
+    "Provider": "module\npublic import Lean.Data.Options\npublic meta import Lean.Data.Options\npublic meta register_option snapshot12732Meta : Bool := { defValue := false }\npublic register_option snapshot12732Run : Bool := { defValue := false }\n",
+    "Bridge": "module\nimport Provider\n"
+  },
+  "provider_builds": [
+    {
+      "args": [
+        "-j2",
+        "--json",
+        "-o",
+        "Provider.olean",
+        "Provider.lean"
+      ],
+      "exit": 0,
+      "messages": []
+    },
+    {
+      "args": [
+        "-j2",
+        "--json",
+        "-o",
+        "Bridge.olean",
+        "Bridge.lean"
+      ],
+      "exit": 0,
+      "messages": []
+    }
+  ],
+  "fresh": [
+    {
+      "mode": "batch",
+      "header": "hidden",
+      "moved": false,
+      "source": "module\nimport Bridge\nmeta import Init.System.IO\n\n#eval IO.FS.writeFile \"ran\" \"1\"\n#check Nat\n#check Bool\n#check String\n\nset_option snapshot12732Meta true\nset_option snapshot12732Run true\n#check Unit\n",
+      "args": [
+        "-j2",
+        "--json",
+        "Check.lean"
+      ],
+      "exit": 1,
+      "messages": [
+        {
+          "caption": "",
+          "data": "Nat : Type",
+          "endPos": {
+            "column": 6,
+            "line": 6
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 6
+          },
+          "severity": "information"
+        },
+        {
+          "caption": "",
+          "data": "Bool : Type",
+          "endPos": {
+            "column": 6,
+            "line": 7
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 7
+          },
+          "severity": "information"
+        },
+        {
+          "caption": "",
+          "data": "String : Type",
+          "endPos": {
+            "column": 6,
+            "line": 8
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 8
+          },
+          "severity": "information"
+        },
+        {
+          "caption": "",
+          "data": "Unknown option `snapshot12732Meta`",
+          "endPos": {
+            "column": 33,
+            "line": 10
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 10
+          },
+          "severity": "error"
+        },
+        {
+          "caption": "",
+          "data": "Unknown option `snapshot12732Run`",
+          "endPos": {
+            "column": 32,
+            "line": 11
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 11
+          },
+          "severity": "error"
+        },
+        {
+          "caption": "",
+          "data": "Unit : Type",
+          "endPos": {
+            "column": 6,
+            "line": 12
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 12
+          },
+          "severity": "information"
+        }
+      ],
+      "missing": [
+        "snapshot12732Meta",
+        "snapshot12732Run"
+      ],
+      "ran": true
+    },
+    {
+      "mode": "batch",
+      "header": "hidden",
+      "moved": true,
+      "source": "-- moved\nmodule\nimport Bridge\nmeta import Init.System.IO\n\n#eval IO.FS.writeFile \"ran\" \"1\"\n#check Nat\n#check Bool\n#check String\n\nset_option snapshot12732Meta true\nset_option snapshot12732Run true\n#check Unit\n",
+      "args": [
+        "-j2",
+        "--json",
+        "Check.lean"
+      ],
+      "exit": 1,
+      "messages": [
+        {
+          "caption": "",
+          "data": "Nat : Type",
+          "endPos": {
+            "column": 6,
+            "line": 7
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 7
+          },
+          "severity": "information"
+        },
+        {
+          "caption": "",
+          "data": "Bool : Type",
+          "endPos": {
+            "column": 6,
+            "line": 8
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 8
+          },
+          "severity": "information"
+        },
+        {
+          "caption": "",
+          "data": "String : Type",
+          "endPos": {
+            "column": 6,
+            "line": 9
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 9
+          },
+          "severity": "information"
+        },
+        {
+          "caption": "",
+          "data": "Unknown option `snapshot12732Meta`",
+          "endPos": {
+            "column": 33,
+            "line": 11
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 11
+          },
+          "severity": "error"
+        },
+        {
+          "caption": "",
+          "data": "Unknown option `snapshot12732Run`",
+          "endPos": {
+            "column": 32,
+            "line": 12
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 12
+          },
+          "severity": "error"
+        },
+        {
+          "caption": "",
+          "data": "Unit : Type",
+          "endPos": {
+            "column": 6,
+            "line": 13
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 13
+          },
+          "severity": "information"
+        }
+      ],
+      "missing": [
+        "snapshot12732Meta",
+        "snapshot12732Run"
+      ],
+      "ran": true
+    },
+    {
+      "mode": "batch",
+      "header": "direct",
+      "moved": false,
+      "source": "module\nimport Provider\nmeta import Init.System.IO\n\n#eval IO.FS.writeFile \"ran\" \"1\"\n#check Nat\n#check Bool\n#check String\n\nset_option snapshot12732Meta true\nset_option snapshot12732Run true\n#check Unit\n",
+      "args": [
+        "-j2",
+        "--json",
+        "Check.lean"
+      ],
+      "exit": 1,
+      "messages": [
+        {
+          "caption": "",
+          "data": "Nat : Type",
+          "endPos": {
+            "column": 6,
+            "line": 6
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 6
+          },
+          "severity": "information"
+        },
+        {
+          "caption": "",
+          "data": "Bool : Type",
+          "endPos": {
+            "column": 6,
+            "line": 7
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 7
+          },
+          "severity": "information"
+        },
+        {
+          "caption": "",
+          "data": "String : Type",
+          "endPos": {
+            "column": 6,
+            "line": 8
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 8
+          },
+          "severity": "information"
+        },
+        {
+          "caption": "",
+          "data": "Unknown option `snapshot12732Run`",
+          "endPos": {
+            "column": 32,
+            "line": 11
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 11
+          },
+          "severity": "error"
+        },
+        {
+          "caption": "",
+          "data": "Unit : Type",
+          "endPos": {
+            "column": 6,
+            "line": 12
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 12
+          },
+          "severity": "information"
+        }
+      ],
+      "missing": [
+        "snapshot12732Run"
+      ],
+      "ran": true
+    },
+    {
+      "mode": "batch",
+      "header": "meta",
+      "moved": false,
+      "source": "module\nmeta import Bridge\nmeta import Init.System.IO\n\n#eval IO.FS.writeFile \"ran\" \"1\"\n#check Nat\n#check Bool\n#check String\n\nset_option snapshot12732Meta true\nset_option snapshot12732Run true\n#check Unit\n",
+      "args": [
+        "-j2",
+        "--json",
+        "Check.lean"
+      ],
+      "exit": 0,
+      "messages": [
+        {
+          "caption": "",
+          "data": "Nat : Type",
+          "endPos": {
+            "column": 6,
+            "line": 6
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 6
+          },
+          "severity": "information"
+        },
+        {
+          "caption": "",
+          "data": "Bool : Type",
+          "endPos": {
+            "column": 6,
+            "line": 7
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 7
+          },
+          "severity": "information"
+        },
+        {
+          "caption": "",
+          "data": "String : Type",
+          "endPos": {
+            "column": 6,
+            "line": 8
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 8
+          },
+          "severity": "information"
+        },
+        {
+          "caption": "",
+          "data": "Unit : Type",
+          "endPos": {
+            "column": 6,
+            "line": 12
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 12
+          },
+          "severity": "information"
+        }
+      ],
+      "missing": [],
+      "ran": true
+    },
+    {
+      "mode": "batch",
+      "header": "removed",
+      "moved": false,
+      "source": "module\nimport Init\nmeta import Init.System.IO\n\n#eval IO.FS.writeFile \"ran\" \"1\"\n#check Nat\n#check Bool\n#check String\n\nset_option snapshot12732Meta true\nset_option snapshot12732Run true\n#check Unit\n",
+      "args": [
+        "-j2",
+        "--json",
+        "Check.lean"
+      ],
+      "exit": 1,
+      "messages": [
+        {
+          "caption": "",
+          "data": "Nat : Type",
+          "endPos": {
+            "column": 6,
+            "line": 6
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 6
+          },
+          "severity": "information"
+        },
+        {
+          "caption": "",
+          "data": "Bool : Type",
+          "endPos": {
+            "column": 6,
+            "line": 7
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 7
+          },
+          "severity": "information"
+        },
+        {
+          "caption": "",
+          "data": "String : Type",
+          "endPos": {
+            "column": 6,
+            "line": 8
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 8
+          },
+          "severity": "information"
+        },
+        {
+          "caption": "",
+          "data": "Unknown option `snapshot12732Meta`",
+          "endPos": {
+            "column": 33,
+            "line": 10
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 10
+          },
+          "severity": "error"
+        },
+        {
+          "caption": "",
+          "data": "Unknown option `snapshot12732Run`",
+          "endPos": {
+            "column": 32,
+            "line": 11
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 11
+          },
+          "severity": "error"
+        },
+        {
+          "caption": "",
+          "data": "Unit : Type",
+          "endPos": {
+            "column": 6,
+            "line": 12
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 12
+          },
+          "severity": "information"
+        }
+      ],
+      "missing": [
+        "snapshot12732Meta",
+        "snapshot12732Run"
+      ],
+      "ran": true
+    },
+    {
+      "mode": "server",
+      "header": "hidden",
+      "moved": false,
+      "source": "module\nimport Bridge\nmeta import Init.System.IO\n\n#eval IO.FS.writeFile \"ran\" \"1\"\n#check Nat\n#check Bool\n#check String\n\nset_option snapshot12732Meta true\nset_option snapshot12732Run true\n#check Unit\n",
+      "args": [
+        "-j2",
+        "--json",
+        "-DElab.inServer=true",
+        "Check.lean"
+      ],
+      "exit": 1,
+      "messages": [
+        {
+          "caption": "",
+          "data": "Nat : Type",
+          "endPos": {
+            "column": 6,
+            "line": 6
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 6
+          },
+          "severity": "information"
+        },
+        {
+          "caption": "",
+          "data": "Bool : Type",
+          "endPos": {
+            "column": 6,
+            "line": 7
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 7
+          },
+          "severity": "information"
+        },
+        {
+          "caption": "",
+          "data": "String : Type",
+          "endPos": {
+            "column": 6,
+            "line": 8
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 8
+          },
+          "severity": "information"
+        },
+        {
+          "caption": "",
+          "data": "Unknown option `snapshot12732Meta`",
+          "endPos": {
+            "column": 33,
+            "line": 10
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 10
+          },
+          "severity": "error"
+        },
+        {
+          "caption": "",
+          "data": "Unknown option `snapshot12732Run`",
+          "endPos": {
+            "column": 32,
+            "line": 11
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 11
+          },
+          "severity": "error"
+        },
+        {
+          "caption": "",
+          "data": "Unit : Type",
+          "endPos": {
+            "column": 6,
+            "line": 12
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 12
+          },
+          "severity": "information"
+        }
+      ],
+      "missing": [
+        "snapshot12732Meta",
+        "snapshot12732Run"
+      ],
+      "ran": true
+    },
+    {
+      "mode": "server",
+      "header": "hidden",
+      "moved": true,
+      "source": "-- moved\nmodule\nimport Bridge\nmeta import Init.System.IO\n\n#eval IO.FS.writeFile \"ran\" \"1\"\n#check Nat\n#check Bool\n#check String\n\nset_option snapshot12732Meta true\nset_option snapshot12732Run true\n#check Unit\n",
+      "args": [
+        "-j2",
+        "--json",
+        "-DElab.inServer=true",
+        "Check.lean"
+      ],
+      "exit": 1,
+      "messages": [
+        {
+          "caption": "",
+          "data": "Nat : Type",
+          "endPos": {
+            "column": 6,
+            "line": 7
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 7
+          },
+          "severity": "information"
+        },
+        {
+          "caption": "",
+          "data": "Bool : Type",
+          "endPos": {
+            "column": 6,
+            "line": 8
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 8
+          },
+          "severity": "information"
+        },
+        {
+          "caption": "",
+          "data": "String : Type",
+          "endPos": {
+            "column": 6,
+            "line": 9
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 9
+          },
+          "severity": "information"
+        },
+        {
+          "caption": "",
+          "data": "Unknown option `snapshot12732Meta`",
+          "endPos": {
+            "column": 33,
+            "line": 11
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 11
+          },
+          "severity": "error"
+        },
+        {
+          "caption": "",
+          "data": "Unknown option `snapshot12732Run`",
+          "endPos": {
+            "column": 32,
+            "line": 12
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 12
+          },
+          "severity": "error"
+        },
+        {
+          "caption": "",
+          "data": "Unit : Type",
+          "endPos": {
+            "column": 6,
+            "line": 13
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 13
+          },
+          "severity": "information"
+        }
+      ],
+      "missing": [
+        "snapshot12732Meta",
+        "snapshot12732Run"
+      ],
+      "ran": true
+    },
+    {
+      "mode": "server",
+      "header": "direct",
+      "moved": false,
+      "source": "module\nimport Provider\nmeta import Init.System.IO\n\n#eval IO.FS.writeFile \"ran\" \"1\"\n#check Nat\n#check Bool\n#check String\n\nset_option snapshot12732Meta true\nset_option snapshot12732Run true\n#check Unit\n",
+      "args": [
+        "-j2",
+        "--json",
+        "-DElab.inServer=true",
+        "Check.lean"
+      ],
+      "exit": 1,
+      "messages": [
+        {
+          "caption": "",
+          "data": "Nat : Type",
+          "endPos": {
+            "column": 6,
+            "line": 6
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 6
+          },
+          "severity": "information"
+        },
+        {
+          "caption": "",
+          "data": "Bool : Type",
+          "endPos": {
+            "column": 6,
+            "line": 7
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 7
+          },
+          "severity": "information"
+        },
+        {
+          "caption": "",
+          "data": "String : Type",
+          "endPos": {
+            "column": 6,
+            "line": 8
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 8
+          },
+          "severity": "information"
+        },
+        {
+          "caption": "",
+          "data": "Unknown option `snapshot12732Run`",
+          "endPos": {
+            "column": 32,
+            "line": 11
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 11
+          },
+          "severity": "error"
+        },
+        {
+          "caption": "",
+          "data": "Unit : Type",
+          "endPos": {
+            "column": 6,
+            "line": 12
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 12
+          },
+          "severity": "information"
+        }
+      ],
+      "missing": [
+        "snapshot12732Run"
+      ],
+      "ran": true
+    },
+    {
+      "mode": "server",
+      "header": "meta",
+      "moved": false,
+      "source": "module\nmeta import Bridge\nmeta import Init.System.IO\n\n#eval IO.FS.writeFile \"ran\" \"1\"\n#check Nat\n#check Bool\n#check String\n\nset_option snapshot12732Meta true\nset_option snapshot12732Run true\n#check Unit\n",
+      "args": [
+        "-j2",
+        "--json",
+        "-DElab.inServer=true",
+        "Check.lean"
+      ],
+      "exit": 0,
+      "messages": [
+        {
+          "caption": "",
+          "data": "Nat : Type",
+          "endPos": {
+            "column": 6,
+            "line": 6
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 6
+          },
+          "severity": "information"
+        },
+        {
+          "caption": "",
+          "data": "Bool : Type",
+          "endPos": {
+            "column": 6,
+            "line": 7
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 7
+          },
+          "severity": "information"
+        },
+        {
+          "caption": "",
+          "data": "String : Type",
+          "endPos": {
+            "column": 6,
+            "line": 8
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 8
+          },
+          "severity": "information"
+        },
+        {
+          "caption": "",
+          "data": "Unit : Type",
+          "endPos": {
+            "column": 6,
+            "line": 12
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 12
+          },
+          "severity": "information"
+        }
+      ],
+      "missing": [],
+      "ran": true
+    },
+    {
+      "mode": "server",
+      "header": "removed",
+      "moved": false,
+      "source": "module\nimport Init\nmeta import Init.System.IO\n\n#eval IO.FS.writeFile \"ran\" \"1\"\n#check Nat\n#check Bool\n#check String\n\nset_option snapshot12732Meta true\nset_option snapshot12732Run true\n#check Unit\n",
+      "args": [
+        "-j2",
+        "--json",
+        "-DElab.inServer=true",
+        "Check.lean"
+      ],
+      "exit": 1,
+      "messages": [
+        {
+          "caption": "",
+          "data": "Nat : Type",
+          "endPos": {
+            "column": 6,
+            "line": 6
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 6
+          },
+          "severity": "information"
+        },
+        {
+          "caption": "",
+          "data": "Bool : Type",
+          "endPos": {
+            "column": 6,
+            "line": 7
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 7
+          },
+          "severity": "information"
+        },
+        {
+          "caption": "",
+          "data": "String : Type",
+          "endPos": {
+            "column": 6,
+            "line": 8
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 8
+          },
+          "severity": "information"
+        },
+        {
+          "caption": "",
+          "data": "Unknown option `snapshot12732Meta`",
+          "endPos": {
+            "column": 33,
+            "line": 10
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 10
+          },
+          "severity": "error"
+        },
+        {
+          "caption": "",
+          "data": "Unknown option `snapshot12732Run`",
+          "endPos": {
+            "column": 32,
+            "line": 11
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 11
+          },
+          "severity": "error"
+        },
+        {
+          "caption": "",
+          "data": "Unit : Type",
+          "endPos": {
+            "column": 6,
+            "line": 12
+          },
+          "fileName": "Check.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 12
+          },
+          "severity": "information"
+        }
+      ],
+      "missing": [
+        "snapshot12732Meta",
+        "snapshot12732Run"
+      ],
+      "ran": true
+    }
+  ],
+  "cases": [
+    {
+      "kind": "header",
+      "mode": "batch",
+      "old": "hidden",
+      "source": "module\nimport Bridge\nmeta import Init.System.IO\n\n#eval IO.FS.writeFile \"ran\" \"1\"\n#check Nat\n#check Bool\n#check String\n\n",
+      "save": {
+        "args": [
+          "-j2",
+          "--json",
+          "--incr-header-save=cache.snap",
+          "Check.lean"
+        ],
+        "exit": 0,
+        "messages": [
+          {
+            "caption": "",
+            "data": "Nat : Type",
+            "endPos": {
+              "column": 6,
+              "line": 6
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 6
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "Bool : Type",
+            "endPos": {
+              "column": 6,
+              "line": 7
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 7
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "String : Type",
+            "endPos": {
+              "column": 6,
+              "line": 8
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 8
+            },
+            "severity": "information"
+          }
+        ],
+        "missing": [],
+        "ran": true
+      },
+      "bytes": 14501075,
+      "loads": [
+        {
+          "transition": "hidden",
+          "fresh_index": 0,
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 1,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Nat : Type",
+              "endPos": {
+                "column": 6,
+                "line": 6
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 6
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Bool : Type",
+              "endPos": {
+                "column": 6,
+                "line": 7
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 7
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "String : Type",
+              "endPos": {
+                "column": 6,
+                "line": 8
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 8
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Meta`",
+              "endPos": {
+                "column": 33,
+                "line": 10
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 10
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Run`",
+              "endPos": {
+                "column": 32,
+                "line": 11
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 11
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 12
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 12
+              },
+              "severity": "information"
+            }
+          ],
+          "missing": [
+            "snapshot12732Meta",
+            "snapshot12732Run"
+          ],
+          "ran": true
+        },
+        {
+          "transition": "moved",
+          "fresh_index": 1,
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 1,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Nat : Type",
+              "endPos": {
+                "column": 6,
+                "line": 7
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 7
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Bool : Type",
+              "endPos": {
+                "column": 6,
+                "line": 8
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 8
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "String : Type",
+              "endPos": {
+                "column": 6,
+                "line": 9
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 9
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Meta`",
+              "endPos": {
+                "column": 33,
+                "line": 11
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 11
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Run`",
+              "endPos": {
+                "column": 32,
+                "line": 12
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 12
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 13
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 13
+              },
+              "severity": "information"
+            }
+          ],
+          "missing": [
+            "snapshot12732Meta",
+            "snapshot12732Run"
+          ],
+          "ran": true
+        },
+        {
+          "transition": "direct",
+          "fresh_index": 2,
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 1,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Nat : Type",
+              "endPos": {
+                "column": 6,
+                "line": 6
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 6
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Bool : Type",
+              "endPos": {
+                "column": 6,
+                "line": 7
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 7
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "String : Type",
+              "endPos": {
+                "column": 6,
+                "line": 8
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 8
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Run`",
+              "endPos": {
+                "column": 32,
+                "line": 11
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 11
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 12
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 12
+              },
+              "severity": "information"
+            }
+          ],
+          "missing": [
+            "snapshot12732Run"
+          ],
+          "ran": true
+        },
+        {
+          "transition": "meta",
+          "fresh_index": 3,
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 0,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Nat : Type",
+              "endPos": {
+                "column": 6,
+                "line": 6
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 6
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Bool : Type",
+              "endPos": {
+                "column": 6,
+                "line": 7
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 7
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "String : Type",
+              "endPos": {
+                "column": 6,
+                "line": 8
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 8
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 12
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 12
+              },
+              "severity": "information"
+            }
+          ],
+          "missing": [],
+          "ran": true
+        },
+        {
+          "transition": "switch",
+          "fresh_index": 5,
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "-DElab.inServer=true",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 1,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Nat : Type",
+              "endPos": {
+                "column": 6,
+                "line": 6
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 6
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Bool : Type",
+              "endPos": {
+                "column": 6,
+                "line": 7
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 7
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "String : Type",
+              "endPos": {
+                "column": 6,
+                "line": 8
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 8
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Meta`",
+              "endPos": {
+                "column": 33,
+                "line": 10
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 10
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Run`",
+              "endPos": {
+                "column": 32,
+                "line": 11
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 11
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 12
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 12
+              },
+              "severity": "information"
+            }
+          ],
+          "missing": [
+            "snapshot12732Meta",
+            "snapshot12732Run"
+          ],
+          "ran": true
+        }
+      ]
+    },
+    {
+      "kind": "header",
+      "mode": "batch",
+      "old": "direct",
+      "source": "module\nimport Provider\nmeta import Init.System.IO\n\n#eval IO.FS.writeFile \"ran\" \"1\"\n#check Nat\n#check Bool\n#check String\n\n",
+      "save": {
+        "args": [
+          "-j2",
+          "--json",
+          "--incr-header-save=cache.snap",
+          "Check.lean"
+        ],
+        "exit": 0,
+        "messages": [
+          {
+            "caption": "",
+            "data": "Nat : Type",
+            "endPos": {
+              "column": 6,
+              "line": 6
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 6
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "Bool : Type",
+            "endPos": {
+              "column": 6,
+              "line": 7
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 7
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "String : Type",
+            "endPos": {
+              "column": 6,
+              "line": 8
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 8
+            },
+            "severity": "information"
+          }
+        ],
+        "missing": [],
+        "ran": true
+      },
+      "bytes": 14882051,
+      "loads": [
+        {
+          "transition": "direct",
+          "fresh_index": 2,
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 1,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Nat : Type",
+              "endPos": {
+                "column": 6,
+                "line": 6
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 6
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Bool : Type",
+              "endPos": {
+                "column": 6,
+                "line": 7
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 7
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "String : Type",
+              "endPos": {
+                "column": 6,
+                "line": 8
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 8
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Run`",
+              "endPos": {
+                "column": 32,
+                "line": 11
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 11
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 12
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 12
+              },
+              "severity": "information"
+            }
+          ],
+          "missing": [
+            "snapshot12732Run"
+          ],
+          "ran": true
+        },
+        {
+          "transition": "hidden",
+          "fresh_index": 0,
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 1,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Nat : Type",
+              "endPos": {
+                "column": 6,
+                "line": 6
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 6
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Bool : Type",
+              "endPos": {
+                "column": 6,
+                "line": 7
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 7
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "String : Type",
+              "endPos": {
+                "column": 6,
+                "line": 8
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 8
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Meta`",
+              "endPos": {
+                "column": 33,
+                "line": 10
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 10
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Run`",
+              "endPos": {
+                "column": 32,
+                "line": 11
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 11
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 12
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 12
+              },
+              "severity": "information"
+            }
+          ],
+          "missing": [
+            "snapshot12732Meta",
+            "snapshot12732Run"
+          ],
+          "ran": true
+        },
+        {
+          "transition": "meta",
+          "fresh_index": 3,
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 0,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Nat : Type",
+              "endPos": {
+                "column": 6,
+                "line": 6
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 6
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Bool : Type",
+              "endPos": {
+                "column": 6,
+                "line": 7
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 7
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "String : Type",
+              "endPos": {
+                "column": 6,
+                "line": 8
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 8
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 12
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 12
+              },
+              "severity": "information"
+            }
+          ],
+          "missing": [],
+          "ran": true
+        },
+        {
+          "transition": "removed",
+          "fresh_index": 4,
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 1,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Nat : Type",
+              "endPos": {
+                "column": 6,
+                "line": 6
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 6
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Bool : Type",
+              "endPos": {
+                "column": 6,
+                "line": 7
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 7
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "String : Type",
+              "endPos": {
+                "column": 6,
+                "line": 8
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 8
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Meta`",
+              "endPos": {
+                "column": 33,
+                "line": 10
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 10
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Run`",
+              "endPos": {
+                "column": 32,
+                "line": 11
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 11
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 12
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 12
+              },
+              "severity": "information"
+            }
+          ],
+          "missing": [
+            "snapshot12732Meta",
+            "snapshot12732Run"
+          ],
+          "ran": true
+        },
+        {
+          "transition": "switch",
+          "fresh_index": 7,
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "-DElab.inServer=true",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 1,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Nat : Type",
+              "endPos": {
+                "column": 6,
+                "line": 6
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 6
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Bool : Type",
+              "endPos": {
+                "column": 6,
+                "line": 7
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 7
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "String : Type",
+              "endPos": {
+                "column": 6,
+                "line": 8
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 8
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Run`",
+              "endPos": {
+                "column": 32,
+                "line": 11
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 11
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 12
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 12
+              },
+              "severity": "information"
+            }
+          ],
+          "missing": [
+            "snapshot12732Run"
+          ],
+          "ran": true
+        }
+      ]
+    },
+    {
+      "kind": "header",
+      "mode": "batch",
+      "old": "meta",
+      "source": "module\nmeta import Bridge\nmeta import Init.System.IO\n\n#eval IO.FS.writeFile \"ran\" \"1\"\n#check Nat\n#check Bool\n#check String\n\n",
+      "save": {
+        "args": [
+          "-j2",
+          "--json",
+          "--incr-header-save=cache.snap",
+          "Check.lean"
+        ],
+        "exit": 0,
+        "messages": [
+          {
+            "caption": "",
+            "data": "Nat : Type",
+            "endPos": {
+              "column": 6,
+              "line": 6
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 6
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "Bool : Type",
+            "endPos": {
+              "column": 6,
+              "line": 7
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 7
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "String : Type",
+            "endPos": {
+              "column": 6,
+              "line": 8
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 8
+            },
+            "severity": "information"
+          }
+        ],
+        "missing": [],
+        "ran": true
+      },
+      "bytes": 14601923,
+      "loads": [
+        {
+          "transition": "meta",
+          "fresh_index": 3,
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 0,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Nat : Type",
+              "endPos": {
+                "column": 6,
+                "line": 6
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 6
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Bool : Type",
+              "endPos": {
+                "column": 6,
+                "line": 7
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 7
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "String : Type",
+              "endPos": {
+                "column": 6,
+                "line": 8
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 8
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 12
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 12
+              },
+              "severity": "information"
+            }
+          ],
+          "missing": [],
+          "ran": true
+        },
+        {
+          "transition": "hidden",
+          "fresh_index": 0,
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 1,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Nat : Type",
+              "endPos": {
+                "column": 6,
+                "line": 6
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 6
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Bool : Type",
+              "endPos": {
+                "column": 6,
+                "line": 7
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 7
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "String : Type",
+              "endPos": {
+                "column": 6,
+                "line": 8
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 8
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Meta`",
+              "endPos": {
+                "column": 33,
+                "line": 10
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 10
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Run`",
+              "endPos": {
+                "column": 32,
+                "line": 11
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 11
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 12
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 12
+              },
+              "severity": "information"
+            }
+          ],
+          "missing": [
+            "snapshot12732Meta",
+            "snapshot12732Run"
+          ],
+          "ran": true
+        },
+        {
+          "transition": "direct",
+          "fresh_index": 2,
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 1,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Nat : Type",
+              "endPos": {
+                "column": 6,
+                "line": 6
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 6
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Bool : Type",
+              "endPos": {
+                "column": 6,
+                "line": 7
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 7
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "String : Type",
+              "endPos": {
+                "column": 6,
+                "line": 8
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 8
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Run`",
+              "endPos": {
+                "column": 32,
+                "line": 11
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 11
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 12
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 12
+              },
+              "severity": "information"
+            }
+          ],
+          "missing": [
+            "snapshot12732Run"
+          ],
+          "ran": true
+        },
+        {
+          "transition": "switch",
+          "fresh_index": 8,
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "-DElab.inServer=true",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 0,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Nat : Type",
+              "endPos": {
+                "column": 6,
+                "line": 6
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 6
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Bool : Type",
+              "endPos": {
+                "column": 6,
+                "line": 7
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 7
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "String : Type",
+              "endPos": {
+                "column": 6,
+                "line": 8
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 8
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 12
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 12
+              },
+              "severity": "information"
+            }
+          ],
+          "missing": [],
+          "ran": true
+        }
+      ]
+    },
+    {
+      "kind": "header",
+      "mode": "server",
+      "old": "hidden",
+      "source": "module\nimport Bridge\nmeta import Init.System.IO\n\n#eval IO.FS.writeFile \"ran\" \"1\"\n#check Nat\n#check Bool\n#check String\n\n",
+      "save": {
+        "args": [
+          "-j2",
+          "--json",
+          "-DElab.inServer=true",
+          "--incr-header-save=cache.snap",
+          "Check.lean"
+        ],
+        "exit": 0,
+        "messages": [
+          {
+            "caption": "",
+            "data": "Nat : Type",
+            "endPos": {
+              "column": 6,
+              "line": 6
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 6
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "Bool : Type",
+            "endPos": {
+              "column": 6,
+              "line": 7
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 7
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "String : Type",
+            "endPos": {
+              "column": 6,
+              "line": 8
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 8
+            },
+            "severity": "information"
+          }
+        ],
+        "missing": [],
+        "ran": true
+      },
+      "bytes": 14769531,
+      "loads": [
+        {
+          "transition": "hidden",
+          "fresh_index": 5,
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "-DElab.inServer=true",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 1,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Nat : Type",
+              "endPos": {
+                "column": 6,
+                "line": 6
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 6
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Bool : Type",
+              "endPos": {
+                "column": 6,
+                "line": 7
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 7
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "String : Type",
+              "endPos": {
+                "column": 6,
+                "line": 8
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 8
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Meta`",
+              "endPos": {
+                "column": 33,
+                "line": 10
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 10
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Run`",
+              "endPos": {
+                "column": 32,
+                "line": 11
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 11
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 12
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 12
+              },
+              "severity": "information"
+            }
+          ],
+          "missing": [
+            "snapshot12732Meta",
+            "snapshot12732Run"
+          ],
+          "ran": true
+        },
+        {
+          "transition": "moved",
+          "fresh_index": 6,
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "-DElab.inServer=true",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 1,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Nat : Type",
+              "endPos": {
+                "column": 6,
+                "line": 7
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 7
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Bool : Type",
+              "endPos": {
+                "column": 6,
+                "line": 8
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 8
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "String : Type",
+              "endPos": {
+                "column": 6,
+                "line": 9
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 9
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Meta`",
+              "endPos": {
+                "column": 33,
+                "line": 11
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 11
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Run`",
+              "endPos": {
+                "column": 32,
+                "line": 12
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 12
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 13
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 13
+              },
+              "severity": "information"
+            }
+          ],
+          "missing": [
+            "snapshot12732Meta",
+            "snapshot12732Run"
+          ],
+          "ran": true
+        },
+        {
+          "transition": "direct",
+          "fresh_index": 7,
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "-DElab.inServer=true",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 1,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Nat : Type",
+              "endPos": {
+                "column": 6,
+                "line": 6
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 6
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Bool : Type",
+              "endPos": {
+                "column": 6,
+                "line": 7
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 7
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "String : Type",
+              "endPos": {
+                "column": 6,
+                "line": 8
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 8
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Run`",
+              "endPos": {
+                "column": 32,
+                "line": 11
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 11
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 12
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 12
+              },
+              "severity": "information"
+            }
+          ],
+          "missing": [
+            "snapshot12732Run"
+          ],
+          "ran": true
+        },
+        {
+          "transition": "meta",
+          "fresh_index": 8,
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "-DElab.inServer=true",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 0,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Nat : Type",
+              "endPos": {
+                "column": 6,
+                "line": 6
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 6
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Bool : Type",
+              "endPos": {
+                "column": 6,
+                "line": 7
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 7
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "String : Type",
+              "endPos": {
+                "column": 6,
+                "line": 8
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 8
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 12
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 12
+              },
+              "severity": "information"
+            }
+          ],
+          "missing": [],
+          "ran": true
+        },
+        {
+          "transition": "switch",
+          "fresh_index": 0,
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 1,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Nat : Type",
+              "endPos": {
+                "column": 6,
+                "line": 6
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 6
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Bool : Type",
+              "endPos": {
+                "column": 6,
+                "line": 7
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 7
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "String : Type",
+              "endPos": {
+                "column": 6,
+                "line": 8
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 8
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Meta`",
+              "endPos": {
+                "column": 33,
+                "line": 10
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 10
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Run`",
+              "endPos": {
+                "column": 32,
+                "line": 11
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 11
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 12
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 12
+              },
+              "severity": "information"
+            }
+          ],
+          "missing": [
+            "snapshot12732Meta",
+            "snapshot12732Run"
+          ],
+          "ran": true
+        }
+      ]
+    },
+    {
+      "kind": "header",
+      "mode": "server",
+      "old": "direct",
+      "source": "module\nimport Provider\nmeta import Init.System.IO\n\n#eval IO.FS.writeFile \"ran\" \"1\"\n#check Nat\n#check Bool\n#check String\n\n",
+      "save": {
+        "args": [
+          "-j2",
+          "--json",
+          "-DElab.inServer=true",
+          "--incr-header-save=cache.snap",
+          "Check.lean"
+        ],
+        "exit": 0,
+        "messages": [
+          {
+            "caption": "",
+            "data": "Nat : Type",
+            "endPos": {
+              "column": 6,
+              "line": 6
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 6
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "Bool : Type",
+            "endPos": {
+              "column": 6,
+              "line": 7
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 7
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "String : Type",
+            "endPos": {
+              "column": 6,
+              "line": 8
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 8
+            },
+            "severity": "information"
+          }
+        ],
+        "missing": [],
+        "ran": true
+      },
+      "bytes": 15027691,
+      "loads": [
+        {
+          "transition": "direct",
+          "fresh_index": 7,
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "-DElab.inServer=true",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 1,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Nat : Type",
+              "endPos": {
+                "column": 6,
+                "line": 6
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 6
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Bool : Type",
+              "endPos": {
+                "column": 6,
+                "line": 7
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 7
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "String : Type",
+              "endPos": {
+                "column": 6,
+                "line": 8
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 8
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Run`",
+              "endPos": {
+                "column": 32,
+                "line": 11
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 11
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 12
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 12
+              },
+              "severity": "information"
+            }
+          ],
+          "missing": [
+            "snapshot12732Run"
+          ],
+          "ran": true
+        },
+        {
+          "transition": "hidden",
+          "fresh_index": 5,
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "-DElab.inServer=true",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 1,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Nat : Type",
+              "endPos": {
+                "column": 6,
+                "line": 6
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 6
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Bool : Type",
+              "endPos": {
+                "column": 6,
+                "line": 7
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 7
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "String : Type",
+              "endPos": {
+                "column": 6,
+                "line": 8
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 8
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Meta`",
+              "endPos": {
+                "column": 33,
+                "line": 10
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 10
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Run`",
+              "endPos": {
+                "column": 32,
+                "line": 11
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 11
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 12
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 12
+              },
+              "severity": "information"
+            }
+          ],
+          "missing": [
+            "snapshot12732Meta",
+            "snapshot12732Run"
+          ],
+          "ran": true
+        },
+        {
+          "transition": "meta",
+          "fresh_index": 8,
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "-DElab.inServer=true",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 0,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Nat : Type",
+              "endPos": {
+                "column": 6,
+                "line": 6
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 6
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Bool : Type",
+              "endPos": {
+                "column": 6,
+                "line": 7
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 7
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "String : Type",
+              "endPos": {
+                "column": 6,
+                "line": 8
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 8
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 12
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 12
+              },
+              "severity": "information"
+            }
+          ],
+          "missing": [],
+          "ran": true
+        },
+        {
+          "transition": "removed",
+          "fresh_index": 9,
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "-DElab.inServer=true",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 1,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Nat : Type",
+              "endPos": {
+                "column": 6,
+                "line": 6
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 6
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Bool : Type",
+              "endPos": {
+                "column": 6,
+                "line": 7
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 7
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "String : Type",
+              "endPos": {
+                "column": 6,
+                "line": 8
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 8
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Meta`",
+              "endPos": {
+                "column": 33,
+                "line": 10
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 10
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Run`",
+              "endPos": {
+                "column": 32,
+                "line": 11
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 11
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 12
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 12
+              },
+              "severity": "information"
+            }
+          ],
+          "missing": [
+            "snapshot12732Meta",
+            "snapshot12732Run"
+          ],
+          "ran": true
+        },
+        {
+          "transition": "switch",
+          "fresh_index": 2,
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 1,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Nat : Type",
+              "endPos": {
+                "column": 6,
+                "line": 6
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 6
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Bool : Type",
+              "endPos": {
+                "column": 6,
+                "line": 7
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 7
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "String : Type",
+              "endPos": {
+                "column": 6,
+                "line": 8
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 8
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Run`",
+              "endPos": {
+                "column": 32,
+                "line": 11
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 11
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 12
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 12
+              },
+              "severity": "information"
+            }
+          ],
+          "missing": [
+            "snapshot12732Run"
+          ],
+          "ran": true
+        }
+      ]
+    },
+    {
+      "kind": "header",
+      "mode": "server",
+      "old": "meta",
+      "source": "module\nmeta import Bridge\nmeta import Init.System.IO\n\n#eval IO.FS.writeFile \"ran\" \"1\"\n#check Nat\n#check Bool\n#check String\n\n",
+      "save": {
+        "args": [
+          "-j2",
+          "--json",
+          "-DElab.inServer=true",
+          "--incr-header-save=cache.snap",
+          "Check.lean"
+        ],
+        "exit": 0,
+        "messages": [
+          {
+            "caption": "",
+            "data": "Nat : Type",
+            "endPos": {
+              "column": 6,
+              "line": 6
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 6
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "Bool : Type",
+            "endPos": {
+              "column": 6,
+              "line": 7
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 7
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "String : Type",
+            "endPos": {
+              "column": 6,
+              "line": 8
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 8
+            },
+            "severity": "information"
+          }
+        ],
+        "missing": [],
+        "ran": true
+      },
+      "bytes": 14769795,
+      "loads": [
+        {
+          "transition": "meta",
+          "fresh_index": 8,
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "-DElab.inServer=true",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 0,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Nat : Type",
+              "endPos": {
+                "column": 6,
+                "line": 6
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 6
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Bool : Type",
+              "endPos": {
+                "column": 6,
+                "line": 7
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 7
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "String : Type",
+              "endPos": {
+                "column": 6,
+                "line": 8
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 8
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 12
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 12
+              },
+              "severity": "information"
+            }
+          ],
+          "missing": [],
+          "ran": true
+        },
+        {
+          "transition": "hidden",
+          "fresh_index": 5,
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "-DElab.inServer=true",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 1,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Nat : Type",
+              "endPos": {
+                "column": 6,
+                "line": 6
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 6
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Bool : Type",
+              "endPos": {
+                "column": 6,
+                "line": 7
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 7
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "String : Type",
+              "endPos": {
+                "column": 6,
+                "line": 8
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 8
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Meta`",
+              "endPos": {
+                "column": 33,
+                "line": 10
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 10
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Run`",
+              "endPos": {
+                "column": 32,
+                "line": 11
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 11
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 12
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 12
+              },
+              "severity": "information"
+            }
+          ],
+          "missing": [
+            "snapshot12732Meta",
+            "snapshot12732Run"
+          ],
+          "ran": true
+        },
+        {
+          "transition": "direct",
+          "fresh_index": 7,
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "-DElab.inServer=true",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 1,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Nat : Type",
+              "endPos": {
+                "column": 6,
+                "line": 6
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 6
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Bool : Type",
+              "endPos": {
+                "column": 6,
+                "line": 7
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 7
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "String : Type",
+              "endPos": {
+                "column": 6,
+                "line": 8
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 8
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Run`",
+              "endPos": {
+                "column": 32,
+                "line": 11
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 11
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 12
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 12
+              },
+              "severity": "information"
+            }
+          ],
+          "missing": [
+            "snapshot12732Run"
+          ],
+          "ran": true
+        },
+        {
+          "transition": "switch",
+          "fresh_index": 3,
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 0,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Nat : Type",
+              "endPos": {
+                "column": 6,
+                "line": 6
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 6
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Bool : Type",
+              "endPos": {
+                "column": 6,
+                "line": 7
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 7
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "String : Type",
+              "endPos": {
+                "column": 6,
+                "line": 8
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 8
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 12
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 12
+              },
+              "severity": "information"
+            }
+          ],
+          "missing": [],
+          "ran": true
+        }
+      ]
+    },
+    {
+      "kind": "full",
+      "mode": "batch",
+      "old": "hidden",
+      "source": "module\nimport Bridge\nmeta import Init.System.IO\n\n#eval IO.FS.writeFile \"ran\" \"1\"\n#check Nat\n#check Bool\n#check String\n\n",
+      "save": {
+        "args": [
+          "-j2",
+          "--json",
+          "--incr-save=cache.snap",
+          "Check.lean"
+        ],
+        "exit": 0,
+        "messages": [
+          {
+            "caption": "",
+            "data": "Nat : Type",
+            "endPos": {
+              "column": 6,
+              "line": 6
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 6
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "Bool : Type",
+            "endPos": {
+              "column": 6,
+              "line": 7
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 7
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "String : Type",
+            "endPos": {
+              "column": 6,
+              "line": 8
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 8
+            },
+            "severity": "information"
+          }
+        ],
+        "missing": [],
+        "ran": true
+      },
+      "bytes": 14554027,
+      "loads": [
+        {
+          "transition": "hidden",
+          "fresh_index": 0,
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 1,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Nat : Type",
+              "endPos": {
+                "column": 6,
+                "line": 6
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 6
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Bool : Type",
+              "endPos": {
+                "column": 6,
+                "line": 7
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 7
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "String : Type",
+              "endPos": {
+                "column": 6,
+                "line": 8
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 8
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Meta`",
+              "endPos": {
+                "column": 33,
+                "line": 10
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 10
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Run`",
+              "endPos": {
+                "column": 32,
+                "line": 11
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 11
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 12
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 12
+              },
+              "severity": "information"
+            }
+          ],
+          "missing": [
+            "snapshot12732Meta",
+            "snapshot12732Run"
+          ],
+          "ran": false
+        },
+        {
+          "transition": "moved",
+          "fresh_index": 1,
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 1,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Nat : Type",
+              "endPos": {
+                "column": 6,
+                "line": 7
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 7
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Bool : Type",
+              "endPos": {
+                "column": 6,
+                "line": 8
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 8
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "String : Type",
+              "endPos": {
+                "column": 6,
+                "line": 9
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 9
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Meta`",
+              "endPos": {
+                "column": 33,
+                "line": 11
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 11
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Run`",
+              "endPos": {
+                "column": 32,
+                "line": 12
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 12
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 13
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 13
+              },
+              "severity": "information"
+            }
+          ],
+          "missing": [
+            "snapshot12732Meta",
+            "snapshot12732Run"
+          ],
+          "ran": true
+        },
+        {
+          "transition": "direct",
+          "fresh_index": 2,
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 1,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Nat : Type",
+              "endPos": {
+                "column": 6,
+                "line": 6
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 6
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Bool : Type",
+              "endPos": {
+                "column": 6,
+                "line": 7
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 7
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "String : Type",
+              "endPos": {
+                "column": 6,
+                "line": 8
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 8
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Run`",
+              "endPos": {
+                "column": 32,
+                "line": 11
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 11
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 12
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 12
+              },
+              "severity": "information"
+            }
+          ],
+          "missing": [
+            "snapshot12732Run"
+          ],
+          "ran": true
+        },
+        {
+          "transition": "meta",
+          "fresh_index": 3,
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 0,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Nat : Type",
+              "endPos": {
+                "column": 6,
+                "line": 6
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 6
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Bool : Type",
+              "endPos": {
+                "column": 6,
+                "line": 7
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 7
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "String : Type",
+              "endPos": {
+                "column": 6,
+                "line": 8
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 8
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 12
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 12
+              },
+              "severity": "information"
+            }
+          ],
+          "missing": [],
+          "ran": true
+        },
+        {
+          "transition": "switch",
+          "fresh_index": 5,
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "-DElab.inServer=true",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 1,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Nat : Type",
+              "endPos": {
+                "column": 6,
+                "line": 6
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 6
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Bool : Type",
+              "endPos": {
+                "column": 6,
+                "line": 7
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 7
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "String : Type",
+              "endPos": {
+                "column": 6,
+                "line": 8
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 8
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Meta`",
+              "endPos": {
+                "column": 33,
+                "line": 10
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 10
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Run`",
+              "endPos": {
+                "column": 32,
+                "line": 11
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 11
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 12
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 12
+              },
+              "severity": "information"
+            }
+          ],
+          "missing": [
+            "snapshot12732Meta",
+            "snapshot12732Run"
+          ],
+          "ran": true
+        }
+      ]
+    },
+    {
+      "kind": "full",
+      "mode": "server",
+      "old": "hidden",
+      "source": "module\nimport Bridge\nmeta import Init.System.IO\n\n#eval IO.FS.writeFile \"ran\" \"1\"\n#check Nat\n#check Bool\n#check String\n\n",
+      "save": {
+        "args": [
+          "-j2",
+          "--json",
+          "-DElab.inServer=true",
+          "--incr-save=cache.snap",
+          "Check.lean"
+        ],
+        "exit": 0,
+        "messages": [
+          {
+            "caption": "",
+            "data": "Nat : Type",
+            "endPos": {
+              "column": 6,
+              "line": 6
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 6
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "Bool : Type",
+            "endPos": {
+              "column": 6,
+              "line": 7
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 7
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "String : Type",
+            "endPos": {
+              "column": 6,
+              "line": 8
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 8
+            },
+            "severity": "information"
+          }
+        ],
+        "missing": [],
+        "ran": true
+      },
+      "bytes": 14822523,
+      "loads": [
+        {
+          "transition": "hidden",
+          "fresh_index": 5,
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "-DElab.inServer=true",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 1,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Nat : Type",
+              "endPos": {
+                "column": 6,
+                "line": 6
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 6
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Bool : Type",
+              "endPos": {
+                "column": 6,
+                "line": 7
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 7
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "String : Type",
+              "endPos": {
+                "column": 6,
+                "line": 8
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 8
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Meta`",
+              "endPos": {
+                "column": 33,
+                "line": 10
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 10
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Run`",
+              "endPos": {
+                "column": 32,
+                "line": 11
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 11
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 12
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 12
+              },
+              "severity": "information"
+            }
+          ],
+          "missing": [
+            "snapshot12732Meta",
+            "snapshot12732Run"
+          ],
+          "ran": false
+        },
+        {
+          "transition": "moved",
+          "fresh_index": 6,
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "-DElab.inServer=true",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 1,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Nat : Type",
+              "endPos": {
+                "column": 6,
+                "line": 7
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 7
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Bool : Type",
+              "endPos": {
+                "column": 6,
+                "line": 8
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 8
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "String : Type",
+              "endPos": {
+                "column": 6,
+                "line": 9
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 9
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Meta`",
+              "endPos": {
+                "column": 33,
+                "line": 11
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 11
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Run`",
+              "endPos": {
+                "column": 32,
+                "line": 12
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 12
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 13
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 13
+              },
+              "severity": "information"
+            }
+          ],
+          "missing": [
+            "snapshot12732Meta",
+            "snapshot12732Run"
+          ],
+          "ran": true
+        },
+        {
+          "transition": "direct",
+          "fresh_index": 7,
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "-DElab.inServer=true",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 1,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Nat : Type",
+              "endPos": {
+                "column": 6,
+                "line": 6
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 6
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Bool : Type",
+              "endPos": {
+                "column": 6,
+                "line": 7
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 7
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "String : Type",
+              "endPos": {
+                "column": 6,
+                "line": 8
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 8
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Run`",
+              "endPos": {
+                "column": 32,
+                "line": 11
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 11
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 12
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 12
+              },
+              "severity": "information"
+            }
+          ],
+          "missing": [
+            "snapshot12732Run"
+          ],
+          "ran": true
+        },
+        {
+          "transition": "meta",
+          "fresh_index": 8,
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "-DElab.inServer=true",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 0,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Nat : Type",
+              "endPos": {
+                "column": 6,
+                "line": 6
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 6
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Bool : Type",
+              "endPos": {
+                "column": 6,
+                "line": 7
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 7
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "String : Type",
+              "endPos": {
+                "column": 6,
+                "line": 8
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 8
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 12
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 12
+              },
+              "severity": "information"
+            }
+          ],
+          "missing": [],
+          "ran": true
+        },
+        {
+          "transition": "switch",
+          "fresh_index": 0,
+          "matches_fresh": true,
+          "args": [
+            "-j2",
+            "--json",
+            "--incr-load=cache.snap",
+            "Check.lean"
+          ],
+          "exit": 1,
+          "messages": [
+            {
+              "caption": "",
+              "data": "Nat : Type",
+              "endPos": {
+                "column": 6,
+                "line": 6
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 6
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Bool : Type",
+              "endPos": {
+                "column": 6,
+                "line": 7
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 7
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "String : Type",
+              "endPos": {
+                "column": 6,
+                "line": 8
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 8
+              },
+              "severity": "information"
+            },
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Meta`",
+              "endPos": {
+                "column": 33,
+                "line": 10
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 10
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unknown option `snapshot12732Run`",
+              "endPos": {
+                "column": 32,
+                "line": 11
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 11
+              },
+              "severity": "error"
+            },
+            {
+              "caption": "",
+              "data": "Unit : Type",
+              "endPos": {
+                "column": 6,
+                "line": 12
+              },
+              "fileName": "Check.lean",
+              "isSilent": false,
+              "keepFullRange": false,
+              "kind": "[anonymous]",
+              "pos": {
+                "column": 0,
+                "line": 12
+              },
+              "severity": "information"
+            }
+          ],
+          "missing": [
+            "snapshot12732Meta",
+            "snapshot12732Run"
+          ],
+          "ran": true
+        }
+      ]
+    }
+  ],
+  "compiler": "Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)",
+  "policy": "patched",
+  "custom_driver": false,
+  "driver_sha256": "c3b6191fe68fa3a2d1afd1796c555b5f1410f0d64145016c9a4ebd942a53a5cb",
+  "script_sha256": "a0ef7bc88e21069a52250eeec6d469a25c1fb74da9f216148a303c910f583d9c",
+  "mismatches": [],
+  "loads": 38
+}

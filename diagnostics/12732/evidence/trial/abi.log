@@ -1,0 +1,5 @@
+974add51228704d963dd0612a648b123db6b61ed84bc6c7e4c44d2a3d4777c70
+uint8_t lean_has_mod_init_core(lean_object*);
+extern "C" LEAN_EXPORT uint8_t lean_has_mod_init_core(b_obj_arg sym) {
+uint8_t lean_has_mod_init_core(lean_object*);
+present=true absent=false

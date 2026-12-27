@@ -1,0 +1,5 @@
+name = "option_phase"
+precompileModules = false
+
+[[lean_lib]]
+name = "OptionPhase"

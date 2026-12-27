@@ -1,0 +1,387 @@
+Test project <work>/run/main/build/release/stage1
+        Start  456: deprecated/elab/eqnOptions.lean
+        Start 1987: elab/deprecate_option_meta.lean
+        Start 1989: elab/deprecatedOptions.lean
+  1/191 Test  #456: deprecated/elab/eqnOptions.lean ........................   Passed    0.67 sec
+        Start 2049: elab/diagnosticsMsgOptional.lean
+  2/191 Test #1989: elab/deprecatedOptions.lean ............................   Passed    0.67 sec
+        Start 2170: elab/eqnTypesCallerOptions.lean
+  3/191 Test #1987: elab/deprecate_option_meta.lean ........................   Passed    0.71 sec
+        Start 2811: elab/grind_norm_sym_option.lean
+  4/191 Test #2049: elab/diagnosticsMsgOptional.lean .......................   Passed    0.50 sec
+        Start 2819: elab/grind_option.lean
+  5/191 Test #2170: elab/eqnTypesCallerOptions.lean ........................   Passed    0.86 sec
+        Start 3056: elab/initializeNonemptyErrorMsg.lean
+  6/191 Test #2811: elab/grind_norm_sym_option.lean ........................   Passed    0.99 sec
+        Start 3470: elab/lspOptionalVersion.lean
+  7/191 Test #3056: elab/initializeNonemptyErrorMsg.lean ...................   Passed    0.74 sec
+        Start 3692: elab/optionDecEq.lean
+  8/191 Test #2819: elab/grind_option.lean .................................   Passed    1.19 sec
+        Start 3693: elab/optionGetD.lean
+  9/191 Test #3470: elab/lspOptionalVersion.lean ...........................   Passed    0.88 sec
+        Start 3915: elab/setOptionErrors.lean
+ 10/191 Test #3692: elab/optionDecEq.lean ..................................   Passed    0.68 sec
+        Start 3916: elab/setOptionTermTactic.lean
+ 11/191 Test #3693: elab/optionGetD.lean ...................................   Passed    0.78 sec
+        Start 4348: elab/tc_cache_options.lean
+ 12/191 Test #3915: elab/setOptionErrors.lean ..............................   Passed    0.59 sec
+        Start 4349: elab/tc_cache_options_key.lean
+ 13/191 Test #3916: elab/setOptionTermTactic.lean ..........................   Passed    0.66 sec
+        Start 4408: elab/traceClassScopes.lean
+ 14/191 Test #4349: elab/tc_cache_options_key.lean .........................   Passed    0.60 sec
+        Start 4586: elab/versoDocSetOptionIn.lean
+ 15/191 Test #4348: elab/tc_cache_options.lean .............................   Passed    1.09 sec
+        Start 4637: elab/withSetOptionIn.lean
+ 16/191 Test #4586: elab/versoDocSetOptionIn.lean ..........................   Passed    0.86 sec
+        Start 5128: misc/lean_unknown_option.sh
+ 17/191 Test #4408: elab/traceClassScopes.lean .............................   Passed    1.46 sec
+        Start 5149: server_interactive/1018unknowMVarIssue.lean
+ 18/191 Test #5128: misc/lean_unknown_option.sh ............................   Passed    0.66 sec
+        Start 5150: server_interactive/1031.lean
+ 19/191 Test #4637: elab/withSetOptionIn.lean ..............................   Passed    1.93 sec
+        Start 5151: server_interactive/10898.lean
+ 20/191 Test #5149: server_interactive/1018unknowMVarIssue.lean ............   Passed    1.91 sec
+        Start 5152: server_interactive/12369.lean
+ 21/191 Test #5150: server_interactive/1031.lean ...........................   Passed    1.86 sec
+        Start 5153: server_interactive/1265.lean
+ 22/191 Test #5151: server_interactive/10898.lean ..........................   Passed    1.80 sec
+        Start 5154: server_interactive/1403.lean
+ 23/191 Test #5152: server_interactive/12369.lean ..........................   Passed    2.29 sec
+        Start 5155: server_interactive/15053.lean
+ 24/191 Test #5153: server_interactive/1265.lean ...........................   Passed    2.76 sec
+        Start 5156: server_interactive/15108.lean
+ 25/191 Test #5154: server_interactive/1403.lean ...........................   Passed    2.00 sec
+        Start 5157: server_interactive/1525.lean
+ 26/191 Test #5155: server_interactive/15053.lean ..........................   Passed    2.28 sec
+        Start 5158: server_interactive/1659.lean
+ 27/191 Test #5156: server_interactive/15108.lean ..........................   Passed    1.85 sec
+        Start 5159: server_interactive/2058.lean
+ 28/191 Test #5157: server_interactive/1525.lean ...........................   Passed    1.83 sec
+        Start 5160: server_interactive/2881.lean
+ 29/191 Test #5158: server_interactive/1659.lean ...........................   Passed    1.91 sec
+        Start 5161: server_interactive/4078.lean
+ 30/191 Test #5159: server_interactive/2058.lean ...........................   Passed    1.90 sec
+        Start 5162: server_interactive/4880.lean
+ 31/191 Test #5160: server_interactive/2881.lean ...........................   Passed    1.94 sec
+        Start 5163: server_interactive/533.lean
+ 32/191 Test #5161: server_interactive/4078.lean ...........................   Passed    1.72 sec
+        Start 5164: server_interactive/5659.lean
+ 33/191 Test #5163: server_interactive/533.lean ............................   Passed    1.47 sec
+        Start 5165: server_interactive/6594.lean
+ 34/191 Test #5162: server_interactive/4880.lean ...........................   Passed    1.74 sec
+        Start 5166: server_interactive/8108.lean
+ 35/191 Test #5164: server_interactive/5659.lean ...........................   Passed    1.77 sec
+        Start 5167: server_interactive/863.lean
+ 36/191 Test #5165: server_interactive/6594.lean ...........................   Passed    1.82 sec
+        Start 5168: server_interactive/Diff.lean
+ 37/191 Test #5166: server_interactive/8108.lean ...........................   Passed    1.86 sec
+        Start 5169: server_interactive/amb.lean
+ 38/191 Test #5167: server_interactive/863.lean ............................   Passed    1.20 sec
+        Start 5170: server_interactive/anonHyp.lean
+ 39/191 Test #5168: server_interactive/Diff.lean ...........................   Passed    1.52 sec
+        Start 5171: server_interactive/autoBoundIssue.lean
+ 40/191 Test #5169: server_interactive/amb.lean ............................   Passed    1.35 sec
+        Start 5172: server_interactive/builtinCodeactions.lean
+ 41/191 Test #5170: server_interactive/anonHyp.lean ........................   Passed    1.36 sec
+        Start 5173: server_interactive/cancellation.lean
+ 42/191 Test #5172: server_interactive/builtinCodeactions.lean .............   Passed    1.47 sec
+        Start 5174: server_interactive/cancellation_empty_by.lean
+ 43/191 Test #5171: server_interactive/autoBoundIssue.lean .................   Passed    1.69 sec
+        Start 5175: server_interactive/cancellation_par.lean
+ 44/191 Test #5174: server_interactive/cancellation_empty_by.lean ..........   Passed    2.40 sec
+        Start 5176: server_interactive/cancellation_try_plain.lean
+ 45/191 Test #5175: server_interactive/cancellation_par.lean ...............   Passed    3.84 sec
+        Start 5177: server_interactive/catHover.lean
+ 46/191 Test #5177: server_interactive/catHover.lean .......................   Passed    4.73 sec
+        Start 5178: server_interactive/codeActions.lean
+ 47/191 Test #5176: server_interactive/cancellation_try_plain.lean .........   Passed    8.76 sec
+        Start 5179: server_interactive/codeaction.lean
+ 48/191 Test #5178: server_interactive/codeActions.lean ....................   Passed    2.84 sec
+        Start 5180: server_interactive/compHeader.lean
+ 49/191 Test #5179: server_interactive/codeaction.lean .....................   Passed    2.81 sec
+        Start 5181: server_interactive/compNamespace.lean
+ 50/191 Test #5180: server_interactive/compHeader.lean .....................   Passed    2.53 sec
+        Start 5182: server_interactive/completion.lean
+ 51/191 Test #5182: server_interactive/completion.lean .....................   Passed    2.44 sec
+        Start 5183: server_interactive/completion2.lean
+ 52/191 Test #5181: server_interactive/compNamespace.lean ..................   Passed    2.72 sec
+        Start 5184: server_interactive/completion3.lean
+ 53/191 Test #5173: server_interactive/cancellation.lean ...................   Passed   18.59 sec
+        Start 5185: server_interactive/completion4.lean
+ 54/191 Test #5183: server_interactive/completion2.lean ....................   Passed    2.62 sec
+        Start 5186: server_interactive/completion5.lean
+ 55/191 Test #5184: server_interactive/completion3.lean ....................   Passed    2.60 sec
+        Start 5187: server_interactive/completion6.lean
+ 56/191 Test #5185: server_interactive/completion4.lean ....................   Passed    2.73 sec
+        Start 5188: server_interactive/completion7.lean
+ 57/191 Test #5186: server_interactive/completion5.lean ....................   Passed    1.96 sec
+        Start 5189: server_interactive/completionAtPrint.lean
+ 58/191 Test #5187: server_interactive/completion6.lean ....................   Passed    2.19 sec
+        Start 5190: server_interactive/completionBracketedDot.lean
+ 59/191 Test #5188: server_interactive/completion7.lean ....................   Passed    1.24 sec
+        Start 5191: server_interactive/completionCheck.lean
+ 60/191 Test #5189: server_interactive/completionAtPrint.lean ..............   Passed    2.17 sec
+        Start 5192: server_interactive/completionDanglingDot.lean
+ 61/191 Test #5190: server_interactive/completionBracketedDot.lean .........   Passed    1.85 sec
+        Start 5193: server_interactive/completionDeprecation.lean
+ 62/191 Test #5191: server_interactive/completionCheck.lean ................   Passed    2.39 sec
+        Start 5194: server_interactive/completionEOF.lean
+ 63/191 Test #5192: server_interactive/completionDanglingDot.lean ..........   Passed    2.65 sec
+        Start 5195: server_interactive/completionEmptyBy.lean
+ 64/191 Test #5193: server_interactive/completionDeprecation.lean ..........   Passed    2.74 sec
+        Start 5196: server_interactive/completionEmptyByBracketed.lean
+ 65/191 Test #5194: server_interactive/completionEOF.lean ..................   Passed    1.76 sec
+        Start 5197: server_interactive/completionEndSection.lean
+ 66/191 Test #5195: server_interactive/completionEmptyBy.lean ..............   Passed    1.67 sec
+        Start 5198: server_interactive/completionFallback.lean
+ 67/191 Test #5196: server_interactive/completionEmptyByBracketed.lean .....   Passed    1.69 sec
+        Start 5199: server_interactive/completionFromExpectedType.lean
+ 68/191 Test #5197: server_interactive/completionEndSection.lean ...........   Passed    1.71 sec
+        Start 5200: server_interactive/completionIStr.lean
+ 69/191 Test #5200: server_interactive/completionIStr.lean .................   Passed    2.99 sec
+        Start 5201: server_interactive/completionOpenNamespaces.lean
+ 70/191 Test #5199: server_interactive/completionFromExpectedType.lean .....   Passed    3.04 sec
+        Start 5202: server_interactive/completionOption.lean
+ 71/191 Test #5198: server_interactive/completionFallback.lean .............   Passed    3.26 sec
+        Start 5203: server_interactive/completionPrefixIssue.lean
+ 72/191 Test #5202: server_interactive/completionOption.lean ...............   Passed    1.90 sec
+        Start 5204: server_interactive/completionPrivateTypes.lean
+ 73/191 Test #5201: server_interactive/completionOpenNamespaces.lean .......   Passed    2.36 sec
+        Start 5205: server_interactive/completionPrv.lean
+ 74/191 Test #5203: server_interactive/completionPrefixIssue.lean ..........   Passed    2.55 sec
+        Start 5206: server_interactive/completionStructureInstance.lean
+ 75/191 Test #5204: server_interactive/completionPrivateTypes.lean .........   Passed    2.09 sec
+        Start 5207: server_interactive/completionTactics.lean
+ 76/191 Test #5205: server_interactive/completionPrv.lean ..................   Passed    2.76 sec
+        Start 5208: server_interactive/definition.lean
+ 77/191 Test #5206: server_interactive/completionStructureInstance.lean ....   Passed    3.24 sec
+        Start 5209: server_interactive/deprecatedSyntaxCodeAction.lean
+ 78/191 Test #5207: server_interactive/completionTactics.lean ..............   Passed    2.09 sec
+        Start 5210: server_interactive/discrsIssue.lean
+ 79/191 Test #5210: server_interactive/discrsIssue.lean ....................   Passed    2.30 sec
+        Start 5211: server_interactive/docstringLinksExamples.lean
+ 80/191 Test #5209: server_interactive/deprecatedSyntaxCodeAction.lean .....   Passed    3.46 sec
+        Start 5212: server_interactive/documentSymbols.lean
+ 81/191 Test #5212: server_interactive/documentSymbols.lean ................   Passed    2.02 sec
+        Start 5213: server_interactive/dotIdCompletion.lean
+ 82/191 Test #5211: server_interactive/docstringLinksExamples.lean .........   Passed    2.96 sec
+        Start 5214: server_interactive/dottedIdentNotation.lean
+ 83/191 Test #5213: server_interactive/dotIdCompletion.lean ................   Passed    3.00 sec
+        Start 5215: server_interactive/editAfterError.lean
+ 84/191 Test #5214: server_interactive/dottedIdentNotation.lean ............   Passed    3.16 sec
+        Start 5216: server_interactive/editCompletion.lean
+ 85/191 Test #5215: server_interactive/editAfterError.lean .................   Passed    1.74 sec
+        Start 5217: server_interactive/errorExplanationInteractive.lean
+ 86/191 Test #5216: server_interactive/editCompletion.lean .................   Passed    2.16 sec
+        Start 5218: server_interactive/expectedTypeAsGoal.lean
+ 87/191 Test #5217: server_interactive/errorExplanationInteractive.lean ....   Passed    1.74 sec
+        Start 5219: server_interactive/explicitAppInstHole.lean
+ 88/191 Test #5218: server_interactive/expectedTypeAsGoal.lean .............   Passed    1.67 sec
+        Start 5220: server_interactive/findReferences.lean
+ 89/191 Test #5219: server_interactive/explicitAppInstHole.lean ............   Passed    1.57 sec
+        Start 5221: server_interactive/foldingRange.lean
+ 90/191 Test #5221: server_interactive/foldingRange.lean ...................   Passed    2.27 sec
+        Start 5222: server_interactive/foldingRangePrivate.lean
+ 91/191 Test #5222: server_interactive/foldingRangePrivate.lean ............   Passed    1.98 sec
+        Start 5223: server_interactive/foldingRangePrivateNonModule.lean
+ 92/191 Test #5208: server_interactive/definition.lean .....................   Passed   18.70 sec
+        Start 5224: server_interactive/foldingRangeProofs.lean
+ 93/191 Test #5223: server_interactive/foldingRangePrivateNonModule.lean ...   Passed    1.54 sec
+        Start 5225: server_interactive/foldingRangeProofsModule.lean
+ 94/191 Test #5224: server_interactive/foldingRangeProofs.lean .............   Passed    2.41 sec
+        Start 5226: server_interactive/fvarIdCollision.lean
+ 95/191 Test #5225: server_interactive/foldingRangeProofsModule.lean .......   Passed    1.60 sec
+        Start 5227: server_interactive/ghostGoals.lean
+ 96/191 Test #5227: server_interactive/ghostGoals.lean .....................   Passed    1.76 sec
+        Start 5228: server_interactive/goTo.lean
+ 97/191 Test #5220: server_interactive/findReferences.lean .................   Passed   15.24 sec
+        Start 5229: server_interactive/goTo2.lean
+ 98/191 Test #5226: server_interactive/fvarIdCollision.lean ................   Passed   14.97 sec
+        Start 5230: server_interactive/goToMutVarAfterFor.lean
+ 99/191 Test #5228: server_interactive/goTo.lean ...........................   Passed   15.54 sec
+        Start 5231: server_interactive/goalEOF.lean
+100/191 Test #5231: server_interactive/goalEOF.lean ........................   Passed    1.58 sec
+        Start 5232: server_interactive/goalIssue.lean
+101/191 Test #5232: server_interactive/goalIssue.lean ......................   Passed    1.72 sec
+        Start 5233: server_interactive/goalsAccomplished.lean
+102/191 Test #5229: server_interactive/goTo2.lean ..........................   Passed   14.20 sec
+        Start 5234: server_interactive/guardMsgsCodeAction.lean
+103/191 Test #5233: server_interactive/goalsAccomplished.lean ..............   Passed    1.46 sec
+        Start 5235: server_interactive/haveInfo.lean
+104/191 Test #5234: server_interactive/guardMsgsCodeAction.lean ............   Passed    1.46 sec
+        Start 5236: server_interactive/highlight.lean
+105/191 Test #5235: server_interactive/haveInfo.lean .......................   Passed    1.48 sec
+        Start 5237: server_interactive/highlightMatches.lean
+106/191 Test #5236: server_interactive/highlight.lean ......................   Passed    1.66 sec
+        Start 5238: server_interactive/hover.lean
+107/191 Test #5237: server_interactive/highlightMatches.lean ...............   Passed    2.87 sec
+        Start 5239: server_interactive/hoverAt.lean
+108/191 Test #5230: server_interactive/goToMutVarAfterFor.lean .............   Passed   13.74 sec
+        Start 5240: server_interactive/hoverBinderUnderscore.lean
+109/191 Test #5239: server_interactive/hoverAt.lean ........................   Passed    1.94 sec
+        Start 5241: server_interactive/hoverDoForIn.lean
+110/191 Test #5240: server_interactive/hoverBinderUnderscore.lean ..........   Passed    1.44 sec
+        Start 5242: server_interactive/hoverDot.lean
+111/191 Test #5241: server_interactive/hoverDoForIn.lean ...................   Passed    1.48 sec
+        Start 5243: server_interactive/hoverException.lean
+112/191 Test #5242: server_interactive/hoverDot.lean .......................   Passed    1.70 sec
+        Start 5244: server_interactive/hoverMatch.lean
+113/191 Test #5243: server_interactive/hoverException.lean .................   Passed    1.73 sec
+        Start 5245: server_interactive/hoverMutVarInDiagnostic.lean
+114/191 Test #5244: server_interactive/hoverMatch.lean .....................   Passed    1.57 sec
+        Start 5246: server_interactive/hoverTacticExt.lean
+115/191 Test #5245: server_interactive/hoverMutVarInDiagnostic.lean ........   Passed    1.63 sec
+        Start 5247: server_interactive/hoverTacticHoleSibling.lean
+116/191 Test #5246: server_interactive/hoverTacticExt.lean .................   Passed    1.84 sec
+        Start 5248: server_interactive/importCompletion.lean
+117/191 Test #5247: server_interactive/hoverTacticHoleSibling.lean .........   Passed    1.69 sec
+        Start 5249: server_interactive/impossibleTactic.lean
+118/191 Test #5248: server_interactive/importCompletion.lean ...............   Passed    1.32 sec
+        Start 5250: server_interactive/inWordCompletion.lean
+119/191 Test #5249: server_interactive/impossibleTactic.lean ...............   Passed    1.40 sec
+        Start 5251: server_interactive/incomingCallHierarchy.lean
+120/191 Test #5250: server_interactive/inWordCompletion.lean ...............   Passed    1.24 sec
+        Start 5252: server_interactive/incomingCallHierarchyWhere.lean
+121/191 Test #5238: server_interactive/hover.lean ..........................   Passed   13.78 sec
+        Start 5253: server_interactive/incrementalCombinator.lean
+122/191 Test #5253: server_interactive/incrementalCombinator.lean ..........   Passed    8.89 sec
+        Start 5254: server_interactive/incrementalCommand.lean
+123/191 Test #5251: server_interactive/incomingCallHierarchy.lean ..........   Passed   13.08 sec
+        Start 5255: server_interactive/incrementalDeprecatedIn.lean
+124/191 Test #5252: server_interactive/incomingCallHierarchyWhere.lean .....   Passed   12.88 sec
+        Start 5256: server_interactive/incrementalInduction.lean
+125/191 Test #5255: server_interactive/incrementalDeprecatedIn.lean ........   Passed    2.86 sec
+        Start 5257: server_interactive/incrementalMutual.lean
+126/191 Test #5254: server_interactive/incrementalCommand.lean .............   Passed    8.56 sec
+        Start 5258: server_interactive/incrementalTactic.lean
+127/191 Test #5256: server_interactive/incrementalInduction.lean ...........   Passed    7.36 sec
+        Start 5259: server_interactive/inductionStructIndexGoal.lean
+128/191 Test #5259: server_interactive/inductionStructIndexGoal.lean .......   Passed    2.04 sec
+        Start 5260: server_interactive/infoIssues.lean
+129/191 Test #5257: server_interactive/incrementalMutual.lean ..............   Passed    7.62 sec
+        Start 5261: server_interactive/inlayHints.lean
+130/191 Test #5261: server_interactive/inlayHints.lean .....................   Passed    1.77 sec
+        Start 5262: server_interactive/interactiveDiagnostics.lean
+131/191 Test #5260: server_interactive/infoIssues.lean .....................   Passed    2.29 sec
+        Start 5263: server_interactive/interactiveGoalGoToLoc.lean
+132/191 Test #5262: server_interactive/interactiveDiagnostics.lean .........   Passed    1.83 sec
+        Start 5264: server_interactive/interactiveGoalPopups.lean
+133/191 Test #5263: server_interactive/interactiveGoalGoToLoc.lean .........   Passed    1.79 sec
+        Start 5265: server_interactive/interactiveTermGoals.lean
+134/191 Test #5264: server_interactive/interactiveGoalPopups.lean ..........   Passed    1.62 sec
+        Start 5266: server_interactive/interactiveTraces.lean
+135/191 Test #5265: server_interactive/interactiveTermGoals.lean ...........   Passed    1.90 sec
+        Start 5267: server_interactive/internalNamesIssue.lean
+136/191 Test #5258: server_interactive/incrementalTactic.lean ..............   Passed   10.24 sec
+        Start 5268: server_interactive/invalidSyntaxUnusedVariable.lean
+137/191 Test #5268: server_interactive/invalidSyntaxUnusedVariable.lean ....   Passed    1.88 sec
+        Start 5269: server_interactive/isRflParallel.lean
+138/191 Test #5267: server_interactive/internalNamesIssue.lean .............   Passed    2.33 sec
+        Start 5270: server_interactive/issue13705.lean
+139/191 Test #5266: server_interactive/interactiveTraces.lean ..............   Passed    3.23 sec
+        Start 5271: server_interactive/issue13705_exact.lean
+140/191 Test #5269: server_interactive/isRflParallel.lean ..................   Passed    1.91 sec
+        Start 5272: server_interactive/issue14218.lean
+141/191 Test #5270: server_interactive/issue13705.lean .....................   Passed    2.22 sec
+        Start 5273: server_interactive/issue4527.lean
+142/191 Test #5273: server_interactive/issue4527.lean ......................   Passed    2.44 sec
+        Start 5274: server_interactive/issue5021.lean
+143/191 Test #5271: server_interactive/issue13705_exact.lean ...............   Passed    4.27 sec
+        Start 5275: server_interactive/issue5597.lean
+144/191 Test #5272: server_interactive/issue14218.lean .....................   Passed    3.36 sec
+        Start 5276: server_interactive/jumpMutual.lean
+145/191 Test #5275: server_interactive/issue5597.lean ......................   Passed    1.47 sec
+        Start 5277: server_interactive/keywordCompletion.lean
+146/191 Test #5274: server_interactive/issue5021.lean ......................   Passed    1.50 sec
+        Start 5278: server_interactive/lean3HoverIssue.lean
+147/191 Test #5277: server_interactive/keywordCompletion.lean ..............   Passed    1.23 sec
+        Start 5279: server_interactive/linterCodeAction.lean
+148/191 Test #5278: server_interactive/lean3HoverIssue.lean ................   Passed    1.47 sec
+        Start 5280: server_interactive/macroGoalIssue.lean
+149/191 Test #5280: server_interactive/macroGoalIssue.lean .................   Passed    1.81 sec
+        Start 5281: server_interactive/match.lean
+150/191 Test #5279: server_interactive/linterCodeAction.lean ...............   Passed    2.27 sec
+        Start 5282: server_interactive/matchPatternHover.lean
+151/191 Test #5282: server_interactive/matchPatternHover.lean ..............   Passed    1.89 sec
+        Start 5283: server_interactive/matchStxCompletion.lean
+152/191 Test #5281: server_interactive/match.lean ..........................   Passed    2.11 sec
+        Start 5284: server_interactive/moduleHierarchyImports.lean
+153/191 Test #5283: server_interactive/matchStxCompletion.lean .............   Passed    2.03 sec
+        Start 5285: server_interactive/outgoingCallHierarchy.lean
+154/191 Test #5276: server_interactive/jumpMutual.lean .....................   Passed   13.47 sec
+        Start 5286: server_interactive/partialNamespace.lean
+155/191 Test #5286: server_interactive/partialNamespace.lean ...............   Passed    1.65 sec
+        Start 5287: server_interactive/plainGoal.lean
+156/191 Test #5287: server_interactive/plainGoal.lean ......................   Passed    2.20 sec
+        Start 5288: server_interactive/plainGoalEmptyBy.lean
+157/191 Test #5288: server_interactive/plainGoalEmptyBy.lean ...............   Passed    1.43 sec
+        Start 5289: server_interactive/plainGoalEmptyByNested.lean
+158/191 Test #5284: server_interactive/moduleHierarchyImports.lean .........   Passed   12.42 sec
+        Start 5290: server_interactive/plainTermGoal.lean
+159/191 Test #5289: server_interactive/plainGoalEmptyByNested.lean .........   Passed    1.47 sec
+        Start 5291: server_interactive/postprocess_traces_hover.lean
+160/191 Test #5290: server_interactive/plainTermGoal.lean ..................   Passed    1.59 sec
+        Start 5292: server_interactive/ppShowLetValues.lean
+161/191 Test #5285: server_interactive/outgoingCallHierarchy.lean ..........   Passed   12.75 sec
+        Start 5293: server_interactive/rawTermTacHole.lean
+162/191 Test #5292: server_interactive/ppShowLetValues.lean ................   Passed    1.68 sec
+        Start 5294: server_interactive/rename.lean
+163/191 Test #5293: server_interactive/rawTermTacHole.lean .................   Passed    1.50 sec
+        Start 5295: server_interactive/rwElabConst.lean
+164/191 Test #5294: server_interactive/rename.lean .........................   Passed    1.85 sec
+        Start 5296: server_interactive/semanticTokens.lean
+165/191 Test #5295: server_interactive/rwElabConst.lean ....................   Passed    2.22 sec
+        Start 5297: server_interactive/semanticTokensMarkdownDocs.lean
+166/191 Test #5296: server_interactive/semanticTokens.lean .................   Passed    1.43 sec
+        Start 5298: server_interactive/semanticTokensMarkdownIndent.lean
+167/191 Test #5297: server_interactive/semanticTokensMarkdownDocs.lean .....   Passed    1.38 sec
+        Start 5299: server_interactive/semanticTokensVersoDocs.lean
+168/191 Test #5298: server_interactive/semanticTokensMarkdownIndent.lean ...   Passed    1.34 sec
+        Start 5300: server_interactive/semanticTokensVersoDocument.lean
+169/191 Test #5299: server_interactive/semanticTokensVersoDocs.lean ........   Passed    1.87 sec
+        Start 5301: server_interactive/signatureHelp.lean
+170/191 Test #5300: server_interactive/semanticTokensVersoDocument.lean ....   Passed    2.19 sec
+        Start 5302: server_interactive/stdOutput.lean
+171/191 Test #5301: server_interactive/signatureHelp.lean ..................   Passed    1.94 sec
+        Start 5303: server_interactive/strInterpSynthError.lean
+172/191 Test #5302: server_interactive/stdOutput.lean ......................   Passed    2.45 sec
+        Start 5304: server_interactive/structGoTo.lean
+173/191 Test #5303: server_interactive/strInterpSynthError.lean ............   Passed    1.75 sec
+        Start 5305: server_interactive/structInstFieldHints.lean
+174/191 Test #5304: server_interactive/structGoTo.lean .....................   Passed    1.46 sec
+        Start 5306: server_interactive/structNameParentProj.lean
+175/191 Test #5291: server_interactive/postprocess_traces_hover.lean .......   Passed   12.95 sec
+        Start 5307: server_interactive/tacticInduction.lean
+176/191 Test #5306: server_interactive/structNameParentProj.lean ...........   Passed    1.52 sec
+        Start 5308: server_interactive/terminationBySuggestion.lean
+177/191 Test #5305: server_interactive/structInstFieldHints.lean ...........   Passed    2.63 sec
+        Start 5309: server_interactive/travellingCompletions.lean
+178/191 Test #5307: server_interactive/tacticInduction.lean ................   Passed    1.64 sec
+        Start 5310: server_interactive/tryThisCodeAction.lean
+179/191 Test #5310: server_interactive/tryThisCodeAction.lean ..............   Passed    1.53 sec
+        Start 5311: server_interactive/unknownIdentifierCodeActions.lean
+180/191 Test #5308: server_interactive/terminationBySuggestion.lean ........   Passed    2.20 sec
+        Start 5312: server_interactive/unterminatedDocComment.lean
+181/191 Test #5312: server_interactive/unterminatedDocComment.lean .........   Passed    1.87 sec
+        Start 5313: server_interactive/userWidget.lean
+182/191 Test #5309: server_interactive/travellingCompletions.lean ..........   Passed    5.48 sec
+        Start 5314: server_interactive/vcgenInfoTree.lean
+183/191 Test #5313: server_interactive/userWidget.lean .....................   Passed    2.33 sec
+        Start 5315: server_interactive/workspaceSymbols.lean
+184/191 Test #5314: server_interactive/vcgenInfoTree.lean ..................   Passed    2.22 sec
+        Start 5336: pkg/deprecated_option
+185/191 Test #5336: pkg/deprecated_option ..................................   Passed    4.12 sec
+        Start 5345: pkg/initialize
+186/191 Test #5345: pkg/initialize .........................................   Passed    1.69 sec
+        Start 5357: pkg/module
+187/191 Test #5315: server_interactive/workspaceSymbols.lean ...............   Passed   14.96 sec
+        Start 5372: pkg/user_attr
+188/191 Test #5372: pkg/user_attr ..........................................   Passed    5.92 sec
+        Start 5373: pkg/user_attr_app
+189/191 Test #5357: pkg/module .............................................   Passed   14.51 sec
+190/191 Test #5373: pkg/user_attr_app ......................................   Passed   35.83 sec
+191/191 Test #5311: server_interactive/unknownIdentifierCodeActions.lean ...   Passed   77.12 sec
+
+100% tests passed, 0 tests failed out of 191
+
+Total Test time (real) = 264.41 sec

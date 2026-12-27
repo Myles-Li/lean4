@@ -1,0 +1,913 @@
+{
+  "sources": {
+    "Provider": "module\npublic import Lean.Data.Options\npublic meta import Lean.Data.Options\npublic meta register_option snapshot12732Meta : Bool := { defValue := false }\npublic register_option snapshot12732Run : Bool := { defValue := false }\n",
+    "Bridge": "module\nimport Provider\n",
+    "InnerMeta": "module\nmeta import Provider\n",
+    "Marked": "module\nmeta import Provider\nmeta initialize pure ()\n",
+    "Relay": "module\nmeta import Bridge\n",
+    "Stop": "module\nmeta import InnerMeta\n"
+  },
+  "tail": "set_option snapshot12732Run true\n#check Unit\n",
+  "builds": [
+    {
+      "args": [
+        "-j2",
+        "--json",
+        "-o",
+        "Provider.olean",
+        "-c",
+        "Provider.c",
+        "Provider.lean"
+      ],
+      "exit": 0,
+      "messages": []
+    },
+    {
+      "args": [
+        "-j2",
+        "--json",
+        "-o",
+        "Bridge.olean",
+        "Bridge.lean"
+      ],
+      "exit": 0,
+      "messages": []
+    },
+    {
+      "args": [
+        "-j2",
+        "--json",
+        "-o",
+        "InnerMeta.olean",
+        "InnerMeta.lean"
+      ],
+      "exit": 0,
+      "messages": []
+    },
+    {
+      "args": [
+        "-j2",
+        "--json",
+        "-o",
+        "Marked.olean",
+        "Marked.lean"
+      ],
+      "exit": 0,
+      "messages": []
+    },
+    {
+      "args": [
+        "-j2",
+        "--json",
+        "-o",
+        "Relay.olean",
+        "Relay.lean"
+      ],
+      "exit": 0,
+      "messages": []
+    },
+    {
+      "args": [
+        "-j2",
+        "--json",
+        "-o",
+        "Stop.olean",
+        "Stop.lean"
+      ],
+      "exit": 0,
+      "messages": []
+    }
+  ],
+  "cases": [
+    {
+      "header": "import InnerMeta",
+      "mode": "batch",
+      "expected_missing": [
+        "snapshot12732Run"
+      ],
+      "fresh": {
+        "args": [
+          "-j2",
+          "--json",
+          "--load-dynlib=./libprovider.so",
+          "Check.lean"
+        ],
+        "exit": 1,
+        "messages": [
+          {
+            "caption": "",
+            "data": "Unknown option `snapshot12732Run`",
+            "endPos": {
+              "column": 32,
+              "line": 3
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 3
+            },
+            "severity": "error"
+          },
+          {
+            "caption": "",
+            "data": "Unit : Type",
+            "endPos": {
+              "column": 6,
+              "line": 4
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 4
+            },
+            "severity": "information"
+          }
+        ]
+      },
+      "save": {
+        "args": [
+          "-j2",
+          "--json",
+          "--load-dynlib=./libprovider.so",
+          "--incr-header-save=check.snap",
+          "Check.lean"
+        ],
+        "exit": 0,
+        "messages": []
+      },
+      "load": {
+        "args": [
+          "-j2",
+          "--json",
+          "--load-dynlib=./libprovider.so",
+          "--incr-load=check.snap",
+          "Check.lean"
+        ],
+        "exit": 1,
+        "messages": [
+          {
+            "caption": "",
+            "data": "Unknown option `snapshot12732Run`",
+            "endPos": {
+              "column": 32,
+              "line": 3
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 3
+            },
+            "severity": "error"
+          },
+          {
+            "caption": "",
+            "data": "Unit : Type",
+            "endPos": {
+              "column": 6,
+              "line": 4
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 4
+            },
+            "severity": "information"
+          }
+        ]
+      },
+      "ok": true
+    },
+    {
+      "header": "import InnerMeta",
+      "mode": "server",
+      "expected_missing": [
+        "snapshot12732Run"
+      ],
+      "fresh": {
+        "args": [
+          "-j2",
+          "--json",
+          "-DElab.inServer=true",
+          "--load-dynlib=./libprovider.so",
+          "Check.lean"
+        ],
+        "exit": 1,
+        "messages": [
+          {
+            "caption": "",
+            "data": "Unknown option `snapshot12732Run`",
+            "endPos": {
+              "column": 32,
+              "line": 3
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 3
+            },
+            "severity": "error"
+          },
+          {
+            "caption": "",
+            "data": "Unit : Type",
+            "endPos": {
+              "column": 6,
+              "line": 4
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 4
+            },
+            "severity": "information"
+          }
+        ]
+      },
+      "save": {
+        "args": [
+          "-j2",
+          "--json",
+          "-DElab.inServer=true",
+          "--load-dynlib=./libprovider.so",
+          "--incr-header-save=check.snap",
+          "Check.lean"
+        ],
+        "exit": 0,
+        "messages": []
+      },
+      "load": {
+        "args": [
+          "-j2",
+          "--json",
+          "-DElab.inServer=true",
+          "--load-dynlib=./libprovider.so",
+          "--incr-load=check.snap",
+          "Check.lean"
+        ],
+        "exit": 1,
+        "messages": [
+          {
+            "caption": "",
+            "data": "Unknown option `snapshot12732Run`",
+            "endPos": {
+              "column": 32,
+              "line": 3
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 3
+            },
+            "severity": "error"
+          },
+          {
+            "caption": "",
+            "data": "Unit : Type",
+            "endPos": {
+              "column": 6,
+              "line": 4
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 4
+            },
+            "severity": "information"
+          }
+        ]
+      },
+      "ok": true
+    },
+    {
+      "header": "import Relay",
+      "mode": "batch",
+      "expected_missing": [
+        "snapshot12732Run"
+      ],
+      "fresh": {
+        "args": [
+          "-j2",
+          "--json",
+          "--load-dynlib=./libprovider.so",
+          "Check.lean"
+        ],
+        "exit": 1,
+        "messages": [
+          {
+            "caption": "",
+            "data": "Unknown option `snapshot12732Run`",
+            "endPos": {
+              "column": 32,
+              "line": 3
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 3
+            },
+            "severity": "error"
+          },
+          {
+            "caption": "",
+            "data": "Unit : Type",
+            "endPos": {
+              "column": 6,
+              "line": 4
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 4
+            },
+            "severity": "information"
+          }
+        ]
+      },
+      "save": {
+        "args": [
+          "-j2",
+          "--json",
+          "--load-dynlib=./libprovider.so",
+          "--incr-header-save=check.snap",
+          "Check.lean"
+        ],
+        "exit": 0,
+        "messages": []
+      },
+      "load": {
+        "args": [
+          "-j2",
+          "--json",
+          "--load-dynlib=./libprovider.so",
+          "--incr-load=check.snap",
+          "Check.lean"
+        ],
+        "exit": 1,
+        "messages": [
+          {
+            "caption": "",
+            "data": "Unknown option `snapshot12732Run`",
+            "endPos": {
+              "column": 32,
+              "line": 3
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 3
+            },
+            "severity": "error"
+          },
+          {
+            "caption": "",
+            "data": "Unit : Type",
+            "endPos": {
+              "column": 6,
+              "line": 4
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 4
+            },
+            "severity": "information"
+          }
+        ]
+      },
+      "ok": true
+    },
+    {
+      "header": "import Relay",
+      "mode": "server",
+      "expected_missing": [
+        "snapshot12732Run"
+      ],
+      "fresh": {
+        "args": [
+          "-j2",
+          "--json",
+          "-DElab.inServer=true",
+          "--load-dynlib=./libprovider.so",
+          "Check.lean"
+        ],
+        "exit": 1,
+        "messages": [
+          {
+            "caption": "",
+            "data": "Unknown option `snapshot12732Run`",
+            "endPos": {
+              "column": 32,
+              "line": 3
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 3
+            },
+            "severity": "error"
+          },
+          {
+            "caption": "",
+            "data": "Unit : Type",
+            "endPos": {
+              "column": 6,
+              "line": 4
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 4
+            },
+            "severity": "information"
+          }
+        ]
+      },
+      "save": {
+        "args": [
+          "-j2",
+          "--json",
+          "-DElab.inServer=true",
+          "--load-dynlib=./libprovider.so",
+          "--incr-header-save=check.snap",
+          "Check.lean"
+        ],
+        "exit": 0,
+        "messages": []
+      },
+      "load": {
+        "args": [
+          "-j2",
+          "--json",
+          "-DElab.inServer=true",
+          "--load-dynlib=./libprovider.so",
+          "--incr-load=check.snap",
+          "Check.lean"
+        ],
+        "exit": 1,
+        "messages": [
+          {
+            "caption": "",
+            "data": "Unknown option `snapshot12732Run`",
+            "endPos": {
+              "column": 32,
+              "line": 3
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 3
+            },
+            "severity": "error"
+          },
+          {
+            "caption": "",
+            "data": "Unit : Type",
+            "endPos": {
+              "column": 6,
+              "line": 4
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 4
+            },
+            "severity": "information"
+          }
+        ]
+      },
+      "ok": true
+    },
+    {
+      "header": "meta import Bridge",
+      "mode": "batch",
+      "expected_missing": [],
+      "fresh": {
+        "args": [
+          "-j2",
+          "--json",
+          "--load-dynlib=./libprovider.so",
+          "Check.lean"
+        ],
+        "exit": 0,
+        "messages": [
+          {
+            "caption": "",
+            "data": "Unit : Type",
+            "endPos": {
+              "column": 6,
+              "line": 4
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 4
+            },
+            "severity": "information"
+          }
+        ]
+      },
+      "save": {
+        "args": [
+          "-j2",
+          "--json",
+          "--load-dynlib=./libprovider.so",
+          "--incr-header-save=check.snap",
+          "Check.lean"
+        ],
+        "exit": 0,
+        "messages": []
+      },
+      "load": {
+        "args": [
+          "-j2",
+          "--json",
+          "--load-dynlib=./libprovider.so",
+          "--incr-load=check.snap",
+          "Check.lean"
+        ],
+        "exit": 0,
+        "messages": [
+          {
+            "caption": "",
+            "data": "Unit : Type",
+            "endPos": {
+              "column": 6,
+              "line": 4
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 4
+            },
+            "severity": "information"
+          }
+        ]
+      },
+      "ok": true
+    },
+    {
+      "header": "meta import Bridge",
+      "mode": "server",
+      "expected_missing": [],
+      "fresh": {
+        "args": [
+          "-j2",
+          "--json",
+          "-DElab.inServer=true",
+          "--load-dynlib=./libprovider.so",
+          "Check.lean"
+        ],
+        "exit": 0,
+        "messages": [
+          {
+            "caption": "",
+            "data": "Unit : Type",
+            "endPos": {
+              "column": 6,
+              "line": 4
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 4
+            },
+            "severity": "information"
+          }
+        ]
+      },
+      "save": {
+        "args": [
+          "-j2",
+          "--json",
+          "-DElab.inServer=true",
+          "--load-dynlib=./libprovider.so",
+          "--incr-header-save=check.snap",
+          "Check.lean"
+        ],
+        "exit": 0,
+        "messages": []
+      },
+      "load": {
+        "args": [
+          "-j2",
+          "--json",
+          "-DElab.inServer=true",
+          "--load-dynlib=./libprovider.so",
+          "--incr-load=check.snap",
+          "Check.lean"
+        ],
+        "exit": 0,
+        "messages": [
+          {
+            "caption": "",
+            "data": "Unit : Type",
+            "endPos": {
+              "column": 6,
+              "line": 4
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 4
+            },
+            "severity": "information"
+          }
+        ]
+      },
+      "ok": true
+    },
+    {
+      "header": "import all Bridge",
+      "mode": "batch",
+      "expected_missing": [
+        "snapshot12732Run"
+      ],
+      "fresh": {
+        "args": [
+          "-j2",
+          "--json",
+          "--load-dynlib=./libprovider.so",
+          "Check.lean"
+        ],
+        "exit": 1,
+        "messages": [
+          {
+            "caption": "",
+            "data": "Unknown option `snapshot12732Run`",
+            "endPos": {
+              "column": 32,
+              "line": 3
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 3
+            },
+            "severity": "error"
+          },
+          {
+            "caption": "",
+            "data": "Unit : Type",
+            "endPos": {
+              "column": 6,
+              "line": 4
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 4
+            },
+            "severity": "information"
+          }
+        ]
+      },
+      "save": {
+        "args": [
+          "-j2",
+          "--json",
+          "--load-dynlib=./libprovider.so",
+          "--incr-header-save=check.snap",
+          "Check.lean"
+        ],
+        "exit": 0,
+        "messages": []
+      },
+      "load": {
+        "args": [
+          "-j2",
+          "--json",
+          "--load-dynlib=./libprovider.so",
+          "--incr-load=check.snap",
+          "Check.lean"
+        ],
+        "exit": 1,
+        "messages": [
+          {
+            "caption": "",
+            "data": "Unknown option `snapshot12732Run`",
+            "endPos": {
+              "column": 32,
+              "line": 3
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 3
+            },
+            "severity": "error"
+          },
+          {
+            "caption": "",
+            "data": "Unit : Type",
+            "endPos": {
+              "column": 6,
+              "line": 4
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 4
+            },
+            "severity": "information"
+          }
+        ]
+      },
+      "ok": true
+    },
+    {
+      "header": "import all Bridge",
+      "mode": "server",
+      "expected_missing": [
+        "snapshot12732Run"
+      ],
+      "fresh": {
+        "args": [
+          "-j2",
+          "--json",
+          "-DElab.inServer=true",
+          "--load-dynlib=./libprovider.so",
+          "Check.lean"
+        ],
+        "exit": 1,
+        "messages": [
+          {
+            "caption": "",
+            "data": "Unknown option `snapshot12732Run`",
+            "endPos": {
+              "column": 32,
+              "line": 3
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 3
+            },
+            "severity": "error"
+          },
+          {
+            "caption": "",
+            "data": "Unit : Type",
+            "endPos": {
+              "column": 6,
+              "line": 4
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 4
+            },
+            "severity": "information"
+          }
+        ]
+      },
+      "save": {
+        "args": [
+          "-j2",
+          "--json",
+          "-DElab.inServer=true",
+          "--load-dynlib=./libprovider.so",
+          "--incr-header-save=check.snap",
+          "Check.lean"
+        ],
+        "exit": 0,
+        "messages": []
+      },
+      "load": {
+        "args": [
+          "-j2",
+          "--json",
+          "-DElab.inServer=true",
+          "--load-dynlib=./libprovider.so",
+          "--incr-load=check.snap",
+          "Check.lean"
+        ],
+        "exit": 1,
+        "messages": [
+          {
+            "caption": "",
+            "data": "Unknown option `snapshot12732Run`",
+            "endPos": {
+              "column": 32,
+              "line": 3
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 3
+            },
+            "severity": "error"
+          },
+          {
+            "caption": "",
+            "data": "Unit : Type",
+            "endPos": {
+              "column": 6,
+              "line": 4
+            },
+            "fileName": "Check.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 4
+            },
+            "severity": "information"
+          }
+        ]
+      },
+      "ok": true
+    }
+  ],
+  "link_args": [
+    "-shared",
+    "-fPIC",
+    "-O1",
+    "-DLEAN_EXPORTING",
+    "Provider.c",
+    "-o",
+    "libprovider.so"
+  ],
+  "script_sha256": "1bc4b7fe87ee909218e8ccb89154552743ff945bf0ab65f1a3b722a66b117783"
+}

@@ -1,0 +1,106 @@
+{
+  "lean": "Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)",
+  "lake": "Lake version 5.0.0-src (Lean version 4.39.0, commit )",
+  "ir": [
+    {
+      "module": "PUse",
+      "lake_exit": 1,
+      "lake_messages": [
+        "error: PUse.lean:1:0: (interpreter) unknown declaration '_private.PProvider.0.z12732Private'"
+      ],
+      "watchdog_exit": 0,
+      "project_libraries": [],
+      "verified_files": [
+        "bin/lean",
+        "lib/lean/libleanshared.so"
+      ],
+      "lsp": [
+        {
+          "line": 4,
+          "severity": 3,
+          "message": "Nat : Type"
+        }
+      ]
+    },
+    {
+      "module": "TUse",
+      "lake_exit": 1,
+      "lake_messages": [
+        "info: TUse.lean:4:0: Inherited trace child = false",
+        "error: TUse.lean:9:0: Unknown option `trace.Meta.z12732Child`",
+        "info: TUse.lean:10:0: Nat : Type"
+      ],
+      "watchdog_exit": 0,
+      "project_libraries": [],
+      "verified_files": [
+        "bin/lean",
+        "lib/lean/libleanshared.so"
+      ],
+      "lsp": [
+        {
+          "line": 4,
+          "severity": 3,
+          "message": "Inherited trace child = true"
+        },
+        {
+          "line": 10,
+          "severity": 3,
+          "message": "Nat : Type"
+        }
+      ]
+    }
+  ],
+  "native": [
+    {
+      "module": "PUse",
+      "lake_exit": 0,
+      "lake_messages": [
+        "info: PUse.lean:4:0: Nat : Type"
+      ],
+      "watchdog_exit": 0,
+      "project_libraries": [
+        ".lake/build/lib/lean/extraoptions_PProvider.so"
+      ],
+      "verified_files": [
+        "bin/lean",
+        "lib/lean/libleanshared.so"
+      ],
+      "lsp": [
+        {
+          "line": 4,
+          "severity": 3,
+          "message": "Nat : Type"
+        }
+      ]
+    },
+    {
+      "module": "TUse",
+      "lake_exit": 0,
+      "lake_messages": [
+        "info: TUse.lean:4:0: Inherited trace child = true",
+        "info: TUse.lean:10:0: Nat : Type"
+      ],
+      "watchdog_exit": 0,
+      "project_libraries": [
+        ".lake/build/lib/lean/extraoptions_TBridge.so",
+        ".lake/build/lib/lean/extraoptions_TProvider.so"
+      ],
+      "verified_files": [
+        "bin/lean",
+        "lib/lean/libleanshared.so"
+      ],
+      "lsp": [
+        {
+          "line": 4,
+          "severity": 3,
+          "message": "Inherited trace child = true"
+        },
+        {
+          "line": 10,
+          "severity": 3,
+          "message": "Nat : Type"
+        }
+      ]
+    }
+  ]
+}

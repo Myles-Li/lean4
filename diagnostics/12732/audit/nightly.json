@@ -1,0 +1,599 @@
+{
+  "script_sha256": "bf83a34fc48326b6cef7d8fd9a77445bcfca20919ffa13091c006797b2265fee",
+  "python": "3.10.12",
+  "pairs": 0,
+  "fixture_sha256": {
+    "lakefile.toml": "7bee6b90c973e5b0eea783a43a1f0940d22e9f44abe6cf613610efd958b4ebf7",
+    "Probe/Flag.lean": "31d67f99b3fb8caf77610a5fb525d473cbca82c31597632885ce0af89050398b",
+    "Probe/Mid.lean": "5c82517a2e5c1d0f7f52f0a54157b2bdb40adc935f5157e06fccce43e5b2c26c"
+  },
+  "kernel": "6.18.58.1-microsoft-standard-WSL2",
+  "affinity": [
+    22,
+    23
+  ],
+  "build_command": [
+    "lake",
+    "build",
+    "+Probe.Check"
+  ],
+  "lsp_command": [
+    "lake",
+    "serve"
+  ],
+  "tools": {
+    "stock": {
+      "lean_sha256": "f79edd623480783806074fe59bb1713856f94dccf1d82adad37f3204185f3c3a",
+      "lean": "Lean (version 4.39.0-nightly-2026-12-26, x86_64-unknown-linux-gnu, commit 7ce91483473c10498e939add51e96b26f0008bbb, Release)",
+      "lake_sha256": "344458e875d7e20a3023c85e5fc9f38ac76450c4c0c7b91060bd85a08d0972cc",
+      "lake": "Lake version 5.0.0-src (Lean version 4.39.0-nightly-2026-12-26)",
+      "prebuild": {
+        "ms": 1079.978121,
+        "rc": 0,
+        "output": "info: optionAudit: no previous manifest, creating one from scratch\ninfo: toolchain not updated; no toolchain information found\n✔ [3/6] Built Probe.Flag (576ms)\n✔ [5/6] Built Probe.Mid (358ms)\nBuild completed successfully (6 jobs).\n"
+      }
+    }
+  },
+  "rows": [
+    {
+      "round": 0,
+      "serial": 1,
+      "case": "private",
+      "label": "stock",
+      "source_sha256": "bd8993543ae450cacb4fc788e1c3ac9086dee769243566d49d21a81afd037749",
+      "load": [
+        8.34033203125,
+        3.60986328125,
+        1.74462890625
+      ],
+      "build": {
+        "ms": 268.873889,
+        "rc": 1,
+        "output": "✖ [7/8] Building Probe.Check (163ms)\ntrace: .> LEAN_PATH=<work>/stock/.lake/build/lib/lean <stock-prefix>/bin/lean <work>/stock/Probe/Check.lean -o <work>/stock/.lake/build/lib/lean/Probe/Check.olean -i <work>/stock/.lake/build/lib/lean/Probe/Check.ilean -c <work>/stock/.lake/build/ir/Probe/Check.c --setup <work>/stock/.lake/build/ir/Probe/Check.setup.json --json\nerror: Probe/Check.lean:3:0: Unknown option `audit12732Flag`\ninfo: Probe/Check.lean:4:0: 12732001 : Nat\nSome required targets logged failures:\n- Probe.Check\nerror: build failed\n"
+      },
+      "lsp": {
+        "ms": 766.713698,
+        "rc": 0,
+        "uri": "file://<work>/stock/Probe/Check.lean",
+        "version": 1,
+        "updates": 3,
+        "server": {
+          "name": "Lean 4 Server",
+          "version": "0.3.0"
+        },
+        "barrier": {},
+        "final": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 6,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "message": "12732001 : Nat",
+            "range": {
+              "end": {
+                "character": 6,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          }
+        ],
+        "stderr": ""
+      }
+    },
+    {
+      "round": 0,
+      "serial": 2,
+      "case": "meta",
+      "label": "stock",
+      "source_sha256": "e72684f577d2035581ccbbc99d611578aa20ff70076106593f3042220a646a9c",
+      "load": [
+        8.34033203125,
+        3.60986328125,
+        1.74462890625
+      ],
+      "build": {
+        "ms": 380.101893,
+        "rc": 0,
+        "output": "ℹ [7/8] Built Probe.Check (285ms)\ninfo: Probe/Check.lean:4:0: 12732002 : Nat\nBuild completed successfully (8 jobs).\n"
+      },
+      "lsp": {
+        "ms": 584.960432,
+        "rc": 0,
+        "uri": "file://<work>/stock/Probe/Check.lean",
+        "version": 1,
+        "updates": 3,
+        "server": {
+          "name": "Lean 4 Server",
+          "version": "0.3.0"
+        },
+        "barrier": {},
+        "final": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 6,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "message": "12732002 : Nat",
+            "range": {
+              "end": {
+                "character": 6,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          }
+        ],
+        "stderr": ""
+      }
+    },
+    {
+      "round": 0,
+      "serial": 3,
+      "case": "private-name",
+      "label": "stock",
+      "source_sha256": "38ab5d03ba7f1b68e8a4f42a26d3f359d1627d742a819894b24be785d2c8cd81",
+      "load": [
+        8.34033203125,
+        3.60986328125,
+        1.74462890625
+      ],
+      "build": {
+        "ms": 254.473445,
+        "rc": 1,
+        "output": "✖ [7/8] Building Probe.Check (139ms)\ntrace: .> LEAN_PATH=<work>/stock/.lake/build/lib/lean <stock-prefix>/bin/lean <work>/stock/Probe/Check.lean -o <work>/stock/.lake/build/lib/lean/Probe/Check.olean -i <work>/stock/.lake/build/lib/lean/Probe/Check.ilean -c <work>/stock/.lake/build/ir/Probe/Check.c --setup <work>/stock/.lake/build/ir/Probe/Check.setup.json --json\nerror: Probe/Check.lean:3:7: Unknown identifier `audit12732Flag`\ninfo: Probe/Check.lean:4:0: 12732003 : Nat\nSome required targets logged failures:\n- Probe.Check\nerror: build failed\n"
+      },
+      "lsp": {
+        "ms": 620.324228,
+        "rc": 0,
+        "uri": "file://<work>/stock/Probe/Check.lean",
+        "version": 1,
+        "updates": 4,
+        "server": {
+          "name": "Lean 4 Server",
+          "version": "0.3.0"
+        },
+        "barrier": {},
+        "final": [
+          {
+            "code": "lean.unknownIdentifier",
+            "fullRange": {
+              "end": {
+                "character": 21,
+                "line": 2
+              },
+              "start": {
+                "character": 7,
+                "line": 2
+              }
+            },
+            "message": "Unknown identifier `audit12732Flag`",
+            "range": {
+              "end": {
+                "character": 21,
+                "line": 2
+              },
+              "start": {
+                "character": 7,
+                "line": 2
+              }
+            },
+            "severity": 1,
+            "source": "Lean 4"
+          },
+          {
+            "fullRange": {
+              "end": {
+                "character": 6,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "message": "12732003 : Nat",
+            "range": {
+              "end": {
+                "character": 6,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          }
+        ],
+        "stderr": ""
+      }
+    },
+    {
+      "round": 0,
+      "serial": 4,
+      "case": "meta-name",
+      "label": "stock",
+      "source_sha256": "94f2f212799c281ef8c2f7fb3a3a632d458304d38666097ef27e718c5d035e7c",
+      "load": [
+        8.34033203125,
+        3.60986328125,
+        1.74462890625
+      ],
+      "build": {
+        "ms": 367.577898,
+        "rc": 1,
+        "output": "✖ [7/8] Building Probe.Check (296ms)\ntrace: .> LEAN_PATH=<work>/stock/.lake/build/lib/lean <stock-prefix>/bin/lean <work>/stock/Probe/Check.lean -o <work>/stock/.lake/build/lib/lean/Probe/Check.olean -i <work>/stock/.lake/build/lib/lean/Probe/Check.ilean -c <work>/stock/.lake/build/ir/Probe/Check.c --setup <work>/stock/.lake/build/ir/Probe/Check.setup.json --json\nerror: Probe/Check.lean:3:7: Unknown identifier `audit12732Flag`\ninfo: Probe/Check.lean:4:0: 12732004 : Nat\nSome required targets logged failures:\n- Probe.Check\nerror: build failed\n"
+      },
+      "lsp": {
+        "ms": 771.010788,
+        "rc": 0,
+        "uri": "file://<work>/stock/Probe/Check.lean",
+        "version": 1,
+        "updates": 4,
+        "server": {
+          "name": "Lean 4 Server",
+          "version": "0.3.0"
+        },
+        "barrier": {},
+        "final": [
+          {
+            "code": "lean.unknownIdentifier",
+            "fullRange": {
+              "end": {
+                "character": 21,
+                "line": 2
+              },
+              "start": {
+                "character": 7,
+                "line": 2
+              }
+            },
+            "message": "Unknown identifier `audit12732Flag`",
+            "range": {
+              "end": {
+                "character": 21,
+                "line": 2
+              },
+              "start": {
+                "character": 7,
+                "line": 2
+              }
+            },
+            "severity": 1,
+            "source": "Lean 4"
+          },
+          {
+            "fullRange": {
+              "end": {
+                "character": 6,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "message": "12732004 : Nat",
+            "range": {
+              "end": {
+                "character": 6,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          }
+        ],
+        "stderr": ""
+      }
+    },
+    {
+      "round": 0,
+      "serial": 5,
+      "case": "direct",
+      "label": "stock",
+      "source_sha256": "e15aa5de7ca9ef67212bd12e9380a290de4d5643d66ae17b1862823e5d21df1c",
+      "load": [
+        8.3935546875,
+        3.69970703125,
+        1.78369140625
+      ],
+      "build": {
+        "ms": 560.490889,
+        "rc": 0,
+        "output": "ℹ [5/6] Built Probe.Check (411ms)\ninfo: Probe/Check.lean:7:0: audit12732Flag : Lean.Option Bool\ninfo: Probe/Check.lean:8:0: 12732005 : Nat\nBuild completed successfully (6 jobs).\n"
+      },
+      "lsp": {
+        "ms": 875.612049,
+        "rc": 0,
+        "uri": "file://<work>/stock/Probe/Check.lean",
+        "version": 1,
+        "updates": 4,
+        "server": {
+          "name": "Lean 4 Server",
+          "version": "0.3.0"
+        },
+        "barrier": {},
+        "final": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 6,
+                "line": 6
+              },
+              "start": {
+                "character": 0,
+                "line": 6
+              }
+            },
+            "message": "audit12732Flag : Lean.Option Bool",
+            "range": {
+              "end": {
+                "character": 6,
+                "line": 6
+              },
+              "start": {
+                "character": 0,
+                "line": 6
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          },
+          {
+            "fullRange": {
+              "end": {
+                "character": 6,
+                "line": 7
+              },
+              "start": {
+                "character": 0,
+                "line": 7
+              }
+            },
+            "message": "12732005 : Nat",
+            "range": {
+              "end": {
+                "character": 6,
+                "line": 7
+              },
+              "start": {
+                "character": 0,
+                "line": 7
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          }
+        ],
+        "stderr": ""
+      }
+    },
+    {
+      "round": 0,
+      "serial": 6,
+      "case": "missing",
+      "label": "stock",
+      "source_sha256": "6f111918e31839c35cacc2ebf0f27a847d5f78ce421485a5607658849f30576e",
+      "load": [
+        8.3935546875,
+        3.69970703125,
+        1.78369140625
+      ],
+      "build": {
+        "ms": 264.483217,
+        "rc": 1,
+        "output": "✖ [7/8] Building Probe.Check (141ms)\ntrace: .> LEAN_PATH=<work>/stock/.lake/build/lib/lean <stock-prefix>/bin/lean <work>/stock/Probe/Check.lean -o <work>/stock/.lake/build/lib/lean/Probe/Check.olean -i <work>/stock/.lake/build/lib/lean/Probe/Check.ilean -c <work>/stock/.lake/build/ir/Probe/Check.c --setup <work>/stock/.lake/build/ir/Probe/Check.setup.json --json\nerror: Probe/Check.lean:3:0: Unknown option `audit12732Missing`\ninfo: Probe/Check.lean:4:0: 12732006 : Nat\nSome required targets logged failures:\n- Probe.Check\nerror: build failed\n"
+      },
+      "lsp": {
+        "ms": 551.875577,
+        "rc": 0,
+        "uri": "file://<work>/stock/Probe/Check.lean",
+        "version": 1,
+        "updates": 4,
+        "server": {
+          "name": "Lean 4 Server",
+          "version": "0.3.0"
+        },
+        "barrier": {},
+        "final": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 33,
+                "line": 2
+              },
+              "start": {
+                "character": 0,
+                "line": 2
+              }
+            },
+            "message": "Unknown option `audit12732Missing`",
+            "range": {
+              "end": {
+                "character": 33,
+                "line": 2
+              },
+              "start": {
+                "character": 0,
+                "line": 2
+              }
+            },
+            "severity": 1,
+            "source": "Lean 4"
+          },
+          {
+            "fullRange": {
+              "end": {
+                "character": 6,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "message": "12732006 : Nat",
+            "range": {
+              "end": {
+                "character": 6,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          }
+        ],
+        "stderr": ""
+      }
+    },
+    {
+      "round": 0,
+      "serial": 7,
+      "case": "meta-value",
+      "label": "stock",
+      "source_sha256": "eec38b785e37d6110453b01bfd3ba74113a46b70d95be70258fc4420e0f95656",
+      "load": [
+        8.3935546875,
+        3.69970703125,
+        1.78369140625
+      ],
+      "build": {
+        "ms": 560.521975,
+        "rc": 0,
+        "output": "ℹ [7/8] Built Probe.Check (408ms)\ninfo: Probe/Check.lean:8:0: 12732007 : Nat\nBuild completed successfully (8 jobs).\n"
+      },
+      "lsp": {
+        "ms": 761.008629,
+        "rc": 0,
+        "uri": "file://<work>/stock/Probe/Check.lean",
+        "version": 1,
+        "updates": 3,
+        "server": {
+          "name": "Lean 4 Server",
+          "version": "0.3.0"
+        },
+        "barrier": {},
+        "final": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 6,
+                "line": 7
+              },
+              "start": {
+                "character": 0,
+                "line": 7
+              }
+            },
+            "message": "12732007 : Nat",
+            "range": {
+              "end": {
+                "character": 6,
+                "line": 7
+              },
+              "start": {
+                "character": 0,
+                "line": 7
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          }
+        ],
+        "stderr": ""
+      }
+    },
+    {
+      "round": 0,
+      "serial": 8,
+      "case": "meta-repeated",
+      "label": "stock",
+      "source_sha256": "fabad517d81450c37ad01c6ba0d62224236046331d2deaf66e5ea049be0da369",
+      "load": [
+        8.3935546875,
+        3.69970703125,
+        1.78369140625
+      ],
+      "build": {
+        "ms": 570.845149,
+        "rc": 0,
+        "output": "ℹ [7/8] Built Probe.Check (444ms)\ninfo: Probe/Check.lean:135:0: 12732008 : Nat\nBuild completed successfully (8 jobs).\n"
+      },
+      "lsp": {
+        "ms": 991.027062,
+        "rc": 0,
+        "uri": "file://<work>/stock/Probe/Check.lean",
+        "version": 1,
+        "updates": 3,
+        "server": {
+          "name": "Lean 4 Server",
+          "version": "0.3.0"
+        },
+        "barrier": {},
+        "final": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 6,
+                "line": 134
+              },
+              "start": {
+                "character": 0,
+                "line": 134
+              }
+            },
+            "message": "12732008 : Nat",
+            "range": {
+              "end": {
+                "character": 6,
+                "line": 134
+              },
+              "start": {
+                "character": 0,
+                "line": 134
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          }
+        ],
+        "stderr": ""
+      }
+    }
+  ],
+  "summary_ms": {},
+  "validated": true
+}

@@ -1,0 +1,206 @@
+src.tar.gz: OK
+latest.tar.zst: OK
+uv.tar.gz: OK
+cadical.tar.gz: OK
+cmake.whl: OK
+-- The C compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Performing Test UV_LINT_W4
+-- Performing Test UV_LINT_W4 - Failed
+-- Performing Test UV_LINT_NO_UNUSED_PARAMETER_MSVC
+-- Performing Test UV_LINT_NO_UNUSED_PARAMETER_MSVC - Failed
+-- Performing Test UV_LINT_NO_CONDITIONAL_CONSTANT_MSVC
+-- Performing Test UV_LINT_NO_CONDITIONAL_CONSTANT_MSVC - Failed
+-- Performing Test UV_LINT_NO_NONSTANDARD_MSVC
+-- Performing Test UV_LINT_NO_NONSTANDARD_MSVC - Failed
+-- Performing Test UV_LINT_NO_NONSTANDARD_EMPTY_TU_MSVC
+-- Performing Test UV_LINT_NO_NONSTANDARD_EMPTY_TU_MSVC - Failed
+-- Performing Test UV_LINT_NO_NONSTANDARD_FILE_SCOPE_MSVC
+-- Performing Test UV_LINT_NO_NONSTANDARD_FILE_SCOPE_MSVC - Failed
+-- Performing Test UV_LINT_NO_NONSTANDARD_NONSTATIC_DLIMPORT_MSVC
+-- Performing Test UV_LINT_NO_NONSTANDARD_NONSTATIC_DLIMPORT_MSVC - Failed
+-- Performing Test UV_LINT_NO_HIDES_LOCAL
+-- Performing Test UV_LINT_NO_HIDES_LOCAL - Failed
+-- Performing Test UV_LINT_NO_HIDES_PARAM
+-- Performing Test UV_LINT_NO_HIDES_PARAM - Failed
+-- Performing Test UV_LINT_NO_HIDES_GLOBAL
+-- Performing Test UV_LINT_NO_HIDES_GLOBAL - Failed
+-- Performing Test UV_LINT_NO_CONDITIONAL_ASSIGNMENT_MSVC
+-- Performing Test UV_LINT_NO_CONDITIONAL_ASSIGNMENT_MSVC - Failed
+-- Performing Test UV_LINT_NO_UNSAFE_MSVC
+-- Performing Test UV_LINT_NO_UNSAFE_MSVC - Failed
+-- Performing Test UV_LINT_WALL
+-- Performing Test UV_LINT_WALL - Success
+-- Performing Test UV_LINT_NO_UNUSED_PARAMETER
+-- Performing Test UV_LINT_NO_UNUSED_PARAMETER - Success
+-- Performing Test UV_LINT_STRICT_PROTOTYPES
+-- Performing Test UV_LINT_STRICT_PROTOTYPES - Success
+-- Performing Test UV_LINT_EXTRA
+-- Performing Test UV_LINT_EXTRA - Success
+-- Performing Test UV_LINT_UTF8_MSVC
+-- Performing Test UV_LINT_UTF8_MSVC - Failed
+-- Performing Test UV_F_STRICT_ALIASING
+-- Performing Test UV_F_STRICT_ALIASING - Success
+-- summary of build options:
+    Install prefix:  /usr/local
+    Target system:   Linux
+    Compiler:
+      C compiler:    /usr/bin/cc (GNU)
+      CFLAGS:         
+
+-- Configuring done
+-- Generating done
+-- Build files have been written to: <work>/run/deps/uv-out
+[  2%] Building C object CMakeFiles/uv_a.dir/src/fs-poll.c.o
+[  5%] Building C object CMakeFiles/uv_a.dir/src/idna.c.o
+[  8%] Building C object CMakeFiles/uv_a.dir/src/random.c.o
+[ 11%] Building C object CMakeFiles/uv_a.dir/src/inet.c.o
+[ 16%] Building C object CMakeFiles/uv_a.dir/src/strtok.c.o
+[ 16%] Building C object CMakeFiles/uv_a.dir/src/strscpy.c.o
+[ 19%] Building C object CMakeFiles/uv_a.dir/src/thread-common.c.o
+[ 22%] Building C object CMakeFiles/uv_a.dir/src/threadpool.c.o
+[ 25%] Building C object CMakeFiles/uv_a.dir/src/timer.c.o
+[ 27%] Building C object CMakeFiles/uv_a.dir/src/uv-common.c.o
+[ 30%] Building C object CMakeFiles/uv_a.dir/src/uv-data-getter-setters.c.o
+[ 33%] Building C object CMakeFiles/uv_a.dir/src/version.c.o
+[ 36%] Building C object CMakeFiles/uv_a.dir/src/unix/async.c.o
+[ 38%] Building C object CMakeFiles/uv_a.dir/src/unix/core.c.o
+[ 41%] Building C object CMakeFiles/uv_a.dir/src/unix/dl.c.o
+[ 44%] Building C object CMakeFiles/uv_a.dir/src/unix/fs.c.o
+[ 47%] Building C object CMakeFiles/uv_a.dir/src/unix/getaddrinfo.c.o
+[ 50%] Building C object CMakeFiles/uv_a.dir/src/unix/getnameinfo.c.o
+[ 52%] Building C object CMakeFiles/uv_a.dir/src/unix/loop-watcher.c.o
+[ 55%] Building C object CMakeFiles/uv_a.dir/src/unix/loop.c.o
+[ 58%] Building C object CMakeFiles/uv_a.dir/src/unix/pipe.c.o
+[ 61%] Building C object CMakeFiles/uv_a.dir/src/unix/poll.c.o
+[ 63%] Building C object CMakeFiles/uv_a.dir/src/unix/process.c.o
+[ 66%] Building C object CMakeFiles/uv_a.dir/src/unix/random-devurandom.c.o
+[ 69%] Building C object CMakeFiles/uv_a.dir/src/unix/signal.c.o
+[ 72%] Building C object CMakeFiles/uv_a.dir/src/unix/stream.c.o
+[ 75%] Building C object CMakeFiles/uv_a.dir/src/unix/tcp.c.o
+[ 77%] Building C object CMakeFiles/uv_a.dir/src/unix/thread.c.o
+[ 80%] Building C object CMakeFiles/uv_a.dir/src/unix/tty.c.o
+[ 83%] Building C object CMakeFiles/uv_a.dir/src/unix/udp.c.o
+[ 86%] Building C object CMakeFiles/uv_a.dir/src/unix/proctitle.c.o
+[ 88%] Building C object CMakeFiles/uv_a.dir/src/unix/linux.c.o
+[ 91%] Building C object CMakeFiles/uv_a.dir/src/unix/procfs-exepath.c.o
+[ 94%] Building C object CMakeFiles/uv_a.dir/src/unix/random-getrandom.c.o
+[ 97%] Building C object CMakeFiles/uv_a.dir/src/unix/random-sysctl-linux.c.o
+<work>/run/deps/uv/src/unix/linux.c: In function ‘uv__get_cgroupv2_constrained_cpu’:
+<work>/run/deps/uv/src/unix/linux.c:2354:47: warning: ‘/cpu.max’ directive output may be truncated writing 8 bytes into a region of size between 1 and 256 [-Wformat-truncation=]
+ 2354 |     snprintf(full_path, sizeof(full_path), "%s/cpu.max", path);
+      |                                               ^~~~~~~~
+<work>/run/deps/uv/src/unix/linux.c:2354:5: note: ‘snprintf’ output between 9 and 264 bytes into a destination of size 256
+ 2354 |     snprintf(full_path, sizeof(full_path), "%s/cpu.max", path);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[100%] Linking C static library libuv.a
+[100%] Built target uv_a
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/analyze.cpp -o analyze.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/arena.cpp -o arena.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/assume.cpp -o assume.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/averages.cpp -o averages.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/backbone.cpp -o backbone.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/backtrack.cpp -o backtrack.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/backward.cpp -o backward.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/bins.cpp -o bins.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/block.cpp -o block.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/cadical.cpp -o cadical.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/ccadical.cpp -o ccadical.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/checker.cpp -o checker.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/clause.cpp -o clause.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/collect.cpp -o collect.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/compact.cpp -o compact.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/condition.cpp -o condition.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/config.cpp -o config.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/congruence.cpp -o congruence.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/constrain.cpp -o constrain.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/contract.cpp -o contract.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/cover.cpp -o cover.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/decide.cpp -o decide.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/decompose.cpp -o decompose.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/deduplicate.cpp -o deduplicate.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/definition.cpp -o definition.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/drattracer.cpp -o drattracer.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/elim.cpp -o elim.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/elimfast.cpp -o elimfast.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/ema.cpp -o ema.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/extend.cpp -o extend.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/external.cpp -o external.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/external_propagate.cpp -o external_propagate.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/factor.cpp -o factor.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/file.cpp -o file.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/flags.cpp -o flags.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/flip.cpp -o flip.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/format.cpp -o format.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/frattracer.cpp -o frattracer.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/gates.cpp -o gates.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/idruptracer.cpp -o idruptracer.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/instantiate.cpp -o instantiate.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/internal.cpp -o internal.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/ipasir.cpp -o ipasir.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/lidruptracer.cpp -o lidruptracer.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/limit.cpp -o limit.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/logging.cpp -o logging.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/lookahead.cpp -o lookahead.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/lratchecker.cpp -o lratchecker.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/lrattracer.cpp -o lrattracer.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/lucky.cpp -o lucky.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/message.cpp -o message.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/minimize.cpp -o minimize.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/occs.cpp -o occs.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/options.cpp -o options.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/parse.cpp -o parse.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/phases.cpp -o phases.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/probe.cpp -o probe.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/profile.cpp -o profile.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/proof.cpp -o proof.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/propagate.cpp -o propagate.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/queue.cpp -o queue.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/random.cpp -o random.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/reap.cpp -o reap.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/reduce.cpp -o reduce.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/rephase.cpp -o rephase.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/report.cpp -o report.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/resources.cpp -o resources.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/restart.cpp -o restart.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/restore.cpp -o restore.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/score.cpp -o score.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/shrink.cpp -o shrink.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/signal.cpp -o signal.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/solution.cpp -o solution.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/solver.cpp -o solver.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/stable.cpp -o stable.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/stats.cpp -o stats.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/subsume.cpp -o subsume.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/sweep.cpp -o sweep.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/terminal.cpp -o terminal.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/ternary.cpp -o ternary.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/tier.cpp -o tier.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/transred.cpp -o transred.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/unstable.cpp -o unstable.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/util.cpp -o util.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/var.cpp -o var.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/veripbtracer.cpp -o veripbtracer.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/version.cpp -o version.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/vivify.cpp -o vivify.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/walk.cpp -o walk.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/walk_full_occs.cpp -o walk_full_occs.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/warmup.cpp -o warmup.o
+g++ -std=c++11 -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/watch.cpp -o watch.o
+g++ -x c -O3 -DNDEBUG -DNBUILD -DNCLOSEFROM -fPIC -fvisibility=hidden -O1 -c src/kitten.c -o kitten.o
+g++ -o ../../cadical analyze.o arena.o assume.o averages.o backbone.o backtrack.o backward.o bins.o block.o cadical.o ccadical.o checker.o clause.o collect.o compact.o condition.o config.o congruence.o constrain.o contract.o cover.o decide.o decompose.o deduplicate.o definition.o drattracer.o elim.o elimfast.o ema.o extend.o external.o external_propagate.o factor.o file.o flags.o flip.o format.o frattracer.o gates.o idruptracer.o instantiate.o internal.o ipasir.o lidruptracer.o limit.o logging.o lookahead.o lratchecker.o lrattracer.o lucky.o message.o minimize.o occs.o options.o parse.o phases.o probe.o profile.o proof.o propagate.o queue.o random.o reap.o reduce.o rephase.o report.o resources.o restart.o restore.o score.o shrink.o signal.o solution.o solver.o stable.o stats.o subsume.o sweep.o terminal.o ternary.o tier.o transred.o unstable.o util.o var.o veripbtracer.o version.o vivify.o walk.o walk_full_occs.o warmup.o watch.o kitten.o 
+rm -f ../../libcadical.a
+ar rcs ../../libcadical.a analyze.o arena.o assume.o averages.o backbone.o backtrack.o backward.o bins.o block.o ccadical.o checker.o clause.o collect.o compact.o condition.o config.o congruence.o constrain.o contract.o cover.o decide.o decompose.o deduplicate.o definition.o drattracer.o elim.o elimfast.o ema.o extend.o external.o external_propagate.o factor.o file.o flags.o flip.o format.o frattracer.o gates.o idruptracer.o instantiate.o internal.o ipasir.o lidruptracer.o limit.o logging.o lookahead.o lratchecker.o lrattracer.o lucky.o message.o minimize.o occs.o options.o parse.o phases.o probe.o profile.o proof.o propagate.o queue.o random.o reap.o reduce.o rephase.o report.o resources.o restart.o restore.o score.o shrink.o signal.o solution.o solver.o stable.o stats.o subsume.o sweep.o terminal.o ternary.o tier.o transred.o unstable.o util.o var.o veripbtracer.o version.o vivify.o walk.o walk_full_occs.o warmup.o watch.o kitten.o
+Lean (version 4.39.0-nightly-2026-12-26, x86_64-unknown-linux-gnu, commit 7ce91483473c10498e939add51e96b26f0008bbb, Release)
+cmake version 3.31.10
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+main/src/Lean/Compiler/InitAttr.lean: OK
+
+real	1m34.809s
+user	2m17.946s
+sys	0m39.258s

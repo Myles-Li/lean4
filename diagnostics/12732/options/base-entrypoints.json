@@ -1,0 +1,362 @@
+{
+  "lean": "Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)",
+  "lake": "Lake version 5.0.0-src (Lean version 4.39.0, commit )",
+  "sources": {
+    "CAbsent.lean": "3873bdb906e9068a9aeebfb3423c58ea4319b1f8196e8bb8bea67e3f7fe1733a",
+    "CBridge.lean": "df11425a47c727250871f6a9fccfe72d4e83ce71533c446874452a44068fd2ff",
+    "CDirect.lean": "512b334687fcc0af0ceca57ad28cf095da8c1b44ee7a7f2934807e5801ef0b74",
+    "CIndirect.lean": "696e95fd324286fc1daf5494686d06e16570e0949d5db81c7ece8885699e99cf",
+    "CMeta.lean": "86b9e2c6744a2b08d74bd80ce1c42dd375153ace39e5ef3d55217a9b4f4c6ef5",
+    "CProvider.lean": "eb9f36cf8acc0825b654d0c0b98f07d5178e5f763519d356d956daf0b9ca16b5",
+    "lakefile.toml": "ce267151ad54983bda25c1cda6b423e1e415c880fcde5699a8aadaf13f0492f1"
+  },
+  "cases": [
+    {
+      "module": "CIndirect",
+      "import": "import CBridge",
+      "lake_exit": 1,
+      "cli_weak_exit": 1,
+      "cli_weak": "Weak present = false",
+      "cli_strict_exit": 1,
+      "cli_strict": "<input>:1:0: error: invalid -D parameter, unknown configuration option 'tactic.simp.user.z12732'",
+      "watchdog_exit": 0,
+      "lake": [
+        {
+          "line": 5,
+          "severity": 3,
+          "message": "Weak present = false"
+        },
+        {
+          "line": 8,
+          "severity": 3,
+          "message": "Raw registration = false"
+        },
+        {
+          "line": 11,
+          "severity": 3,
+          "message": "\"eval-absent\""
+        },
+        {
+          "line": 14,
+          "severity": 3,
+          "message": "set_option internal.cmdlineSnapshots true\n-- set_option tactic.simp.user.z12732 true -- unknown option"
+        },
+        {
+          "line": 16,
+          "severity": 1,
+          "message": "Unknown option `tactic.simp.user.z12732`"
+        },
+        {
+          "line": 18,
+          "severity": 1,
+          "message": "Unknown option `tactic.simp.user.z12732`"
+        },
+        {
+          "line": 21,
+          "severity": 1,
+          "message": "Unknown option `tactic.simp.user.z12732`"
+        },
+        {
+          "line": 23,
+          "severity": 1,
+          "message": "Unknown option `tactic.simp.user.z12732`"
+        },
+        {
+          "line": 26,
+          "severity": 1,
+          "message": "Unknown option `tactic.simp.user.z12732`"
+        },
+        {
+          "line": 31,
+          "severity": 3,
+          "message": "Nat : Type"
+        }
+      ],
+      "verified_files": [
+        "bin/lean",
+        "lib/lean/libleanshared.so"
+      ],
+      "lsp": [
+        {
+          "line": 5,
+          "severity": 3,
+          "message": "Weak present = true"
+        },
+        {
+          "line": 8,
+          "severity": 3,
+          "message": "Raw registration = true"
+        },
+        {
+          "line": 11,
+          "severity": 3,
+          "message": "\"eval-present\""
+        },
+        {
+          "line": 14,
+          "severity": 3,
+          "message": "set_option Elab.inServer true\nset_option tactic.simp.user.z12732 true"
+        },
+        {
+          "line": 31,
+          "severity": 3,
+          "message": "Nat : Type"
+        }
+      ]
+    },
+    {
+      "module": "CMeta",
+      "import": "meta import CBridge",
+      "lake_exit": 0,
+      "cli_weak_exit": 0,
+      "cli_weak": "Weak present = true",
+      "cli_strict_exit": 0,
+      "cli_strict": "Weak present = true",
+      "watchdog_exit": 0,
+      "lake": [
+        {
+          "line": 5,
+          "severity": 3,
+          "message": "Weak present = true"
+        },
+        {
+          "line": 8,
+          "severity": 3,
+          "message": "Raw registration = true"
+        },
+        {
+          "line": 11,
+          "severity": 3,
+          "message": "\"eval-present\""
+        },
+        {
+          "line": 14,
+          "severity": 3,
+          "message": "set_option internal.cmdlineSnapshots true\nset_option tactic.simp.user.z12732 true"
+        },
+        {
+          "line": 31,
+          "severity": 3,
+          "message": "Nat : Type"
+        }
+      ],
+      "verified_files": [
+        "bin/lean",
+        "lib/lean/libleanshared.so"
+      ],
+      "lsp": [
+        {
+          "line": 5,
+          "severity": 3,
+          "message": "Weak present = true"
+        },
+        {
+          "line": 8,
+          "severity": 3,
+          "message": "Raw registration = true"
+        },
+        {
+          "line": 11,
+          "severity": 3,
+          "message": "\"eval-present\""
+        },
+        {
+          "line": 14,
+          "severity": 3,
+          "message": "set_option Elab.inServer true\nset_option tactic.simp.user.z12732 true"
+        },
+        {
+          "line": 31,
+          "severity": 3,
+          "message": "Nat : Type"
+        }
+      ]
+    },
+    {
+      "module": "CDirect",
+      "import": "import CProvider",
+      "lake_exit": 0,
+      "cli_weak_exit": 0,
+      "cli_weak": "Weak present = true",
+      "cli_strict_exit": 0,
+      "cli_strict": "Weak present = true",
+      "watchdog_exit": 0,
+      "lake": [
+        {
+          "line": 5,
+          "severity": 3,
+          "message": "Weak present = true"
+        },
+        {
+          "line": 8,
+          "severity": 3,
+          "message": "Raw registration = true"
+        },
+        {
+          "line": 11,
+          "severity": 3,
+          "message": "\"eval-present\""
+        },
+        {
+          "line": 14,
+          "severity": 3,
+          "message": "set_option internal.cmdlineSnapshots true\nset_option tactic.simp.user.z12732 true"
+        },
+        {
+          "line": 31,
+          "severity": 3,
+          "message": "Nat : Type"
+        }
+      ],
+      "verified_files": [
+        "bin/lean",
+        "lib/lean/libleanshared.so"
+      ],
+      "lsp": [
+        {
+          "line": 5,
+          "severity": 3,
+          "message": "Weak present = true"
+        },
+        {
+          "line": 8,
+          "severity": 3,
+          "message": "Raw registration = true"
+        },
+        {
+          "line": 11,
+          "severity": 3,
+          "message": "\"eval-present\""
+        },
+        {
+          "line": 14,
+          "severity": 3,
+          "message": "set_option Elab.inServer true\nset_option tactic.simp.user.z12732 true"
+        },
+        {
+          "line": 31,
+          "severity": 3,
+          "message": "Nat : Type"
+        }
+      ]
+    },
+    {
+      "module": "CAbsent",
+      "import": "",
+      "lake_exit": 1,
+      "cli_weak_exit": 1,
+      "cli_weak": "Weak present = false",
+      "cli_strict_exit": 1,
+      "cli_strict": "<input>:1:0: error: invalid -D parameter, unknown configuration option 'tactic.simp.user.z12732'",
+      "watchdog_exit": 0,
+      "lake": [
+        {
+          "line": 5,
+          "severity": 3,
+          "message": "Weak present = false"
+        },
+        {
+          "line": 8,
+          "severity": 3,
+          "message": "Raw registration = false"
+        },
+        {
+          "line": 11,
+          "severity": 3,
+          "message": "\"eval-absent\""
+        },
+        {
+          "line": 14,
+          "severity": 3,
+          "message": "set_option internal.cmdlineSnapshots true\n-- set_option tactic.simp.user.z12732 true -- unknown option"
+        },
+        {
+          "line": 16,
+          "severity": 1,
+          "message": "Unknown option `tactic.simp.user.z12732`"
+        },
+        {
+          "line": 18,
+          "severity": 1,
+          "message": "Unknown option `tactic.simp.user.z12732`"
+        },
+        {
+          "line": 21,
+          "severity": 1,
+          "message": "Unknown option `tactic.simp.user.z12732`"
+        },
+        {
+          "line": 23,
+          "severity": 1,
+          "message": "Unknown option `tactic.simp.user.z12732`"
+        },
+        {
+          "line": 26,
+          "severity": 1,
+          "message": "Unknown option `tactic.simp.user.z12732`"
+        },
+        {
+          "line": 31,
+          "severity": 3,
+          "message": "Nat : Type"
+        }
+      ],
+      "verified_files": [
+        "bin/lean",
+        "lib/lean/libleanshared.so"
+      ],
+      "lsp": [
+        {
+          "line": 5,
+          "severity": 3,
+          "message": "Weak present = false"
+        },
+        {
+          "line": 8,
+          "severity": 3,
+          "message": "Raw registration = false"
+        },
+        {
+          "line": 11,
+          "severity": 3,
+          "message": "\"eval-absent\""
+        },
+        {
+          "line": 14,
+          "severity": 3,
+          "message": "set_option Elab.inServer true\n-- set_option tactic.simp.user.z12732 true -- unknown option"
+        },
+        {
+          "line": 16,
+          "severity": 1,
+          "message": "Unknown option `tactic.simp.user.z12732`"
+        },
+        {
+          "line": 18,
+          "severity": 1,
+          "message": "Unknown option `tactic.simp.user.z12732`"
+        },
+        {
+          "line": 21,
+          "severity": 1,
+          "message": "Unknown option `tactic.simp.user.z12732`"
+        },
+        {
+          "line": 23,
+          "severity": 1,
+          "message": "Unknown option `tactic.simp.user.z12732`"
+        },
+        {
+          "line": 26,
+          "severity": 1,
+          "message": "Unknown option `tactic.simp.user.z12732`"
+        },
+        {
+          "line": 31,
+          "severity": 3,
+          "message": "Nat : Type"
+        }
+      ]
+    }
+  ]
+}

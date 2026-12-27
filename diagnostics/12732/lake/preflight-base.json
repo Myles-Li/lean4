@@ -1,0 +1,88 @@
+{
+  "lean": "Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)",
+  "toolchain": {
+    "bin/lake": "522bd75729528df294ae80c78e784d56c990df8734d49f56122c2d2d5ced7e69",
+    "bin/lean": "c3b6191fe68fa3a2d1afd1796c555b5f1410f0d64145016c9a4ebd942a53a5cb",
+    "lib/lean/libLake_shared.so": "259ce6c9a7ba06b695dc1457b736639128c79c43b0e8aa2d6e67841af36622ed",
+    "lib/lean/libcadical.a": "42130b992a8acfe2b99274a2d0d9c0440a025df2d330b97e4fca7172dd8250f7",
+    "lib/lean/libleanshared.so": "0ea858f8a85c5790e0c4c2dda45369e9c1a756aa56f937fc6e61d3ef22c51045"
+  },
+  "loader": {
+    "lean": [
+      "libleanshared.so"
+    ],
+    "lake": [
+      "libLake_shared.so",
+      "libleanshared.so"
+    ]
+  },
+  "compiler": "cc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+  "build": {
+    "command": [
+      "lake",
+      "-v",
+      "build",
+      "Baz"
+    ],
+    "exit": 0,
+    "seconds": 6.3027,
+    "output": "✔ [0/12] Ran job computation\n✔ [1/12] Ran repro12732:extraDep\n✔ [2/12] Ran repro12732/Fixture:extraDep\nℹ [3/12] Built Foo (4.8s)\ntrace: .> LEAN_PATH=<project>/.lake/build/lib/lean <prefix>/bin/lean <project>/Foo.lean -o <project>/.lake/build/lib/lean/Foo.olean -i <project>/.lake/build/lib/lean/Foo.ilean -c <project>/.lake/build/ir/Foo.c --setup <project>/.lake/build/ir/Foo.setup.json --json\n✔ [4/12] Ran Foo:irArts\nℹ [5/12] Built Foo:c.o (with exports) (199ms)\ntrace: .> cc -c -o <project>/.lake/build/ir/Foo.c.o.export <project>/.lake/build/ir/Foo.c -I <prefix>/include -O1 -fstack-clash-protection -ffp-contract=off -fdata-sections -ffunction-sections -fPIC -fvisibility=hidden -Wno-unused-command-line-argument -O3 -DNDEBUG -DLEAN_EXPORTING\nℹ [6/12] Built Foo:dynlib (126ms)\ntrace: .> cc -shared -o <project>/.lake/build/lib/lean/repro12732_Foo.so @<project>/.lake/build/lib/lean/repro12732_Foo.so.rsp\nℹ [7/12] Built Bar (588ms)\ntrace: .> LEAN_PATH=<project>/.lake/build/lib/lean <prefix>/bin/lean <project>/Bar.lean -o <project>/.lake/build/lib/lean/Bar.olean -i <project>/.lake/build/lib/lean/Bar.ilean -c <project>/.lake/build/ir/Bar.c --setup <project>/.lake/build/ir/Bar.setup.json --json\n✔ [8/12] Ran Bar:irArts\nℹ [9/12] Built Bar:c.o (with exports) (83ms)\ntrace: .> cc -c -o <project>/.lake/build/ir/Bar.c.o.export <project>/.lake/build/ir/Bar.c -I <prefix>/include -O1 -fstack-clash-protection -ffp-contract=off -fdata-sections -ffunction-sections -fPIC -fvisibility=hidden -Wno-unused-command-line-argument -O3 -DNDEBUG -DLEAN_EXPORTING\nℹ [10/12] Built Bar:dynlib (106ms)\ntrace: .> cc -shared -o <project>/.lake/build/lib/lean/repro12732_Bar.so @<project>/.lake/build/lib/lean/repro12732_Bar.so.rsp\nℹ [11/12] Built Baz (210ms)\ntrace: .> LEAN_PATH=<project>/.lake/build/lib/lean <prefix>/bin/lean <project>/Baz.lean -o <project>/.lake/build/lib/lean/Baz.olean -i <project>/.lake/build/lib/lean/Baz.ilean -c <project>/.lake/build/ir/Baz.c --setup <project>/.lake/build/ir/Baz.setup.json --json\n✔ [12/12] Ran Baz:irArts\nBuild completed successfully (12 jobs).\n"
+  },
+  "setup": {
+    "imports": [
+      "Bar"
+    ],
+    "foo_files": [],
+    "plugins": [
+      "libLake_shared.so",
+      "repro12732_Foo.so",
+      "repro12732_Bar.so"
+    ],
+    "dynlibs": []
+  },
+  "link_arguments": {
+    "repro12732_Foo.so": [
+      "<project>/.lake/build/ir/Foo.c.o.export",
+      "-L",
+      "<prefix>/lib/lean",
+      "-lcadical",
+      "-Wl,--exclude-libs,libcadical.a",
+      "-lstdc++",
+      "-Wl,--as-needed",
+      "-lLake_shared",
+      "-Wl,--no-as-needed",
+      "-Wl,-Bsymbolic",
+      "<external>/libuv.a",
+      "<external>/libssl.so",
+      "<external>/libcrypto.so",
+      "-Wl,--gc-sections",
+      "-lm",
+      "-ldl",
+      "-pthread"
+    ],
+    "repro12732_Bar.so": [
+      "<project>/.lake/build/ir/Bar.c.o.export",
+      "-L",
+      "<prefix>/lib/lean",
+      "-lcadical",
+      "-Wl,--exclude-libs,libcadical.a",
+      "-lstdc++",
+      "-Wl,--as-needed",
+      "-lLake_shared",
+      "-Wl,--no-as-needed",
+      "-Wl,-Bsymbolic",
+      "<external>/libuv.a",
+      "<external>/libssl.so",
+      "<external>/libcrypto.so",
+      "-Wl,--gc-sections",
+      "-lm",
+      "-ldl",
+      "-pthread"
+    ]
+  },
+  "external": {
+    "libuv.a": "6be0fbb09865739e49e5517dcc870eb858c10bc87e2c2fb3b0c775e3121ff6c8",
+    "libssl.so": "51fc92556f11ddce62f3f988d3fe973fab8fb4742032e61a713688581c924262",
+    "libcrypto.so": "7cc817ff1841b59516d684f357bc0c3fc2cc52c3fa9b4ffb8ce8bdc215f02915"
+  }
+}

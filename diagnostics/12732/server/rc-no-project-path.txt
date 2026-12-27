@@ -1,0 +1,6 @@
+Launcher control only. No option verdict.
+python3 -B server/replay.py --bin <prefix>/bin --out <new.json> --modes ir --modules Baz --no-edits
+Exit 1. Showing the version and exception, with paths normalized.
+Lean (version 4.29.0-rc2, x86_64-unknown-linux-gnu, commit 83e54b65b65d1d3ce31d99d820a7bd5f3e219295, Release)
+Lake version 5.0.0-src+83e54b6 (Lean version 4.29.0-rc2)
+RuntimeError: Fatal file progress for {'uri': 'file:///PROJECT/ir/Baz.lean', 'version': 1}: [{'diagnostics': [], 'uri': 'file:///PROJECT/ir/Baz.lean', 'version': 1}, {'diagnostics': [], 'uri': 'file:///PROJECT/ir/Baz.lean', 'version': 1}, {'diagnostics': [{'fullRange': {'end': {'character': 0, 'line': 0}, 'start': {'character': 0, 'line': 0}}, 'message': "unknown module prefix 'Foo'\n\nNo directory 'Foo' or file 'Foo.olean' in the search path entries:\n<prefix>/lib/lean", 'range': {'end': {'character': 0, 'line': 0}, 'start': {'character': 0, 'line': 0}}, 'severity': 1, 'source': 'Lean 4'}], 'uri': 'file:///PROJECT/ir/Baz.lean', 'version': 1}]

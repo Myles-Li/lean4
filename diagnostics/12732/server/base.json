@@ -1,0 +1,4939 @@
+{
+  "platform": "Linux x86_64",
+  "launcher": [
+    "lake",
+    "serve"
+  ],
+  "toolchain": {
+    "bin/lean": "c3b6191fe68fa3a2d1afd1796c555b5f1410f0d64145016c9a4ebd942a53a5cb",
+    "bin/lake": "522bd75729528df294ae80c78e784d56c990df8734d49f56122c2d2d5ced7e69",
+    "lib/lean/libleanshared.so": "0ea858f8a85c5790e0c4c2dda45369e9c1a756aa56f937fc6e61d3ef22c51045",
+    "lib/lean/libLake_shared.so": "259ce6c9a7ba06b695dc1457b736639128c79c43b0e8aa2d6e67841af36622ed"
+  },
+  "lean": "Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)",
+  "lake": "Lake version 5.0.0-src (Lean version 4.39.0, commit )",
+  "dependencies": {
+    "Foo": "d59e9fd0c011764159baadc6babd61642f4e91f9a4258e909bcec4ec97d97b32",
+    "Bar": "3be81a3519f09624bfa437768d06f6b36131189dfe01276cde96dd77dd843993",
+    "OtherBar": "3be81a3519f09624bfa437768d06f6b36131189dfe01276cde96dd77dd843993",
+    "Pub": "45fa9628e2e9546958d10a407b71bde757805a87761bee7513da9e0178c71fbc",
+    "ViaMeta": "918663bf0990ff4bb8e815999decd8a99d4d9f40ea6a92ac8f7375064ba6dedb",
+    "ViaPubMeta": "28c20ffa2812dead5a5beff0ea3edf7aa22a4e6a60dbc0718051043343d3118d"
+  },
+  "configs": {
+    "ir": "d0059da9ef88735388c62fae0b7603cb5ad199e0bc640057a8f20dc292c49b36",
+    "native": "51b7e45ed5041567ea8353efe240e3f47ed0974a13f1deb100d5b10db726bd82"
+  },
+  "prepare": {
+    "ir": {
+      "command": [
+        "lake",
+        "build",
+        "Foo",
+        "Bar",
+        "OtherBar",
+        "Pub",
+        "ViaMeta",
+        "ViaPubMeta"
+      ],
+      "exit": 0,
+      "output": "info: repro12732: no previous manifest, creating one from scratch\ninfo: toolchain not updated; no toolchain information found\n✔ [3/14] Built Foo (703ms)\n✔ [5/14] Built Pub (1.5s)\n✔ [6/14] Built ViaPubMeta (1.5s)\n✔ [7/14] Built Bar (824ms)\n✔ [9/14] Built OtherBar (946ms)\n✔ [13/14] Built ViaMeta (840ms)\nBuild completed successfully (14 jobs)."
+    },
+    "native": {
+      "command": [
+        "lake",
+        "build",
+        "Foo",
+        "Bar",
+        "OtherBar",
+        "Pub",
+        "ViaMeta",
+        "ViaPubMeta"
+      ],
+      "exit": 0,
+      "output": "info: repro12732: no previous manifest, creating one from scratch\ninfo: toolchain not updated; no toolchain information found\n✔ [3/16] Built Foo (580ms)\n✔ [5/16] Built Foo:c.o (161ms)\n✔ [6/16] Built Foo:dynlib (160ms)\n✔ [7/16] Built ViaMeta (481ms)\n✔ [8/16] Built ViaPubMeta (549ms)\n✔ [9/16] Built Pub (462ms)\n✔ [10/16] Built OtherBar (489ms)\n✔ [15/16] Built Bar (465ms)\nBuild completed successfully (16 jobs)."
+    }
+  },
+  "results": [
+    {
+      "mode": "ir",
+      "module": "Baz",
+      "sha256": "630e18ec966324387596b741fdbb35b61ab6d5d6ada2f4abc50fc27f42e42cf5",
+      "version": 1,
+      "errors": [],
+      "watchdog": 201859,
+      "worker": {
+        "pid": 201893,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/ir/Baz.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/ir/Baz.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/ir/Baz.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "ir",
+      "module": "Meta",
+      "sha256": "9dce680e989c63c4ac121dad51d3ebba063871f20b50eb180dc1fd21e353a46b",
+      "version": 1,
+      "errors": [],
+      "watchdog": 202222,
+      "worker": {
+        "pid": 202235,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/ir/Meta.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/ir/Meta.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/ir/Meta.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "ir",
+      "module": "Direct",
+      "sha256": "4e36fc4e370a44bf796b8826aa62d49cc15225f23b233e572934468efa1bb601",
+      "version": 1,
+      "errors": [],
+      "watchdog": 202522,
+      "worker": {
+        "pid": 202569,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/ir/Direct.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/ir/Direct.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/ir/Direct.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "ir",
+      "module": "ViaPublic",
+      "sha256": "c05c5dd7abbeba5ec1f3f5dfb837e9dbdaca2850124dc68bd63481806763b8a0",
+      "version": 1,
+      "errors": [],
+      "watchdog": 203048,
+      "worker": {
+        "pid": 203081,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/ir/ViaPublic.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/ir/ViaPublic.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/ir/ViaPublic.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "ir",
+      "module": "PrivateCheck",
+      "sha256": "84d0280a509fd3e0ae14fa87daad10ede3091c3c452ac5249cb2043206be0b57",
+      "version": 1,
+      "errors": [
+        {
+          "line": 4,
+          "column": 7,
+          "message": "Unknown identifier `foo`"
+        }
+      ],
+      "watchdog": 203301,
+      "worker": {
+        "pid": 203327,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/ir/PrivateCheck.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0,
+        1
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/ir/PrivateCheck.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [
+          {
+            "code": "lean.unknownIdentifier",
+            "fullRange": {
+              "end": {
+                "character": 10,
+                "line": 3
+              },
+              "start": {
+                "character": 7,
+                "line": 3
+              }
+            },
+            "message": "Unknown identifier `foo`",
+            "range": {
+              "end": {
+                "character": 10,
+                "line": 3
+              },
+              "start": {
+                "character": 7,
+                "line": 3
+              }
+            },
+            "severity": 1,
+            "source": "Lean 4"
+          }
+        ],
+        "uri": "file:///PROJECT/ir/PrivateCheck.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "ir",
+      "module": "MetaCheck",
+      "sha256": "94baefc6122d89090e03f3ec70de1807c79b6c56ebfb7a69adcf52f2c9185da7",
+      "version": 1,
+      "errors": [
+        {
+          "line": 4,
+          "column": 7,
+          "message": "Unknown identifier `foo`"
+        }
+      ],
+      "watchdog": 203581,
+      "worker": {
+        "pid": 203620,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/ir/MetaCheck.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0,
+        1
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/ir/MetaCheck.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [
+          {
+            "code": "lean.unknownIdentifier",
+            "fullRange": {
+              "end": {
+                "character": 10,
+                "line": 3
+              },
+              "start": {
+                "character": 7,
+                "line": 3
+              }
+            },
+            "message": "Unknown identifier `foo`",
+            "range": {
+              "end": {
+                "character": 10,
+                "line": 3
+              },
+              "start": {
+                "character": 7,
+                "line": 3
+              }
+            },
+            "severity": 1,
+            "source": "Lean 4"
+          }
+        ],
+        "uri": "file:///PROJECT/ir/MetaCheck.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "ir",
+      "module": "DirectCheck",
+      "sha256": "a13114ba5917e9254563700d9b7168a1994e9757f063193638a1f39e1d3430c4",
+      "version": 1,
+      "errors": [],
+      "watchdog": 203822,
+      "worker": {
+        "pid": 203841,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/ir/DirectCheck.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0,
+        1
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/ir/DirectCheck.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 6,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "message": "foo : Lean.Option Bool",
+            "range": {
+              "end": {
+                "character": 6,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          }
+        ],
+        "uri": "file:///PROJECT/ir/DirectCheck.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "ir",
+      "module": "PublicCheck",
+      "sha256": "39d1b223e42b5cbb49ce9d9e0eb38aca51b4cfe3c0cc7ef5007614987159a59a",
+      "version": 1,
+      "errors": [],
+      "watchdog": 204148,
+      "worker": {
+        "pid": 204160,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/ir/PublicCheck.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0,
+        1
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/ir/PublicCheck.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 6,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "message": "foo : Lean.Option Bool",
+            "range": {
+              "end": {
+                "character": 6,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          }
+        ],
+        "uri": "file:///PROJECT/ir/PublicCheck.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "ir",
+      "module": "PrivateBadValue",
+      "sha256": "bc9ee0c09f89d0db192d8eb58fd2af6eed518336266f549b1eecfc242bde4218",
+      "version": 1,
+      "errors": [
+        {
+          "line": 4,
+          "column": 0,
+          "message": "set_option value type mismatch: The value"
+        }
+      ],
+      "watchdog": 204484,
+      "worker": {
+        "pid": 204521,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/ir/PrivateBadValue.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0,
+        1
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/ir/PrivateBadValue.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 16,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "message": "set_option value type mismatch: The value\n  7\nhas type\n  Nat\nbut the option `foo` expects a value of type\n  Bool",
+            "range": {
+              "end": {
+                "character": 16,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "severity": 1,
+            "source": "Lean 4"
+          }
+        ],
+        "uri": "file:///PROJECT/ir/PrivateBadValue.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "ir",
+      "module": "MetaBadValue",
+      "sha256": "3ccfc6f0434b3d4229783446d8c3819e0438b6897a2bd47c1a251891908ca878",
+      "version": 1,
+      "errors": [
+        {
+          "line": 4,
+          "column": 0,
+          "message": "set_option value type mismatch: The value"
+        }
+      ],
+      "watchdog": 204709,
+      "worker": {
+        "pid": 204725,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/ir/MetaBadValue.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0,
+        1
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/ir/MetaBadValue.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 16,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "message": "set_option value type mismatch: The value\n  7\nhas type\n  Nat\nbut the option `foo` expects a value of type\n  Bool",
+            "range": {
+              "end": {
+                "character": 16,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "severity": 1,
+            "source": "Lean 4"
+          }
+        ],
+        "uri": "file:///PROJECT/ir/MetaBadValue.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "ir",
+      "module": "DirectBadValue",
+      "sha256": "14ee7e67e950b7ada8c9e2fb3ba4761c0e3f0e0a52317c7c228c7944eaaac8bd",
+      "version": 1,
+      "errors": [
+        {
+          "line": 4,
+          "column": 0,
+          "message": "set_option value type mismatch: The value"
+        }
+      ],
+      "watchdog": 205005,
+      "worker": {
+        "pid": 205028,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/ir/DirectBadValue.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0,
+        1
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/ir/DirectBadValue.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 16,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "message": "set_option value type mismatch: The value\n  7\nhas type\n  Nat\nbut the option `foo` expects a value of type\n  Bool",
+            "range": {
+              "end": {
+                "character": 16,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "severity": 1,
+            "source": "Lean 4"
+          }
+        ],
+        "uri": "file:///PROJECT/ir/DirectBadValue.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "ir",
+      "module": "Missing",
+      "sha256": "a38356b5788cd2d3af0e6c608e8cde457559253dd442c74f30a546513f06721c",
+      "version": 1,
+      "errors": [
+        {
+          "line": 4,
+          "column": 0,
+          "message": "Unknown option `noSuchOption12732`"
+        }
+      ],
+      "watchdog": 205301,
+      "worker": {
+        "pid": 205328,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/ir/Missing.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0,
+        1
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/ir/Missing.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 33,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "message": "Unknown option `noSuchOption12732`",
+            "range": {
+              "end": {
+                "character": 33,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "severity": 1,
+            "source": "Lean 4"
+          }
+        ],
+        "uri": "file:///PROJECT/ir/Missing.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "ir",
+      "module": "Builtin",
+      "sha256": "fc9b426237a7a02c9d42b2afe4a2ae2c7cb8ff376c09d27a4d67872632082bbc",
+      "version": 1,
+      "errors": [],
+      "watchdog": 205553,
+      "worker": {
+        "pid": 205577,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/ir/Builtin.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0,
+        1
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/ir/Builtin.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 5,
+                "line": 4
+              },
+              "start": {
+                "character": 0,
+                "line": 4
+              }
+            },
+            "message": "5",
+            "range": {
+              "end": {
+                "character": 5,
+                "line": 4
+              },
+              "start": {
+                "character": 0,
+                "line": 4
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          }
+        ],
+        "uri": "file:///PROJECT/ir/Builtin.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "ir",
+      "module": "PrivateLocal",
+      "sha256": "3d276c0eb0f1693ed4b2a083a91d4f29826c643285fa4ed57f7d627777db95d1",
+      "version": 1,
+      "errors": [],
+      "watchdog": 205753,
+      "worker": {
+        "pid": 205781,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/ir/PrivateLocal.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0,
+        1
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/ir/PrivateLocal.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 6,
+                "line": 4
+              },
+              "start": {
+                "character": 0,
+                "line": 4
+              }
+            },
+            "message": "Nat : Type",
+            "range": {
+              "end": {
+                "character": 6,
+                "line": 4
+              },
+              "start": {
+                "character": 0,
+                "line": 4
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          }
+        ],
+        "uri": "file:///PROJECT/ir/PrivateLocal.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "ir",
+      "module": "MetaLocal",
+      "sha256": "f4be2941d5d3ea168ec5eb6f8239f3815ec8533d1c5812f03489fc3a57a6149d",
+      "version": 1,
+      "errors": [],
+      "watchdog": 206013,
+      "worker": {
+        "pid": 206062,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/ir/MetaLocal.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0,
+        1
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/ir/MetaLocal.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 6,
+                "line": 4
+              },
+              "start": {
+                "character": 0,
+                "line": 4
+              }
+            },
+            "message": "Nat : Type",
+            "range": {
+              "end": {
+                "character": 6,
+                "line": 4
+              },
+              "start": {
+                "character": 0,
+                "line": 4
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          }
+        ],
+        "uri": "file:///PROJECT/ir/MetaLocal.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "ir",
+      "module": "DirectLocal",
+      "sha256": "19a017a379f2afca30baddfdb28d3b9be07ed4c96a69ecb30f88d6b37ceedce7",
+      "version": 1,
+      "errors": [],
+      "watchdog": 206300,
+      "worker": {
+        "pid": 206321,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/ir/DirectLocal.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0,
+        1
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/ir/DirectLocal.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 6,
+                "line": 4
+              },
+              "start": {
+                "character": 0,
+                "line": 4
+              }
+            },
+            "message": "Nat : Type",
+            "range": {
+              "end": {
+                "character": 6,
+                "line": 4
+              },
+              "start": {
+                "character": 0,
+                "line": 4
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          }
+        ],
+        "uri": "file:///PROJECT/ir/DirectLocal.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "ir",
+      "module": "HiddenDiamond",
+      "sha256": "bf977c8265b98b6afca7914337ea16e71eff68d0ca1f89dfe1bf0e67e1666295",
+      "version": 1,
+      "errors": [],
+      "watchdog": 206736,
+      "worker": {
+        "pid": 206802,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/ir/HiddenDiamond.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/ir/HiddenDiamond.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/ir/HiddenDiamond.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "ir",
+      "module": "PublicLast",
+      "sha256": "52e5c13c6d501a073cd4e98f1d230745ab581f24cbf033f24c9cd0d383c397f3",
+      "version": 1,
+      "errors": [],
+      "watchdog": 207329,
+      "worker": {
+        "pid": 207347,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/ir/PublicLast.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/ir/PublicLast.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/ir/PublicLast.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "ir",
+      "module": "PublicFirst",
+      "sha256": "4120c1cde322cbe860bf4a39230352274655d5a2db5b34c1b21cc45b2755f622",
+      "version": 1,
+      "errors": [],
+      "watchdog": 207617,
+      "worker": {
+        "pid": 207640,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/ir/PublicFirst.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/ir/PublicFirst.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/ir/PublicFirst.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "ir",
+      "module": "Repeat",
+      "sha256": "bd4722f945a513e0e6c3429bd1f46be4e4d1f5bd1377896e514f27d5be46f608",
+      "version": 1,
+      "errors": [],
+      "watchdog": 207846,
+      "worker": {
+        "pid": 207865,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/ir/Repeat.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/ir/Repeat.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/ir/Repeat.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "ir",
+      "module": "RepeatMeta",
+      "sha256": "8710caf9c2c32e9bbc0c5fe8fcbcdc7ebc8d8bb2aa88f74ce44878a15e25405d",
+      "version": 1,
+      "errors": [],
+      "watchdog": 208076,
+      "worker": {
+        "pid": 208098,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/ir/RepeatMeta.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/ir/RepeatMeta.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/ir/RepeatMeta.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "ir",
+      "module": "DirectFirst",
+      "sha256": "a4cec46ca80e1b6f6a4acd4cb943203769eddcb95812a0aabfb414a8e6edf9d6",
+      "version": 1,
+      "errors": [],
+      "watchdog": 208452,
+      "worker": {
+        "pid": 208476,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/ir/DirectFirst.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/ir/DirectFirst.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/ir/DirectFirst.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "ir",
+      "module": "DirectLast",
+      "sha256": "4411655654b1a8770e5fe27027c2af5f47c0dd3f27ce792a2c846eb5d0f861b8",
+      "version": 1,
+      "errors": [],
+      "watchdog": 208700,
+      "worker": {
+        "pid": 208725,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/ir/DirectLast.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/ir/DirectLast.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/ir/DirectLast.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "ir",
+      "module": "PrivateMetaEdge",
+      "sha256": "2307cb28234f413967e635010c1990441a6da196174fb3c8cdbe7123f0174d28",
+      "version": 1,
+      "errors": [],
+      "watchdog": 209219,
+      "worker": {
+        "pid": 209291,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/ir/PrivateMetaEdge.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/ir/PrivateMetaEdge.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/ir/PrivateMetaEdge.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "ir",
+      "module": "PublicMetaEdge",
+      "sha256": "236fa0231225d10b72a84db489ab6362216b786b6cfd92ff40868bd3a6c8a526",
+      "version": 1,
+      "errors": [],
+      "watchdog": 209717,
+      "worker": {
+        "pid": 209847,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/ir/PublicMetaEdge.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/ir/PublicMetaEdge.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/ir/PublicMetaEdge.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "ir",
+      "module": "Absent",
+      "sha256": "3bca463acd8f5ed1867be8f45ee4c6255fb2285baf465f522490a2bea14d624b",
+      "version": 1,
+      "errors": [
+        {
+          "line": 4,
+          "column": 0,
+          "message": "Unknown option `foo`"
+        }
+      ],
+      "watchdog": 210310,
+      "worker": {
+        "pid": 210337,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/ir/Absent.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0,
+        1
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/ir/Absent.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 19,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "message": "Unknown option `foo`",
+            "range": {
+              "end": {
+                "character": 19,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "severity": 1,
+            "source": "Lean 4"
+          }
+        ],
+        "uri": "file:///PROJECT/ir/Absent.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "ir",
+      "module": "Legacy",
+      "sha256": "c50d544f759dd2706c6b1911f4a7b701448b2d40219cdf4628307188975f97ca",
+      "version": 1,
+      "errors": [],
+      "watchdog": 210504,
+      "worker": {
+        "pid": 210558,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/ir/Legacy.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/ir/Legacy.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/ir/Legacy.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "native",
+      "module": "Baz",
+      "sha256": "630e18ec966324387596b741fdbb35b61ab6d5d6ada2f4abc50fc27f42e42cf5",
+      "version": 1,
+      "errors": [],
+      "watchdog": 213589,
+      "worker": {
+        "pid": 213608,
+        "project_libraries": [
+          ".lake/build/lib/lean/repro12732_Bar.so",
+          ".lake/build/lib/lean/repro12732_Foo.so"
+        ],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/native/Baz.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/native/Baz.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/native/Baz.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "native",
+      "module": "Meta",
+      "sha256": "9dce680e989c63c4ac121dad51d3ebba063871f20b50eb180dc1fd21e353a46b",
+      "version": 1,
+      "errors": [],
+      "watchdog": 213815,
+      "worker": {
+        "pid": 213831,
+        "project_libraries": [
+          ".lake/build/lib/lean/repro12732_Bar.so",
+          ".lake/build/lib/lean/repro12732_Foo.so"
+        ],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/native/Meta.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/native/Meta.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/native/Meta.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "native",
+      "module": "Direct",
+      "sha256": "4e36fc4e370a44bf796b8826aa62d49cc15225f23b233e572934468efa1bb601",
+      "version": 1,
+      "errors": [],
+      "watchdog": 214054,
+      "worker": {
+        "pid": 214126,
+        "project_libraries": [
+          ".lake/build/lib/lean/repro12732_Foo.so"
+        ],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/native/Direct.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/native/Direct.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/native/Direct.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "native",
+      "module": "ViaPublic",
+      "sha256": "c05c5dd7abbeba5ec1f3f5dfb837e9dbdaca2850124dc68bd63481806763b8a0",
+      "version": 1,
+      "errors": [],
+      "watchdog": 214400,
+      "worker": {
+        "pid": 214424,
+        "project_libraries": [
+          ".lake/build/lib/lean/repro12732_Foo.so",
+          ".lake/build/lib/lean/repro12732_Pub.so"
+        ],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/native/ViaPublic.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/native/ViaPublic.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/native/ViaPublic.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "native",
+      "module": "PrivateCheck",
+      "sha256": "84d0280a509fd3e0ae14fa87daad10ede3091c3c452ac5249cb2043206be0b57",
+      "version": 1,
+      "errors": [
+        {
+          "line": 4,
+          "column": 7,
+          "message": "Unknown identifier `foo`"
+        }
+      ],
+      "watchdog": 214684,
+      "worker": {
+        "pid": 214709,
+        "project_libraries": [
+          ".lake/build/lib/lean/repro12732_Bar.so",
+          ".lake/build/lib/lean/repro12732_Foo.so"
+        ],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/native/PrivateCheck.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0,
+        1
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/native/PrivateCheck.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [
+          {
+            "code": "lean.unknownIdentifier",
+            "fullRange": {
+              "end": {
+                "character": 10,
+                "line": 3
+              },
+              "start": {
+                "character": 7,
+                "line": 3
+              }
+            },
+            "message": "Unknown identifier `foo`",
+            "range": {
+              "end": {
+                "character": 10,
+                "line": 3
+              },
+              "start": {
+                "character": 7,
+                "line": 3
+              }
+            },
+            "severity": 1,
+            "source": "Lean 4"
+          }
+        ],
+        "uri": "file:///PROJECT/native/PrivateCheck.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "native",
+      "module": "MetaCheck",
+      "sha256": "94baefc6122d89090e03f3ec70de1807c79b6c56ebfb7a69adcf52f2c9185da7",
+      "version": 1,
+      "errors": [
+        {
+          "line": 4,
+          "column": 7,
+          "message": "Unknown identifier `foo`"
+        }
+      ],
+      "watchdog": 215215,
+      "worker": {
+        "pid": 215233,
+        "project_libraries": [
+          ".lake/build/lib/lean/repro12732_Bar.so",
+          ".lake/build/lib/lean/repro12732_Foo.so"
+        ],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/native/MetaCheck.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0,
+        1
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/native/MetaCheck.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [
+          {
+            "code": "lean.unknownIdentifier",
+            "fullRange": {
+              "end": {
+                "character": 10,
+                "line": 3
+              },
+              "start": {
+                "character": 7,
+                "line": 3
+              }
+            },
+            "message": "Unknown identifier `foo`",
+            "range": {
+              "end": {
+                "character": 10,
+                "line": 3
+              },
+              "start": {
+                "character": 7,
+                "line": 3
+              }
+            },
+            "severity": 1,
+            "source": "Lean 4"
+          }
+        ],
+        "uri": "file:///PROJECT/native/MetaCheck.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "native",
+      "module": "DirectCheck",
+      "sha256": "a13114ba5917e9254563700d9b7168a1994e9757f063193638a1f39e1d3430c4",
+      "version": 1,
+      "errors": [],
+      "watchdog": 215488,
+      "worker": {
+        "pid": 215513,
+        "project_libraries": [
+          ".lake/build/lib/lean/repro12732_Foo.so"
+        ],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/native/DirectCheck.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0,
+        1
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/native/DirectCheck.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 6,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "message": "foo : Lean.Option Bool",
+            "range": {
+              "end": {
+                "character": 6,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          }
+        ],
+        "uri": "file:///PROJECT/native/DirectCheck.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "native",
+      "module": "PublicCheck",
+      "sha256": "39d1b223e42b5cbb49ce9d9e0eb38aca51b4cfe3c0cc7ef5007614987159a59a",
+      "version": 1,
+      "errors": [],
+      "watchdog": 215760,
+      "worker": {
+        "pid": 215790,
+        "project_libraries": [
+          ".lake/build/lib/lean/repro12732_Foo.so",
+          ".lake/build/lib/lean/repro12732_Pub.so"
+        ],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/native/PublicCheck.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0,
+        1
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/native/PublicCheck.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 6,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "message": "foo : Lean.Option Bool",
+            "range": {
+              "end": {
+                "character": 6,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          }
+        ],
+        "uri": "file:///PROJECT/native/PublicCheck.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "native",
+      "module": "PrivateBadValue",
+      "sha256": "bc9ee0c09f89d0db192d8eb58fd2af6eed518336266f549b1eecfc242bde4218",
+      "version": 1,
+      "errors": [
+        {
+          "line": 4,
+          "column": 0,
+          "message": "set_option value type mismatch: The value"
+        }
+      ],
+      "watchdog": 215992,
+      "worker": {
+        "pid": 215999,
+        "project_libraries": [
+          ".lake/build/lib/lean/repro12732_Bar.so",
+          ".lake/build/lib/lean/repro12732_Foo.so"
+        ],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/native/PrivateBadValue.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0,
+        1
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/native/PrivateBadValue.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 16,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "message": "set_option value type mismatch: The value\n  7\nhas type\n  Nat\nbut the option `foo` expects a value of type\n  Bool",
+            "range": {
+              "end": {
+                "character": 16,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "severity": 1,
+            "source": "Lean 4"
+          }
+        ],
+        "uri": "file:///PROJECT/native/PrivateBadValue.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "native",
+      "module": "MetaBadValue",
+      "sha256": "3ccfc6f0434b3d4229783446d8c3819e0438b6897a2bd47c1a251891908ca878",
+      "version": 1,
+      "errors": [
+        {
+          "line": 4,
+          "column": 0,
+          "message": "set_option value type mismatch: The value"
+        }
+      ],
+      "watchdog": 216283,
+      "worker": {
+        "pid": 216291,
+        "project_libraries": [
+          ".lake/build/lib/lean/repro12732_Bar.so",
+          ".lake/build/lib/lean/repro12732_Foo.so"
+        ],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/native/MetaBadValue.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0,
+        1
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/native/MetaBadValue.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 16,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "message": "set_option value type mismatch: The value\n  7\nhas type\n  Nat\nbut the option `foo` expects a value of type\n  Bool",
+            "range": {
+              "end": {
+                "character": 16,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "severity": 1,
+            "source": "Lean 4"
+          }
+        ],
+        "uri": "file:///PROJECT/native/MetaBadValue.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "native",
+      "module": "DirectBadValue",
+      "sha256": "14ee7e67e950b7ada8c9e2fb3ba4761c0e3f0e0a52317c7c228c7944eaaac8bd",
+      "version": 1,
+      "errors": [
+        {
+          "line": 4,
+          "column": 0,
+          "message": "set_option value type mismatch: The value"
+        }
+      ],
+      "watchdog": 216422,
+      "worker": {
+        "pid": 216431,
+        "project_libraries": [
+          ".lake/build/lib/lean/repro12732_Foo.so"
+        ],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/native/DirectBadValue.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0,
+        1
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/native/DirectBadValue.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 16,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "message": "set_option value type mismatch: The value\n  7\nhas type\n  Nat\nbut the option `foo` expects a value of type\n  Bool",
+            "range": {
+              "end": {
+                "character": 16,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "severity": 1,
+            "source": "Lean 4"
+          }
+        ],
+        "uri": "file:///PROJECT/native/DirectBadValue.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "native",
+      "module": "Missing",
+      "sha256": "a38356b5788cd2d3af0e6c608e8cde457559253dd442c74f30a546513f06721c",
+      "version": 1,
+      "errors": [
+        {
+          "line": 4,
+          "column": 0,
+          "message": "Unknown option `noSuchOption12732`"
+        }
+      ],
+      "watchdog": 216580,
+      "worker": {
+        "pid": 216586,
+        "project_libraries": [
+          ".lake/build/lib/lean/repro12732_Foo.so"
+        ],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/native/Missing.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0,
+        1
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/native/Missing.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 33,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "message": "Unknown option `noSuchOption12732`",
+            "range": {
+              "end": {
+                "character": 33,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "severity": 1,
+            "source": "Lean 4"
+          }
+        ],
+        "uri": "file:///PROJECT/native/Missing.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "native",
+      "module": "Builtin",
+      "sha256": "fc9b426237a7a02c9d42b2afe4a2ae2c7cb8ff376c09d27a4d67872632082bbc",
+      "version": 1,
+      "errors": [],
+      "watchdog": 216780,
+      "worker": {
+        "pid": 216794,
+        "project_libraries": [
+          ".lake/build/lib/lean/repro12732_Bar.so",
+          ".lake/build/lib/lean/repro12732_Foo.so"
+        ],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/native/Builtin.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0,
+        1
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/native/Builtin.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 5,
+                "line": 4
+              },
+              "start": {
+                "character": 0,
+                "line": 4
+              }
+            },
+            "message": "5",
+            "range": {
+              "end": {
+                "character": 5,
+                "line": 4
+              },
+              "start": {
+                "character": 0,
+                "line": 4
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          }
+        ],
+        "uri": "file:///PROJECT/native/Builtin.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "native",
+      "module": "PrivateLocal",
+      "sha256": "3d276c0eb0f1693ed4b2a083a91d4f29826c643285fa4ed57f7d627777db95d1",
+      "version": 1,
+      "errors": [],
+      "watchdog": 216908,
+      "worker": {
+        "pid": 216936,
+        "project_libraries": [
+          ".lake/build/lib/lean/repro12732_Bar.so",
+          ".lake/build/lib/lean/repro12732_Foo.so"
+        ],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/native/PrivateLocal.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0,
+        1
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/native/PrivateLocal.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 6,
+                "line": 4
+              },
+              "start": {
+                "character": 0,
+                "line": 4
+              }
+            },
+            "message": "Nat : Type",
+            "range": {
+              "end": {
+                "character": 6,
+                "line": 4
+              },
+              "start": {
+                "character": 0,
+                "line": 4
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          }
+        ],
+        "uri": "file:///PROJECT/native/PrivateLocal.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "native",
+      "module": "MetaLocal",
+      "sha256": "f4be2941d5d3ea168ec5eb6f8239f3815ec8533d1c5812f03489fc3a57a6149d",
+      "version": 1,
+      "errors": [],
+      "watchdog": 217035,
+      "worker": {
+        "pid": 217041,
+        "project_libraries": [
+          ".lake/build/lib/lean/repro12732_Bar.so",
+          ".lake/build/lib/lean/repro12732_Foo.so"
+        ],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/native/MetaLocal.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0,
+        1
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/native/MetaLocal.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 6,
+                "line": 4
+              },
+              "start": {
+                "character": 0,
+                "line": 4
+              }
+            },
+            "message": "Nat : Type",
+            "range": {
+              "end": {
+                "character": 6,
+                "line": 4
+              },
+              "start": {
+                "character": 0,
+                "line": 4
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          }
+        ],
+        "uri": "file:///PROJECT/native/MetaLocal.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "native",
+      "module": "DirectLocal",
+      "sha256": "19a017a379f2afca30baddfdb28d3b9be07ed4c96a69ecb30f88d6b37ceedce7",
+      "version": 1,
+      "errors": [],
+      "watchdog": 217149,
+      "worker": {
+        "pid": 217161,
+        "project_libraries": [
+          ".lake/build/lib/lean/repro12732_Foo.so"
+        ],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/native/DirectLocal.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0,
+        1
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/native/DirectLocal.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 6,
+                "line": 4
+              },
+              "start": {
+                "character": 0,
+                "line": 4
+              }
+            },
+            "message": "Nat : Type",
+            "range": {
+              "end": {
+                "character": 6,
+                "line": 4
+              },
+              "start": {
+                "character": 0,
+                "line": 4
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          }
+        ],
+        "uri": "file:///PROJECT/native/DirectLocal.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "native",
+      "module": "HiddenDiamond",
+      "sha256": "bf977c8265b98b6afca7914337ea16e71eff68d0ca1f89dfe1bf0e67e1666295",
+      "version": 1,
+      "errors": [],
+      "watchdog": 217297,
+      "worker": {
+        "pid": 217306,
+        "project_libraries": [
+          ".lake/build/lib/lean/repro12732_Bar.so",
+          ".lake/build/lib/lean/repro12732_Foo.so",
+          ".lake/build/lib/lean/repro12732_OtherBar.so"
+        ],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/native/HiddenDiamond.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/native/HiddenDiamond.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/native/HiddenDiamond.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "native",
+      "module": "PublicLast",
+      "sha256": "52e5c13c6d501a073cd4e98f1d230745ab581f24cbf033f24c9cd0d383c397f3",
+      "version": 1,
+      "errors": [],
+      "watchdog": 217456,
+      "worker": {
+        "pid": 217464,
+        "project_libraries": [
+          ".lake/build/lib/lean/repro12732_Bar.so",
+          ".lake/build/lib/lean/repro12732_Foo.so",
+          ".lake/build/lib/lean/repro12732_Pub.so"
+        ],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/native/PublicLast.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/native/PublicLast.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/native/PublicLast.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "native",
+      "module": "PublicFirst",
+      "sha256": "4120c1cde322cbe860bf4a39230352274655d5a2db5b34c1b21cc45b2755f622",
+      "version": 1,
+      "errors": [],
+      "watchdog": 217673,
+      "worker": {
+        "pid": 217680,
+        "project_libraries": [
+          ".lake/build/lib/lean/repro12732_Bar.so",
+          ".lake/build/lib/lean/repro12732_Foo.so",
+          ".lake/build/lib/lean/repro12732_Pub.so"
+        ],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/native/PublicFirst.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/native/PublicFirst.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/native/PublicFirst.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "native",
+      "module": "Repeat",
+      "sha256": "bd4722f945a513e0e6c3429bd1f46be4e4d1f5bd1377896e514f27d5be46f608",
+      "version": 1,
+      "errors": [],
+      "watchdog": 217960,
+      "worker": {
+        "pid": 217971,
+        "project_libraries": [
+          ".lake/build/lib/lean/repro12732_Bar.so",
+          ".lake/build/lib/lean/repro12732_Foo.so"
+        ],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/native/Repeat.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/native/Repeat.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/native/Repeat.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "native",
+      "module": "RepeatMeta",
+      "sha256": "8710caf9c2c32e9bbc0c5fe8fcbcdc7ebc8d8bb2aa88f74ce44878a15e25405d",
+      "version": 1,
+      "errors": [],
+      "watchdog": 218356,
+      "worker": {
+        "pid": 218379,
+        "project_libraries": [
+          ".lake/build/lib/lean/repro12732_Bar.so",
+          ".lake/build/lib/lean/repro12732_Foo.so"
+        ],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/native/RepeatMeta.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/native/RepeatMeta.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/native/RepeatMeta.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "native",
+      "module": "DirectFirst",
+      "sha256": "a4cec46ca80e1b6f6a4acd4cb943203769eddcb95812a0aabfb414a8e6edf9d6",
+      "version": 1,
+      "errors": [],
+      "watchdog": 218666,
+      "worker": {
+        "pid": 218693,
+        "project_libraries": [
+          ".lake/build/lib/lean/repro12732_Bar.so",
+          ".lake/build/lib/lean/repro12732_Foo.so"
+        ],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/native/DirectFirst.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/native/DirectFirst.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/native/DirectFirst.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "native",
+      "module": "DirectLast",
+      "sha256": "4411655654b1a8770e5fe27027c2af5f47c0dd3f27ce792a2c846eb5d0f861b8",
+      "version": 1,
+      "errors": [],
+      "watchdog": 219096,
+      "worker": {
+        "pid": 219124,
+        "project_libraries": [
+          ".lake/build/lib/lean/repro12732_Bar.so",
+          ".lake/build/lib/lean/repro12732_Foo.so"
+        ],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/native/DirectLast.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/native/DirectLast.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/native/DirectLast.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "native",
+      "module": "PrivateMetaEdge",
+      "sha256": "2307cb28234f413967e635010c1990441a6da196174fb3c8cdbe7123f0174d28",
+      "version": 1,
+      "errors": [],
+      "watchdog": 219636,
+      "worker": {
+        "pid": 219666,
+        "project_libraries": [
+          ".lake/build/lib/lean/repro12732_Foo.so",
+          ".lake/build/lib/lean/repro12732_ViaMeta.so"
+        ],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/native/PrivateMetaEdge.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/native/PrivateMetaEdge.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/native/PrivateMetaEdge.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "native",
+      "module": "PublicMetaEdge",
+      "sha256": "236fa0231225d10b72a84db489ab6362216b786b6cfd92ff40868bd3a6c8a526",
+      "version": 1,
+      "errors": [],
+      "watchdog": 220031,
+      "worker": {
+        "pid": 220076,
+        "project_libraries": [
+          ".lake/build/lib/lean/repro12732_Foo.so",
+          ".lake/build/lib/lean/repro12732_ViaPubMeta.so"
+        ],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/native/PublicMetaEdge.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/native/PublicMetaEdge.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/native/PublicMetaEdge.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "native",
+      "module": "Absent",
+      "sha256": "3bca463acd8f5ed1867be8f45ee4c6255fb2285baf465f522490a2bea14d624b",
+      "version": 1,
+      "errors": [
+        {
+          "line": 4,
+          "column": 0,
+          "message": "Unknown option `foo`"
+        }
+      ],
+      "watchdog": 221144,
+      "worker": {
+        "pid": 221171,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/native/Absent.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0,
+        1
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/native/Absent.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 19,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "message": "Unknown option `foo`",
+            "range": {
+              "end": {
+                "character": 19,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "severity": 1,
+            "source": "Lean 4"
+          }
+        ],
+        "uri": "file:///PROJECT/native/Absent.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "native",
+      "module": "Legacy",
+      "sha256": "c50d544f759dd2706c6b1911f4a7b701448b2d40219cdf4628307188975f97ca",
+      "version": 1,
+      "errors": [],
+      "watchdog": 221447,
+      "worker": {
+        "pid": 221485,
+        "project_libraries": [
+          ".lake/build/lib/lean/repro12732_Bar.so",
+          ".lake/build/lib/lean/repro12732_Foo.so"
+        ],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/native/Legacy.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/native/Legacy.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/native/Legacy.lean",
+        "version": 1
+      }
+    }
+  ],
+  "edits": [
+    {
+      "mode": "ir",
+      "module": "Baz",
+      "sha256": "630e18ec966324387596b741fdbb35b61ab6d5d6ada2f4abc50fc27f42e42cf5",
+      "version": 1,
+      "errors": [],
+      "watchdog": 211127,
+      "worker": {
+        "pid": 211135,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/ir/Baz.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/ir/Baz.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/ir/Baz.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "ir",
+      "module": "PrivateBadValue",
+      "sha256": "bc9ee0c09f89d0db192d8eb58fd2af6eed518336266f549b1eecfc242bde4218",
+      "version": 2,
+      "errors": [
+        {
+          "line": 4,
+          "column": 0,
+          "message": "set_option value type mismatch: The value"
+        }
+      ],
+      "watchdog": 211127,
+      "worker": {
+        "pid": 211135,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/ir/Baz.lean",
+          "version": 2
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        1
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/ir/Baz.lean",
+          "version": 2
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 16,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "message": "set_option value type mismatch: The value\n  7\nhas type\n  Nat\nbut the option `foo` expects a value of type\n  Bool",
+            "range": {
+              "end": {
+                "character": 16,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "severity": 1,
+            "source": "Lean 4"
+          }
+        ],
+        "uri": "file:///PROJECT/ir/Baz.lean",
+        "version": 2
+      }
+    },
+    {
+      "mode": "ir",
+      "module": "PrivateCheck",
+      "sha256": "84d0280a509fd3e0ae14fa87daad10ede3091c3c452ac5249cb2043206be0b57",
+      "version": 3,
+      "errors": [
+        {
+          "line": 4,
+          "column": 7,
+          "message": "Unknown identifier `foo`"
+        }
+      ],
+      "watchdog": 211127,
+      "worker": {
+        "pid": 211135,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/ir/Baz.lean",
+          "version": 3
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        1
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/ir/Baz.lean",
+          "version": 3
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [
+          {
+            "code": "lean.unknownIdentifier",
+            "fullRange": {
+              "end": {
+                "character": 10,
+                "line": 3
+              },
+              "start": {
+                "character": 7,
+                "line": 3
+              }
+            },
+            "message": "Unknown identifier `foo`",
+            "range": {
+              "end": {
+                "character": 10,
+                "line": 3
+              },
+              "start": {
+                "character": 7,
+                "line": 3
+              }
+            },
+            "severity": 1,
+            "source": "Lean 4"
+          }
+        ],
+        "uri": "file:///PROJECT/ir/Baz.lean",
+        "version": 3
+      }
+    },
+    {
+      "mode": "ir",
+      "module": "Baz",
+      "sha256": "630e18ec966324387596b741fdbb35b61ab6d5d6ada2f4abc50fc27f42e42cf5",
+      "version": 4,
+      "errors": [],
+      "watchdog": 211127,
+      "worker": {
+        "pid": 211135,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/ir/Baz.lean",
+          "version": 4
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/ir/Baz.lean",
+          "version": 4
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/ir/Baz.lean",
+        "version": 4
+      }
+    },
+    {
+      "mode": "ir",
+      "module": "Direct",
+      "sha256": "4e36fc4e370a44bf796b8826aa62d49cc15225f23b233e572934468efa1bb601",
+      "version": 5,
+      "errors": [],
+      "watchdog": 211127,
+      "worker": {
+        "pid": 211554,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/ir/Baz.lean",
+          "version": 5
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/ir/Baz.lean",
+          "version": 5
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/ir/Baz.lean",
+        "version": 5
+      }
+    },
+    {
+      "mode": "ir",
+      "module": "Missing",
+      "sha256": "a38356b5788cd2d3af0e6c608e8cde457559253dd442c74f30a546513f06721c",
+      "version": 6,
+      "errors": [
+        {
+          "line": 4,
+          "column": 0,
+          "message": "Unknown option `noSuchOption12732`"
+        }
+      ],
+      "watchdog": 211127,
+      "worker": {
+        "pid": 211554,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/ir/Baz.lean",
+          "version": 6
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        1
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/ir/Baz.lean",
+          "version": 6
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 33,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "message": "Unknown option `noSuchOption12732`",
+            "range": {
+              "end": {
+                "character": 33,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "severity": 1,
+            "source": "Lean 4"
+          }
+        ],
+        "uri": "file:///PROJECT/ir/Baz.lean",
+        "version": 6
+      }
+    },
+    {
+      "mode": "ir",
+      "module": "Direct",
+      "sha256": "4e36fc4e370a44bf796b8826aa62d49cc15225f23b233e572934468efa1bb601",
+      "version": 7,
+      "errors": [],
+      "watchdog": 211127,
+      "worker": {
+        "pid": 211554,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/ir/Baz.lean",
+          "version": 7
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/ir/Baz.lean",
+          "version": 7
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/ir/Baz.lean",
+        "version": 7
+      }
+    },
+    {
+      "mode": "ir",
+      "module": "Meta",
+      "sha256": "9dce680e989c63c4ac121dad51d3ebba063871f20b50eb180dc1fd21e353a46b",
+      "version": 8,
+      "errors": [],
+      "watchdog": 211127,
+      "worker": {
+        "pid": 211838,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/ir/Baz.lean",
+          "version": 8
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/ir/Baz.lean",
+          "version": 8
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/ir/Baz.lean",
+        "version": 8
+      }
+    },
+    {
+      "mode": "ir",
+      "module": "MetaCheck",
+      "sha256": "94baefc6122d89090e03f3ec70de1807c79b6c56ebfb7a69adcf52f2c9185da7",
+      "version": 9,
+      "errors": [
+        {
+          "line": 4,
+          "column": 7,
+          "message": "Unknown identifier `foo`"
+        }
+      ],
+      "watchdog": 211127,
+      "worker": {
+        "pid": 211838,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/ir/Baz.lean",
+          "version": 9
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        1
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/ir/Baz.lean",
+          "version": 9
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [
+          {
+            "code": "lean.unknownIdentifier",
+            "fullRange": {
+              "end": {
+                "character": 10,
+                "line": 3
+              },
+              "start": {
+                "character": 7,
+                "line": 3
+              }
+            },
+            "message": "Unknown identifier `foo`",
+            "range": {
+              "end": {
+                "character": 10,
+                "line": 3
+              },
+              "start": {
+                "character": 7,
+                "line": 3
+              }
+            },
+            "severity": 1,
+            "source": "Lean 4"
+          }
+        ],
+        "uri": "file:///PROJECT/ir/Baz.lean",
+        "version": 9
+      }
+    },
+    {
+      "mode": "ir",
+      "module": "Meta",
+      "sha256": "9dce680e989c63c4ac121dad51d3ebba063871f20b50eb180dc1fd21e353a46b",
+      "version": 10,
+      "errors": [],
+      "watchdog": 211127,
+      "worker": {
+        "pid": 211838,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/ir/Baz.lean",
+          "version": 10
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/ir/Baz.lean",
+          "version": 10
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/ir/Baz.lean",
+        "version": 10
+      }
+    },
+    {
+      "mode": "ir",
+      "module": "Baz",
+      "sha256": "630e18ec966324387596b741fdbb35b61ab6d5d6ada2f4abc50fc27f42e42cf5",
+      "version": 11,
+      "errors": [],
+      "watchdog": 211127,
+      "worker": {
+        "pid": 212279,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/ir/Baz.lean",
+          "version": 11
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/ir/Baz.lean",
+          "version": 11
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/ir/Baz.lean",
+        "version": 11
+      }
+    },
+    {
+      "mode": "ir",
+      "module": "Builtin",
+      "sha256": "fc9b426237a7a02c9d42b2afe4a2ae2c7cb8ff376c09d27a4d67872632082bbc",
+      "version": 12,
+      "errors": [],
+      "watchdog": 211127,
+      "worker": {
+        "pid": 212279,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/ir/Baz.lean",
+          "version": 12
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        1
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/ir/Baz.lean",
+          "version": 12
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 5,
+                "line": 4
+              },
+              "start": {
+                "character": 0,
+                "line": 4
+              }
+            },
+            "message": "5",
+            "range": {
+              "end": {
+                "character": 5,
+                "line": 4
+              },
+              "start": {
+                "character": 0,
+                "line": 4
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          }
+        ],
+        "uri": "file:///PROJECT/ir/Baz.lean",
+        "version": 12
+      }
+    },
+    {
+      "mode": "ir",
+      "module": "PrivateLocal",
+      "sha256": "3d276c0eb0f1693ed4b2a083a91d4f29826c643285fa4ed57f7d627777db95d1",
+      "version": 13,
+      "errors": [],
+      "watchdog": 211127,
+      "worker": {
+        "pid": 212279,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/ir/Baz.lean",
+          "version": 13
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        1
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/ir/Baz.lean",
+          "version": 13
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 6,
+                "line": 4
+              },
+              "start": {
+                "character": 0,
+                "line": 4
+              }
+            },
+            "message": "Nat : Type",
+            "range": {
+              "end": {
+                "character": 6,
+                "line": 4
+              },
+              "start": {
+                "character": 0,
+                "line": 4
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          }
+        ],
+        "uri": "file:///PROJECT/ir/Baz.lean",
+        "version": 13
+      }
+    },
+    {
+      "mode": "ir",
+      "module": "ViaPublic",
+      "sha256": "c05c5dd7abbeba5ec1f3f5dfb837e9dbdaca2850124dc68bd63481806763b8a0",
+      "version": 14,
+      "errors": [],
+      "watchdog": 211127,
+      "worker": {
+        "pid": 212588,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/ir/Baz.lean",
+          "version": 14
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/ir/Baz.lean",
+          "version": 14
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/ir/Baz.lean",
+        "version": 14
+      }
+    },
+    {
+      "mode": "ir",
+      "module": "Baz",
+      "sha256": "630e18ec966324387596b741fdbb35b61ab6d5d6ada2f4abc50fc27f42e42cf5",
+      "version": 15,
+      "errors": [],
+      "watchdog": 211127,
+      "worker": {
+        "pid": 212837,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/ir/Baz.lean",
+          "version": 15
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/ir/Baz.lean",
+          "version": 15
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/ir/Baz.lean",
+        "version": 15
+      }
+    },
+    {
+      "mode": "native",
+      "module": "Baz",
+      "sha256": "630e18ec966324387596b741fdbb35b61ab6d5d6ada2f4abc50fc27f42e42cf5",
+      "version": 1,
+      "errors": [],
+      "watchdog": 221847,
+      "worker": {
+        "pid": 221852,
+        "project_libraries": [
+          ".lake/build/lib/lean/repro12732_Bar.so",
+          ".lake/build/lib/lean/repro12732_Foo.so"
+        ],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/native/Baz.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/native/Baz.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/native/Baz.lean",
+        "version": 1
+      }
+    },
+    {
+      "mode": "native",
+      "module": "PrivateBadValue",
+      "sha256": "bc9ee0c09f89d0db192d8eb58fd2af6eed518336266f549b1eecfc242bde4218",
+      "version": 2,
+      "errors": [
+        {
+          "line": 4,
+          "column": 0,
+          "message": "set_option value type mismatch: The value"
+        }
+      ],
+      "watchdog": 221847,
+      "worker": {
+        "pid": 221852,
+        "project_libraries": [
+          ".lake/build/lib/lean/repro12732_Bar.so",
+          ".lake/build/lib/lean/repro12732_Foo.so"
+        ],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/native/Baz.lean",
+          "version": 2
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        1
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/native/Baz.lean",
+          "version": 2
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 16,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "message": "set_option value type mismatch: The value\n  7\nhas type\n  Nat\nbut the option `foo` expects a value of type\n  Bool",
+            "range": {
+              "end": {
+                "character": 16,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "severity": 1,
+            "source": "Lean 4"
+          }
+        ],
+        "uri": "file:///PROJECT/native/Baz.lean",
+        "version": 2
+      }
+    },
+    {
+      "mode": "native",
+      "module": "PrivateCheck",
+      "sha256": "84d0280a509fd3e0ae14fa87daad10ede3091c3c452ac5249cb2043206be0b57",
+      "version": 3,
+      "errors": [
+        {
+          "line": 4,
+          "column": 7,
+          "message": "Unknown identifier `foo`"
+        }
+      ],
+      "watchdog": 221847,
+      "worker": {
+        "pid": 221852,
+        "project_libraries": [
+          ".lake/build/lib/lean/repro12732_Bar.so",
+          ".lake/build/lib/lean/repro12732_Foo.so"
+        ],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/native/Baz.lean",
+          "version": 3
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        1
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/native/Baz.lean",
+          "version": 3
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [
+          {
+            "code": "lean.unknownIdentifier",
+            "fullRange": {
+              "end": {
+                "character": 10,
+                "line": 3
+              },
+              "start": {
+                "character": 7,
+                "line": 3
+              }
+            },
+            "message": "Unknown identifier `foo`",
+            "range": {
+              "end": {
+                "character": 10,
+                "line": 3
+              },
+              "start": {
+                "character": 7,
+                "line": 3
+              }
+            },
+            "severity": 1,
+            "source": "Lean 4"
+          }
+        ],
+        "uri": "file:///PROJECT/native/Baz.lean",
+        "version": 3
+      }
+    },
+    {
+      "mode": "native",
+      "module": "Baz",
+      "sha256": "630e18ec966324387596b741fdbb35b61ab6d5d6ada2f4abc50fc27f42e42cf5",
+      "version": 4,
+      "errors": [],
+      "watchdog": 221847,
+      "worker": {
+        "pid": 221852,
+        "project_libraries": [
+          ".lake/build/lib/lean/repro12732_Bar.so",
+          ".lake/build/lib/lean/repro12732_Foo.so"
+        ],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/native/Baz.lean",
+          "version": 4
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/native/Baz.lean",
+          "version": 4
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/native/Baz.lean",
+        "version": 4
+      }
+    },
+    {
+      "mode": "native",
+      "module": "Direct",
+      "sha256": "4e36fc4e370a44bf796b8826aa62d49cc15225f23b233e572934468efa1bb601",
+      "version": 5,
+      "errors": [],
+      "watchdog": 221847,
+      "worker": {
+        "pid": 222391,
+        "project_libraries": [
+          ".lake/build/lib/lean/repro12732_Foo.so"
+        ],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/native/Baz.lean",
+          "version": 5
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/native/Baz.lean",
+          "version": 5
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/native/Baz.lean",
+        "version": 5
+      }
+    },
+    {
+      "mode": "native",
+      "module": "Missing",
+      "sha256": "a38356b5788cd2d3af0e6c608e8cde457559253dd442c74f30a546513f06721c",
+      "version": 6,
+      "errors": [
+        {
+          "line": 4,
+          "column": 0,
+          "message": "Unknown option `noSuchOption12732`"
+        }
+      ],
+      "watchdog": 221847,
+      "worker": {
+        "pid": 222391,
+        "project_libraries": [
+          ".lake/build/lib/lean/repro12732_Foo.so"
+        ],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/native/Baz.lean",
+          "version": 6
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        1
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/native/Baz.lean",
+          "version": 6
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 33,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "message": "Unknown option `noSuchOption12732`",
+            "range": {
+              "end": {
+                "character": 33,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "severity": 1,
+            "source": "Lean 4"
+          }
+        ],
+        "uri": "file:///PROJECT/native/Baz.lean",
+        "version": 6
+      }
+    },
+    {
+      "mode": "native",
+      "module": "Direct",
+      "sha256": "4e36fc4e370a44bf796b8826aa62d49cc15225f23b233e572934468efa1bb601",
+      "version": 7,
+      "errors": [],
+      "watchdog": 221847,
+      "worker": {
+        "pid": 222391,
+        "project_libraries": [
+          ".lake/build/lib/lean/repro12732_Foo.so"
+        ],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/native/Baz.lean",
+          "version": 7
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/native/Baz.lean",
+          "version": 7
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/native/Baz.lean",
+        "version": 7
+      }
+    },
+    {
+      "mode": "native",
+      "module": "Meta",
+      "sha256": "9dce680e989c63c4ac121dad51d3ebba063871f20b50eb180dc1fd21e353a46b",
+      "version": 8,
+      "errors": [],
+      "watchdog": 221847,
+      "worker": {
+        "pid": 223033,
+        "project_libraries": [
+          ".lake/build/lib/lean/repro12732_Bar.so",
+          ".lake/build/lib/lean/repro12732_Foo.so"
+        ],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/native/Baz.lean",
+          "version": 8
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/native/Baz.lean",
+          "version": 8
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/native/Baz.lean",
+        "version": 8
+      }
+    },
+    {
+      "mode": "native",
+      "module": "MetaCheck",
+      "sha256": "94baefc6122d89090e03f3ec70de1807c79b6c56ebfb7a69adcf52f2c9185da7",
+      "version": 9,
+      "errors": [
+        {
+          "line": 4,
+          "column": 7,
+          "message": "Unknown identifier `foo`"
+        }
+      ],
+      "watchdog": 221847,
+      "worker": {
+        "pid": 223033,
+        "project_libraries": [
+          ".lake/build/lib/lean/repro12732_Bar.so",
+          ".lake/build/lib/lean/repro12732_Foo.so"
+        ],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/native/Baz.lean",
+          "version": 9
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        1
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/native/Baz.lean",
+          "version": 9
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [
+          {
+            "code": "lean.unknownIdentifier",
+            "fullRange": {
+              "end": {
+                "character": 10,
+                "line": 3
+              },
+              "start": {
+                "character": 7,
+                "line": 3
+              }
+            },
+            "message": "Unknown identifier `foo`",
+            "range": {
+              "end": {
+                "character": 10,
+                "line": 3
+              },
+              "start": {
+                "character": 7,
+                "line": 3
+              }
+            },
+            "severity": 1,
+            "source": "Lean 4"
+          }
+        ],
+        "uri": "file:///PROJECT/native/Baz.lean",
+        "version": 9
+      }
+    },
+    {
+      "mode": "native",
+      "module": "Meta",
+      "sha256": "9dce680e989c63c4ac121dad51d3ebba063871f20b50eb180dc1fd21e353a46b",
+      "version": 10,
+      "errors": [],
+      "watchdog": 221847,
+      "worker": {
+        "pid": 223033,
+        "project_libraries": [
+          ".lake/build/lib/lean/repro12732_Bar.so",
+          ".lake/build/lib/lean/repro12732_Foo.so"
+        ],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/native/Baz.lean",
+          "version": 10
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/native/Baz.lean",
+          "version": 10
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/native/Baz.lean",
+        "version": 10
+      }
+    },
+    {
+      "mode": "native",
+      "module": "Baz",
+      "sha256": "630e18ec966324387596b741fdbb35b61ab6d5d6ada2f4abc50fc27f42e42cf5",
+      "version": 11,
+      "errors": [],
+      "watchdog": 221847,
+      "worker": {
+        "pid": 223612,
+        "project_libraries": [
+          ".lake/build/lib/lean/repro12732_Bar.so",
+          ".lake/build/lib/lean/repro12732_Foo.so"
+        ],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/native/Baz.lean",
+          "version": 11
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/native/Baz.lean",
+          "version": 11
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/native/Baz.lean",
+        "version": 11
+      }
+    },
+    {
+      "mode": "native",
+      "module": "Builtin",
+      "sha256": "fc9b426237a7a02c9d42b2afe4a2ae2c7cb8ff376c09d27a4d67872632082bbc",
+      "version": 12,
+      "errors": [],
+      "watchdog": 221847,
+      "worker": {
+        "pid": 223612,
+        "project_libraries": [
+          ".lake/build/lib/lean/repro12732_Bar.so",
+          ".lake/build/lib/lean/repro12732_Foo.so"
+        ],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/native/Baz.lean",
+          "version": 12
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        1
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/native/Baz.lean",
+          "version": 12
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 5,
+                "line": 4
+              },
+              "start": {
+                "character": 0,
+                "line": 4
+              }
+            },
+            "message": "5",
+            "range": {
+              "end": {
+                "character": 5,
+                "line": 4
+              },
+              "start": {
+                "character": 0,
+                "line": 4
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          }
+        ],
+        "uri": "file:///PROJECT/native/Baz.lean",
+        "version": 12
+      }
+    },
+    {
+      "mode": "native",
+      "module": "PrivateLocal",
+      "sha256": "3d276c0eb0f1693ed4b2a083a91d4f29826c643285fa4ed57f7d627777db95d1",
+      "version": 13,
+      "errors": [],
+      "watchdog": 221847,
+      "worker": {
+        "pid": 223612,
+        "project_libraries": [
+          ".lake/build/lib/lean/repro12732_Bar.so",
+          ".lake/build/lib/lean/repro12732_Foo.so"
+        ],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/native/Baz.lean",
+          "version": 13
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        1
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/native/Baz.lean",
+          "version": 13
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 6,
+                "line": 4
+              },
+              "start": {
+                "character": 0,
+                "line": 4
+              }
+            },
+            "message": "Nat : Type",
+            "range": {
+              "end": {
+                "character": 6,
+                "line": 4
+              },
+              "start": {
+                "character": 0,
+                "line": 4
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          }
+        ],
+        "uri": "file:///PROJECT/native/Baz.lean",
+        "version": 13
+      }
+    },
+    {
+      "mode": "native",
+      "module": "ViaPublic",
+      "sha256": "c05c5dd7abbeba5ec1f3f5dfb837e9dbdaca2850124dc68bd63481806763b8a0",
+      "version": 14,
+      "errors": [],
+      "watchdog": 221847,
+      "worker": {
+        "pid": 224488,
+        "project_libraries": [
+          ".lake/build/lib/lean/repro12732_Foo.so",
+          ".lake/build/lib/lean/repro12732_Pub.so"
+        ],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/native/Baz.lean",
+          "version": 14
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/native/Baz.lean",
+          "version": 14
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/native/Baz.lean",
+        "version": 14
+      }
+    },
+    {
+      "mode": "native",
+      "module": "Baz",
+      "sha256": "630e18ec966324387596b741fdbb35b61ab6d5d6ada2f4abc50fc27f42e42cf5",
+      "version": 15,
+      "errors": [],
+      "watchdog": 221847,
+      "worker": {
+        "pid": 224867,
+        "project_libraries": [
+          ".lake/build/lib/lean/repro12732_Bar.so",
+          ".lake/build/lib/lean/repro12732_Foo.so"
+        ],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/native/Baz.lean",
+          "version": 15
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/native/Baz.lean",
+          "version": 15
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/native/Baz.lean",
+        "version": 15
+      }
+    }
+  ],
+  "sessions": [
+    {
+      "watchdog": 201859,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 2.0044
+    },
+    {
+      "watchdog": 202222,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 1.091
+    },
+    {
+      "watchdog": 202522,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 2.5205
+    },
+    {
+      "watchdog": 203048,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 1.0353
+    },
+    {
+      "watchdog": 203301,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 1.0326
+    },
+    {
+      "watchdog": 203581,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 0.9424
+    },
+    {
+      "watchdog": 203822,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 1.029
+    },
+    {
+      "watchdog": 204148,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 1.0283
+    },
+    {
+      "watchdog": 204484,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 0.8343
+    },
+    {
+      "watchdog": 204709,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 0.9445
+    },
+    {
+      "watchdog": 205005,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 1.0183
+    },
+    {
+      "watchdog": 205301,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 1.1846
+    },
+    {
+      "watchdog": 205553,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 0.8789
+    },
+    {
+      "watchdog": 205753,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 1.0693
+    },
+    {
+      "watchdog": 206013,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 1.1303
+    },
+    {
+      "watchdog": 206300,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 1.12
+    },
+    {
+      "watchdog": 206736,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 0.9904
+    },
+    {
+      "watchdog": 207329,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 1.6123
+    },
+    {
+      "watchdog": 207617,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 0.9685
+    },
+    {
+      "watchdog": 207846,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 1.07
+    },
+    {
+      "watchdog": 208076,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 1.0896
+    },
+    {
+      "watchdog": 208452,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 1.1116
+    },
+    {
+      "watchdog": 208700,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 1.1759
+    },
+    {
+      "watchdog": 209219,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 1.0605
+    },
+    {
+      "watchdog": 209717,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 1.2446
+    },
+    {
+      "watchdog": 210310,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 0.8004
+    },
+    {
+      "watchdog": 210504,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 1.6067
+    },
+    {
+      "watchdog": 211127,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 8.8981
+    },
+    {
+      "watchdog": 213589,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 1.4314
+    },
+    {
+      "watchdog": 213815,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 1.214
+    },
+    {
+      "watchdog": 214054,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 1.1381
+    },
+    {
+      "watchdog": 214400,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 1.2459
+    },
+    {
+      "watchdog": 214684,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 1.1616
+    },
+    {
+      "watchdog": 215215,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 1.0272
+    },
+    {
+      "watchdog": 215488,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 1.2346
+    },
+    {
+      "watchdog": 215760,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 1.3542
+    },
+    {
+      "watchdog": 215992,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 1.0306
+    },
+    {
+      "watchdog": 216283,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 1.2253
+    },
+    {
+      "watchdog": 216422,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 1.1435
+    },
+    {
+      "watchdog": 216580,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 1.1952
+    },
+    {
+      "watchdog": 216780,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 1.036
+    },
+    {
+      "watchdog": 216908,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 1.1821
+    },
+    {
+      "watchdog": 217035,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 1.0199
+    },
+    {
+      "watchdog": 217149,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 1.3764
+    },
+    {
+      "watchdog": 217297,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 1.5853
+    },
+    {
+      "watchdog": 217456,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 1.5761
+    },
+    {
+      "watchdog": 217673,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 1.7189
+    },
+    {
+      "watchdog": 217960,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 1.9543
+    },
+    {
+      "watchdog": 218356,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 1.5259
+    },
+    {
+      "watchdog": 218666,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 1.5406
+    },
+    {
+      "watchdog": 219096,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 1.4528
+    },
+    {
+      "watchdog": 219636,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 1.8805
+    },
+    {
+      "watchdog": 220031,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 2.0862
+    },
+    {
+      "watchdog": 221144,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 1.0473
+    },
+    {
+      "watchdog": 221447,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 1.5736
+    },
+    {
+      "watchdog": 221847,
+      "exit": 0,
+      "stderr": "",
+      "seconds": 11.597
+    }
+  ]
+}

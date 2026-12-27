@@ -1,0 +1,601 @@
+{
+  "script_sha256": "118be98f4850c5f426760c7e0c1aa02f4efe0e1f9e8897da0d6b847058825738",
+  "client_sha256": "bf83a34fc48326b6cef7d8fd9a77445bcfca20919ffa13091c006797b2265fee",
+  "count": 128,
+  "width": 32,
+  "pairs": 0,
+  "early": false,
+  "affinity": [
+    24,
+    25
+  ],
+  "kernel": "6.18.58.1-microsoft-standard-WSL2",
+  "worker_override": true,
+  "python": "3.10.12",
+  "order": {
+    "files": {
+      "lakefile.toml": "name = \"optionAudit\"\n[[lean_lib]]\nname = \"Probe\"\n",
+      "Probe/Flag.lean": "module\npublic import Lean\ninitialize\n  if (← Lean.getOptionDecls).contains `auditKeep then\n    throw (IO.userError \"unexpected early registration\")\n",
+      "Probe/Mid.lean": "module\npublic import Lean\nimport Probe.Flag\npublic meta register_option auditKeep : Bool := { defValue := false }\n",
+      "Probe/Check.lean": "module\nimport Probe.Mid\nset_option auditKeep true\n#check 127324\n"
+    },
+    "tools": {
+      "stock": {
+        "lean_sha256": "f79edd623480783806074fe59bb1713856f94dccf1d82adad37f3204185f3c3a",
+        "lean": "Lean (version 4.39.0-nightly-2026-12-26, x86_64-unknown-linux-gnu, commit 7ce91483473c10498e939add51e96b26f0008bbb, Release)",
+        "lake_sha256": "344458e875d7e20a3023c85e5fc9f38ac76450c4c0c7b91060bd85a08d0972cc",
+        "lake": "Lake version 5.0.0-src (Lean version 4.39.0-nightly-2026-12-26)",
+        "prebuild": {
+          "ms": 1006.108704,
+          "rc": 0,
+          "output": "info: optionAudit: no previous manifest, creating one from scratch\ninfo: toolchain not updated; no toolchain information found\n✔ [3/6] Built Probe.Flag (484ms)\n✔ [5/6] Built Probe.Mid (383ms)\nBuild completed successfully (6 jobs).\n"
+        },
+        "build": {
+          "ms": 593.284436,
+          "rc": 0,
+          "output": "ℹ [7/8] Built Probe.Check (435ms)\ninfo: Probe/Check.lean:4:0: 127324 : Nat\nBuild completed successfully (8 jobs).\n"
+        }
+      },
+      "candidate": {
+        "worker_sha256": "82e0c5ee4c33a4a34a8888fba62758c295be9bbb25c26c7a18e1503e96c55833",
+        "build": "shared stock build"
+      }
+    },
+    "rows": [
+      {
+        "round": 0,
+        "label": "candidate",
+        "load": [
+          19.18505859375,
+          21.18505859375,
+          17.072265625
+        ],
+        "lsp": {
+          "ms": 858.326593,
+          "rc": 0,
+          "uri": "file://<work>/orderstock/Probe/Check.lean",
+          "version": 1,
+          "updates": 3,
+          "server": {
+            "name": "Lean 4 Server",
+            "version": "0.3.0"
+          },
+          "barrier": {},
+          "final": [
+            {
+              "fullRange": {
+                "end": {
+                  "character": 6,
+                  "line": 3
+                },
+                "start": {
+                  "character": 0,
+                  "line": 3
+                }
+              },
+              "message": "127324 : Nat",
+              "range": {
+                "end": {
+                  "character": 6,
+                  "line": 3
+                },
+                "start": {
+                  "character": 0,
+                  "line": 3
+                }
+              },
+              "severity": 3,
+              "source": "Lean 4"
+            }
+          ],
+          "stderr": ""
+        },
+        "verdict": "ok"
+      },
+      {
+        "round": 0,
+        "label": "stock",
+        "load": [
+          19.18505859375,
+          21.18505859375,
+          17.072265625
+        ],
+        "lsp": {
+          "ms": 799.399092,
+          "rc": 0,
+          "uri": "file://<work>/orderstock/Probe/Check.lean",
+          "version": 1,
+          "updates": 3,
+          "server": {
+            "name": "Lean 4 Server",
+            "version": "0.3.0"
+          },
+          "barrier": {},
+          "final": [
+            {
+              "fullRange": {
+                "end": {
+                  "character": 6,
+                  "line": 3
+                },
+                "start": {
+                  "character": 0,
+                  "line": 3
+                }
+              },
+              "message": "127324 : Nat",
+              "range": {
+                "end": {
+                  "character": 6,
+                  "line": 3
+                },
+                "start": {
+                  "character": 0,
+                  "line": 3
+                }
+              },
+              "severity": 3,
+              "source": "Lean 4"
+            }
+          ],
+          "stderr": ""
+        },
+        "verdict": "ok"
+      }
+    ]
+  },
+  "stress": {
+    "files": {
+      "lakefile.toml": "name = \"optionAudit\"\n[[lean_lib]]\nname = \"Probe\"\n",
+      "Probe/Flag.lean": "module\npublic import Lean\npublic meta register_option auditBuried : Bool := { defValue := false }\npublic initialize start12732 : Nat ← do\n  let _ ← Lean.getOptionDecl `auditBuried\n  return 1\n",
+      "Probe/Mid.lean": "module\npublic import Lean\nimport Probe.Flag\npublic meta register_option auditKeep : Bool := { defValue := false }\npublic meta initialize sawBuried : Bool ← do\n  return (← Lean.getOptionDecls).contains `auditBuried\n\ndef step12732 (base : Lean.Name) (n : Nat) : IO Nat := do\n  for i in [0:32] do\n    let name := Lean.Name.num base i\n    Lean.registerOption name { name, declName := name, defValue := .ofNat n }\n    let decl ← Lean.getOptionDecl name\n    unless decl.defValue == .ofNat n do\n      throw (IO.userError \"missing runtime registration\")\n  return n + 10\npublic initialize stage0 : Nat ← step12732 `auditStress0 start12732\npublic initialize stage1 : Nat ← step12732 `auditStress1 stage0\npublic initialize stage2 : Nat ← step12732 `auditStress2 stage1\npublic initialize stage3 : Nat ← step12732 `auditStress3 stage2\npublic initialize stage4 : Nat ← step12732 `auditStress4 stage3\npublic initialize stage5 : Nat ← step12732 `auditStress5 stage4\npublic initialize stage6 : Nat ← step12732 `auditStress6 stage5\npublic initialize stage7 : Nat ← step12732 `auditStress7 stage6\npublic initialize stage8 : Nat ← step12732 `auditStress8 stage7\npublic initialize stage9 : Nat ← step12732 `auditStress9 stage8\npublic initialize stage10 : Nat ← step12732 `auditStress10 stage9\npublic initialize stage11 : Nat ← step12732 `auditStress11 stage10\npublic initialize stage12 : Nat ← step12732 `auditStress12 stage11\npublic initialize stage13 : Nat ← step12732 `auditStress13 stage12\npublic initialize stage14 : Nat ← step12732 `auditStress14 stage13\npublic initialize stage15 : Nat ← step12732 `auditStress15 stage14\npublic initialize stage16 : Nat ← step12732 `auditStress16 stage15\npublic initialize stage17 : Nat ← step12732 `auditStress17 stage16\npublic initialize stage18 : Nat ← step12732 `auditStress18 stage17\npublic initialize stage19 : Nat ← step12732 `auditStress19 stage18\npublic initialize stage20 : Nat ← step12732 `auditStress20 stage19\npublic initialize stage21 : Nat ← step12732 `auditStress21 stage20\npublic initialize stage22 : Nat ← step12732 `auditStress22 stage21\npublic initialize stage23 : Nat ← step12732 `auditStress23 stage22\npublic initialize stage24 : Nat ← step12732 `auditStress24 stage23\npublic initialize stage25 : Nat ← step12732 `auditStress25 stage24\npublic initialize stage26 : Nat ← step12732 `auditStress26 stage25\npublic initialize stage27 : Nat ← step12732 `auditStress27 stage26\npublic initialize stage28 : Nat ← step12732 `auditStress28 stage27\npublic initialize stage29 : Nat ← step12732 `auditStress29 stage28\npublic initialize stage30 : Nat ← step12732 `auditStress30 stage29\npublic initialize stage31 : Nat ← step12732 `auditStress31 stage30\npublic initialize stage32 : Nat ← step12732 `auditStress32 stage31\npublic initialize stage33 : Nat ← step12732 `auditStress33 stage32\npublic initialize stage34 : Nat ← step12732 `auditStress34 stage33\npublic initialize stage35 : Nat ← step12732 `auditStress35 stage34\npublic initialize stage36 : Nat ← step12732 `auditStress36 stage35\npublic initialize stage37 : Nat ← step12732 `auditStress37 stage36\npublic initialize stage38 : Nat ← step12732 `auditStress38 stage37\npublic initialize stage39 : Nat ← step12732 `auditStress39 stage38\npublic initialize stage40 : Nat ← step12732 `auditStress40 stage39\npublic initialize stage41 : Nat ← step12732 `auditStress41 stage40\npublic initialize stage42 : Nat ← step12732 `auditStress42 stage41\npublic initialize stage43 : Nat ← step12732 `auditStress43 stage42\npublic initialize stage44 : Nat ← step12732 `auditStress44 stage43\npublic initialize stage45 : Nat ← step12732 `auditStress45 stage44\npublic initialize stage46 : Nat ← step12732 `auditStress46 stage45\npublic initialize stage47 : Nat ← step12732 `auditStress47 stage46\npublic initialize stage48 : Nat ← step12732 `auditStress48 stage47\npublic initialize stage49 : Nat ← step12732 `auditStress49 stage48\npublic initialize stage50 : Nat ← step12732 `auditStress50 stage49\npublic initialize stage51 : Nat ← step12732 `auditStress51 stage50\npublic initialize stage52 : Nat ← step12732 `auditStress52 stage51\npublic initialize stage53 : Nat ← step12732 `auditStress53 stage52\npublic initialize stage54 : Nat ← step12732 `auditStress54 stage53\npublic initialize stage55 : Nat ← step12732 `auditStress55 stage54\npublic initialize stage56 : Nat ← step12732 `auditStress56 stage55\npublic initialize stage57 : Nat ← step12732 `auditStress57 stage56\npublic initialize stage58 : Nat ← step12732 `auditStress58 stage57\npublic initialize stage59 : Nat ← step12732 `auditStress59 stage58\npublic initialize stage60 : Nat ← step12732 `auditStress60 stage59\npublic initialize stage61 : Nat ← step12732 `auditStress61 stage60\npublic initialize stage62 : Nat ← step12732 `auditStress62 stage61\npublic initialize stage63 : Nat ← step12732 `auditStress63 stage62\npublic initialize stage64 : Nat ← step12732 `auditStress64 stage63\npublic initialize stage65 : Nat ← step12732 `auditStress65 stage64\npublic initialize stage66 : Nat ← step12732 `auditStress66 stage65\npublic initialize stage67 : Nat ← step12732 `auditStress67 stage66\npublic initialize stage68 : Nat ← step12732 `auditStress68 stage67\npublic initialize stage69 : Nat ← step12732 `auditStress69 stage68\npublic initialize stage70 : Nat ← step12732 `auditStress70 stage69\npublic initialize stage71 : Nat ← step12732 `auditStress71 stage70\npublic initialize stage72 : Nat ← step12732 `auditStress72 stage71\npublic initialize stage73 : Nat ← step12732 `auditStress73 stage72\npublic initialize stage74 : Nat ← step12732 `auditStress74 stage73\npublic initialize stage75 : Nat ← step12732 `auditStress75 stage74\npublic initialize stage76 : Nat ← step12732 `auditStress76 stage75\npublic initialize stage77 : Nat ← step12732 `auditStress77 stage76\npublic initialize stage78 : Nat ← step12732 `auditStress78 stage77\npublic initialize stage79 : Nat ← step12732 `auditStress79 stage78\npublic initialize stage80 : Nat ← step12732 `auditStress80 stage79\npublic initialize stage81 : Nat ← step12732 `auditStress81 stage80\npublic initialize stage82 : Nat ← step12732 `auditStress82 stage81\npublic initialize stage83 : Nat ← step12732 `auditStress83 stage82\npublic initialize stage84 : Nat ← step12732 `auditStress84 stage83\npublic initialize stage85 : Nat ← step12732 `auditStress85 stage84\npublic initialize stage86 : Nat ← step12732 `auditStress86 stage85\npublic initialize stage87 : Nat ← step12732 `auditStress87 stage86\npublic initialize stage88 : Nat ← step12732 `auditStress88 stage87\npublic initialize stage89 : Nat ← step12732 `auditStress89 stage88\npublic initialize stage90 : Nat ← step12732 `auditStress90 stage89\npublic initialize stage91 : Nat ← step12732 `auditStress91 stage90\npublic initialize stage92 : Nat ← step12732 `auditStress92 stage91\npublic initialize stage93 : Nat ← step12732 `auditStress93 stage92\npublic initialize stage94 : Nat ← step12732 `auditStress94 stage93\npublic initialize stage95 : Nat ← step12732 `auditStress95 stage94\npublic initialize stage96 : Nat ← step12732 `auditStress96 stage95\npublic initialize stage97 : Nat ← step12732 `auditStress97 stage96\npublic initialize stage98 : Nat ← step12732 `auditStress98 stage97\npublic initialize stage99 : Nat ← step12732 `auditStress99 stage98\npublic initialize stage100 : Nat ← step12732 `auditStress100 stage99\npublic initialize stage101 : Nat ← step12732 `auditStress101 stage100\npublic initialize stage102 : Nat ← step12732 `auditStress102 stage101\npublic initialize stage103 : Nat ← step12732 `auditStress103 stage102\npublic initialize stage104 : Nat ← step12732 `auditStress104 stage103\npublic initialize stage105 : Nat ← step12732 `auditStress105 stage104\npublic initialize stage106 : Nat ← step12732 `auditStress106 stage105\npublic initialize stage107 : Nat ← step12732 `auditStress107 stage106\npublic initialize stage108 : Nat ← step12732 `auditStress108 stage107\npublic initialize stage109 : Nat ← step12732 `auditStress109 stage108\npublic initialize stage110 : Nat ← step12732 `auditStress110 stage109\npublic initialize stage111 : Nat ← step12732 `auditStress111 stage110\npublic initialize stage112 : Nat ← step12732 `auditStress112 stage111\npublic initialize stage113 : Nat ← step12732 `auditStress113 stage112\npublic initialize stage114 : Nat ← step12732 `auditStress114 stage113\npublic initialize stage115 : Nat ← step12732 `auditStress115 stage114\npublic initialize stage116 : Nat ← step12732 `auditStress116 stage115\npublic initialize stage117 : Nat ← step12732 `auditStress117 stage116\npublic initialize stage118 : Nat ← step12732 `auditStress118 stage117\npublic initialize stage119 : Nat ← step12732 `auditStress119 stage118\npublic initialize stage120 : Nat ← step12732 `auditStress120 stage119\npublic initialize stage121 : Nat ← step12732 `auditStress121 stage120\npublic initialize stage122 : Nat ← step12732 `auditStress122 stage121\npublic initialize stage123 : Nat ← step12732 `auditStress123 stage122\npublic initialize stage124 : Nat ← step12732 `auditStress124 stage123\npublic initialize stage125 : Nat ← step12732 `auditStress125 stage124\npublic initialize stage126 : Nat ← step12732 `auditStress126 stage125\npublic initialize stage127 : Nat ← step12732 `auditStress127 stage126\n",
+      "Probe/Check.lean": "module\nimport Probe.Mid\nset_option auditKeep true\nrun_cmd do\n  let d ← Lean.getOptionDecls\n  let keep := (← Lean.getOptions).getBool `auditKeep false\n  let hidden := d.contains `auditBuried\n  let stress := d.contains (.num `auditStress127 31)\n  Lean.logInfo m!\"keep={keep} hidden={hidden} stress={stress}\"\n#eval sawBuried\nrun_cmd do\n  if Lean.Elab.inServer.get (← Lean.getOptions) then\n    Lean.Elab.Command.elabCommand (← `(#eval $(Lean.mkIdent `stage127)))\n#check 127324\n"
+    },
+    "tools": {
+      "stock": {
+        "lean_sha256": "f79edd623480783806074fe59bb1713856f94dccf1d82adad37f3204185f3c3a",
+        "lean": "Lean (version 4.39.0-nightly-2026-12-26, x86_64-unknown-linux-gnu, commit 7ce91483473c10498e939add51e96b26f0008bbb, Release)",
+        "lake_sha256": "344458e875d7e20a3023c85e5fc9f38ac76450c4c0c7b91060bd85a08d0972cc",
+        "lake": "Lake version 5.0.0-src (Lean version 4.39.0-nightly-2026-12-26)",
+        "prebuild": {
+          "ms": 1623.918022,
+          "rc": 0,
+          "output": "info: optionAudit: no previous manifest, creating one from scratch\ninfo: toolchain not updated; no toolchain information found\n✔ [3/6] Built Probe.Flag (432ms)\n✔ [5/6] Built Probe.Mid (1.1s)\nBuild completed successfully (6 jobs).\n"
+        },
+        "build": {
+          "ms": 667.094191,
+          "rc": 0,
+          "output": "ℹ [7/8] Built Probe.Check (578ms)\ninfo: Probe/Check.lean:4:0: keep=true hidden=false stress=false\ninfo: Probe/Check.lean:10:0: false\ninfo: Probe/Check.lean:14:0: 127324 : Nat\nBuild completed successfully (8 jobs).\n"
+        }
+      },
+      "candidate": {
+        "worker_sha256": "82e0c5ee4c33a4a34a8888fba62758c295be9bbb25c26c7a18e1503e96c55833",
+        "build": "shared stock build"
+      }
+    },
+    "rows": [
+      {
+        "round": 0,
+        "label": "candidate",
+        "load": [
+          19.97119140625,
+          21.31494140625,
+          17.13671875
+        ],
+        "lsp": {
+          "ms": 1129.23432,
+          "rc": 0,
+          "uri": "file://<work>/stressstock/Probe/Check.lean",
+          "version": 1,
+          "updates": 6,
+          "server": {
+            "name": "Lean 4 Server",
+            "version": "0.3.0"
+          },
+          "barrier": {},
+          "final": [
+            {
+              "fullRange": {
+                "end": {
+                  "character": 7,
+                  "line": 3
+                },
+                "start": {
+                  "character": 0,
+                  "line": 3
+                }
+              },
+              "message": "keep=true hidden=true stress=true",
+              "range": {
+                "end": {
+                  "character": 7,
+                  "line": 3
+                },
+                "start": {
+                  "character": 0,
+                  "line": 3
+                }
+              },
+              "severity": 3,
+              "source": "Lean 4"
+            },
+            {
+              "fullRange": {
+                "end": {
+                  "character": 5,
+                  "line": 9
+                },
+                "start": {
+                  "character": 0,
+                  "line": 9
+                }
+              },
+              "message": "false",
+              "range": {
+                "end": {
+                  "character": 5,
+                  "line": 9
+                },
+                "start": {
+                  "character": 0,
+                  "line": 9
+                }
+              },
+              "severity": 3,
+              "source": "Lean 4"
+            },
+            {
+              "fullRange": {
+                "end": {
+                  "character": 7,
+                  "line": 10
+                },
+                "start": {
+                  "character": 0,
+                  "line": 10
+                }
+              },
+              "message": "1281",
+              "range": {
+                "end": {
+                  "character": 7,
+                  "line": 10
+                },
+                "start": {
+                  "character": 0,
+                  "line": 10
+                }
+              },
+              "severity": 3,
+              "source": "Lean 4"
+            },
+            {
+              "fullRange": {
+                "end": {
+                  "character": 6,
+                  "line": 13
+                },
+                "start": {
+                  "character": 0,
+                  "line": 13
+                }
+              },
+              "message": "127324 : Nat",
+              "range": {
+                "end": {
+                  "character": 6,
+                  "line": 13
+                },
+                "start": {
+                  "character": 0,
+                  "line": 13
+                }
+              },
+              "severity": 3,
+              "source": "Lean 4"
+            }
+          ],
+          "stderr": ""
+        },
+        "verdict": "ok"
+      },
+      {
+        "round": 0,
+        "label": "stock",
+        "load": [
+          19.97119140625,
+          21.31494140625,
+          17.13671875
+        ],
+        "lsp": {
+          "ms": 1415.220323,
+          "rc": 0,
+          "uri": "file://<work>/stressstock/Probe/Check.lean",
+          "version": 1,
+          "updates": 6,
+          "server": {
+            "name": "Lean 4 Server",
+            "version": "0.3.0"
+          },
+          "barrier": {},
+          "final": [
+            {
+              "fullRange": {
+                "end": {
+                  "character": 7,
+                  "line": 3
+                },
+                "start": {
+                  "character": 0,
+                  "line": 3
+                }
+              },
+              "message": "keep=true hidden=true stress=true",
+              "range": {
+                "end": {
+                  "character": 7,
+                  "line": 3
+                },
+                "start": {
+                  "character": 0,
+                  "line": 3
+                }
+              },
+              "severity": 3,
+              "source": "Lean 4"
+            },
+            {
+              "fullRange": {
+                "end": {
+                  "character": 5,
+                  "line": 9
+                },
+                "start": {
+                  "character": 0,
+                  "line": 9
+                }
+              },
+              "message": "true",
+              "range": {
+                "end": {
+                  "character": 5,
+                  "line": 9
+                },
+                "start": {
+                  "character": 0,
+                  "line": 9
+                }
+              },
+              "severity": 3,
+              "source": "Lean 4"
+            },
+            {
+              "fullRange": {
+                "end": {
+                  "character": 7,
+                  "line": 10
+                },
+                "start": {
+                  "character": 0,
+                  "line": 10
+                }
+              },
+              "message": "1281",
+              "range": {
+                "end": {
+                  "character": 7,
+                  "line": 10
+                },
+                "start": {
+                  "character": 0,
+                  "line": 10
+                }
+              },
+              "severity": 3,
+              "source": "Lean 4"
+            },
+            {
+              "fullRange": {
+                "end": {
+                  "character": 6,
+                  "line": 13
+                },
+                "start": {
+                  "character": 0,
+                  "line": 13
+                }
+              },
+              "message": "127324 : Nat",
+              "range": {
+                "end": {
+                  "character": 6,
+                  "line": 13
+                },
+                "start": {
+                  "character": 0,
+                  "line": 13
+                }
+              },
+              "severity": 3,
+              "source": "Lean 4"
+            }
+          ],
+          "stderr": ""
+        },
+        "verdict": "ok"
+      }
+    ],
+    "walk": {
+      "source": "module\nimport Probe.Mid\nset_option auditKeep true\nset_option auditBuried true\nrun_cmd do\n  if Lean.Elab.inServer.get (← Lean.getOptions) then\n    let _ ← Lean.getOptionDecl `auditBuried\n    for i in [0:128] do\n      for j in [0:32] do\n        let key := Lean.Name.num (Lean.Name.mkSimple (\"auditStress\" ++ toString i)) j\n        let decl ← Lean.getOptionDecl key\n        unless decl.defValue == .ofNat (1 + 10 * i) do\n          throwError \"bad default after import\"\n    Lean.logInfo \"checked 4096 late reads\"\n#check 127325\n",
+      "rows": [
+        {
+          "label": "stock",
+          "build": {
+            "ms": 696.353926,
+            "rc": 1,
+            "output": "✖ [7/8] Building Probe.Check (577ms)\ntrace: .> LEAN_PATH=<work>/stressstock/.lake/build/lib/lean <stock-prefix>/bin/lean <work>/stressstock/Probe/Check.lean -o <work>/stressstock/.lake/build/lib/lean/Probe/Check.olean -i <work>/stressstock/.lake/build/lib/lean/Probe/Check.ilean -c <work>/stressstock/.lake/build/ir/Probe/Check.c --setup <work>/stressstock/.lake/build/ir/Probe/Check.setup.json --json\nerror: Probe/Check.lean:4:0: Unknown option `auditBuried`\ninfo: Probe/Check.lean:15:0: 127325 : Nat\nSome required targets logged failures:\n- Probe.Check\nerror: build failed\n"
+          },
+          "lsp": {
+            "ms": 1303.351082,
+            "rc": 0,
+            "uri": "file://<work>/stressstock/Probe/Check.lean",
+            "version": 1,
+            "updates": 4,
+            "server": {
+              "name": "Lean 4 Server",
+              "version": "0.3.0"
+            },
+            "barrier": {},
+            "final": [
+              {
+                "fullRange": {
+                  "end": {
+                    "character": 7,
+                    "line": 4
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 4
+                  }
+                },
+                "message": "checked 4096 late reads",
+                "range": {
+                  "end": {
+                    "character": 7,
+                    "line": 4
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 4
+                  }
+                },
+                "severity": 3,
+                "source": "Lean 4"
+              },
+              {
+                "fullRange": {
+                  "end": {
+                    "character": 6,
+                    "line": 14
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 14
+                  }
+                },
+                "message": "127325 : Nat",
+                "range": {
+                  "end": {
+                    "character": 6,
+                    "line": 14
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 14
+                  }
+                },
+                "severity": 3,
+                "source": "Lean 4"
+              }
+            ],
+            "stderr": ""
+          }
+        },
+        {
+          "label": "candidate",
+          "lsp": {
+            "ms": 1256.581089,
+            "rc": 0,
+            "uri": "file://<work>/stressstock/Probe/Check.lean",
+            "version": 1,
+            "updates": 5,
+            "server": {
+              "name": "Lean 4 Server",
+              "version": "0.3.0"
+            },
+            "barrier": {},
+            "final": [
+              {
+                "fullRange": {
+                  "end": {
+                    "character": 27,
+                    "line": 3
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 3
+                  }
+                },
+                "message": "Unknown option `auditBuried`",
+                "range": {
+                  "end": {
+                    "character": 27,
+                    "line": 3
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 3
+                  }
+                },
+                "severity": 1,
+                "source": "Lean 4"
+              },
+              {
+                "fullRange": {
+                  "end": {
+                    "character": 7,
+                    "line": 4
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 4
+                  }
+                },
+                "message": "checked 4096 late reads",
+                "range": {
+                  "end": {
+                    "character": 7,
+                    "line": 4
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 4
+                  }
+                },
+                "severity": 3,
+                "source": "Lean 4"
+              },
+              {
+                "fullRange": {
+                  "end": {
+                    "character": 6,
+                    "line": 14
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 14
+                  }
+                },
+                "message": "127325 : Nat",
+                "range": {
+                  "end": {
+                    "character": 6,
+                    "line": 14
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 14
+                  }
+                },
+                "severity": 3,
+                "source": "Lean 4"
+              }
+            ],
+            "stderr": ""
+          }
+        }
+      ]
+    }
+  },
+  "completed": true
+}

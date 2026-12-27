@@ -1,0 +1,1605 @@
+{
+  "platform": "Linux x86_64",
+  "toolchain": {
+    "bin/lean": "c3b6191fe68fa3a2d1afd1796c555b5f1410f0d64145016c9a4ebd942a53a5cb",
+    "bin/lake": "522bd75729528df294ae80c78e784d56c990df8734d49f56122c2d2d5ced7e69",
+    "lib/lean/libleanshared.so": "0ea858f8a85c5790e0c4c2dda45369e9c1a756aa56f937fc6e61d3ef22c51045",
+    "lib/lean/libLake_shared.so": "259ce6c9a7ba06b695dc1457b736639128c79c43b0e8aa2d6e67841af36622ed"
+  },
+  "lean": "Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)",
+  "lake": "Lake version 5.0.0-src (Lean version 4.39.0, commit )",
+  "dependencies": {
+    "Foo": "d59e9fd0c011764159baadc6babd61642f4e91f9a4258e909bcec4ec97d97b32",
+    "Bar": "3be81a3519f09624bfa437768d06f6b36131189dfe01276cde96dd77dd843993",
+    "OtherBar": "3be81a3519f09624bfa437768d06f6b36131189dfe01276cde96dd77dd843993",
+    "Pub": "45fa9628e2e9546958d10a407b71bde757805a87761bee7513da9e0178c71fbc",
+    "ViaMeta": "918663bf0990ff4bb8e815999decd8a99d4d9f40ea6a92ac8f7375064ba6dedb",
+    "ViaPubMeta": "28c20ffa2812dead5a5beff0ea3edf7aa22a4e6a60dbc0718051043343d3118d"
+  },
+  "configs": {
+    "ir": "d0059da9ef88735388c62fae0b7603cb5ad199e0bc640057a8f20dc292c49b36",
+    "native": "51b7e45ed5041567ea8353efe240e3f47ed0974a13f1deb100d5b10db726bd82"
+  },
+  "prepare": {
+    "ir": {
+      "command": [
+        "lake",
+        "build",
+        "Foo",
+        "Bar",
+        "OtherBar",
+        "Pub",
+        "ViaMeta",
+        "ViaPubMeta"
+      ],
+      "exit": 0,
+      "seconds": 5.1631,
+      "output": "info: repro12732: no previous manifest, creating one from scratch\ninfo: toolchain not updated; no toolchain information found\n✔ [3/14] Built Foo (500ms)\n✔ [5/14] Built ViaMeta (2.3s)\n✔ [6/14] Built ViaPubMeta (2.3s)\n✔ [7/14] Built Pub (1.0s)\n✔ [8/14] Built Bar (1.2s)\n✔ [13/14] Built OtherBar (1.2s)\nBuild completed successfully (14 jobs).\n"
+    },
+    "native": {
+      "command": [
+        "lake",
+        "build",
+        "Foo",
+        "Bar",
+        "OtherBar",
+        "Pub",
+        "ViaMeta",
+        "ViaPubMeta"
+      ],
+      "exit": 0,
+      "seconds": 3.2463,
+      "output": "info: repro12732: no previous manifest, creating one from scratch\ninfo: toolchain not updated; no toolchain information found\n✔ [3/16] Built Foo (531ms)\n✔ [5/16] Built Foo:c.o (159ms)\n✔ [6/16] Built Foo:dynlib (163ms)\n✔ [7/16] Built Pub (848ms)\n✔ [8/16] Built ViaMeta (790ms)\n✔ [9/16] Built OtherBar (785ms)\n✔ [13/16] Built ViaPubMeta (1.2s)\n✔ [15/16] Built Bar (561ms)\nBuild completed successfully (16 jobs).\n"
+    }
+  },
+  "results": [
+    {
+      "command": [
+        "lake",
+        "build",
+        "Baz"
+      ],
+      "exit": 1,
+      "seconds": 0.5069,
+      "output": "✖ [7/8] Building Baz (387ms)\ntrace: .> LEAN_PATH=<project>/.lake/build/lib/lean <prefix>/bin/lean <project>/Baz.lean -o <project>/.lake/build/lib/lean/Baz.olean -i <project>/.lake/build/lib/lean/Baz.ilean -c <project>/.lake/build/ir/Baz.c --setup <project>/.lake/build/ir/Baz.setup.json --json\nerror: Baz.lean:4:0: Unknown option `foo`\nSome required targets logged failures:\n- Baz\nerror: build failed\n",
+      "mode": "ir",
+      "module": "Baz",
+      "sha256": "630e18ec966324387596b741fdbb35b61ab6d5d6ada2f4abc50fc27f42e42cf5",
+      "errors": [
+        {
+          "line": 4,
+          "column": 0,
+          "message": "Unknown option `foo`"
+        }
+      ],
+      "setup": {
+        "imports": [
+          "Bar"
+        ],
+        "foo_files": [],
+        "plugins": [],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "Meta"
+      ],
+      "exit": 0,
+      "seconds": 1.0219,
+      "output": "✔ [7/8] Built Meta (881ms)\nBuild completed successfully (8 jobs).\n",
+      "mode": "ir",
+      "module": "Meta",
+      "sha256": "9dce680e989c63c4ac121dad51d3ebba063871f20b50eb180dc1fd21e353a46b",
+      "errors": [],
+      "setup": {
+        "imports": [
+          "Bar",
+          "Foo"
+        ],
+        "foo_files": [
+          "Foo.olean",
+          "Foo.olean.server",
+          "Foo.ir.sig",
+          "Foo.ir"
+        ],
+        "plugins": [],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "Direct"
+      ],
+      "exit": 0,
+      "seconds": 0.9148,
+      "output": "✔ [5/6] Built Direct (756ms)\nBuild completed successfully (6 jobs).\n",
+      "mode": "ir",
+      "module": "Direct",
+      "sha256": "4e36fc4e370a44bf796b8826aa62d49cc15225f23b233e572934468efa1bb601",
+      "errors": [],
+      "setup": {
+        "imports": [
+          "Foo"
+        ],
+        "foo_files": [
+          "Foo.olean"
+        ],
+        "plugins": [],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "ViaPublic"
+      ],
+      "exit": 0,
+      "seconds": 0.919,
+      "output": "✔ [7/8] Built ViaPublic (775ms)\nBuild completed successfully (8 jobs).\n",
+      "mode": "ir",
+      "module": "ViaPublic",
+      "sha256": "c05c5dd7abbeba5ec1f3f5dfb837e9dbdaca2850124dc68bd63481806763b8a0",
+      "errors": [],
+      "setup": {
+        "imports": [
+          "Foo",
+          "Pub"
+        ],
+        "foo_files": [
+          "Foo.olean"
+        ],
+        "plugins": [],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "PrivateCheck"
+      ],
+      "exit": 1,
+      "seconds": 0.4125,
+      "output": "✖ [7/8] Building PrivateCheck (251ms)\ntrace: .> LEAN_PATH=<project>/.lake/build/lib/lean <prefix>/bin/lean <project>/PrivateCheck.lean -o <project>/.lake/build/lib/lean/PrivateCheck.olean -i <project>/.lake/build/lib/lean/PrivateCheck.ilean -c <project>/.lake/build/ir/PrivateCheck.c --setup <project>/.lake/build/ir/PrivateCheck.setup.json --json\nerror: PrivateCheck.lean:4:7: Unknown identifier `foo`\nSome required targets logged failures:\n- PrivateCheck\nerror: build failed\n",
+      "mode": "ir",
+      "module": "PrivateCheck",
+      "sha256": "84d0280a509fd3e0ae14fa87daad10ede3091c3c452ac5249cb2043206be0b57",
+      "errors": [
+        {
+          "line": 4,
+          "column": 7,
+          "message": "Unknown identifier `foo`"
+        }
+      ],
+      "setup": {
+        "imports": [
+          "Bar"
+        ],
+        "foo_files": [],
+        "plugins": [],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "MetaCheck"
+      ],
+      "exit": 1,
+      "seconds": 0.5986,
+      "output": "✖ [7/8] Building MetaCheck (486ms)\ntrace: .> LEAN_PATH=<project>/.lake/build/lib/lean <prefix>/bin/lean <project>/MetaCheck.lean -o <project>/.lake/build/lib/lean/MetaCheck.olean -i <project>/.lake/build/lib/lean/MetaCheck.ilean -c <project>/.lake/build/ir/MetaCheck.c --setup <project>/.lake/build/ir/MetaCheck.setup.json --json\nerror: MetaCheck.lean:4:7: Unknown identifier `foo`\nSome required targets logged failures:\n- MetaCheck\nerror: build failed\n",
+      "mode": "ir",
+      "module": "MetaCheck",
+      "sha256": "94baefc6122d89090e03f3ec70de1807c79b6c56ebfb7a69adcf52f2c9185da7",
+      "errors": [
+        {
+          "line": 4,
+          "column": 7,
+          "message": "Unknown identifier `foo`"
+        }
+      ],
+      "setup": {
+        "imports": [
+          "Bar",
+          "Foo"
+        ],
+        "foo_files": [
+          "Foo.olean",
+          "Foo.olean.server",
+          "Foo.ir.sig",
+          "Foo.ir"
+        ],
+        "plugins": [],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "DirectCheck"
+      ],
+      "exit": 0,
+      "seconds": 0.712,
+      "output": "ℹ [5/6] Built DirectCheck (515ms)\ninfo: DirectCheck.lean:4:0: foo : Lean.Option Bool\nBuild completed successfully (6 jobs).\n",
+      "mode": "ir",
+      "module": "DirectCheck",
+      "sha256": "a13114ba5917e9254563700d9b7168a1994e9757f063193638a1f39e1d3430c4",
+      "errors": [],
+      "setup": {
+        "imports": [
+          "Foo"
+        ],
+        "foo_files": [
+          "Foo.olean"
+        ],
+        "plugins": [],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "PublicCheck"
+      ],
+      "exit": 0,
+      "seconds": 0.6136,
+      "output": "ℹ [7/8] Built PublicCheck (457ms)\ninfo: PublicCheck.lean:4:0: foo : Lean.Option Bool\nBuild completed successfully (8 jobs).\n",
+      "mode": "ir",
+      "module": "PublicCheck",
+      "sha256": "39d1b223e42b5cbb49ce9d9e0eb38aca51b4cfe3c0cc7ef5007614987159a59a",
+      "errors": [],
+      "setup": {
+        "imports": [
+          "Foo",
+          "Pub"
+        ],
+        "foo_files": [
+          "Foo.olean"
+        ],
+        "plugins": [],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "PrivateBadValue"
+      ],
+      "exit": 1,
+      "seconds": 0.403,
+      "output": "✖ [7/8] Building PrivateBadValue (215ms)\ntrace: .> LEAN_PATH=<project>/.lake/build/lib/lean <prefix>/bin/lean <project>/PrivateBadValue.lean -o <project>/.lake/build/lib/lean/PrivateBadValue.olean -i <project>/.lake/build/lib/lean/PrivateBadValue.ilean -c <project>/.lake/build/ir/PrivateBadValue.c --setup <project>/.lake/build/ir/PrivateBadValue.setup.json --json\nerror: PrivateBadValue.lean:4:0: Unknown option `foo`\nSome required targets logged failures:\n- PrivateBadValue\nerror: build failed\n",
+      "mode": "ir",
+      "module": "PrivateBadValue",
+      "sha256": "bc9ee0c09f89d0db192d8eb58fd2af6eed518336266f549b1eecfc242bde4218",
+      "errors": [
+        {
+          "line": 4,
+          "column": 0,
+          "message": "Unknown option `foo`"
+        }
+      ],
+      "setup": {
+        "imports": [
+          "Bar"
+        ],
+        "foo_files": [],
+        "plugins": [],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "MetaBadValue"
+      ],
+      "exit": 1,
+      "seconds": 0.6023,
+      "output": "✖ [7/8] Building MetaBadValue (428ms)\ntrace: .> LEAN_PATH=<project>/.lake/build/lib/lean <prefix>/bin/lean <project>/MetaBadValue.lean -o <project>/.lake/build/lib/lean/MetaBadValue.olean -i <project>/.lake/build/lib/lean/MetaBadValue.ilean -c <project>/.lake/build/ir/MetaBadValue.c --setup <project>/.lake/build/ir/MetaBadValue.setup.json --json\nerror: MetaBadValue.lean:4:0: set_option value type mismatch: The value\n  7\nhas type\n  Nat\nbut the option `foo` expects a value of type\n  Bool\nSome required targets logged failures:\n- MetaBadValue\nerror: build failed\n",
+      "mode": "ir",
+      "module": "MetaBadValue",
+      "sha256": "3ccfc6f0434b3d4229783446d8c3819e0438b6897a2bd47c1a251891908ca878",
+      "errors": [
+        {
+          "line": 4,
+          "column": 0,
+          "message": "set_option value type mismatch: The value"
+        }
+      ],
+      "setup": {
+        "imports": [
+          "Bar",
+          "Foo"
+        ],
+        "foo_files": [
+          "Foo.olean",
+          "Foo.olean.server",
+          "Foo.ir.sig",
+          "Foo.ir"
+        ],
+        "plugins": [],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "DirectBadValue"
+      ],
+      "exit": 1,
+      "seconds": 0.7586,
+      "output": "✖ [5/6] Building DirectBadValue (502ms)\ntrace: .> LEAN_PATH=<project>/.lake/build/lib/lean <prefix>/bin/lean <project>/DirectBadValue.lean -o <project>/.lake/build/lib/lean/DirectBadValue.olean -i <project>/.lake/build/lib/lean/DirectBadValue.ilean -c <project>/.lake/build/ir/DirectBadValue.c --setup <project>/.lake/build/ir/DirectBadValue.setup.json --json\nerror: DirectBadValue.lean:4:0: set_option value type mismatch: The value\n  7\nhas type\n  Nat\nbut the option `foo` expects a value of type\n  Bool\nSome required targets logged failures:\n- DirectBadValue\nerror: build failed\n",
+      "mode": "ir",
+      "module": "DirectBadValue",
+      "sha256": "14ee7e67e950b7ada8c9e2fb3ba4761c0e3f0e0a52317c7c228c7944eaaac8bd",
+      "errors": [
+        {
+          "line": 4,
+          "column": 0,
+          "message": "set_option value type mismatch: The value"
+        }
+      ],
+      "setup": {
+        "imports": [
+          "Foo"
+        ],
+        "foo_files": [
+          "Foo.olean"
+        ],
+        "plugins": [],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "Missing"
+      ],
+      "exit": 1,
+      "seconds": 0.5013,
+      "output": "✖ [5/6] Building Missing (387ms)\ntrace: .> LEAN_PATH=<project>/.lake/build/lib/lean <prefix>/bin/lean <project>/Missing.lean -o <project>/.lake/build/lib/lean/Missing.olean -i <project>/.lake/build/lib/lean/Missing.ilean -c <project>/.lake/build/ir/Missing.c --setup <project>/.lake/build/ir/Missing.setup.json --json\nerror: Missing.lean:4:0: Unknown option `noSuchOption12732`\nSome required targets logged failures:\n- Missing\nerror: build failed\n",
+      "mode": "ir",
+      "module": "Missing",
+      "sha256": "a38356b5788cd2d3af0e6c608e8cde457559253dd442c74f30a546513f06721c",
+      "errors": [
+        {
+          "line": 4,
+          "column": 0,
+          "message": "Unknown option `noSuchOption12732`"
+        }
+      ],
+      "setup": {
+        "imports": [
+          "Foo"
+        ],
+        "foo_files": [
+          "Foo.olean"
+        ],
+        "plugins": [],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "Builtin"
+      ],
+      "exit": 0,
+      "seconds": 0.4096,
+      "output": "ℹ [7/8] Built Builtin (246ms)\ninfo: Builtin.lean:5:0: 5\nBuild completed successfully (8 jobs).\n",
+      "mode": "ir",
+      "module": "Builtin",
+      "sha256": "fc9b426237a7a02c9d42b2afe4a2ae2c7cb8ff376c09d27a4d67872632082bbc",
+      "errors": [],
+      "setup": {
+        "imports": [
+          "Bar"
+        ],
+        "foo_files": [],
+        "plugins": [],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "PrivateLocal"
+      ],
+      "exit": 1,
+      "seconds": 0.3876,
+      "output": "✖ [7/8] Building PrivateLocal (259ms)\ntrace: .> LEAN_PATH=<project>/.lake/build/lib/lean <prefix>/bin/lean <project>/PrivateLocal.lean -o <project>/.lake/build/lib/lean/PrivateLocal.olean -i <project>/.lake/build/lib/lean/PrivateLocal.ilean -c <project>/.lake/build/ir/PrivateLocal.c --setup <project>/.lake/build/ir/PrivateLocal.setup.json --json\nerror: PrivateLocal.lean:4:0: Unknown option `foo`\ninfo: PrivateLocal.lean:5:0: Nat : Type\nSome required targets logged failures:\n- PrivateLocal\nerror: build failed\n",
+      "mode": "ir",
+      "module": "PrivateLocal",
+      "sha256": "3d276c0eb0f1693ed4b2a083a91d4f29826c643285fa4ed57f7d627777db95d1",
+      "errors": [
+        {
+          "line": 4,
+          "column": 0,
+          "message": "Unknown option `foo`"
+        }
+      ],
+      "setup": {
+        "imports": [
+          "Bar"
+        ],
+        "foo_files": [],
+        "plugins": [],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "MetaLocal"
+      ],
+      "exit": 0,
+      "seconds": 0.6937,
+      "output": "ℹ [7/8] Built MetaLocal (574ms)\ninfo: MetaLocal.lean:5:0: Nat : Type\nBuild completed successfully (8 jobs).\n",
+      "mode": "ir",
+      "module": "MetaLocal",
+      "sha256": "f4be2941d5d3ea168ec5eb6f8239f3815ec8533d1c5812f03489fc3a57a6149d",
+      "errors": [],
+      "setup": {
+        "imports": [
+          "Bar",
+          "Foo"
+        ],
+        "foo_files": [
+          "Foo.olean",
+          "Foo.olean.server",
+          "Foo.ir.sig",
+          "Foo.ir"
+        ],
+        "plugins": [],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "DirectLocal"
+      ],
+      "exit": 0,
+      "seconds": 0.5947,
+      "output": "ℹ [5/6] Built DirectLocal (419ms)\ninfo: DirectLocal.lean:5:0: Nat : Type\nBuild completed successfully (6 jobs).\n",
+      "mode": "ir",
+      "module": "DirectLocal",
+      "sha256": "19a017a379f2afca30baddfdb28d3b9be07ed4c96a69ecb30f88d6b37ceedce7",
+      "errors": [],
+      "setup": {
+        "imports": [
+          "Foo"
+        ],
+        "foo_files": [
+          "Foo.olean"
+        ],
+        "plugins": [],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "HiddenDiamond"
+      ],
+      "exit": 1,
+      "seconds": 0.291,
+      "output": "✖ [9/10] Building HiddenDiamond (192ms)\ntrace: .> LEAN_PATH=<project>/.lake/build/lib/lean <prefix>/bin/lean <project>/HiddenDiamond.lean -o <project>/.lake/build/lib/lean/HiddenDiamond.olean -i <project>/.lake/build/lib/lean/HiddenDiamond.ilean -c <project>/.lake/build/ir/HiddenDiamond.c --setup <project>/.lake/build/ir/HiddenDiamond.setup.json --json\nerror: HiddenDiamond.lean:5:0: Unknown option `foo`\nSome required targets logged failures:\n- HiddenDiamond\nerror: build failed\n",
+      "mode": "ir",
+      "module": "HiddenDiamond",
+      "sha256": "bf977c8265b98b6afca7914337ea16e71eff68d0ca1f89dfe1bf0e67e1666295",
+      "errors": [
+        {
+          "line": 5,
+          "column": 0,
+          "message": "Unknown option `foo`"
+        }
+      ],
+      "setup": {
+        "imports": [
+          "Bar",
+          "OtherBar"
+        ],
+        "foo_files": [],
+        "plugins": [],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "PublicLast"
+      ],
+      "exit": 0,
+      "seconds": 0.5879,
+      "output": "✔ [9/10] Built PublicLast (456ms)\nBuild completed successfully (10 jobs).\n",
+      "mode": "ir",
+      "module": "PublicLast",
+      "sha256": "52e5c13c6d501a073cd4e98f1d230745ab581f24cbf033f24c9cd0d383c397f3",
+      "errors": [],
+      "setup": {
+        "imports": [
+          "Bar",
+          "Foo",
+          "Pub"
+        ],
+        "foo_files": [
+          "Foo.olean"
+        ],
+        "plugins": [],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "PublicFirst"
+      ],
+      "exit": 0,
+      "seconds": 0.5988,
+      "output": "✔ [9/10] Built PublicFirst (411ms)\nBuild completed successfully (10 jobs).\n",
+      "mode": "ir",
+      "module": "PublicFirst",
+      "sha256": "4120c1cde322cbe860bf4a39230352274655d5a2db5b34c1b21cc45b2755f622",
+      "errors": [],
+      "setup": {
+        "imports": [
+          "Bar",
+          "Foo",
+          "Pub"
+        ],
+        "foo_files": [
+          "Foo.olean"
+        ],
+        "plugins": [],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "Repeat"
+      ],
+      "exit": 1,
+      "seconds": 0.3957,
+      "output": "✖ [7/8] Building Repeat (218ms)\ntrace: .> LEAN_PATH=<project>/.lake/build/lib/lean <prefix>/bin/lean <project>/Repeat.lean -o <project>/.lake/build/lib/lean/Repeat.olean -i <project>/.lake/build/lib/lean/Repeat.ilean -c <project>/.lake/build/ir/Repeat.c --setup <project>/.lake/build/ir/Repeat.setup.json --json\nerror: Repeat.lean:5:0: Unknown option `foo`\nSome required targets logged failures:\n- Repeat\nerror: build failed\n",
+      "mode": "ir",
+      "module": "Repeat",
+      "sha256": "bd4722f945a513e0e6c3429bd1f46be4e4d1f5bd1377896e514f27d5be46f608",
+      "errors": [
+        {
+          "line": 5,
+          "column": 0,
+          "message": "Unknown option `foo`"
+        }
+      ],
+      "setup": {
+        "imports": [
+          "Bar"
+        ],
+        "foo_files": [],
+        "plugins": [],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "RepeatMeta"
+      ],
+      "exit": 0,
+      "seconds": 0.5122,
+      "output": "✔ [7/8] Built RepeatMeta (357ms)\nBuild completed successfully (8 jobs).\n",
+      "mode": "ir",
+      "module": "RepeatMeta",
+      "sha256": "8710caf9c2c32e9bbc0c5fe8fcbcdc7ebc8d8bb2aa88f74ce44878a15e25405d",
+      "errors": [],
+      "setup": {
+        "imports": [
+          "Bar",
+          "Foo"
+        ],
+        "foo_files": [
+          "Foo.olean",
+          "Foo.olean.server",
+          "Foo.ir.sig",
+          "Foo.ir"
+        ],
+        "plugins": [],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "DirectFirst"
+      ],
+      "exit": 0,
+      "seconds": 0.4953,
+      "output": "✔ [7/8] Built DirectFirst (390ms)\nBuild completed successfully (8 jobs).\n",
+      "mode": "ir",
+      "module": "DirectFirst",
+      "sha256": "a4cec46ca80e1b6f6a4acd4cb943203769eddcb95812a0aabfb414a8e6edf9d6",
+      "errors": [],
+      "setup": {
+        "imports": [
+          "Bar",
+          "Foo"
+        ],
+        "foo_files": [
+          "Foo.olean"
+        ],
+        "plugins": [],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "DirectLast"
+      ],
+      "exit": 0,
+      "seconds": 0.6846,
+      "output": "✔ [7/8] Built DirectLast (527ms)\nBuild completed successfully (8 jobs).\n",
+      "mode": "ir",
+      "module": "DirectLast",
+      "sha256": "4411655654b1a8770e5fe27027c2af5f47c0dd3f27ce792a2c846eb5d0f861b8",
+      "errors": [],
+      "setup": {
+        "imports": [
+          "Bar",
+          "Foo"
+        ],
+        "foo_files": [
+          "Foo.olean"
+        ],
+        "plugins": [],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "PrivateMetaEdge"
+      ],
+      "exit": 1,
+      "seconds": 0.4044,
+      "output": "✖ [7/8] Building PrivateMetaEdge (218ms)\ntrace: .> LEAN_PATH=<project>/.lake/build/lib/lean <prefix>/bin/lean <project>/PrivateMetaEdge.lean -o <project>/.lake/build/lib/lean/PrivateMetaEdge.olean -i <project>/.lake/build/lib/lean/PrivateMetaEdge.ilean -c <project>/.lake/build/ir/PrivateMetaEdge.c --setup <project>/.lake/build/ir/PrivateMetaEdge.setup.json --json\nerror: PrivateMetaEdge.lean:4:0: Unknown option `foo`\nSome required targets logged failures:\n- PrivateMetaEdge\nerror: build failed\n",
+      "mode": "ir",
+      "module": "PrivateMetaEdge",
+      "sha256": "2307cb28234f413967e635010c1990441a6da196174fb3c8cdbe7123f0174d28",
+      "errors": [
+        {
+          "line": 4,
+          "column": 0,
+          "message": "Unknown option `foo`"
+        }
+      ],
+      "setup": {
+        "imports": [
+          "ViaMeta"
+        ],
+        "foo_files": [],
+        "plugins": [],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "PublicMetaEdge"
+      ],
+      "exit": 0,
+      "seconds": 0.6078,
+      "output": "✔ [7/8] Built PublicMetaEdge (437ms)\nBuild completed successfully (8 jobs).\n",
+      "mode": "ir",
+      "module": "PublicMetaEdge",
+      "sha256": "236fa0231225d10b72a84db489ab6362216b786b6cfd92ff40868bd3a6c8a526",
+      "errors": [],
+      "setup": {
+        "imports": [
+          "Foo",
+          "ViaPubMeta"
+        ],
+        "foo_files": [
+          "Foo.olean",
+          "Foo.olean.server",
+          "Foo.ir.sig",
+          "Foo.ir"
+        ],
+        "plugins": [],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "Absent"
+      ],
+      "exit": 1,
+      "seconds": 0.3907,
+      "output": "✖ [3/4] Building Absent (241ms)\ntrace: .> LEAN_PATH=<project>/.lake/build/lib/lean <prefix>/bin/lean <project>/Absent.lean -o <project>/.lake/build/lib/lean/Absent.olean -i <project>/.lake/build/lib/lean/Absent.ilean -c <project>/.lake/build/ir/Absent.c --setup <project>/.lake/build/ir/Absent.setup.json --json\nerror: Absent.lean:4:0: Unknown option `foo`\nSome required targets logged failures:\n- Absent\nerror: build failed\n",
+      "mode": "ir",
+      "module": "Absent",
+      "sha256": "3bca463acd8f5ed1867be8f45ee4c6255fb2285baf465f522490a2bea14d624b",
+      "errors": [
+        {
+          "line": 4,
+          "column": 0,
+          "message": "Unknown option `foo`"
+        }
+      ],
+      "setup": {
+        "imports": [],
+        "foo_files": [],
+        "plugins": [],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "Legacy"
+      ],
+      "exit": 0,
+      "seconds": 8.4041,
+      "output": "✔ [7/8] Built Legacy (8.2s)\nBuild completed successfully (8 jobs).\n",
+      "mode": "ir",
+      "module": "Legacy",
+      "sha256": "c50d544f759dd2706c6b1911f4a7b701448b2d40219cdf4628307188975f97ca",
+      "errors": [],
+      "setup": {
+        "imports": [
+          "Bar",
+          "Foo"
+        ],
+        "foo_files": [
+          "Foo.olean",
+          "Foo.olean.server",
+          "Foo.olean.private",
+          "Foo.ir.sig",
+          "Foo.ir"
+        ],
+        "plugins": [],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "Baz"
+      ],
+      "exit": 0,
+      "seconds": 0.7074,
+      "output": "✔ [9/12] Built Bar:c.o (148ms)\n✔ [10/12] Built Bar:dynlib (123ms)\n✔ [11/12] Built Baz (280ms)\nBuild completed successfully (12 jobs).\n",
+      "mode": "native",
+      "module": "Baz",
+      "sha256": "630e18ec966324387596b741fdbb35b61ab6d5d6ada2f4abc50fc27f42e42cf5",
+      "errors": [],
+      "setup": {
+        "imports": [
+          "Bar"
+        ],
+        "foo_files": [],
+        "plugins": [
+          "libLake_shared.so",
+          "repro12732_Foo.so",
+          "repro12732_Bar.so"
+        ],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "Meta"
+      ],
+      "exit": 0,
+      "seconds": 0.6345,
+      "output": "✔ [11/12] Built Meta (427ms)\nBuild completed successfully (12 jobs).\n",
+      "mode": "native",
+      "module": "Meta",
+      "sha256": "9dce680e989c63c4ac121dad51d3ebba063871f20b50eb180dc1fd21e353a46b",
+      "errors": [],
+      "setup": {
+        "imports": [
+          "Bar",
+          "Foo"
+        ],
+        "foo_files": [
+          "Foo.olean",
+          "Foo.olean.server",
+          "Foo.ir.sig",
+          "Foo.ir"
+        ],
+        "plugins": [
+          "libLake_shared.so",
+          "repro12732_Foo.so",
+          "repro12732_Bar.so"
+        ],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "Direct"
+      ],
+      "exit": 0,
+      "seconds": 0.5938,
+      "output": "✔ [7/8] Built Direct (479ms)\nBuild completed successfully (8 jobs).\n",
+      "mode": "native",
+      "module": "Direct",
+      "sha256": "4e36fc4e370a44bf796b8826aa62d49cc15225f23b233e572934468efa1bb601",
+      "errors": [],
+      "setup": {
+        "imports": [
+          "Foo"
+        ],
+        "foo_files": [
+          "Foo.olean"
+        ],
+        "plugins": [
+          "libLake_shared.so",
+          "repro12732_Foo.so"
+        ],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "ViaPublic"
+      ],
+      "exit": 0,
+      "seconds": 1.0029,
+      "output": "✔ [9/12] Built Pub:c.o (124ms)\n✔ [10/12] Built Pub:dynlib (209ms)\n✔ [11/12] Built ViaPublic (517ms)\nBuild completed successfully (12 jobs).\n",
+      "mode": "native",
+      "module": "ViaPublic",
+      "sha256": "c05c5dd7abbeba5ec1f3f5dfb837e9dbdaca2850124dc68bd63481806763b8a0",
+      "errors": [],
+      "setup": {
+        "imports": [
+          "Foo",
+          "Pub"
+        ],
+        "foo_files": [
+          "Foo.olean"
+        ],
+        "plugins": [
+          "libLake_shared.so",
+          "repro12732_Foo.so",
+          "repro12732_Pub.so"
+        ],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "PrivateCheck"
+      ],
+      "exit": 1,
+      "seconds": 0.4096,
+      "output": "✖ [11/12] Building PrivateCheck (247ms)\ntrace: .> LEAN_PATH=<project>/.lake/build/lib/lean <prefix>/bin/lean <project>/PrivateCheck.lean -o <project>/.lake/build/lib/lean/PrivateCheck.olean -i <project>/.lake/build/lib/lean/PrivateCheck.ilean -c <project>/.lake/build/ir/PrivateCheck.c --setup <project>/.lake/build/ir/PrivateCheck.setup.json --json\nerror: PrivateCheck.lean:4:7: Unknown identifier `foo`\nSome required targets logged failures:\n- PrivateCheck\nerror: build failed\n",
+      "mode": "native",
+      "module": "PrivateCheck",
+      "sha256": "84d0280a509fd3e0ae14fa87daad10ede3091c3c452ac5249cb2043206be0b57",
+      "errors": [
+        {
+          "line": 4,
+          "column": 7,
+          "message": "Unknown identifier `foo`"
+        }
+      ],
+      "setup": {
+        "imports": [
+          "Bar"
+        ],
+        "foo_files": [],
+        "plugins": [
+          "libLake_shared.so",
+          "repro12732_Foo.so",
+          "repro12732_Bar.so"
+        ],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "MetaCheck"
+      ],
+      "exit": 1,
+      "seconds": 0.7327,
+      "output": "✖ [11/12] Building MetaCheck (562ms)\ntrace: .> LEAN_PATH=<project>/.lake/build/lib/lean <prefix>/bin/lean <project>/MetaCheck.lean -o <project>/.lake/build/lib/lean/MetaCheck.olean -i <project>/.lake/build/lib/lean/MetaCheck.ilean -c <project>/.lake/build/ir/MetaCheck.c --setup <project>/.lake/build/ir/MetaCheck.setup.json --json\nerror: MetaCheck.lean:4:7: Unknown identifier `foo`\nSome required targets logged failures:\n- MetaCheck\nerror: build failed\n",
+      "mode": "native",
+      "module": "MetaCheck",
+      "sha256": "94baefc6122d89090e03f3ec70de1807c79b6c56ebfb7a69adcf52f2c9185da7",
+      "errors": [
+        {
+          "line": 4,
+          "column": 7,
+          "message": "Unknown identifier `foo`"
+        }
+      ],
+      "setup": {
+        "imports": [
+          "Bar",
+          "Foo"
+        ],
+        "foo_files": [
+          "Foo.olean",
+          "Foo.olean.server",
+          "Foo.ir.sig",
+          "Foo.ir"
+        ],
+        "plugins": [
+          "libLake_shared.so",
+          "repro12732_Foo.so",
+          "repro12732_Bar.so"
+        ],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "DirectCheck"
+      ],
+      "exit": 0,
+      "seconds": 0.7445,
+      "output": "ℹ [7/8] Built DirectCheck (522ms)\ninfo: DirectCheck.lean:4:0: foo : Lean.Option Bool\nBuild completed successfully (8 jobs).\n",
+      "mode": "native",
+      "module": "DirectCheck",
+      "sha256": "a13114ba5917e9254563700d9b7168a1994e9757f063193638a1f39e1d3430c4",
+      "errors": [],
+      "setup": {
+        "imports": [
+          "Foo"
+        ],
+        "foo_files": [
+          "Foo.olean"
+        ],
+        "plugins": [
+          "libLake_shared.so",
+          "repro12732_Foo.so"
+        ],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "PublicCheck"
+      ],
+      "exit": 0,
+      "seconds": 0.8043,
+      "output": "ℹ [11/12] Built PublicCheck (699ms)\ninfo: PublicCheck.lean:4:0: foo : Lean.Option Bool\nBuild completed successfully (12 jobs).\n",
+      "mode": "native",
+      "module": "PublicCheck",
+      "sha256": "39d1b223e42b5cbb49ce9d9e0eb38aca51b4cfe3c0cc7ef5007614987159a59a",
+      "errors": [],
+      "setup": {
+        "imports": [
+          "Foo",
+          "Pub"
+        ],
+        "foo_files": [
+          "Foo.olean"
+        ],
+        "plugins": [
+          "libLake_shared.so",
+          "repro12732_Foo.so",
+          "repro12732_Pub.so"
+        ],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "PrivateBadValue"
+      ],
+      "exit": 1,
+      "seconds": 0.4416,
+      "output": "✖ [11/12] Building PrivateBadValue (284ms)\ntrace: .> LEAN_PATH=<project>/.lake/build/lib/lean <prefix>/bin/lean <project>/PrivateBadValue.lean -o <project>/.lake/build/lib/lean/PrivateBadValue.olean -i <project>/.lake/build/lib/lean/PrivateBadValue.ilean -c <project>/.lake/build/ir/PrivateBadValue.c --setup <project>/.lake/build/ir/PrivateBadValue.setup.json --json\nerror: PrivateBadValue.lean:4:0: set_option value type mismatch: The value\n  7\nhas type\n  Nat\nbut the option `foo` expects a value of type\n  Bool\nSome required targets logged failures:\n- PrivateBadValue\nerror: build failed\n",
+      "mode": "native",
+      "module": "PrivateBadValue",
+      "sha256": "bc9ee0c09f89d0db192d8eb58fd2af6eed518336266f549b1eecfc242bde4218",
+      "errors": [
+        {
+          "line": 4,
+          "column": 0,
+          "message": "set_option value type mismatch: The value"
+        }
+      ],
+      "setup": {
+        "imports": [
+          "Bar"
+        ],
+        "foo_files": [],
+        "plugins": [
+          "libLake_shared.so",
+          "repro12732_Foo.so",
+          "repro12732_Bar.so"
+        ],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "MetaBadValue"
+      ],
+      "exit": 1,
+      "seconds": 0.8351,
+      "output": "✖ [11/12] Building MetaBadValue (617ms)\ntrace: .> LEAN_PATH=<project>/.lake/build/lib/lean <prefix>/bin/lean <project>/MetaBadValue.lean -o <project>/.lake/build/lib/lean/MetaBadValue.olean -i <project>/.lake/build/lib/lean/MetaBadValue.ilean -c <project>/.lake/build/ir/MetaBadValue.c --setup <project>/.lake/build/ir/MetaBadValue.setup.json --json\nerror: MetaBadValue.lean:4:0: set_option value type mismatch: The value\n  7\nhas type\n  Nat\nbut the option `foo` expects a value of type\n  Bool\nSome required targets logged failures:\n- MetaBadValue\nerror: build failed\n",
+      "mode": "native",
+      "module": "MetaBadValue",
+      "sha256": "3ccfc6f0434b3d4229783446d8c3819e0438b6897a2bd47c1a251891908ca878",
+      "errors": [
+        {
+          "line": 4,
+          "column": 0,
+          "message": "set_option value type mismatch: The value"
+        }
+      ],
+      "setup": {
+        "imports": [
+          "Bar",
+          "Foo"
+        ],
+        "foo_files": [
+          "Foo.olean",
+          "Foo.olean.server",
+          "Foo.ir.sig",
+          "Foo.ir"
+        ],
+        "plugins": [
+          "libLake_shared.so",
+          "repro12732_Foo.so",
+          "repro12732_Bar.so"
+        ],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "DirectBadValue"
+      ],
+      "exit": 1,
+      "seconds": 0.822,
+      "output": "✖ [7/8] Building DirectBadValue (649ms)\ntrace: .> LEAN_PATH=<project>/.lake/build/lib/lean <prefix>/bin/lean <project>/DirectBadValue.lean -o <project>/.lake/build/lib/lean/DirectBadValue.olean -i <project>/.lake/build/lib/lean/DirectBadValue.ilean -c <project>/.lake/build/ir/DirectBadValue.c --setup <project>/.lake/build/ir/DirectBadValue.setup.json --json\nerror: DirectBadValue.lean:4:0: set_option value type mismatch: The value\n  7\nhas type\n  Nat\nbut the option `foo` expects a value of type\n  Bool\nSome required targets logged failures:\n- DirectBadValue\nerror: build failed\n",
+      "mode": "native",
+      "module": "DirectBadValue",
+      "sha256": "14ee7e67e950b7ada8c9e2fb3ba4761c0e3f0e0a52317c7c228c7944eaaac8bd",
+      "errors": [
+        {
+          "line": 4,
+          "column": 0,
+          "message": "set_option value type mismatch: The value"
+        }
+      ],
+      "setup": {
+        "imports": [
+          "Foo"
+        ],
+        "foo_files": [
+          "Foo.olean"
+        ],
+        "plugins": [
+          "libLake_shared.so",
+          "repro12732_Foo.so"
+        ],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "Missing"
+      ],
+      "exit": 1,
+      "seconds": 0.8185,
+      "output": "✖ [7/8] Building Missing (642ms)\ntrace: .> LEAN_PATH=<project>/.lake/build/lib/lean <prefix>/bin/lean <project>/Missing.lean -o <project>/.lake/build/lib/lean/Missing.olean -i <project>/.lake/build/lib/lean/Missing.ilean -c <project>/.lake/build/ir/Missing.c --setup <project>/.lake/build/ir/Missing.setup.json --json\nerror: Missing.lean:4:0: Unknown option `noSuchOption12732`\nSome required targets logged failures:\n- Missing\nerror: build failed\n",
+      "mode": "native",
+      "module": "Missing",
+      "sha256": "a38356b5788cd2d3af0e6c608e8cde457559253dd442c74f30a546513f06721c",
+      "errors": [
+        {
+          "line": 4,
+          "column": 0,
+          "message": "Unknown option `noSuchOption12732`"
+        }
+      ],
+      "setup": {
+        "imports": [
+          "Foo"
+        ],
+        "foo_files": [
+          "Foo.olean"
+        ],
+        "plugins": [
+          "libLake_shared.so",
+          "repro12732_Foo.so"
+        ],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "Builtin"
+      ],
+      "exit": 0,
+      "seconds": 0.4566,
+      "output": "ℹ [11/12] Built Builtin (270ms)\ninfo: Builtin.lean:5:0: 5\nBuild completed successfully (12 jobs).\n",
+      "mode": "native",
+      "module": "Builtin",
+      "sha256": "fc9b426237a7a02c9d42b2afe4a2ae2c7cb8ff376c09d27a4d67872632082bbc",
+      "errors": [],
+      "setup": {
+        "imports": [
+          "Bar"
+        ],
+        "foo_files": [],
+        "plugins": [
+          "libLake_shared.so",
+          "repro12732_Foo.so",
+          "repro12732_Bar.so"
+        ],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "PrivateLocal"
+      ],
+      "exit": 0,
+      "seconds": 0.522,
+      "output": "ℹ [11/12] Built PrivateLocal (324ms)\ninfo: PrivateLocal.lean:5:0: Nat : Type\nBuild completed successfully (12 jobs).\n",
+      "mode": "native",
+      "module": "PrivateLocal",
+      "sha256": "3d276c0eb0f1693ed4b2a083a91d4f29826c643285fa4ed57f7d627777db95d1",
+      "errors": [],
+      "setup": {
+        "imports": [
+          "Bar"
+        ],
+        "foo_files": [],
+        "plugins": [
+          "libLake_shared.so",
+          "repro12732_Foo.so",
+          "repro12732_Bar.so"
+        ],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "MetaLocal"
+      ],
+      "exit": 0,
+      "seconds": 0.8298,
+      "output": "ℹ [11/12] Built MetaLocal (608ms)\ninfo: MetaLocal.lean:5:0: Nat : Type\nBuild completed successfully (12 jobs).\n",
+      "mode": "native",
+      "module": "MetaLocal",
+      "sha256": "f4be2941d5d3ea168ec5eb6f8239f3815ec8533d1c5812f03489fc3a57a6149d",
+      "errors": [],
+      "setup": {
+        "imports": [
+          "Bar",
+          "Foo"
+        ],
+        "foo_files": [
+          "Foo.olean",
+          "Foo.olean.server",
+          "Foo.ir.sig",
+          "Foo.ir"
+        ],
+        "plugins": [
+          "libLake_shared.so",
+          "repro12732_Foo.so",
+          "repro12732_Bar.so"
+        ],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "DirectLocal"
+      ],
+      "exit": 0,
+      "seconds": 0.9594,
+      "output": "ℹ [7/8] Built DirectLocal (721ms)\ninfo: DirectLocal.lean:5:0: Nat : Type\nBuild completed successfully (8 jobs).\n",
+      "mode": "native",
+      "module": "DirectLocal",
+      "sha256": "19a017a379f2afca30baddfdb28d3b9be07ed4c96a69ecb30f88d6b37ceedce7",
+      "errors": [],
+      "setup": {
+        "imports": [
+          "Foo"
+        ],
+        "foo_files": [
+          "Foo.olean"
+        ],
+        "plugins": [
+          "libLake_shared.so",
+          "repro12732_Foo.so"
+        ],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "HiddenDiamond"
+      ],
+      "exit": 0,
+      "seconds": 0.7672,
+      "output": "✔ [13/16] Built OtherBar:c.o (126ms)\n✔ [14/16] Built OtherBar:dynlib (150ms)\n✔ [15/16] Built HiddenDiamond (262ms)\nBuild completed successfully (16 jobs).\n",
+      "mode": "native",
+      "module": "HiddenDiamond",
+      "sha256": "bf977c8265b98b6afca7914337ea16e71eff68d0ca1f89dfe1bf0e67e1666295",
+      "errors": [],
+      "setup": {
+        "imports": [
+          "Bar",
+          "OtherBar"
+        ],
+        "foo_files": [],
+        "plugins": [
+          "libLake_shared.so",
+          "repro12732_Foo.so",
+          "repro12732_Bar.so",
+          "repro12732_OtherBar.so"
+        ],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "PublicLast"
+      ],
+      "exit": 0,
+      "seconds": 0.7164,
+      "output": "✔ [15/16] Built PublicLast (552ms)\nBuild completed successfully (16 jobs).\n",
+      "mode": "native",
+      "module": "PublicLast",
+      "sha256": "52e5c13c6d501a073cd4e98f1d230745ab581f24cbf033f24c9cd0d383c397f3",
+      "errors": [],
+      "setup": {
+        "imports": [
+          "Bar",
+          "Foo",
+          "Pub"
+        ],
+        "foo_files": [
+          "Foo.olean"
+        ],
+        "plugins": [
+          "libLake_shared.so",
+          "repro12732_Foo.so",
+          "repro12732_Bar.so",
+          "repro12732_Pub.so"
+        ],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "PublicFirst"
+      ],
+      "exit": 0,
+      "seconds": 0.819,
+      "output": "✔ [15/16] Built PublicFirst (616ms)\nBuild completed successfully (16 jobs).\n",
+      "mode": "native",
+      "module": "PublicFirst",
+      "sha256": "4120c1cde322cbe860bf4a39230352274655d5a2db5b34c1b21cc45b2755f622",
+      "errors": [],
+      "setup": {
+        "imports": [
+          "Bar",
+          "Foo",
+          "Pub"
+        ],
+        "foo_files": [
+          "Foo.olean"
+        ],
+        "plugins": [
+          "libLake_shared.so",
+          "repro12732_Foo.so",
+          "repro12732_Pub.so",
+          "repro12732_Bar.so"
+        ],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "Repeat"
+      ],
+      "exit": 0,
+      "seconds": 0.4538,
+      "output": "✔ [11/12] Built Repeat (281ms)\nBuild completed successfully (12 jobs).\n",
+      "mode": "native",
+      "module": "Repeat",
+      "sha256": "bd4722f945a513e0e6c3429bd1f46be4e4d1f5bd1377896e514f27d5be46f608",
+      "errors": [],
+      "setup": {
+        "imports": [
+          "Bar"
+        ],
+        "foo_files": [],
+        "plugins": [
+          "libLake_shared.so",
+          "repro12732_Foo.so",
+          "repro12732_Bar.so"
+        ],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "RepeatMeta"
+      ],
+      "exit": 0,
+      "seconds": 0.7372,
+      "output": "✔ [11/12] Built RepeatMeta (526ms)\nBuild completed successfully (12 jobs).\n",
+      "mode": "native",
+      "module": "RepeatMeta",
+      "sha256": "8710caf9c2c32e9bbc0c5fe8fcbcdc7ebc8d8bb2aa88f74ce44878a15e25405d",
+      "errors": [],
+      "setup": {
+        "imports": [
+          "Bar",
+          "Foo"
+        ],
+        "foo_files": [
+          "Foo.olean",
+          "Foo.olean.server",
+          "Foo.ir.sig",
+          "Foo.ir"
+        ],
+        "plugins": [
+          "libLake_shared.so",
+          "repro12732_Foo.so",
+          "repro12732_Bar.so"
+        ],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "DirectFirst"
+      ],
+      "exit": 0,
+      "seconds": 0.5994,
+      "output": "✔ [11/12] Built DirectFirst (435ms)\nBuild completed successfully (12 jobs).\n",
+      "mode": "native",
+      "module": "DirectFirst",
+      "sha256": "a4cec46ca80e1b6f6a4acd4cb943203769eddcb95812a0aabfb414a8e6edf9d6",
+      "errors": [],
+      "setup": {
+        "imports": [
+          "Bar",
+          "Foo"
+        ],
+        "foo_files": [
+          "Foo.olean"
+        ],
+        "plugins": [
+          "libLake_shared.so",
+          "repro12732_Foo.so",
+          "repro12732_Bar.so"
+        ],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "DirectLast"
+      ],
+      "exit": 0,
+      "seconds": 0.622,
+      "output": "✔ [11/12] Built DirectLast (485ms)\nBuild completed successfully (12 jobs).\n",
+      "mode": "native",
+      "module": "DirectLast",
+      "sha256": "4411655654b1a8770e5fe27027c2af5f47c0dd3f27ce792a2c846eb5d0f861b8",
+      "errors": [],
+      "setup": {
+        "imports": [
+          "Bar",
+          "Foo"
+        ],
+        "foo_files": [
+          "Foo.olean"
+        ],
+        "plugins": [
+          "libLake_shared.so",
+          "repro12732_Foo.so",
+          "repro12732_Bar.so"
+        ],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "PrivateMetaEdge"
+      ],
+      "exit": 0,
+      "seconds": 0.8126,
+      "output": "✔ [9/12] Built ViaMeta:c.o (151ms)\n✔ [10/12] Built ViaMeta:dynlib (156ms)\n✔ [11/12] Built PrivateMetaEdge (325ms)\nBuild completed successfully (12 jobs).\n",
+      "mode": "native",
+      "module": "PrivateMetaEdge",
+      "sha256": "2307cb28234f413967e635010c1990441a6da196174fb3c8cdbe7123f0174d28",
+      "errors": [],
+      "setup": {
+        "imports": [
+          "ViaMeta"
+        ],
+        "foo_files": [],
+        "plugins": [
+          "libLake_shared.so",
+          "repro12732_Foo.so",
+          "repro12732_ViaMeta.so"
+        ],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "PublicMetaEdge"
+      ],
+      "exit": 0,
+      "seconds": 1.0294,
+      "output": "✔ [9/12] Built ViaPubMeta:c.o (130ms)\n✔ [10/12] Built ViaPubMeta:dynlib (184ms)\n✔ [11/12] Built PublicMetaEdge (546ms)\nBuild completed successfully (12 jobs).\n",
+      "mode": "native",
+      "module": "PublicMetaEdge",
+      "sha256": "236fa0231225d10b72a84db489ab6362216b786b6cfd92ff40868bd3a6c8a526",
+      "errors": [],
+      "setup": {
+        "imports": [
+          "Foo",
+          "ViaPubMeta"
+        ],
+        "foo_files": [
+          "Foo.olean",
+          "Foo.olean.server",
+          "Foo.ir.sig",
+          "Foo.ir"
+        ],
+        "plugins": [
+          "libLake_shared.so",
+          "repro12732_Foo.so",
+          "repro12732_ViaPubMeta.so"
+        ],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "Absent"
+      ],
+      "exit": 1,
+      "seconds": 0.4171,
+      "output": "✖ [3/4] Building Absent (252ms)\ntrace: .> LEAN_PATH=<project>/.lake/build/lib/lean <prefix>/bin/lean <project>/Absent.lean -o <project>/.lake/build/lib/lean/Absent.olean -i <project>/.lake/build/lib/lean/Absent.ilean -c <project>/.lake/build/ir/Absent.c --setup <project>/.lake/build/ir/Absent.setup.json --json\nerror: Absent.lean:4:0: Unknown option `foo`\nSome required targets logged failures:\n- Absent\nerror: build failed\n",
+      "mode": "native",
+      "module": "Absent",
+      "sha256": "3bca463acd8f5ed1867be8f45ee4c6255fb2285baf465f522490a2bea14d624b",
+      "errors": [
+        {
+          "line": 4,
+          "column": 0,
+          "message": "Unknown option `foo`"
+        }
+      ],
+      "setup": {
+        "imports": [],
+        "foo_files": [],
+        "plugins": [],
+        "dynlibs": []
+      }
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "Legacy"
+      ],
+      "exit": 0,
+      "seconds": 1.1487,
+      "output": "✔ [11/12] Built Legacy (974ms)\nBuild completed successfully (12 jobs).\n",
+      "mode": "native",
+      "module": "Legacy",
+      "sha256": "c50d544f759dd2706c6b1911f4a7b701448b2d40219cdf4628307188975f97ca",
+      "errors": [],
+      "setup": {
+        "imports": [
+          "Bar",
+          "Foo"
+        ],
+        "foo_files": [
+          "Foo.olean",
+          "Foo.olean.server",
+          "Foo.olean.private",
+          "Foo.ir.sig",
+          "Foo.ir"
+        ],
+        "plugins": [
+          "libLake_shared.so",
+          "repro12732_Foo.so",
+          "repro12732_Bar.so"
+        ],
+        "dynlibs": []
+      }
+    }
+  ]
+}

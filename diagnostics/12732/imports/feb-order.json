@@ -1,0 +1,626 @@
+{
+  "lean": "Lean (version 4.30.0-nightly-2026-02-25, x86_64-unknown-linux-gnu, commit 87ec768a509c45987a7d73258da0cc1ef047925c, Release)",
+  "sources": {
+    "Witness": "module\npublic import Lean\npublic meta register_option order12732 : Bool := { defValue := false }\n",
+    "Bridge": "module\nimport Witness\n",
+    "Watcher": "module\npublic import Lean\nmeta import Lean\npublic meta initialize observation12732 : Lean.Option Bool \u2190 do\n  let key := if (\u2190 Lean.getOptionDecls).contains `order12732 then `early12732 else `late12732\n  Lean.Option.register key { defValue := false }\n"
+  },
+  "config": "name = \"firstVisit\"\n[[lean_lib]]\nname = \"Cases\"\nroots = [\"Witness\", \"Bridge\", \"Watcher\", \"HiddenFirst\", \"LateOnly\", \"EarlyOnly\", \"WatcherFirst\", \"WitnessFirst\", \"WithoutBridge\"]\n",
+  "results": [
+    {
+      "name": "HiddenFirst",
+      "source": "module\nimport Bridge\nimport Watcher\nimport Witness\nimport Lean\n\nopen Lean in\nrun_cmd do\n  let mods := (\u2190 getEnv).header.modules\n  let some m := mods.find? (\u00b7.module == `Witness) | throwError \"Witness absent\"\n  let order := mods.filterMap fun i =>\n    if [`Bridge, `Watcher, `Witness].contains i.module then some i.module.toString else none\n  let seq := String.intercalate \"/\" order.toList\n  logInfo m!\"SEQUENCE {seq} constant={(\u2190 getEnv).contains `order12732} runtime={m.irPhases == .runtime}\"\n\nset_option order12732 true\nset_option late12732 true\nset_option early12732 true\n#check Nat\n",
+      "lake": {
+        "trace": "SEQUENCE Bridge/Watcher/Witness constant=true runtime=true",
+        "errors": [
+          "Unknown option `early12732`"
+        ]
+      },
+      "server": {
+        "trace": "SEQUENCE Witness/Bridge/Watcher constant=true runtime=true",
+        "errors": [
+          "Unknown option `late12732`"
+        ]
+      },
+      "exit": 1,
+      "lake_diagnostics": [
+        [
+          "info",
+          "SEQUENCE Bridge/Watcher/Witness constant=true runtime=true"
+        ],
+        [
+          "error",
+          "Unknown option `early12732`"
+        ],
+        [
+          "info",
+          "Nat : Type"
+        ]
+      ],
+      "lsp_diagnostics": [
+        {
+          "fullRange": {
+            "end": {
+              "character": 7,
+              "line": 7
+            },
+            "start": {
+              "character": 0,
+              "line": 7
+            }
+          },
+          "message": "SEQUENCE Witness/Bridge/Watcher constant=true runtime=true",
+          "range": {
+            "end": {
+              "character": 7,
+              "line": 7
+            },
+            "start": {
+              "character": 0,
+              "line": 7
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 25,
+              "line": 16
+            },
+            "start": {
+              "character": 0,
+              "line": 16
+            }
+          },
+          "message": "Unknown option `late12732`",
+          "range": {
+            "end": {
+              "character": 25,
+              "line": 16
+            },
+            "start": {
+              "character": 0,
+              "line": 16
+            }
+          },
+          "severity": 1,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 18
+            },
+            "start": {
+              "character": 0,
+              "line": 18
+            }
+          },
+          "message": "Nat : Type",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 18
+            },
+            "start": {
+              "character": 0,
+              "line": 18
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        }
+      ]
+    },
+    {
+      "name": "LateOnly",
+      "source": "module\nimport Bridge\nimport Watcher\nimport Witness\nimport Lean\n\nopen Lean in\nrun_cmd do\n  let mods := (\u2190 getEnv).header.modules\n  let some m := mods.find? (\u00b7.module == `Witness) | throwError \"Witness absent\"\n  let order := mods.filterMap fun i =>\n    if [`Bridge, `Watcher, `Witness].contains i.module then some i.module.toString else none\n  let seq := String.intercalate \"/\" order.toList\n  logInfo m!\"SEQUENCE {seq} constant={(\u2190 getEnv).contains `order12732} runtime={m.irPhases == .runtime}\"\n\nset_option order12732 true\nset_option late12732 true\n#check Nat\n",
+      "lake": {
+        "trace": "SEQUENCE Bridge/Watcher/Witness constant=true runtime=true",
+        "errors": []
+      },
+      "server": {
+        "trace": "SEQUENCE Witness/Bridge/Watcher constant=true runtime=true",
+        "errors": [
+          "Unknown option `late12732`"
+        ]
+      },
+      "exit": 0,
+      "lake_diagnostics": [
+        [
+          "info",
+          "SEQUENCE Bridge/Watcher/Witness constant=true runtime=true"
+        ],
+        [
+          "info",
+          "Nat : Type"
+        ]
+      ],
+      "lsp_diagnostics": [
+        {
+          "fullRange": {
+            "end": {
+              "character": 7,
+              "line": 7
+            },
+            "start": {
+              "character": 0,
+              "line": 7
+            }
+          },
+          "message": "SEQUENCE Witness/Bridge/Watcher constant=true runtime=true",
+          "range": {
+            "end": {
+              "character": 7,
+              "line": 7
+            },
+            "start": {
+              "character": 0,
+              "line": 7
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 25,
+              "line": 16
+            },
+            "start": {
+              "character": 0,
+              "line": 16
+            }
+          },
+          "message": "Unknown option `late12732`",
+          "range": {
+            "end": {
+              "character": 25,
+              "line": 16
+            },
+            "start": {
+              "character": 0,
+              "line": 16
+            }
+          },
+          "severity": 1,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 17
+            },
+            "start": {
+              "character": 0,
+              "line": 17
+            }
+          },
+          "message": "Nat : Type",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 17
+            },
+            "start": {
+              "character": 0,
+              "line": 17
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        }
+      ]
+    },
+    {
+      "name": "EarlyOnly",
+      "source": "module\nimport Bridge\nimport Watcher\nimport Witness\nimport Lean\n\nopen Lean in\nrun_cmd do\n  let mods := (\u2190 getEnv).header.modules\n  let some m := mods.find? (\u00b7.module == `Witness) | throwError \"Witness absent\"\n  let order := mods.filterMap fun i =>\n    if [`Bridge, `Watcher, `Witness].contains i.module then some i.module.toString else none\n  let seq := String.intercalate \"/\" order.toList\n  logInfo m!\"SEQUENCE {seq} constant={(\u2190 getEnv).contains `order12732} runtime={m.irPhases == .runtime}\"\n\nset_option order12732 true\nset_option early12732 true\n#check Nat\n",
+      "lake": {
+        "trace": "SEQUENCE Bridge/Watcher/Witness constant=true runtime=true",
+        "errors": [
+          "Unknown option `early12732`"
+        ]
+      },
+      "server": {
+        "trace": "SEQUENCE Witness/Bridge/Watcher constant=true runtime=true",
+        "errors": []
+      },
+      "exit": 1,
+      "lake_diagnostics": [
+        [
+          "info",
+          "SEQUENCE Bridge/Watcher/Witness constant=true runtime=true"
+        ],
+        [
+          "error",
+          "Unknown option `early12732`"
+        ],
+        [
+          "info",
+          "Nat : Type"
+        ]
+      ],
+      "lsp_diagnostics": [
+        {
+          "fullRange": {
+            "end": {
+              "character": 7,
+              "line": 7
+            },
+            "start": {
+              "character": 0,
+              "line": 7
+            }
+          },
+          "message": "SEQUENCE Witness/Bridge/Watcher constant=true runtime=true",
+          "range": {
+            "end": {
+              "character": 7,
+              "line": 7
+            },
+            "start": {
+              "character": 0,
+              "line": 7
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 17
+            },
+            "start": {
+              "character": 0,
+              "line": 17
+            }
+          },
+          "message": "Nat : Type",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 17
+            },
+            "start": {
+              "character": 0,
+              "line": 17
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        }
+      ]
+    },
+    {
+      "name": "WatcherFirst",
+      "source": "module\nimport Watcher\nimport Bridge\nimport Witness\nimport Lean\n\nopen Lean in\nrun_cmd do\n  let mods := (\u2190 getEnv).header.modules\n  let some m := mods.find? (\u00b7.module == `Witness) | throwError \"Witness absent\"\n  let order := mods.filterMap fun i =>\n    if [`Bridge, `Watcher, `Witness].contains i.module then some i.module.toString else none\n  let seq := String.intercalate \"/\" order.toList\n  logInfo m!\"SEQUENCE {seq} constant={(\u2190 getEnv).contains `order12732} runtime={m.irPhases == .runtime}\"\n\nset_option order12732 true\nset_option late12732 true\nset_option early12732 true\n#check Nat\n",
+      "lake": {
+        "trace": "SEQUENCE Watcher/Bridge/Witness constant=true runtime=true",
+        "errors": [
+          "Unknown option `early12732`"
+        ]
+      },
+      "server": {
+        "trace": "SEQUENCE Watcher/Witness/Bridge constant=true runtime=true",
+        "errors": [
+          "Unknown option `early12732`"
+        ]
+      },
+      "exit": 1,
+      "lake_diagnostics": [
+        [
+          "info",
+          "SEQUENCE Watcher/Bridge/Witness constant=true runtime=true"
+        ],
+        [
+          "error",
+          "Unknown option `early12732`"
+        ],
+        [
+          "info",
+          "Nat : Type"
+        ]
+      ],
+      "lsp_diagnostics": [
+        {
+          "fullRange": {
+            "end": {
+              "character": 7,
+              "line": 7
+            },
+            "start": {
+              "character": 0,
+              "line": 7
+            }
+          },
+          "message": "SEQUENCE Watcher/Witness/Bridge constant=true runtime=true",
+          "range": {
+            "end": {
+              "character": 7,
+              "line": 7
+            },
+            "start": {
+              "character": 0,
+              "line": 7
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 26,
+              "line": 17
+            },
+            "start": {
+              "character": 0,
+              "line": 17
+            }
+          },
+          "message": "Unknown option `early12732`",
+          "range": {
+            "end": {
+              "character": 26,
+              "line": 17
+            },
+            "start": {
+              "character": 0,
+              "line": 17
+            }
+          },
+          "severity": 1,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 18
+            },
+            "start": {
+              "character": 0,
+              "line": 18
+            }
+          },
+          "message": "Nat : Type",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 18
+            },
+            "start": {
+              "character": 0,
+              "line": 18
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        }
+      ]
+    },
+    {
+      "name": "WitnessFirst",
+      "source": "module\nimport Witness\nimport Bridge\nimport Watcher\nimport Lean\n\nopen Lean in\nrun_cmd do\n  let mods := (\u2190 getEnv).header.modules\n  let some m := mods.find? (\u00b7.module == `Witness) | throwError \"Witness absent\"\n  let order := mods.filterMap fun i =>\n    if [`Bridge, `Watcher, `Witness].contains i.module then some i.module.toString else none\n  let seq := String.intercalate \"/\" order.toList\n  logInfo m!\"SEQUENCE {seq} constant={(\u2190 getEnv).contains `order12732} runtime={m.irPhases == .runtime}\"\n\nset_option order12732 true\nset_option late12732 true\nset_option early12732 true\n#check Nat\n",
+      "lake": {
+        "trace": "SEQUENCE Witness/Bridge/Watcher constant=true runtime=true",
+        "errors": [
+          "Unknown option `late12732`"
+        ]
+      },
+      "server": {
+        "trace": "SEQUENCE Witness/Bridge/Watcher constant=true runtime=true",
+        "errors": [
+          "Unknown option `late12732`"
+        ]
+      },
+      "exit": 1,
+      "lake_diagnostics": [
+        [
+          "info",
+          "SEQUENCE Witness/Bridge/Watcher constant=true runtime=true"
+        ],
+        [
+          "error",
+          "Unknown option `late12732`"
+        ],
+        [
+          "info",
+          "Nat : Type"
+        ]
+      ],
+      "lsp_diagnostics": [
+        {
+          "fullRange": {
+            "end": {
+              "character": 7,
+              "line": 7
+            },
+            "start": {
+              "character": 0,
+              "line": 7
+            }
+          },
+          "message": "SEQUENCE Witness/Bridge/Watcher constant=true runtime=true",
+          "range": {
+            "end": {
+              "character": 7,
+              "line": 7
+            },
+            "start": {
+              "character": 0,
+              "line": 7
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 25,
+              "line": 16
+            },
+            "start": {
+              "character": 0,
+              "line": 16
+            }
+          },
+          "message": "Unknown option `late12732`",
+          "range": {
+            "end": {
+              "character": 25,
+              "line": 16
+            },
+            "start": {
+              "character": 0,
+              "line": 16
+            }
+          },
+          "severity": 1,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 18
+            },
+            "start": {
+              "character": 0,
+              "line": 18
+            }
+          },
+          "message": "Nat : Type",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 18
+            },
+            "start": {
+              "character": 0,
+              "line": 18
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        }
+      ]
+    },
+    {
+      "name": "WithoutBridge",
+      "source": "module\nimport Watcher\nimport Witness\nimport Lean\n\nopen Lean in\nrun_cmd do\n  let mods := (\u2190 getEnv).header.modules\n  let some m := mods.find? (\u00b7.module == `Witness) | throwError \"Witness absent\"\n  let order := mods.filterMap fun i =>\n    if [`Bridge, `Watcher, `Witness].contains i.module then some i.module.toString else none\n  let seq := String.intercalate \"/\" order.toList\n  logInfo m!\"SEQUENCE {seq} constant={(\u2190 getEnv).contains `order12732} runtime={m.irPhases == .runtime}\"\n\nset_option order12732 true\nset_option late12732 true\nset_option early12732 true\n#check Nat\n",
+      "lake": {
+        "trace": "SEQUENCE Watcher/Witness constant=true runtime=true",
+        "errors": [
+          "Unknown option `early12732`"
+        ]
+      },
+      "server": {
+        "trace": "SEQUENCE Watcher/Witness constant=true runtime=true",
+        "errors": [
+          "Unknown option `early12732`"
+        ]
+      },
+      "exit": 1,
+      "lake_diagnostics": [
+        [
+          "info",
+          "SEQUENCE Watcher/Witness constant=true runtime=true"
+        ],
+        [
+          "error",
+          "Unknown option `early12732`"
+        ],
+        [
+          "info",
+          "Nat : Type"
+        ]
+      ],
+      "lsp_diagnostics": [
+        {
+          "fullRange": {
+            "end": {
+              "character": 7,
+              "line": 6
+            },
+            "start": {
+              "character": 0,
+              "line": 6
+            }
+          },
+          "message": "SEQUENCE Watcher/Witness constant=true runtime=true",
+          "range": {
+            "end": {
+              "character": 7,
+              "line": 6
+            },
+            "start": {
+              "character": 0,
+              "line": 6
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 26,
+              "line": 16
+            },
+            "start": {
+              "character": 0,
+              "line": 16
+            }
+          },
+          "message": "Unknown option `early12732`",
+          "range": {
+            "end": {
+              "character": 26,
+              "line": 16
+            },
+            "start": {
+              "character": 0,
+              "line": 16
+            }
+          },
+          "severity": 1,
+          "source": "Lean 4"
+        },
+        {
+          "fullRange": {
+            "end": {
+              "character": 6,
+              "line": 17
+            },
+            "start": {
+              "character": 0,
+              "line": 17
+            }
+          },
+          "message": "Nat : Type",
+          "range": {
+            "end": {
+              "character": 6,
+              "line": 17
+            },
+            "start": {
+              "character": 0,
+              "line": 17
+            }
+          },
+          "severity": 3,
+          "source": "Lean 4"
+        }
+      ]
+    }
+  ]
+}

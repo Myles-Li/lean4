@@ -1,0 +1,13 @@
+Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)
+c3b6191fe68fa3a2d1afd1796c555b5f1410f0d64145016c9a4ebd942a53a5cb  bin/lean
+f0232309883bd80ae9c5738311762ecd7a15aad6e65f1fea0c457c79f9c037b5  lib/lean/libleanshared.so
+9877eae45ba92a21bcab54ee9292ab602363a633931808ab4655b7a360867b9d  lib/lean/Lean/Compiler/InitAttr.olean
+d6d0908b77c4666521cc662bfab7198c2ef6440115f4d73db6743ba08aa62d59  lib/lean/Lean/Compiler/InitAttr.olean.hash
+f158228e0e572a5e8b80f4605ecd3257a916e4bd4a7574a1f5031e76920d6970  lib/lean/Lean/Compiler/InitAttr.olean.private
+006a59905717790d545fa2ae59c62dac169e3dc288daa08952c77f1bcc533068  lib/lean/Lean/Compiler/InitAttr.olean.private.hash
+0740d620318821b711b4d93cfdae1985dfb2af18678bb150cd9b13924d2c504b  lib/lean/Lean/Compiler/InitAttr.olean.server
+d8bd0195e91916aac73e3744d2762e4976043ac545e821a14ed2979999ee910f  lib/lean/Lean/Compiler/InitAttr.olean.server.hash
+0f40a8fcc6278440f2681570c8ef6bd954a72c6cd75aa18cb83f4a4d0c9f75ad  <work>/run/main/src/Lean/Compiler/InitAttr.lean
+ctest version 3.31.10
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).

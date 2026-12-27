@@ -1,0 +1,118 @@
+{
+  "files": {
+    "Projection.lean": "6d96af88c5edf2d055b8307c8a750fc91e765de1813d4c2031d7112f62b317c5",
+    "ProjectionAudit.lean": "8629a17cd46b37c9129e60c66bdc10f5f8c4a1b42257dee4b0423b3268fa4b54",
+    "lean-12732.patch": "f822a6d69f35f6f921840863e0d5ee2157970dcb384c3cf2f1577da40970042c",
+    "projection.py": "58d70ead12b2b9b66ccd2086dd1e2a5678917291d260c046ca9005a4b6ae871f"
+  },
+  "steps": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "messages": "Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)\n"
+    },
+    {
+      "argv": [
+        "lean",
+        "-j2",
+        "-DwarningAsError=true",
+        "-o",
+        "Projection.olean",
+        "Projection.lean"
+      ],
+      "exit": 0,
+      "messages": "'Projection12732.project_run' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "argv": [
+        "lean",
+        "-j2",
+        "-DwarningAsError=true",
+        "-o",
+        "ProjectionAudit.olean",
+        "ProjectionAudit.lean"
+      ],
+      "exit": 0,
+      "messages": "'Audit12732.accept' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Audit12732.check_both' depends on axioms: [propext, Classical.choice, Quot.sound]\n[\"absent/Bool\", \"Nat/Nat\", \"Nat/Nat\", \"duplicate\"]\n"
+    },
+    {
+      "argv": [
+        "leanexport",
+        "ProjectionAudit",
+        "--",
+        "Projection12732.project_run",
+        "Audit12732.accept",
+        "Audit12732.check_both"
+      ],
+      "exit": 0,
+      "messages": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--from-export",
+        "audit.export"
+      ],
+      "exit": 0,
+      "messages": "Lean default kernel accepts the solution\n"
+    },
+    {
+      "argv": [
+        "lean",
+        "-j2",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "exit": 0,
+      "messages": "'Projection12732.project_run' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Audit12732.accept' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Audit12732.check_both' depends on axioms: [propext, Classical.choice, Quot.sound]\n[\"absent/Bool\", \"Nat/Nat\", \"Nat/Nat\", \"duplicate\"]\n",
+      "input_sha256": "a2aee9cca328e78e5fbed4d1ddb9d0a8e5972f171c00a21674c65ddb4017c0ab"
+    },
+    {
+      "argv": [
+        "lean",
+        "-j2",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "exit": 1,
+      "messages": "<stdin>:55:6: error: Tactic `rfl` failed: The left-hand side\n  stock ((some (NameMap.insert (r.saved.getD r.all) w.key w.decl)).getD (NameMap.insert r.all w.key w.decl))\n    (List.filter (fun w => !w.extra) ws)\nis not definitionally equal to the right-hand side\n  stock (r.saved.getD r.all) (List.filter (fun w => !w.extra) ws)\n\ncase cons.true.false\nw : Call\nws : List Call\nih : ∀ (r : Maps), editor r ws = stock (view r) (List.filter (fun w => !w.extra) ws)\nr : Maps\ne : w.extra = true\nh : NameMap.contains r.all w.key = false\n⊢ stock ((some (NameMap.insert (r.saved.getD r.all) w.key w.decl)).getD (NameMap.insert r.all w.key w.decl))\n      (List.filter (fun w => !w.extra) ws) =\n    stock (r.saved.getD r.all) (List.filter (fun w => !w.extra) ws)\n'Projection12732.project_run' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'Audit12732.accept' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n<stdin>:119:6: error: Tactic `rfl` failed: The left-hand side\n  Except.map (fun v => (v, writes (NameMap.insert r.all w.key w.decl) ws))\n    (stock ((some (NameMap.insert (r.saved.getD r.all) w.key w.decl)).getD (NameMap.insert r.all w.key w.decl))\n      (List.filter (fun w => !w.extra) ws))\nis not definitionally equal to the right-hand side\n  Except.map (fun v => (v, writes (NameMap.insert r.all w.key w.decl) ws))\n    (stock (r.saved.getD r.all) (List.filter (fun w => !w.extra) ws))\n\ncase cons.true.false\nw : Call\nws : List Call\nih :\n  ∀ (r : Maps),\n    observe r ws = Except.map (fun v => (v, writes r.all ws)) (stock (view r) (List.filter (fun w => !w.extra) ws))\nr : Maps\ne : w.extra = true\nh : NameMap.contains r.all w.key = false\n⊢ Except.map (fun v => (v, writes (NameMap.insert r.all w.key w.decl) ws))\n      (stock ((some (NameMap.insert (r.saved.getD r.all) w.key w.decl)).getD (NameMap.insert r.all w.key w.decl))\n        (List.filter (fun w => !w.extra) ws)) =\n    Except.map (fun v => (v, writes (NameMap.insert r.all w.key w.decl) ws))\n      (stock (r.saved.getD r.all) (List.filter (fun w => !w.extra) ws))\n'Audit12732.check_both' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n[\"Bool/Bool\", \"duplicate\", \"Nat/Nat\", \"duplicate\"]\n",
+      "input_sha256": "e0d348e28d81291e85c6ece1b891b3bc3e5a8336870e390869d5d2c9899ca812",
+      "mutation": "pollute",
+      "original": "⟨r.all.insert w.key w.decl, some (view r)⟩",
+      "changed": "⟨r.all.insert w.key w.decl, some ((view r).insert w.key w.decl)⟩"
+    },
+    {
+      "argv": [
+        "lean",
+        "-j2",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "exit": 1,
+      "messages": "'Projection12732.project_run' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Audit12732.accept' depends on axioms: [propext, Classical.choice, Quot.sound]\n<stdin>:119:6: error: Tactic `rfl` failed: The left-hand side\n  Except.map\n    (fun v =>\n      (v,\n        writes\n          (NameMap.insert r.all w.key\n            { name := w.decl.name, declName := w.decl.declName, defValue := DataValue.ofNat 9, descr := w.decl.descr,\n              deprecation? := w.decl.deprecation? })\n          ws))\n    (stock\n      ((some (r.saved.getD r.all)).getD\n        (NameMap.insert r.all w.key\n          { name := w.decl.name, declName := w.decl.declName, defValue := DataValue.ofNat 9, descr := w.decl.descr,\n            deprecation? := w.decl.deprecation? }))\n      (List.filter (fun w => !w.extra) ws))\nis not definitionally equal to the right-hand side\n  Except.map (fun v => (v, writes (NameMap.insert r.all w.key w.decl) ws))\n    (stock (r.saved.getD r.all) (List.filter (fun w => !w.extra) ws))\n\ncase cons.true.false\nw : Call\nws : List Call\nih :\n  ∀ (r : Maps),\n    observe r ws = Except.map (fun v => (v, writes r.all ws)) (stock (view r) (List.filter (fun w => !w.extra) ws))\nr : Maps\ne : w.extra = true\nh : NameMap.contains r.all w.key = false\n⊢ Except.map\n      (fun v =>\n        (v,\n          writes\n            (NameMap.insert r.all w.key\n              { name := w.decl.name, declName := w.decl.declName, defValue := DataValue.ofNat 9, descr := w.decl.descr,\n                deprecation? := w.decl.deprecation? })\n            ws))\n      (stock\n        ((some (r.saved.getD r.all)).getD\n          (NameMap.insert r.all w.key\n            { name := w.decl.name, declName := w.decl.declName, defValue := DataValue.ofNat 9, descr := w.decl.descr,\n              deprecation? := w.decl.deprecation? }))\n        (List.filter (fun w => !w.extra) ws)) =\n    Except.map (fun v => (v, writes (NameMap.insert r.all w.key w.decl) ws))\n      (stock (r.saved.getD r.all) (List.filter (fun w => !w.extra) ws))\n'Audit12732.check_both' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n[\"absent/Nat\", \"Nat/Nat\", \"Nat/Nat\", \"duplicate\"]\n",
+      "input_sha256": "2b625fe9055cdca82e90f497fc28b5a623762576779b3934905332fe2cc00a54",
+      "mutation": "corrupt_raw",
+      "original": "⟨r.all.insert w.key w.decl, some (view r)⟩",
+      "changed": "⟨r.all.insert w.key { w.decl with defValue := .ofNat 9 }, some (view r)⟩"
+    },
+    {
+      "argv": [
+        "lean",
+        "-j2",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "exit": 0,
+      "messages": "'Projection12732.project_run' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Audit12732.accept' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Audit12732.check_both' depends on axioms: [propext, Classical.choice, Quot.sound]\n[\"absent/Bool\", \"Nat/Nat\", \"Nat/Nat\", \"duplicate\"]\n",
+      "input_sha256": "a2aee9cca328e78e5fbed4d1ddb9d0a8e5972f171c00a21674c65ddb4017c0ab"
+    }
+  ],
+  "options_diff_sha256": "77bc6647ae43ce4bb6b69bcdc0c8673824f4e39989437984572538389c8ebcc8",
+  "export": {
+    "size": 22636833,
+    "sha256": "42d47a7ec356a18436af0764a376551bc564d100deddbb06c1f244fb97bd8342"
+  }
+}

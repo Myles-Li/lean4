@@ -1,0 +1,696 @@
+{
+  "system": "Linux x86_64",
+  "cpus": [
+    22,
+    23
+  ],
+  "LEAN_NUM_THREADS": "2",
+  "tag": "nightly-2025-10-16",
+  "revision": "effde06296ad42809aafe9d3667f4e6e46c6442f",
+  "lean": "Lean (version 4.25.0-nightly-2025-10-16, x86_64-unknown-linux-gnu, commit effde06296ad42809aafe9d3667f4e6e46c6442f, Release)",
+  "lake": "Lake version 5.0.0-src (Lean version 4.25.0-nightly-2025-10-16)",
+  "lakefile.toml": "name = \"window12732\"\nprecompileModules = false\n\n[[lean_lib]]\nname = \"Fixture\"\nroots = [\"Foo\", \"Bar\", \"Pub\", \"Baz\", \"Meta\", \"Direct\", \"ViaPublic\", \"PrivateCheck\", \"MetaCheck\", \"DirectCheck\", \"PublicCheck\", \"Missing\", \"Builtin\"]\nleanOptions = { experimental.module = true }\n",
+  "base": {
+    "Foo": "module\npublic import Lean\n\n/-- Documentation marker 12732. -/\npublic meta register_option foo : Bool := {\n  defValue := true\n  descr := \"Description marker 12732.\"\n}\n",
+    "Bar": "module\nimport Foo\n",
+    "Pub": "module\npublic import Foo\n"
+  },
+  "cases": {
+    "Baz": "module\nimport Bar\n\nset_option foo true\n",
+    "Meta": "module\nmeta import Bar\n\nset_option foo true\n",
+    "Direct": "module\nimport Foo\n\nset_option foo true\n",
+    "ViaPublic": "module\nimport Pub\n\nset_option foo true\n",
+    "PrivateCheck": "module\nimport Bar\n\n#check foo\n",
+    "MetaCheck": "module\nmeta import Bar\n\n#check foo\n",
+    "DirectCheck": "module\nimport Foo\n\n#check foo\n",
+    "PublicCheck": "module\nimport Pub\n\n#check foo\n",
+    "Missing": "module\nimport Foo\n\nset_option noSuchOption12732 true\n",
+    "Builtin": "module\nimport Bar\n\nset_option pp.universes true\n#eval 3 + 2\n"
+  },
+  "prepare": {
+    "builds": {
+      "command": [
+        "lake",
+        "build",
+        "Foo",
+        "Bar",
+        "Pub"
+      ],
+      "exit": 0,
+      "output": "info: window12732: no previous manifest, creating one from scratch\ninfo: toolchain not updated; no toolchain information found\n✔ [2/4] Built Foo (5.9s)\n✔ [3/4] Built Pub (1.9s)\n✔ [4/4] Built Bar (2.0s)\nBuild completed successfully (4 jobs).\n"
+    },
+    "servers": {
+      "command": [
+        "lake",
+        "build",
+        "Foo",
+        "Bar",
+        "Pub"
+      ],
+      "exit": 0,
+      "output": "info: window12732: no previous manifest, creating one from scratch\ninfo: toolchain not updated; no toolchain information found\n✔ [2/4] Built Foo (1.7s)\n✔ [3/4] Built Bar (1.7s)\n✔ [4/4] Built Pub (1.9s)\nBuild completed successfully (4 jobs).\n"
+    }
+  },
+  "builds": {
+    "Baz": {
+      "command": [
+        "lake",
+        "build",
+        "Baz"
+      ],
+      "exit": 1,
+      "output": "✖ [4/4] Building Baz (385ms)\ntrace: .> LEAN_PATH=<project>/builds/.lake/build/lib/lean <prefix>/bin/lean <project>/builds/Baz.lean -o <project>/builds/.lake/build/lib/lean/Baz.olean -i <project>/builds/.lake/build/lib/lean/Baz.ilean -c <project>/builds/.lake/build/ir/Baz.c --setup <project>/builds/.lake/build/ir/Baz.setup.json --json\nerror: Baz.lean:4:0: Unknown option `foo`\nerror: Lean exited with code 1\nSome required targets logged failures:\n- Baz\nerror: build failed\n",
+      "sha256": "630e18ec966324387596b741fdbb35b61ab6d5d6ada2f4abc50fc27f42e42cf5"
+    },
+    "Meta": {
+      "command": [
+        "lake",
+        "build",
+        "Meta"
+      ],
+      "exit": 0,
+      "output": "✔ [4/4] Built Meta (2.9s)\nBuild completed successfully (4 jobs).\n",
+      "sha256": "9dce680e989c63c4ac121dad51d3ebba063871f20b50eb180dc1fd21e353a46b"
+    },
+    "Direct": {
+      "command": [
+        "lake",
+        "build",
+        "Direct"
+      ],
+      "exit": 0,
+      "output": "✔ [3/3] Built Direct (1.6s)\nBuild completed successfully (3 jobs).\n",
+      "sha256": "4e36fc4e370a44bf796b8826aa62d49cc15225f23b233e572934468efa1bb601"
+    },
+    "ViaPublic": {
+      "command": [
+        "lake",
+        "build",
+        "ViaPublic"
+      ],
+      "exit": 0,
+      "output": "✔ [4/4] Built ViaPublic (1.6s)\nBuild completed successfully (4 jobs).\n",
+      "sha256": "c05c5dd7abbeba5ec1f3f5dfb837e9dbdaca2850124dc68bd63481806763b8a0"
+    },
+    "PrivateCheck": {
+      "command": [
+        "lake",
+        "build",
+        "PrivateCheck"
+      ],
+      "exit": 1,
+      "output": "✖ [4/4] Building PrivateCheck (485ms)\ntrace: .> LEAN_PATH=<project>/builds/.lake/build/lib/lean <prefix>/bin/lean <project>/builds/PrivateCheck.lean -o <project>/builds/.lake/build/lib/lean/PrivateCheck.olean -i <project>/builds/.lake/build/lib/lean/PrivateCheck.ilean -c <project>/builds/.lake/build/ir/PrivateCheck.c --setup <project>/builds/.lake/build/ir/PrivateCheck.setup.json --json\nerror: PrivateCheck.lean:4:7: Unknown identifier `foo`\nerror: Lean exited with code 1\nSome required targets logged failures:\n- PrivateCheck\nerror: build failed\n",
+      "sha256": "84d0280a509fd3e0ae14fa87daad10ede3091c3c452ac5249cb2043206be0b57"
+    },
+    "MetaCheck": {
+      "command": [
+        "lake",
+        "build",
+        "MetaCheck"
+      ],
+      "exit": 1,
+      "output": "✖ [4/4] Building MetaCheck (862ms)\ntrace: .> LEAN_PATH=<project>/builds/.lake/build/lib/lean <prefix>/bin/lean <project>/builds/MetaCheck.lean -o <project>/builds/.lake/build/lib/lean/MetaCheck.olean -i <project>/builds/.lake/build/lib/lean/MetaCheck.ilean -c <project>/builds/.lake/build/ir/MetaCheck.c --setup <project>/builds/.lake/build/ir/MetaCheck.setup.json --json\nerror: MetaCheck.lean:4:7: Unknown identifier `foo`\nerror: Lean exited with code 1\nSome required targets logged failures:\n- MetaCheck\nerror: build failed\n",
+      "sha256": "94baefc6122d89090e03f3ec70de1807c79b6c56ebfb7a69adcf52f2c9185da7"
+    },
+    "DirectCheck": {
+      "command": [
+        "lake",
+        "build",
+        "DirectCheck"
+      ],
+      "exit": 0,
+      "output": "ℹ [3/3] Built DirectCheck (1.3s)\ninfo: DirectCheck.lean:4:0: foo : Lean.Option Bool\nBuild completed successfully (3 jobs).\n",
+      "sha256": "a13114ba5917e9254563700d9b7168a1994e9757f063193638a1f39e1d3430c4"
+    },
+    "PublicCheck": {
+      "command": [
+        "lake",
+        "build",
+        "PublicCheck"
+      ],
+      "exit": 0,
+      "output": "ℹ [4/4] Built PublicCheck (1.5s)\ninfo: PublicCheck.lean:4:0: foo : Lean.Option Bool\nBuild completed successfully (4 jobs).\n",
+      "sha256": "39d1b223e42b5cbb49ce9d9e0eb38aca51b4cfe3c0cc7ef5007614987159a59a"
+    },
+    "Missing": {
+      "command": [
+        "lake",
+        "build",
+        "Missing"
+      ],
+      "exit": 1,
+      "output": "✖ [3/3] Building Missing (2.5s)\ntrace: .> LEAN_PATH=<project>/builds/.lake/build/lib/lean <prefix>/bin/lean <project>/builds/Missing.lean -o <project>/builds/.lake/build/lib/lean/Missing.olean -i <project>/builds/.lake/build/lib/lean/Missing.ilean -c <project>/builds/.lake/build/ir/Missing.c --setup <project>/builds/.lake/build/ir/Missing.setup.json --json\nerror: Missing.lean:4:0: Unknown option `noSuchOption12732`\nerror: Lean exited with code 1\nSome required targets logged failures:\n- Missing\nerror: build failed\n",
+      "sha256": "a38356b5788cd2d3af0e6c608e8cde457559253dd442c74f30a546513f06721c"
+    },
+    "Builtin": {
+      "command": [
+        "lake",
+        "build",
+        "Builtin"
+      ],
+      "exit": 0,
+      "output": "ℹ [4/4] Built Builtin (1.2s)\ninfo: Builtin.lean:5:0: 5\nBuild completed successfully (4 jobs).\n",
+      "sha256": "fc9b426237a7a02c9d42b2afe4a2ae2c7cb8ff376c09d27a4d67872632082bbc"
+    }
+  },
+  "launcher": [
+    "lake",
+    "serve"
+  ],
+  "servers": {
+    "Baz": {
+      "watchdog": 118068,
+      "worker": {
+        "pid": 118080,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/servers/Baz.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/servers/Baz.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/servers/Baz.lean",
+        "version": 1
+      },
+      "exit": 0,
+      "stderr": "",
+      "sha256": "630e18ec966324387596b741fdbb35b61ab6d5d6ada2f4abc50fc27f42e42cf5"
+    },
+    "Meta": {
+      "watchdog": 118224,
+      "worker": {
+        "pid": 118235,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/servers/Meta.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/servers/Meta.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/servers/Meta.lean",
+        "version": 1
+      },
+      "exit": 0,
+      "stderr": "",
+      "sha256": "9dce680e989c63c4ac121dad51d3ebba063871f20b50eb180dc1fd21e353a46b"
+    },
+    "Direct": {
+      "watchdog": 118372,
+      "worker": {
+        "pid": 118401,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/servers/Direct.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/servers/Direct.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/servers/Direct.lean",
+        "version": 1
+      },
+      "exit": 0,
+      "stderr": "",
+      "sha256": "4e36fc4e370a44bf796b8826aa62d49cc15225f23b233e572934468efa1bb601"
+    },
+    "ViaPublic": {
+      "watchdog": 118645,
+      "worker": {
+        "pid": 118656,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/servers/ViaPublic.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/servers/ViaPublic.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [],
+        "uri": "file:///PROJECT/servers/ViaPublic.lean",
+        "version": 1
+      },
+      "exit": 0,
+      "stderr": "",
+      "sha256": "c05c5dd7abbeba5ec1f3f5dfb837e9dbdaca2850124dc68bd63481806763b8a0"
+    },
+    "PrivateCheck": {
+      "watchdog": 118897,
+      "worker": {
+        "pid": 118904,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/servers/PrivateCheck.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0,
+        1
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/servers/PrivateCheck.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [
+          {
+            "code": "lean.unknownIdentifier",
+            "fullRange": {
+              "end": {
+                "character": 10,
+                "line": 3
+              },
+              "start": {
+                "character": 7,
+                "line": 3
+              }
+            },
+            "message": "Unknown identifier `foo`",
+            "range": {
+              "end": {
+                "character": 10,
+                "line": 3
+              },
+              "start": {
+                "character": 7,
+                "line": 3
+              }
+            },
+            "severity": 1,
+            "source": "Lean 4"
+          }
+        ],
+        "uri": "file:///PROJECT/servers/PrivateCheck.lean",
+        "version": 1
+      },
+      "exit": 0,
+      "stderr": "",
+      "sha256": "84d0280a509fd3e0ae14fa87daad10ede3091c3c452ac5249cb2043206be0b57"
+    },
+    "MetaCheck": {
+      "watchdog": 119090,
+      "worker": {
+        "pid": 119123,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/servers/MetaCheck.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0,
+        1
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/servers/MetaCheck.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [
+          {
+            "code": "lean.unknownIdentifier",
+            "fullRange": {
+              "end": {
+                "character": 10,
+                "line": 3
+              },
+              "start": {
+                "character": 7,
+                "line": 3
+              }
+            },
+            "message": "Unknown identifier `foo`",
+            "range": {
+              "end": {
+                "character": 10,
+                "line": 3
+              },
+              "start": {
+                "character": 7,
+                "line": 3
+              }
+            },
+            "severity": 1,
+            "source": "Lean 4"
+          }
+        ],
+        "uri": "file:///PROJECT/servers/MetaCheck.lean",
+        "version": 1
+      },
+      "exit": 0,
+      "stderr": "",
+      "sha256": "94baefc6122d89090e03f3ec70de1807c79b6c56ebfb7a69adcf52f2c9185da7"
+    },
+    "DirectCheck": {
+      "watchdog": 119404,
+      "worker": {
+        "pid": 119421,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/servers/DirectCheck.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0,
+        1
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/servers/DirectCheck.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 6,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "message": "foo : Lean.Option Bool",
+            "range": {
+              "end": {
+                "character": 6,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          }
+        ],
+        "uri": "file:///PROJECT/servers/DirectCheck.lean",
+        "version": 1
+      },
+      "exit": 0,
+      "stderr": "",
+      "sha256": "a13114ba5917e9254563700d9b7168a1994e9757f063193638a1f39e1d3430c4"
+    },
+    "PublicCheck": {
+      "watchdog": 119694,
+      "worker": {
+        "pid": 119726,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/servers/PublicCheck.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0,
+        1
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/servers/PublicCheck.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 6,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "message": "foo : Lean.Option Bool",
+            "range": {
+              "end": {
+                "character": 6,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          }
+        ],
+        "uri": "file:///PROJECT/servers/PublicCheck.lean",
+        "version": 1
+      },
+      "exit": 0,
+      "stderr": "",
+      "sha256": "39d1b223e42b5cbb49ce9d9e0eb38aca51b4cfe3c0cc7ef5007614987159a59a"
+    },
+    "Missing": {
+      "watchdog": 119954,
+      "worker": {
+        "pid": 119964,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/servers/Missing.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0,
+        1
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/servers/Missing.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 33,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "message": "Unknown option `noSuchOption12732`",
+            "range": {
+              "end": {
+                "character": 33,
+                "line": 3
+              },
+              "start": {
+                "character": 0,
+                "line": 3
+              }
+            },
+            "severity": 1,
+            "source": "Lean 4"
+          }
+        ],
+        "uri": "file:///PROJECT/servers/Missing.lean",
+        "version": 1
+      },
+      "exit": 0,
+      "stderr": "",
+      "sha256": "a38356b5788cd2d3af0e6c608e8cde457559253dd442c74f30a546513f06721c"
+    },
+    "Builtin": {
+      "watchdog": 120266,
+      "worker": {
+        "pid": 120271,
+        "project_libraries": [],
+        "verified_files": [
+          "bin/lean",
+          "lib/lean/libleanshared.so"
+        ]
+      },
+      "waitForDiagnostics": {
+        "params": {
+          "uri": "file:///PROJECT/servers/Builtin.lean",
+          "version": 1
+        },
+        "result": {}
+      },
+      "publication_sizes": [
+        0,
+        0,
+        1
+      ],
+      "fileProgress": {
+        "processing": [],
+        "textDocument": {
+          "uri": "file:///PROJECT/servers/Builtin.lean",
+          "version": 1
+        }
+      },
+      "publishDiagnostics": {
+        "diagnostics": [
+          {
+            "fullRange": {
+              "end": {
+                "character": 5,
+                "line": 4
+              },
+              "start": {
+                "character": 0,
+                "line": 4
+              }
+            },
+            "message": "5",
+            "range": {
+              "end": {
+                "character": 5,
+                "line": 4
+              },
+              "start": {
+                "character": 0,
+                "line": 4
+              }
+            },
+            "severity": 3,
+            "source": "Lean 4"
+          }
+        ],
+        "uri": "file:///PROJECT/servers/Builtin.lean",
+        "version": 1
+      },
+      "exit": 0,
+      "stderr": "",
+      "sha256": "fc9b426237a7a02c9d42b2afe4a2ae2c7cb8ff376c09d27a4d67872632082bbc"
+    }
+  }
+}

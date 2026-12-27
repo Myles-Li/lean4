@@ -1,0 +1,12 @@
+{"version": 1,
+ "uri": "file:///Hidden.lean",
+ "isIncremental": false,
+ "diagnostics":
+ [{"source": "Lean 4",
+   "severity": 1,
+   "range":
+   {"start": {"line": 3, "character": 0}, "end": {"line": 3, "character": 28}},
+   "message": "Unknown option `phaseVisible`",
+   "fullRange":
+   {"start": {"line": 3, "character": 0},
+    "end": {"line": 3, "character": 28}}}]}

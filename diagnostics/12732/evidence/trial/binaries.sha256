@@ -1,0 +1,4 @@
+c3b6191fe68fa3a2d1afd1796c555b5f1410f0d64145016c9a4ebd942a53a5cb  run/main/build/release/stage1/bin/lean
+522bd75729528df294ae80c78e784d56c990df8734d49f56122c2d2d5ced7e69  run/main/build/release/stage1/bin/lake
+974add51228704d963dd0612a648b123db6b61ed84bc6c7e4c44d2a3d4777c70  run/main/build/release/stage1/lib/lean/libleanshared.so
+259ce6c9a7ba06b695dc1457b736639128c79c43b0e8aa2d6e67841af36622ed  run/main/build/release/stage1/lib/lean/libLake_shared.so
