@@ -1,0 +1,28 @@
+✔ [1/8] Built Batteries.Control.ForInStep.Basic (420ms)
+✔ [2/10] Built Batteries.Control.ForInStep.Lemmas (748ms)
+✔ [3/14] Built Batteries.CodeAction.Deprecated (2.7s)
+✔ [4/15] Built Batteries.Tactic.Unreachable (4.7s)
+✔ [5/16] Built Batteries.Tactic.Alias (3.5s)
+✔ [6/21] Built Batteries.Tactic.Init (1.8s)
+✔ [7/21] Built Batteries.Linter.UnreachableTactic (1.4s)
+✔ [8/21] Built Batteries.Lean.TagAttribute (4.7s)
+✔ [10/23] Built Batteries.Tactic.SeqFocus (4.3s)
+✔ [11/23] Built Batteries.Util.ProofWanted (4.3s)
+✔ [12/23] Built Batteries.Lean.AttributeExtra (2.7s)
+✔ [13/23] Built Batteries.Data.List.Basic (13s)
+✔ [14/23] Built Batteries.Linter.UnnecessarySeqFocus (13s)
+✔ [15/23] Built Batteries.Linter (2.6s)
+✔ [16/23] Built Batteries.Tactic.Basic (1.2s)
+✔ [17/23] Built Batteries.Classes.Order (5.6s)
+✔ [18/23] Built Batteries.Data.UInt (3.9s)
+✔ [19/23] Built Batteries.Data.Array.Basic (28s)
+✔ [20/23] Built Batteries.Data.List.Lemmas (55s)
+✔ [21/23] Built Batteries.Data.List.Scan (9.0s)
+✔ [22/23] Built Batteries.Data.Array.Lemmas (9.0s)
+✖ [23/23] Building Batteries.Data.Array.Scan (6.9s)
+trace: .> LEAN_PATH=WORK/work/.lake/build/lib/lean TOOL/bin/lean WORK/work/Batteries/Data/Array/Scan.lean -o WORK/work/.lake/build/lib/lean/Batteries/Data/Array/Scan.olean -i WORK/work/.lake/build/lib/lean/Batteries/Data/Array/Scan.ilean -c WORK/work/.lake/build/ir/Batteries/Data/Array/Scan.c --setup WORK/work/.lake/build/ir/Batteries/Data/Array/Scan.setup.json --json
+error: Batteries/Data/Array/Scan.lean:294:9: Unknown constant `toList_drop`
+error: Lean exited with code 1
+Some required targets logged failures:
+- Batteries.Data.Array.Scan
+error: build failed

@@ -1,0 +1,396 @@
+{
+ "design": "post hoc",
+ "version": "Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)",
+ "original_module_sha256": "777794e11ae3041bfdad0f74a9a26249f6be25bab5759655aac5a672d52fb836",
+ "module_sha256": "b8b48ee6b64c7d99ca0dbe9b425be19a1555cfd9d65029f4a4ee3b913ff71aec",
+ "compile": {
+  "args": [
+   "-j1",
+   "-DwarningAsError=true",
+   "-o",
+   "DirectSlices.olean",
+   "DirectSlices.lean"
+  ],
+  "exit": 0,
+  "stdout": "",
+  "stderr": ""
+ },
+ "dev": {
+  "true": 72,
+  "closed": 72,
+  "controls": 4,
+  "false_closed": 0,
+  "gained": [],
+  "lost": [],
+  "attempts": {
+   "args": [
+    "-j1",
+    "--stdin",
+    "--json"
+   ],
+   "exit": 1,
+   "input_sha256": "af1482b946598a7444aea0b25245cfceac8560c5c7669c6b6289704c96a3f208",
+   "failures": {
+    "dev_089": {
+     "group": "negative",
+     "declaration": "theorem dev_089 : ((#[1, 4] : Array Nat).drop 1).toList = [] := by simp_via_list",
+     "status": "open",
+     "diagnostic": {
+      "caption": "",
+      "data": "unsolved goals\n⊢ False",
+      "endPos": {
+       "column": 80,
+       "line": 81
+      },
+      "fileName": "<stdin>",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "Tactic.unsolvedGoals",
+      "pos": {
+       "column": 67,
+       "line": 81
+      },
+      "severity": "error"
+     }
+    },
+    "dev_090": {
+     "group": "negative",
+     "declaration": "theorem dev_090 : ((#[1, 4] : Array Nat).take 2).toList = [4] := by simp_via_list",
+     "status": "open",
+     "diagnostic": {
+      "caption": "",
+      "data": "unsolved goals\n⊢ False",
+      "endPos": {
+       "column": 81,
+       "line": 82
+      },
+      "fileName": "<stdin>",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "Tactic.unsolvedGoals",
+      "pos": {
+       "column": 68,
+       "line": 82
+      },
+      "severity": "error"
+     }
+    },
+    "dev_091": {
+     "group": "negative",
+     "declaration": "theorem dev_091 : ((#[1, 4] : Array Nat).drop 2).toList[0]? = some 4 := by simp_via_list",
+     "status": "open",
+     "diagnostic": {
+      "caption": "",
+      "data": "unsolved goals\n⊢ False",
+      "endPos": {
+       "column": 88,
+       "line": 83
+      },
+      "fileName": "<stdin>",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "Tactic.unsolvedGoals",
+      "pos": {
+       "column": 75,
+       "line": 83
+      },
+      "severity": "error"
+     }
+    },
+    "dev_092": {
+     "group": "negative",
+     "declaration": "theorem dev_092 : (((#[1, 4] : Array Nat).take 1).drop 1).size = 1 := by simp_via_list",
+     "status": "open",
+     "diagnostic": {
+      "caption": "",
+      "data": "unsolved goals\n⊢ False",
+      "endPos": {
+       "column": 86,
+       "line": 84
+      },
+      "fileName": "<stdin>",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "Tactic.unsolvedGoals",
+      "pos": {
+       "column": 73,
+       "line": 84
+      },
+      "severity": "error"
+     }
+    }
+   }
+  },
+  "replay": {
+   "args": [
+    "-j1",
+    "--stdin",
+    "--json"
+   ],
+   "exit": 0,
+   "input_sha256": "4830fa721dbb07faccefe1b98a8be889c379aacf34138db359b095e14df98b51",
+   "proof_count": 72,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "reports": {
+    "depends on axioms: [propext, Classical.choice, Quot.sound]": 64,
+    "depends on axioms: [propext]": 8
+   }
+  }
+ },
+ "held": {
+  "true": 80,
+  "closed": 80,
+  "controls": 4,
+  "false_closed": 0,
+  "gained": [],
+  "lost": [],
+  "attempts": {
+   "args": [
+    "-j1",
+    "--stdin",
+    "--json"
+   ],
+   "exit": 1,
+   "input_sha256": "43d4999c6a1e08c1bfe14d1d6e90dbbca9d54196040a01624d47d6e0f9db0b3f",
+   "failures": {
+    "held_097": {
+     "group": "negative",
+     "declaration": "theorem held_097 : ((#[2, 5, 3] : Array Nat).drop 2).toList = [] := by simp_via_list",
+     "status": "open",
+     "diagnostic": {
+      "caption": "",
+      "data": "unsolved goals\n⊢ False",
+      "endPos": {
+       "column": 84,
+       "line": 89
+      },
+      "fileName": "<stdin>",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "Tactic.unsolvedGoals",
+      "pos": {
+       "column": 71,
+       "line": 89
+      },
+      "severity": "error"
+     }
+    },
+    "held_098": {
+     "group": "negative",
+     "declaration": "theorem held_098 : ((#[2, 5, 3] : Array Nat).take 3).toList = [3] := by simp_via_list",
+     "status": "open",
+     "diagnostic": {
+      "caption": "",
+      "data": "unsolved goals\n⊢ False",
+      "endPos": {
+       "column": 85,
+       "line": 90
+      },
+      "fileName": "<stdin>",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "Tactic.unsolvedGoals",
+      "pos": {
+       "column": 72,
+       "line": 90
+      },
+      "severity": "error"
+     }
+    },
+    "held_099": {
+     "group": "negative",
+     "declaration": "theorem held_099 : ((#[2, 5, 3] : Array Nat).drop 3).toList[0]? = some 3 := by simp_via_list",
+     "status": "open",
+     "diagnostic": {
+      "caption": "",
+      "data": "unsolved goals\n⊢ False",
+      "endPos": {
+       "column": 92,
+       "line": 91
+      },
+      "fileName": "<stdin>",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "Tactic.unsolvedGoals",
+      "pos": {
+       "column": 79,
+       "line": 91
+      },
+      "severity": "error"
+     }
+    },
+    "held_100": {
+     "group": "negative",
+     "declaration": "theorem held_100 : (((#[2, 5, 3] : Array Nat).take 1).drop 1).size = 1 := by simp_via_list",
+     "status": "open",
+     "diagnostic": {
+      "caption": "",
+      "data": "unsolved goals\n⊢ False",
+      "endPos": {
+       "column": 90,
+       "line": 92
+      },
+      "fileName": "<stdin>",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "Tactic.unsolvedGoals",
+      "pos": {
+       "column": 77,
+       "line": 92
+      },
+      "severity": "error"
+     }
+    }
+   }
+  },
+  "replay": {
+   "args": [
+    "-j1",
+    "--stdin",
+    "--json"
+   ],
+   "exit": 0,
+   "input_sha256": "d02f0d76e1155cf9770d82eac0e61adc006de850fed10cd9f3cd8fa34bee0e39",
+   "proof_count": 80,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "reports": {
+    "depends on axioms: [propext, Classical.choice, Quot.sound]": 72,
+    "depends on axioms: [propext]": 8
+   }
+  }
+ },
+ "extra": {
+  "true": 36,
+  "closed": 36,
+  "controls": 4,
+  "false_closed": 0,
+  "gained": [],
+  "lost": [],
+  "attempts": {
+   "args": [
+    "-j1",
+    "--stdin",
+    "--json"
+   ],
+   "exit": 1,
+   "input_sha256": "4b5c1bb29e56764a2f35109b10052f9feabe3cf378a70cf249fbc299e0ca4dc1",
+   "failures": {
+    "extra_37": {
+     "group": "negative",
+     "declaration": "theorem extra_37 : ((#[1, 2, 3] : Array Nat).drop 1).toList.reverse = [2, 3] := by simp_via_list",
+     "status": "open",
+     "diagnostic": {
+      "caption": "",
+      "data": "unsolved goals\n⊢ False",
+      "endPos": {
+       "column": 96,
+       "line": 45
+      },
+      "fileName": "<stdin>",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "Tactic.unsolvedGoals",
+      "pos": {
+       "column": 83,
+       "line": 45
+      },
+      "severity": "error"
+     }
+    },
+    "extra_38": {
+     "group": "negative",
+     "declaration": "theorem extra_38 : ([1, 2, 3] : List Nat).drop 2 = ((#[1, 2, 3] : Array Nat).drop 1).toList := by simp_via_list",
+     "status": "open",
+     "diagnostic": {
+      "caption": "",
+      "data": "unsolved goals\n⊢ False",
+      "endPos": {
+       "column": 111,
+       "line": 46
+      },
+      "fileName": "<stdin>",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "Tactic.unsolvedGoals",
+      "pos": {
+       "column": 98,
+       "line": 46
+      },
+      "severity": "error"
+     }
+    },
+    "extra_39": {
+     "group": "negative",
+     "declaration": "theorem extra_39 : ((#[4, 8] : Array Nat).extract 1 2).toList.head? = some 4 := by simp_via_list",
+     "status": "open",
+     "diagnostic": {
+      "caption": "",
+      "data": "unsolved goals\n⊢ False",
+      "endPos": {
+       "column": 96,
+       "line": 47
+      },
+      "fileName": "<stdin>",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "Tactic.unsolvedGoals",
+      "pos": {
+       "column": 83,
+       "line": 47
+      },
+      "severity": "error"
+     }
+    },
+    "extra_40": {
+     "group": "negative",
+     "declaration": "theorem extra_40 : ((([4, 8] : List Nat).toArray.take 1).drop 1).toList ++ [4] = [4, 4] := by simp_via_list",
+     "status": "open",
+     "diagnostic": {
+      "caption": "",
+      "data": "unsolved goals\n⊢ False",
+      "endPos": {
+       "column": 107,
+       "line": 48
+      },
+      "fileName": "<stdin>",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "Tactic.unsolvedGoals",
+      "pos": {
+       "column": 94,
+       "line": 48
+      },
+      "severity": "error"
+     }
+    }
+   }
+  },
+  "replay": {
+   "args": [
+    "-j1",
+    "--stdin",
+    "--json"
+   ],
+   "exit": 0,
+   "input_sha256": "bceb433f7c4571b42bd43de6aaf204b0efcd77d1fcaef1fcd69072bebd9485cc",
+   "proof_count": 36,
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "reports": {
+    "depends on axioms: [propext, Classical.choice, Quot.sound]": 34,
+    "depends on axioms: [propext]": 2
+   }
+  }
+ }
+}

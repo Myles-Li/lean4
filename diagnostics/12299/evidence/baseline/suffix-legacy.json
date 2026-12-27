@@ -1,0 +1,128 @@
+{
+  "version": "Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)",
+  "githash": "",
+  "Issue": {
+    "input_sha256": "b742fae82ced57c99cfa737a5e136ca4fadfd495668fd7f1b04cf263952752d4",
+    "exit": 0,
+    "output": []
+  },
+  "Target": {
+    "input_sha256": "ed66874b6656a2af48b1b3175fc2d70ba238aff5d8a72961c3ae8d2f409c95cf",
+    "exit": 0,
+    "output": []
+  },
+  "totals": {
+    "legacy": 62
+  },
+  "runs": {
+    "default": {
+      "input_sha256": "15de4c76470244163b1f772fb7b047b4df50f59404ce2d6ed907504005235849",
+      "exit": 0,
+      "success_only": {
+        "input_sha256": "3b29406f07629a1206961836d5d2f4b125088957af847cee955cbf1ff92d8f99",
+        "exit": 0,
+        "axioms": {
+          "depends on axioms: [propext, Classical.choice, Quot.sound]": [
+            "test_D",
+            "test_T",
+            "test_DD",
+            "test_DT",
+            "test_TD",
+            "test_TT",
+            "test_DDD",
+            "test_DDT",
+            "test_DTD",
+            "test_DTT",
+            "test_TDD",
+            "test_TDT",
+            "test_TTD",
+            "test_TTT",
+            "test_DDDD",
+            "test_DDDT",
+            "test_DDTD",
+            "test_DDTT",
+            "test_DTDD",
+            "test_DTDT",
+            "test_DTTD",
+            "test_DTTT",
+            "test_TDDD",
+            "test_TDDT",
+            "test_TDTD",
+            "test_TDTT",
+            "test_TTDD",
+            "test_TTDT",
+            "test_TTTD",
+            "test_TTTT",
+            "test_DDDDD",
+            "test_DDDDT",
+            "test_DDDTD",
+            "test_DDDTT",
+            "test_DDTDD",
+            "test_DDTDT",
+            "test_DDTTD",
+            "test_DDTTT",
+            "test_DTDDD",
+            "test_DTDDT",
+            "test_DTDTD",
+            "test_DTDTT",
+            "test_DTTDD",
+            "test_DTTDT",
+            "test_DTTTD",
+            "test_DTTTT",
+            "test_TDDDD",
+            "test_TDDDT",
+            "test_TDDTD",
+            "test_TDDTT",
+            "test_TDTDD",
+            "test_TDTDT",
+            "test_TDTTD",
+            "test_TDTTT",
+            "test_TTDDD",
+            "test_TTDDT",
+            "test_TTDTD",
+            "test_TTDTT",
+            "test_TTTDD",
+            "test_TTTDT",
+            "test_TTTTD",
+            "test_TTTTT"
+          ]
+        }
+      },
+      "failures": {},
+      "passed": {
+        "legacy": 62
+      },
+      "shape": {
+        "input_sha256": "5279000443a0be03962a5c246ca3a3e12c80c918a638411c3105c1465da70948",
+        "exit": 0,
+        "output": [
+          "[Meta.Tactic.simp.rewrite] Nat.lt_irrefl:1000:",
+          "      as.size < as.size",
+          "    ==>",
+          "      False",
+          "[Meta.Tactic.simp.rewrite] Array.drop_eq_extract:1000:",
+          "      as.drop n",
+          "    ==>",
+          "      as.extract n",
+          "[Meta.Tactic.simp.rewrite] Nat.lt_irrefl:1000:",
+          "      as.size < as.size",
+          "    ==>",
+          "      False",
+          "[Meta.Tactic.simp.rewrite] Array.toList_extract:1000:",
+          "      (as.extract n).toList",
+          "    ==>",
+          "      as.toList.extract n as.size",
+          "[Meta.Tactic.simp.rewrite] List.extract_eq_take_drop:1000:",
+          "      as.toList.extract n as.size",
+          "    ==>",
+          "      List.take (as.size - n) (List.drop n as.toList)",
+          "[Meta.Tactic.simp.rewrite] Array.take_size_sub_drop_toList:1000:",
+          "      List.take (as.size - n) (List.drop n as.toList)",
+          "    ==>",
+          "      List.drop n as.toList"
+        ]
+      }
+    }
+  },
+  "errors": {}
+}

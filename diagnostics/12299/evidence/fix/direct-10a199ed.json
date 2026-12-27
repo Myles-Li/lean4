@@ -1,0 +1,366 @@
+{
+  "lean": "Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)",
+  "runs": {
+    "staged": {
+      "source_sha256": "4375622f71504e8391d048c208721c36b85ab49b6f115e4bccec77f6b4ec86ac",
+      "exit_code": 0,
+      "diagnostics": "",
+      "module_sha256": "fc86fd89cc3a049720a39765e4bd01ea24e9a0abec2d3bff85f92b6c75e5c1d4",
+      "positive_replay": {
+        "source_sha256": "4375622f71504e8391d048c208721c36b85ab49b6f115e4bccec77f6b4ec86ac",
+        "exit_code": 0,
+        "diagnostics": ""
+      },
+      "families": {
+        "boundary": {
+          "passed": [
+            "fused-take-take",
+            "fused-take-drop",
+            "fused-drop-take",
+            "fused-drop-drop",
+            "post-map-rhs",
+            "post-list-rhs",
+            "suffix-drop-all",
+            "suffix-take-eq",
+            "list-drop-all",
+            "list-take-eq",
+            "take-pop",
+            "take-past-end",
+            "suffix-push",
+            "suffix-map",
+            "suffix-reverse",
+            "take-to-array",
+            "suffix-base",
+            "nested-take-pop",
+            "nested-take-past-end",
+            "direct-drop",
+            "mixed-chain",
+            "direct-map",
+            "direct-list",
+            "roundtrip-drop",
+            "roundtrip-take"
+          ],
+          "failed": []
+        },
+        "control": {
+          "passed": [
+            "append-take",
+            "pop-drop",
+            "past-drop"
+          ],
+          "failed": []
+        },
+        "stress": {
+          "passed": [
+            "last-prefix",
+            "last-prefix-drop",
+            "take-drop",
+            "last-prefix-drop-take",
+            "pop-pop-drop",
+            "suffix-extract"
+          ],
+          "failed": []
+        },
+        "inverse": {
+          "passed": [
+            "plain-length",
+            "local",
+            "local-length"
+          ],
+          "failed": []
+        }
+      },
+      "failure_restores_goal": true
+    },
+    "direct": {
+      "source_sha256": "15f2ae228b9e57f5bd21032dc7034447a4f79e53f69461f8b319546fb1aa3261",
+      "exit_code": 1,
+      "diagnostics": "<stdin>:32:79: error: unsolved goals\nα : Type u\nxs ys : Array α\nl : List α\nx : α\nf : α → α\ni j : Nat\n⊢ List.take (xs.size - 1 - i) (List.drop i xs.toList.dropLast) = List.drop i xs.toList.dropLast\n<stdin>:37:97: error: unsolved goals\nα : Type u\nxs ys : Array α\nl : List α\nx : α\nf : α → α\ni j : Nat\n⊢ min (min (i + j) (xs.size - 1) - i) (xs.size - 1 - i) = min j (xs.size - 1 - i)\n<stdin>:38:91: error: unsolved goals\nα : Type u\nxs ys : Array α\nl : List α\nx : α\nf : α → α\ni j : Nat\n⊢ List.take (xs.size - 1 - 1 - i) (List.drop i xs.toList.dropLast.dropLast) = List.drop i xs.toList.dropLast.dropLast\n<stdin>:55:73: error: unsolved goals\nα : Type u\nxs ys : Array α\nl : List α\nx : α\nf : α → α\ni j : Nat\n⊢ min (min (i + i) xs.size - i) (xs.size - i) = min i (xs.size - i)\n",
+      "module_sha256": "777794e11ae3041bfdad0f74a9a26249f6be25bab5759655aac5a672d52fb836",
+      "positive_replay": {
+        "source_sha256": "c051e3046745f29d3af3dfe5dc529cdbfb893efd2ce7905a75ceda4af7437b7e",
+        "exit_code": 0,
+        "diagnostics": ""
+      },
+      "families": {
+        "boundary": {
+          "passed": [
+            "fused-take-take",
+            "fused-take-drop",
+            "fused-drop-take",
+            "fused-drop-drop",
+            "post-map-rhs",
+            "post-list-rhs",
+            "suffix-drop-all",
+            "suffix-take-eq",
+            "list-drop-all",
+            "list-take-eq",
+            "take-pop",
+            "take-past-end",
+            "suffix-push",
+            "suffix-map",
+            "suffix-reverse",
+            "take-to-array",
+            "suffix-base",
+            "nested-take-pop",
+            "nested-take-past-end",
+            "direct-drop",
+            "mixed-chain",
+            "direct-map",
+            "direct-list",
+            "roundtrip-drop",
+            "roundtrip-take"
+          ],
+          "failed": []
+        },
+        "control": {
+          "passed": [
+            "append-take",
+            "past-drop"
+          ],
+          "failed": [
+            "pop-drop"
+          ]
+        },
+        "stress": {
+          "passed": [
+            "last-prefix",
+            "last-prefix-drop",
+            "take-drop",
+            "suffix-extract"
+          ],
+          "failed": [
+            "last-prefix-drop-take",
+            "pop-pop-drop"
+          ]
+        },
+        "inverse": {
+          "passed": [
+            "plain-length",
+            "local"
+          ],
+          "failed": [
+            "local-length"
+          ]
+        }
+      },
+      "failure_restores_goal": true
+    },
+    "early": {
+      "source_sha256": "15f2ae228b9e57f5bd21032dc7034447a4f79e53f69461f8b319546fb1aa3261",
+      "exit_code": 1,
+      "diagnostics": "<stdin>:34:78: error: unsolved goals\nα : Type u\nxs ys : Array α\nl : List α\nx : α\nf : α → α\ni j : Nat\n⊢ xs.toList.dropLast = List.take (xs.size - 1) xs.toList\n<stdin>:35:96: error: unsolved goals\nα : Type u\nxs ys : Array α\nl : List α\nx : α\nf : α → α\ni j : Nat\n⊢ List.take (xs.size - 1 - i) (List.drop i xs.toList.dropLast) = List.drop i (List.take (xs.size - 1) xs.toList)\n<stdin>:36:72: error: unsolved goals\nα : Type u\nxs ys : Array α\nl : List α\nx : α\nf : α → α\ni j : Nat\n⊢ List.take (min i xs.size - j) (List.drop j xs.toList) = List.drop j (List.take i xs.toList)\n",
+      "module_sha256": "3aa130a8f4705fd891f64ccd8b895452bc552365aa4ad47f7e42c6c787a22179",
+      "positive_replay": {
+        "source_sha256": "d75f47610c02678129b415603a7a23394397fd3cbaf8f872c00b9bb874f5857e",
+        "exit_code": 0,
+        "diagnostics": ""
+      },
+      "families": {
+        "boundary": {
+          "passed": [
+            "fused-take-take",
+            "fused-take-drop",
+            "fused-drop-take",
+            "fused-drop-drop",
+            "post-map-rhs",
+            "post-list-rhs",
+            "suffix-drop-all",
+            "suffix-take-eq",
+            "list-drop-all",
+            "list-take-eq",
+            "take-pop",
+            "take-past-end",
+            "suffix-push",
+            "suffix-map",
+            "suffix-reverse",
+            "take-to-array",
+            "suffix-base",
+            "nested-take-pop",
+            "nested-take-past-end",
+            "direct-drop",
+            "mixed-chain",
+            "direct-map",
+            "direct-list",
+            "roundtrip-drop",
+            "roundtrip-take"
+          ],
+          "failed": []
+        },
+        "control": {
+          "passed": [
+            "append-take",
+            "pop-drop",
+            "past-drop"
+          ],
+          "failed": []
+        },
+        "stress": {
+          "passed": [
+            "last-prefix-drop-take",
+            "pop-pop-drop",
+            "suffix-extract"
+          ],
+          "failed": [
+            "last-prefix",
+            "last-prefix-drop",
+            "take-drop"
+          ]
+        },
+        "inverse": {
+          "passed": [
+            "plain-length",
+            "local",
+            "local-length"
+          ],
+          "failed": []
+        }
+      },
+      "failure_restores_goal": true
+    },
+    "early-list": {
+      "source_sha256": "15f2ae228b9e57f5bd21032dc7034447a4f79e53f69461f8b319546fb1aa3261",
+      "exit_code": 1,
+      "diagnostics": "<stdin>:32:79: error: unsolved goals\nα : Type u\nxs ys : Array α\nl : List α\nx : α\nf : α → α\ni j : Nat\n⊢ List.take (xs.size - 1 - i) (List.drop i xs.toList.dropLast) = List.drop i xs.toList.dropLast\n<stdin>:35:96: error: unsolved goals\nα : Type u\nxs ys : Array α\nl : List α\nx : α\nf : α → α\ni j : Nat\n⊢ List.take (xs.size - 1 - i) (List.drop i xs.toList.dropLast) = List.drop i (List.take (xs.size - 1) xs.toList)\n<stdin>:36:72: error: unsolved goals\nα : Type u\nxs ys : Array α\nl : List α\nx : α\nf : α → α\ni j : Nat\n⊢ List.take (min i xs.size - j) (List.drop j xs.toList) = List.drop j (List.take i xs.toList)\n<stdin>:37:97: error: unsolved goals\nα : Type u\nxs ys : Array α\nl : List α\nx : α\nf : α → α\ni j : Nat\n⊢ min (min (i + j) (xs.size - 1) - i) (xs.size - 1 - i) = min j (xs.size - 1 - i)\n<stdin>:38:91: error: unsolved goals\nα : Type u\nxs ys : Array α\nl : List α\nx : α\nf : α → α\ni j : Nat\n⊢ List.take (xs.size - 1 - 1 - i) (List.drop i xs.toList.dropLast.dropLast) = List.drop i xs.toList.dropLast.dropLast\n",
+      "module_sha256": "653c4fd4b94e7b1b0f6e9dc19072c890e5d06dc48b23a9b38a33cc652aa5c473",
+      "positive_replay": {
+        "source_sha256": "f490ff74e31725255d01d6ed2aee0b1ee4bcc61937ac6bec2c5dc2bb66efe812",
+        "exit_code": 0,
+        "diagnostics": ""
+      },
+      "families": {
+        "boundary": {
+          "passed": [
+            "fused-take-take",
+            "fused-take-drop",
+            "fused-drop-take",
+            "fused-drop-drop",
+            "post-map-rhs",
+            "post-list-rhs",
+            "suffix-drop-all",
+            "suffix-take-eq",
+            "list-drop-all",
+            "list-take-eq",
+            "take-pop",
+            "take-past-end",
+            "suffix-push",
+            "suffix-map",
+            "suffix-reverse",
+            "take-to-array",
+            "suffix-base",
+            "nested-take-pop",
+            "nested-take-past-end",
+            "direct-drop",
+            "mixed-chain",
+            "direct-map",
+            "direct-list",
+            "roundtrip-drop",
+            "roundtrip-take"
+          ],
+          "failed": []
+        },
+        "control": {
+          "passed": [
+            "append-take",
+            "past-drop"
+          ],
+          "failed": [
+            "pop-drop"
+          ]
+        },
+        "stress": {
+          "passed": [
+            "last-prefix",
+            "suffix-extract"
+          ],
+          "failed": [
+            "last-prefix-drop",
+            "take-drop",
+            "last-prefix-drop-take",
+            "pop-pop-drop"
+          ]
+        },
+        "inverse": {
+          "passed": [
+            "plain-length",
+            "local",
+            "local-length"
+          ],
+          "failed": []
+        }
+      },
+      "failure_restores_goal": true
+    },
+    "late": {
+      "source_sha256": "15f2ae228b9e57f5bd21032dc7034447a4f79e53f69461f8b319546fb1aa3261",
+      "exit_code": 0,
+      "diagnostics": "",
+      "module_sha256": "b8b48ee6b64c7d99ca0dbe9b425be19a1555cfd9d65029f4a4ee3b913ff71aec",
+      "positive_replay": {
+        "source_sha256": "15f2ae228b9e57f5bd21032dc7034447a4f79e53f69461f8b319546fb1aa3261",
+        "exit_code": 0,
+        "diagnostics": ""
+      },
+      "families": {
+        "boundary": {
+          "passed": [
+            "fused-take-take",
+            "fused-take-drop",
+            "fused-drop-take",
+            "fused-drop-drop",
+            "post-map-rhs",
+            "post-list-rhs",
+            "suffix-drop-all",
+            "suffix-take-eq",
+            "list-drop-all",
+            "list-take-eq",
+            "take-pop",
+            "take-past-end",
+            "suffix-push",
+            "suffix-map",
+            "suffix-reverse",
+            "take-to-array",
+            "suffix-base",
+            "nested-take-pop",
+            "nested-take-past-end",
+            "direct-drop",
+            "mixed-chain",
+            "direct-map",
+            "direct-list",
+            "roundtrip-drop",
+            "roundtrip-take"
+          ],
+          "failed": []
+        },
+        "control": {
+          "passed": [
+            "append-take",
+            "pop-drop",
+            "past-drop"
+          ],
+          "failed": []
+        },
+        "stress": {
+          "passed": [
+            "last-prefix",
+            "last-prefix-drop",
+            "take-drop",
+            "last-prefix-drop-take",
+            "pop-pop-drop",
+            "suffix-extract"
+          ],
+          "failed": []
+        },
+        "inverse": {
+          "passed": [
+            "plain-length",
+            "local",
+            "local-length"
+          ],
+          "failed": []
+        }
+      },
+      "failure_restores_goal": true
+    }
+  }
+}

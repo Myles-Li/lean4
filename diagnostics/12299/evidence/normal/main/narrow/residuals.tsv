@@ -1,0 +1,13 @@
+strategy	case	residual
+imported	DD_as_extract	List.drop (i + j) xs.toList = List.take (min (i + (xs.size - i)) xs.size - (i + j)) (List.drop (i + j) xs.toList)
+imported	DT_as_extract	min j (xs.size - i) = min (min (i + j) xs.size - i) (xs.size - i)
+imported	D_EX	min (min (i + k) xs.size - (i + j)) (xs.size - (i + j)) = min (k - j) (xs.size - (i + j))
+imported	D_round	(List.drop i xs.toList).toArray = xs.extract i
+imported	EX_D_as_extract	"List.drop k (List.take (j - i) (List.drop i xs.toList)) =
+    List.take (min (i + (min j xs.size - i)) j - (i + k)) (List.drop (i + k) xs.toList)"
+imported	TD_as_extract	List.drop j (List.take i xs.toList) = List.take (min i xs.size - j) (List.drop j xs.toList)
+imported	TT_as_extract	List.take j (List.take i xs.toList) = List.take (min j i) xs.toList
+imported	T_round	(List.take i xs.toList).toArray = xs.extract 0 i
+imported	list_old	`simp` made no progress
+imported	list_oversize	`simp` made no progress
+imported	old_drop_twice	xs.size ≤ i + (xs.size - i)

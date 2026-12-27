@@ -1,0 +1,71 @@
+Specification SHA-256 (LF) 8c180df3fac99450ffce43e50408946a96f2bb680beb197a0f05d59d81eb0dc8
+Solution SHA-256 (LF) 38d0be198784236e3568626140d32680643a8f4b2b579eda8590cd07d6e653f9
+Fusion specification SHA-256 (LF) 07a98877911ddf50c2698baac93e4b496c178539ff944809cd8f7352356918cf
+Fusion solution SHA-256 (LF) f4d9ac13a850bce6fd1c020d4c506835f7cc5e0c072b193d3eeacc7385622bf2
+$ lean --version
+Lean (version 4.29.0-nightly-2026-02-03, x86_64-unknown-linux-gnu, commit e02a140080b8d7d4b598bffa23fb8bdf6e95e8eb, Release)
+Exit 0
+$ lean -j1 -o SliceProof.olean SliceProof.lean
+'Slice12299.loop' depends on axioms: [propext]
+'Slice12299.semantics' depends on axioms: [propext]
+'Slice12299.boundary' depends on axioms: [propext]
+'Slice12299.words' depends on axioms: [propext]
+'Slice12299.weakBoundary' depends on axioms: [propext]
+'Slice12299.accepted' depends on axioms: [propext]
+Exit 0
+$ lean -j1 -o SliceFusion.olean SliceFusion.lean
+'Slice12299.compose' depends on axioms: [propext]
+'Slice12299.fused' depends on axioms: [propext]
+'Slice12299.fuseAll' depends on axioms: [propext]
+'Slice12299.migrations' depends on axioms: [propext]
+Exit 0
+Negative control A. The fixed target must reject the restricted answer.
+$ lean -j1 -o WrongAnswer.olean WrongAnswer.lean
+WrongAnswer.lean:333:44: error: Application type mismatch: The argument
+  weakBoundary
+has type
+  WeakBoundaryClaim
+but is expected to have type
+  BoundaryClaim
+in the application
+  And.intro weakBoundary
+'Slice12299.loop' depends on axioms: [propext]
+'Slice12299.semantics' depends on axioms: [propext]
+'Slice12299.boundary' depends on axioms: [propext]
+'Slice12299.words' depends on axioms: [propext]
+'Slice12299.weakBoundary' depends on axioms: [propext]
+'Slice12299.accepted' depends on axioms: [propext, sorryAx]
+Exit 1
+Negative control C. The fusion target must reject a five-step limit.
+$ lean -j1 -o Short.olean Short.lean
+'Slice12299.compose' depends on axioms: [propext]
+'Slice12299.fused' depends on axioms: [propext]
+'Slice12299.fuseAll' depends on axioms: [propext]
+'Slice12299.migrations' depends on axioms: [propext]
+Short.lean:163:38: error: Type mismatch
+  short
+has type
+  ShortClaim
+but is expected to have type
+  FusionClaim
+Exit 1
+Rebuild the original solutions.
+$ lean -j1 -o SliceProof.olean SliceProof.lean
+'Slice12299.loop' depends on axioms: [propext]
+'Slice12299.semantics' depends on axioms: [propext]
+'Slice12299.boundary' depends on axioms: [propext]
+'Slice12299.words' depends on axioms: [propext]
+'Slice12299.weakBoundary' depends on axioms: [propext]
+'Slice12299.accepted' depends on axioms: [propext]
+Exit 0
+$ lean -j1 -o SliceFusion.olean SliceFusion.lean
+'Slice12299.compose' depends on axioms: [propext]
+'Slice12299.fused' depends on axioms: [propext]
+'Slice12299.fuseAll' depends on axioms: [propext]
+'Slice12299.migrations' depends on axioms: [propext]
+Exit 0
+$ leanchecker --verbose SliceProof SliceFusion
+replaying SliceFusion
+replaying SliceProof
+Exit 0
+PASS

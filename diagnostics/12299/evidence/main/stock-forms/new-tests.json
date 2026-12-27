@@ -1,0 +1,28 @@
+{
+  "lean": "Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)",
+  "suffix": {
+    "patch": "672b5293c5449abc4579bc611f19a42051e29c3ae47ae6fd122bcf9c572e4928",
+    "test": "088e958b87fbe7563febcc672bf7ce3a3892ab87996b5e03f5df95ccc55eb4e9",
+    "failed": [
+      9,
+      13
+    ],
+    "exit": 1,
+    "log": "<stdin>:9:2: error: Hypothesis `h` has type\n  P (List.take (xs.size - i) (List.drop i xs.toList))\nbut was expected to have type\n  P (List.drop i xs.toList)\n<stdin>:13:62: error: unsolved goals\nα : Type u\nxs : Array α\ni j : Nat\n⊢ List.take (xs.size - i) (List.drop i xs.toList) = List.drop i xs.toList\n"
+  },
+  "narrow": {
+    "patch": "a232f53a59d9e89a39b8a64d2f5f64c9fc2ec683d17171cdf254f4444500d4de",
+    "test": "c3e687e4e8bb2ab87c60196a3d6cd46215a6deab06854d6fcff4558eb8dcfdd3",
+    "failed": [
+      9,
+      12,
+      13,
+      14,
+      15,
+      16,
+      19
+    ],
+    "exit": 1,
+    "log": "<stdin>:9:2: error: Hypothesis `h` has type\n  P (List.take (xs.size - i) (List.drop i xs.toList))\nbut was expected to have type\n  P (List.drop i xs.toList)\n<stdin>:12:66: error: unsolved goals\nα : Type u\nxs : Array α\ni j k : Nat\n⊢ List.take (min (i + (xs.size - i)) xs.size - (i + j)) (List.drop (i + j) xs.toList) = List.drop (i + j) xs.toList\n<stdin>:13:69: error: unsolved goals\nα : Type u\nxs : Array α\ni j k : Nat\n⊢ min (min (i + j) xs.size - i) (xs.size - i) = min j (xs.size - i)\n<stdin>:14:69: error: unsolved goals\nα : Type u\nxs : Array α\ni j k : Nat\n⊢ List.take (min j i) xs.toList = List.take j (List.take i xs.toList)\n<stdin>:15:69: error: unsolved goals\nα : Type u\nxs : Array α\ni j k : Nat\n⊢ List.take (min i xs.size - j) (List.drop j xs.toList) = List.drop j (List.take i xs.toList)\n<stdin>:16:87: error: unsolved goals\nα : Type u\nxs : Array α\ni j k : Nat\n⊢ List.take (min (i + (min (i + j) xs.size - i)) (min (i + j) xs.size) - (i + k)) (List.drop (i + k) xs.toList) =\n    List.drop k (List.take j (List.drop i xs.toList))\n<stdin>:19:62: error: unsolved goals\nα : Type u\nxs : Array α\ni j k : Nat\n⊢ List.take (xs.size - i) (List.drop i xs.toList) = List.drop i xs.toList\n"
+  }
+}

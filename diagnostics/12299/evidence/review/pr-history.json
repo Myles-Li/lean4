@@ -1,0 +1,231 @@
+{
+  "date": "2026-12-28 JST",
+  "source": "GitHub compare for leanprover/lean4, selected metadata and file statistics",
+  "pull_request": "https://github.com/leanprover/lean4/pull/12703",
+  "reported_target": {
+    "repository_full_name": "leanprover/lean4",
+    "base": "007e082b1c04e2d2e168d146405f39e947412124",
+    "head": "035baff73b4071e9dfd7c70810fe85a274ab3080",
+    "status": "diverged",
+    "ahead_by": 15,
+    "behind_by": 30,
+    "total_commits": 15,
+    "too_large": null,
+    "base_commit": {
+      "sha": "007e082b1c04e2d2e168d146405f39e947412124",
+      "url": "https://api.github.com/repos/leanprover/lean4/commits/007e082b1c04e2d2e168d146405f39e947412124",
+      "html_url": "https://github.com/leanprover/lean4/commit/007e082b1c04e2d2e168d146405f39e947412124"
+    },
+    "merge_base_commit": {
+      "sha": "333ab1c6f0ce11f33551d6a736054cb72812cad9",
+      "url": "https://api.github.com/repos/leanprover/lean4/commits/333ab1c6f0ce11f33551d6a736054cb72812cad9",
+      "html_url": "https://github.com/leanprover/lean4/commit/333ab1c6f0ce11f33551d6a736054cb72812cad9"
+    }
+  },
+  "pinned_target": {
+    "repository_full_name": "leanprover/lean4",
+    "base": "10a199ed5bdc1a997d2c8f9775cda8db49d1159e",
+    "head": "035baff73b4071e9dfd7c70810fe85a274ab3080",
+    "status": "diverged",
+    "ahead_by": 15,
+    "behind_by": 2873,
+    "total_commits": 15,
+    "too_large": null,
+    "base_commit": {
+      "sha": "10a199ed5bdc1a997d2c8f9775cda8db49d1159e",
+      "url": "https://api.github.com/repos/leanprover/lean4/commits/10a199ed5bdc1a997d2c8f9775cda8db49d1159e",
+      "html_url": "https://github.com/leanprover/lean4/commit/10a199ed5bdc1a997d2c8f9775cda8db49d1159e"
+    },
+    "merge_base_commit": {
+      "sha": "333ab1c6f0ce11f33551d6a736054cb72812cad9",
+      "url": "https://api.github.com/repos/leanprover/lean4/commits/333ab1c6f0ce11f33551d6a736054cb72812cad9",
+      "html_url": "https://github.com/leanprover/lean4/commit/333ab1c6f0ce11f33551d6a736054cb72812cad9"
+    },
+    "files": [
+      {
+        "filename": "src/Init/Data/Array/Basic.lean",
+        "status": "modified",
+        "additions": 6,
+        "deletions": 4,
+        "changes": 10,
+        "previous_filename": null
+      },
+      {
+        "filename": "src/Init/Data/Array/Extract.lean",
+        "status": "modified",
+        "additions": 7,
+        "deletions": 6,
+        "changes": 13,
+        "previous_filename": null
+      },
+      {
+        "filename": "src/Init/Data/Array/Find.lean",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1,
+        "changes": 2,
+        "previous_filename": null
+      },
+      {
+        "filename": "src/Init/Data/Array/Lemmas.lean",
+        "status": "modified",
+        "additions": 21,
+        "deletions": 12,
+        "changes": 33,
+        "previous_filename": null
+      },
+      {
+        "filename": "src/Init/Data/Array/Range.lean",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1,
+        "changes": 2,
+        "previous_filename": null
+      },
+      {
+        "filename": "src/Init/Data/Array/TakeDrop.lean",
+        "status": "modified",
+        "additions": 307,
+        "deletions": 0,
+        "changes": 307,
+        "previous_filename": null
+      },
+      {
+        "filename": "src/Init/Data/Array/Zip.lean",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1,
+        "changes": 2,
+        "previous_filename": null
+      },
+      {
+        "filename": "src/Init/Data/ByteArray/Basic.lean",
+        "status": "modified",
+        "additions": 2,
+        "deletions": 1,
+        "changes": 3,
+        "previous_filename": null
+      },
+      {
+        "filename": "src/Init/Data/List.lean",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 0,
+        "changes": 1,
+        "previous_filename": null
+      },
+      {
+        "filename": "src/Init/Data/List/Basic.lean",
+        "status": "modified",
+        "additions": 2,
+        "deletions": 2,
+        "changes": 4,
+        "previous_filename": null
+      },
+      {
+        "filename": "src/Init/Data/List/Extract.lean",
+        "status": "added",
+        "additions": 470,
+        "deletions": 0,
+        "changes": 470,
+        "previous_filename": null
+      },
+      {
+        "filename": "src/Init/Data/List/Nat/TakeDrop.lean",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1,
+        "changes": 2,
+        "previous_filename": null
+      },
+      {
+        "filename": "src/Init/Data/List/TakeDrop.lean",
+        "status": "modified",
+        "additions": 2,
+        "deletions": 2,
+        "changes": 4,
+        "previous_filename": null
+      },
+      {
+        "filename": "src/Init/Data/Slice/Array/Lemmas.lean",
+        "status": "modified",
+        "additions": 7,
+        "deletions": 20,
+        "changes": 27,
+        "previous_filename": null
+      },
+      {
+        "filename": "src/Init/Data/Slice/List/Lemmas.lean",
+        "status": "modified",
+        "additions": 10,
+        "deletions": 12,
+        "changes": 22,
+        "previous_filename": null
+      },
+      {
+        "filename": "src/Init/Data/Vector/Basic.lean",
+        "status": "modified",
+        "additions": 6,
+        "deletions": 6,
+        "changes": 12,
+        "previous_filename": null
+      },
+      {
+        "filename": "src/Init/Data/Vector/Erase.lean",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1,
+        "changes": 2,
+        "previous_filename": null
+      },
+      {
+        "filename": "src/Init/Data/Vector/Lemmas.lean",
+        "status": "modified",
+        "additions": 8,
+        "deletions": 8,
+        "changes": 16,
+        "previous_filename": null
+      },
+      {
+        "filename": "src/Init/Data/Vector/Lex.lean",
+        "status": "modified",
+        "additions": 2,
+        "deletions": 2,
+        "changes": 4,
+        "previous_filename": null
+      },
+      {
+        "filename": "src/Init/Data/Vector/Range.lean",
+        "status": "modified",
+        "additions": 0,
+        "deletions": 2,
+        "changes": 2,
+        "previous_filename": null
+      },
+      {
+        "filename": "src/Lean/Elab/Tactic/Grind/LintExceptions.lean",
+        "status": "modified",
+        "additions": 2,
+        "deletions": 0,
+        "changes": 2,
+        "previous_filename": null
+      },
+      {
+        "filename": "tests/elab/grind_lint_1.lean",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 4,
+        "changes": 5,
+        "previous_filename": null
+      },
+      {
+        "filename": "tests/elab/grind_lint_array.lean",
+        "status": "modified",
+        "additions": 6,
+        "deletions": 0,
+        "changes": 6,
+        "previous_filename": null
+      }
+    ]
+  }
+}

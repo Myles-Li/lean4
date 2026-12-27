@@ -1,0 +1,156 @@
+{
+  "version": "Lean (version 4.30.0-nightly-2026-03-05, x86_64-unknown-linux-gnu, commit 333ab1c6f0ce11f33551d6a736054cb72812cad9, Release)",
+  "binary_sha256": "3e0d0d3d801675359f2d4cf9815bfdb417b20b92fdd9d48b3b14c95bbae28bbf",
+  "cases": {
+    "old-array-drop": {
+      "source": "eb80800cfbfbf3f54f4cdd66f0f8573930ac264567dd43d34e81c832acc1c435",
+      "status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "old-array-take": {
+      "source": "1d0608b6031e887d54db846eabcbfde6e06f11bf63e7586fd4e2bc43cd36a52c",
+      "status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "old-list-expansion": {
+      "source": "68508113ee0b217c9e49e4837fec50f88bfdedc283e0ff847e7ef44f74fe2d9d",
+      "status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "old-array-expansion": {
+      "source": "d44572c77504574c0f703fa38854dd9e0f2daa2438799fd6738a80e8b9fdbf16",
+      "status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "old-stop-size": {
+      "source": "019121d83b1ad812dfbd7f8f42092a813f7870ec533bc1f6ef13bf81f6c897d9",
+      "status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "old-predicate": {
+      "source": "998a3a6f25857eff54d3f48fb09fcd572479b6ae6c3dc63a769c36ae7b413725",
+      "status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "slice-take-after": {
+      "source": "b9f752e131b76411b2c0a0ee457bcc5bdb0b420b80513cc2cdb36e42cb98a304",
+      "status": 1,
+      "stdout": "<stdin>:9:66: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j k m : Nat\n⊢ List.take k (List.take (j - i) (List.drop i l)) = List.take (min (i + k) j - i) (List.drop i l)\n",
+      "stderr": ""
+    },
+    "slice-drop-after": {
+      "source": "a221c70a7a3d01b9d67c6bda7cfb5a0023de9957b3ea88cbb5859afc25bbe18c",
+      "status": 1,
+      "stdout": "<stdin>:9:58: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j k m : Nat\n⊢ List.drop k (List.take (j - i) (List.drop i l)) = List.take (j - (i + k)) (List.drop (i + k) l)\n",
+      "stderr": ""
+    },
+    "slice-take-before": {
+      "source": "4a17b9a6026e6a61fb0f6bc5cf06fe5de286b87513f3b7a63691f14326449683",
+      "status": 1,
+      "stdout": "<stdin>:9:60: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j k m : Nat\n⊢ List.take (k - j) (List.drop j (List.take i l)) = List.take (min k i - j) (List.drop j l)\n",
+      "stderr": ""
+    },
+    "slice-drop-before": {
+      "source": "8bbdc35cfbc37834c26d18e93eec7f5d4282bc0438efb2ec1a116dd9ba5b7d4f",
+      "status": 1,
+      "stdout": "<stdin>:9:64: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j k m : Nat\n⊢ min (k - j) (l.length - (i + j)) = min (i + k - (i + j)) (l.length - (i + j))\n",
+      "stderr": ""
+    },
+    "slice-nested": {
+      "source": "51b18b8227098a9f88f4261a389a51340ae0e766aaea3a10cb6a0c53f93fc388",
+      "status": 1,
+      "stdout": "<stdin>:9:77: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j k m : Nat\n⊢ List.take (m - k) (List.drop k (List.take (j - i) (List.drop i l))) =\n    List.take (min (i + m) j - (i + k)) (List.drop (i + k) l)\n",
+      "stderr": ""
+    },
+    "slice-adjacent": {
+      "source": "88cbe3561ee641809a4b2af145bac07d8213309f284e09713a833e0c141b58c6",
+      "status": 1,
+      "stdout": "<stdin>:9:76: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j k m : Nat\n⊢ List.take (j - i) (List.drop i l) ++ List.take (k - j) (List.drop j l) =\n    List.take (max j k - min i j) (List.drop (min i j) l)\n",
+      "stderr": ""
+    },
+    "slice-length": {
+      "source": "a47b7cc0f73ba94ebbe632c5a8e906e69fb9607426aacec7ecd1e1a95f2a5053",
+      "status": 1,
+      "stdout": "<stdin>:9:57: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j k m : Nat\n⊢ min (j - i) (l.length - i) = min j l.length - i\n",
+      "stderr": ""
+    },
+    "slice-map": {
+      "source": "4bc44438a06c23c0fa6283b214218f5e1c032750bc78b088a8377b92b94b9fe2",
+      "status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "array-double-drop": {
+      "source": "a3d3d3877c758f72630b739df576eecc4c879c878a8bdc41e34dbb891645b724",
+      "status": 1,
+      "stdout": "<stdin>:9:48: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j k m : Nat\n⊢ xs.extract (i + j) (min (i + (xs.size - i)) xs.size) = xs.extract (i + j)\n",
+      "stderr": ""
+    },
+    "array-index": {
+      "source": "e3b6f0d1d5f4f567711061da40d2202a52cf4671645aebf38827225d0ce61835",
+      "status": 1,
+      "stdout": "<stdin>:9:40: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j k m : Nat\n⊢ (xs.extract i)[j]? = xs[i + j]?\n",
+      "stderr": ""
+    },
+    "array-round-trip": {
+      "source": "ec1ec01d518bc420520a2e30bc73ec19a47f5a249c4ecd9da39a44753aeeace6",
+      "status": 1,
+      "stdout": "<stdin>:9:52: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j k m : Nat\n⊢ (List.take (xs.size - i) (List.drop i xs.toList)).toArray = xs.extract i\n",
+      "stderr": ""
+    },
+    "array-mixed-round-trip": {
+      "source": "5eb75513a57cd6f72f50169c037b521782d6bdee2f3d85eae45ec838593de70f",
+      "status": 1,
+      "stdout": "<stdin>:9:70: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j k m : Nat\n⊢ (List.take (min (i + j) xs.size - i) (List.drop i xs.toList)).toArray = xs.extract i (min (i + j) xs.size)\n",
+      "stderr": ""
+    },
+    "array-from-list": {
+      "source": "07208656e49522f78c470776dc9f1da805ac916532753c0f0bcdd98eb143f3ee",
+      "status": 1,
+      "stdout": "<stdin>:9:51: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j k m : Nat\n⊢ List.drop i l = List.take (l.length - i) (List.drop i l)\n",
+      "stderr": ""
+    },
+    "array-rejoin": {
+      "source": "39ef09610ac717a441be3e29ba312e927db6984ef7f6f12db8180cd3681821e1",
+      "status": 1,
+      "stdout": "<stdin>:9:41: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j k m : Nat\n⊢ xs = #[] ∨ xs.size ≤ max i xs.size\n",
+      "stderr": ""
+    },
+    "control-extract": {
+      "source": "6a7c676afa094df4c13ad0bae99c38fdb090899c1e7baeaf5f1968b759c4825b",
+      "status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "control-drop-explicit": {
+      "source": "6026637798c41d45459b137ecf95514695b4679a834a650c85f6f17a765f1f89",
+      "status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "control-take-explicit": {
+      "source": "f2854c22ad6ea5df6a5e078c4cfcb6376470cc8fd6a96222636db9e49017ceb6",
+      "status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "control-list-explicit": {
+      "source": "c515476599d00a4eae0643e0c9c221e337cff4300d2675759ceee5121e7a40b1",
+      "status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "migration": {
+      "source": "658a363e12f54031d3fb162a5803dddc35d2480df093ab8bcde1a2bf02cfc70c",
+      "status": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  }
+}

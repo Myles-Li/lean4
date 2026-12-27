@@ -1,0 +1,38 @@
+diff --git a/src/Init/Data/Array/Lemmas.lean b/src/Init/Data/Array/Lemmas.lean
+--- a/src/Init/Data/Array/Lemmas.lean
++++ b/src/Init/Data/Array/Lemmas.lean
+@@ -2901,6 +2901,10 @@
+     (l.drop k).toArray = l.toArray.extract k := by
+   rw [List.drop_eq_extract, List.extract_toArray, List.size_toArray]
+ 
++@[simp] theorem take_size_sub_drop_toList {xs : Array α} {i : Nat} :
++    (xs.toList.drop i).take (xs.size - i) = xs.toList.drop i :=
++  List.take_of_length_le (by simp)
++
+ /-! ### shrink -/
+ 
+ @[simp] private theorem size_shrink_loop {xs : Array α} {n : Nat} : (shrink.loop n xs).size = xs.size - n := by
+diff --git a/tests/elab/arraySuffixToList.lean b/tests/elab/arraySuffixToList.lean
+new file mode 100644
+--- /dev/null
++++ b/tests/elab/arraySuffixToList.lean
+@@ -0,0 +1,19 @@
++module
++
++/-! Regression for the redundant suffix length in leanprover/lean4#12299. -/
++
++variable {α : Type u} (xs : Array α) (i j : Nat)
++
++example (P : List α → Prop) (h : P (xs.drop i).toList) : P (xs.toList.drop i) := by
++  simp at h
++  guard_hyp h :ₛ P (xs.toList.drop i)
++  exact h
++
++example : (xs.drop i).toList = (xs.toList.drop i).take (xs.size - i) := by simp
++example : (xs.extract i xs.size).toList = xs.toList.drop i := by simp
++example : (xs.take (xs.size - 1)).toList = xs.pop.toList := by simp
++example : (xs.take (xs.size + 1)).toList = xs.toList := by simp
++example : ((xs.take i).take j).toList = (xs.extract 0 (min j i)).toList := by simp
++example : (xs.extract i j).toList = (xs.toList.drop i).take (j - i) := by simp
++example : (xs.drop i).size = xs.size - i := by simp
++example : (xs.drop i).toList.length = xs.size - i := by simp

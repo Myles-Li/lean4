@@ -1,0 +1,13 @@
+archive	bytes	sha256	commit_or_version	runner	checked_2026-12-27_UTC
+report.tar.zst	519260875	6a0de69748f899ab8a694c6f7391e0a58d0c229dce249dc60d3af39a043cbb0b	e02a140080b8d7d4b598bffa23fb8bdf6e95e8eb	release.sh	local bytes + GitHub metadata + lean --githash
+prbase.tar.zst	523919614	1a0942f5943b31d6567cbdd393bb4bb051492614f1aa0ccf482bc2feee18340e	333ab1c6f0ce11f33551d6a736054cb72812cad9	release.sh	local bytes + GitHub metadata + lean --githash
+pr.tar.zst	680278193	1d07d10f0fc76e5d8c65eaa855e012178b6f524fd1c1033286f7e8b8eba19935	035baff73b4071e9dfd7c70810fe85a274ab3080	release.sh	local bytes + GitHub metadata + lean --githash
+latest.tar.zst	704330645	484f1fb6e6f8494b76bb70ebea86eaeab03705bf31f43ab109b63b4b097615c3	7ce91483473c10498e939add51e96b26f0008bbb	prepare.sh	local bytes + GitHub metadata + lean --githash
+src.tar.gz	105154725	923c76b9b8c642d1021b5301f998ce38e59398852b01c692961aadb2099676bf	10a199ed5bdc1a997d2c8f9775cda8db49d1159e	prepare.sh	local bytes + git get-tar-commit-id
+uv.tar.gz	1352232	27e55cf7083913bfb6826ca78cde9de7647cded648d35f24163f2d31bb9f51cd	5152db2cbfeb5582e9c27c5ea1dba2cd9e10759b	prepare.sh	local bytes + git get-tar-commit-id
+cadical.tar.gz	889912	0a8ea563b5a25f5aa064634814edab45cc0e45111ea0f5d412a565f806fd7e11	c60730422e758ef1cebe7aeddf2dda31c996bf04	prepare.sh	local bytes + git get-tar-commit-id
+cmake.whl	26832178	3c17bb24dba15f8ecc3fd706afe04264410ef88796f4115c119327c961d5dc57	3.31.10	prepare.sh	local bytes + cmake --version
+62d8b462f0a9e25728779c692286e4e2ff287f21.tar.gz	335290	c68f0005171fff30b77339187ca1f11b0f0811dd657aed32a0437017e595c7e1	62d8b462f0a9e25728779c692286e4e2ff287f21	batteries.sh	local bytes + git get-tar-commit-id
+f5a814eb5689959d7cab58b7bf8f51955bd401aa.tar.gz	335268	ce199f87839da588d4c8922f1ef83851f6ebebd9995790c9dbe9a5e0d2fbb2a5	f5a814eb5689959d7cab58b7bf8f51955bd401aa	batteries.sh	local bytes + git get-tar-commit-id
+3424b3f227fd2cd7257cfb26a7f5ad44a6c0a470.tar.gz	393808	c6e5eebb766f261921ee5ab6b70869d38d40306309c12953ba9eb89ba5381dc6	3424b3f227fd2cd7257cfb26a7f5ad44a6c0a470	batteries.sh	local bytes + git get-tar-commit-id
+eeea0b81360cb5a05ee32301845ca71d0144fe0b.tar.gz	393039	82f4797898f9b54d65560b8733c5eb56e15fd1330d872cf21dc354d4c97c5f8d	eeea0b81360cb5a05ee32301845ca71d0144fe0b	batteries.sh	local bytes + Git PAX commit ID

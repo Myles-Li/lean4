@@ -1,0 +1,17 @@
+src/Init/BinderNameHint.lean 56 simp ↓
+src/Init/Tactics.lean 2653 simp↓
+tests/elab/4290.lean 29 simp↓
+tests/elab/binderNameHintDefEq.lean 24 simp ↓
+tests/elab/simp1.lean 24 simp↓
+tests/elab/simpPreIssue.lean 16 simp ↓
+tests/elab/simpPreIssue.lean 19 simp ↓
+tests/elab/simpTracePostIssue.lean 3 simp ↓
+923c76b9b8c642d1021b5301f998ce38e59398852b01c692961aadb2099676bf 8747 files 8 matching lines
+c6e5eebb766f261921ee5ab6b70869d38d40306309c12953ba9eb89ba5381dc6 298 files 0 matching lines
+OK 4435e8ece86de081ad230479a6a41debac805813 LeviCivita/Core.lean
+OK 14fc31f02026005dd98d0ada0d30e146a39662ee LeanLLVM/JSON/ByteString.lean
+OK 4d0e6898932961a06ed071d291b4c5b17e612b12 packages/core/src/backends/verus/ascii-rules.spec.lean
+OK fcb79352371412951ce1d60dd517a4579660206b lean/Engine/Proofs/Parse/Code.lean
+OK 6b42d048877f8af203ab47e1cc49997765695cf6 lean/tla_frontend/TlaFrontend/Proof/Scanner.lean
+OK d8cce404842dae9518ba2c828c56b5e94b2eda87 src/Init/BinderNameHint.lean
+OK 2c134a7aad0148b54e582254ebb5160064fd891b src/Init/Tactics.lean

@@ -1,0 +1,12 @@
+correct exit 0
+'SlicePhase.accepted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlicePhase.rejected' does not depend on any axioms
+'SlicePhase.twoTerminalForms' does not depend on any axioms
+intentional root-only proof exit 1
+'SlicePhase.weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:135:28: error: Type mismatch
+  weak
+has type
+  WellFounded fun y x => Rule x y
+but is expected to have type
+  Claim

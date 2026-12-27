@@ -1,0 +1,21 @@
+{
+  "version": "Lean (version 4.29.0-nightly-2026-02-03, x86_64-unknown-linux-gnu, commit e02a140080b8d7d4b598bffa23fb8bdf6e95e8eb, Release)",
+  "profile": "stock",
+  "local": false,
+  "failed": [
+    8,
+    12,
+    17,
+    20
+  ],
+  "full": {
+    "source": "a40055c5e541fe6b7decd3d06b823a319dcd82de1784a2d12e3c4c49de47f82e",
+    "status": 1,
+    "log": "<stdin>:8:2: error: Hypothesis `h` has type\n  P (List.take (xs.size - i) (List.drop i xs.toList))\nbut was expected to have type\n  P (List.drop i xs.toList)\n<stdin>:12:69: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j k : Nat\nP : List α → Prop\n⊢ min (min (i + j) xs.size - i) (xs.size - i) = min j (xs.size - i)\n<stdin>:17:66: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j k : Nat\nP : List α → Prop\n⊢ List.take (min (i + (xs.size - i)) xs.size - (i + j)) (List.drop (i + j) xs.toList) = List.drop (i + j) xs.toList\n<stdin>:20:58: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j k : Nat\nP : List α → Prop\n⊢ List.drop k (List.take (j - i) (List.drop i l)) = List.take (j - (i + k)) (List.drop (i + k) l)\nBool.true : Bool\n"
+  },
+  "clean": {
+    "source": "2a85a07a5b8b6c738c3c45b74bdae8f7bffbd1c93c76932f31f6cb3db0a3b040",
+    "status": 0,
+    "log": "Bool.true : Bool\n"
+  }
+}

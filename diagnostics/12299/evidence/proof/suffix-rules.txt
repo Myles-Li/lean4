@@ -1,0 +1,18 @@
+$ lean --version
+Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)
+Exit 0
+Mode suffix
+Array.Lemmas.olean SHA-256 a1e4ef5edec99b4b166837e990a8421a03b9fdb4b8c9710e884d630a19c124cb
+import Init
+universe u
+theorem Audit.take_size_sub_drop_toList {α : Type u} {xs : Array α} {i : Nat} : (xs.toList.drop i).take (xs.size - i) = xs.toList.drop i := Array.take_size_sub_drop_toList
+#print axioms Audit.take_size_sub_drop_toList
+$ lean -j1 -o Audit.olean Audit.lean
+'Audit.take_size_sub_drop_toList' depends on axioms: [propext]
+Exit 0
+$ leanexport Audit -- Audit.take_size_sub_drop_toList > rules.ndjson
+Export bytes 971713 SHA-256 fa7a11a1a5e5466920e365c633b6c88935119532f9237bd6d3fb066147d9234d
+Exit 0
+$ leanchecker --silent --from-export rules.ndjson
+Exit 0
+PASS

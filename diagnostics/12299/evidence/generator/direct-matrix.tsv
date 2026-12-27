@@ -1,0 +1,233 @@
+case	group	stock	staged	direct_imported	direct	claim
+dev_001	bounds	closed	closed	closed	closed	: (a.drop 0).toList = a.toList
+dev_002	bounds	closed	closed	closed	closed	: (a.drop a.size).toList = []
+dev_003	bounds	closed	closed	closed	closed	: (a.drop (a.size + 1)).toList = []
+dev_004	bounds	closed	closed	closed	closed	: ((#[] : Array α).drop i).toList = []
+dev_005	bounds	closed	closed	closed	closed	: (a.take 0).toList = []
+dev_006	bounds	closed	closed	closed	closed	: (a.take a.size).toList = a.toList
+dev_007	bounds	closed	closed	closed	closed	: (a.take (a.size + 1)).toList = a.toList
+dev_008	bounds	closed	closed	closed	closed	: ((#[] : Array α).take i).toList = []
+dev_009	source	open	closed	open	closed	: (((a ++ b).drop i).take j).toList = (((a ++ b).toList.drop i).take j)
+dev_010	legacy_extract	closed	closed	closed	closed	: (((a ++ b).drop i).take j).toList = (((a ++ b).extract i (a ++ b).size).extract 0 j).toList
+dev_011	legacy_take	open	closed	open	closed	: ((a ++ b).drop i).toList = List.take ((a ++ b).size - i) (List.drop i (a ++ b).toList)
+dev_012	getElem?	open	closed	open	closed	: ((a.drop i).take j).toList[k]? = ((a.toList.drop i).take j)[k]?
+dev_013	size	open	no_progress	open	closed	: ((a.drop i).take j).size = ((a.toList.drop i).take j).length
+dev_014	roundtrip	open	closed	open	closed	: ((a.drop i).take j).toList.toArray = ((a.drop i).take j)
+dev_015	vector	open	no_progress	open	closed	: ((v.toArray.drop i).take j).toList = ((v.toList.drop i).take j)
+dev_016	mixed_extract	open	closed	open	closed	: (((a.extract k j).drop i).take j).toList = (((a.toList.extract k j).drop i).take j)
+dev_017	shape_drop	other_shape	n/a	other_shape	n/a	(h : P ((a.drop i).toList)) : P (List.drop i a.toList)
+dev_018	shape_old	closed	n/a	closed	n/a	(h : P ((a.drop i).toList)) : P (List.take (a.size - i) (List.drop i a.toList))
+dev_019	source	open	closed	open	closed	: (((a.push x).take i).drop j).toList = (((a.push x).toList.take i).drop j)
+dev_020	legacy_extract	closed	closed	closed	closed	: (((a.push x).take i).drop j).toList = (((a.push x).extract 0 i).extract j ((a.push x).extract 0 i).size).toList
+dev_021	legacy_take	closed	closed	closed	closed	: ((a.push x).drop (Nat.succ i)).toList = List.take ((a.push x).size - (Nat.succ i)) (List.drop (Nat.succ i) (a.push x).toList)
+dev_022	getElem?	open	closed	open	closed	: ((a.take i).drop j).toList[k]? = ((a.toList.take i).drop j)[k]?
+dev_023	size	closed	closed	closed	closed	: ((a.take i).drop j).size = ((a.toList.take i).drop j).length
+dev_024	roundtrip	open	closed	open	closed	: ((a.take i).drop j).toList.toArray = ((a.take i).drop j)
+dev_025	vector	open	open	open	closed	: ((v.toArray.take i).drop j).toList = ((v.toList.take i).drop j)
+dev_026	mixed_extract	open	open	open	closed	: (((a.take i).extract k j).drop j).toList = (((a.toList.take i).extract k j).drop j)
+dev_027	shape_drop	other_shape	n/a	other_shape	n/a	(h : P ((a.drop (Nat.succ i)).toList)) : P (List.drop (Nat.succ i) a.toList)
+dev_028	shape_old	closed	n/a	closed	n/a	(h : P ((a.drop (Nat.succ i)).toList)) : P (List.take (a.size - (Nat.succ i)) (List.drop (Nat.succ i) a.toList))
+dev_029	source	open	closed	open	closed	: (a.reverse.drop (i + j)).toList = (a.reverse.toList.drop (i + j))
+dev_030	legacy_extract	closed	closed	closed	closed	: (a.reverse.drop (i + j)).toList = (a.reverse.extract (i + j) a.reverse.size).toList
+dev_031	legacy_take	closed	closed	closed	closed	: (a.reverse.drop (i + j)).toList = List.take (a.reverse.size - (i + j)) (List.drop (i + j) a.reverse.toList)
+dev_032	getElem?	open	closed	open	closed	: (a.drop (i + j)).toList[k]? = (a.toList.drop (i + j))[k]?
+dev_033	size	closed	closed	closed	closed	: (a.drop (i + j)).size = (a.toList.drop (i + j)).length
+dev_034	roundtrip	open	closed	open	closed	: (a.drop (i + j)).toList.toArray = (a.drop (i + j))
+dev_035	vector	open	no_progress	open	closed	: (v.toArray.drop (i + j)).toList = (v.toList.drop (i + j))
+dev_036	mixed_extract	open	closed	open	closed	: ((a.extract k j).drop (i + j)).toList = ((a.toList.extract k j).drop (i + j))
+dev_037	shape_drop	other_shape	n/a	other_shape	n/a	(h : P ((a.drop (i + j)).toList)) : P (List.drop (i + j) a.toList)
+dev_038	shape_old	closed	n/a	closed	n/a	(h : P ((a.drop (i + j)).toList)) : P (List.take (a.size - (i + j)) (List.drop (i + j) a.toList))
+dev_039	source	closed	closed	closed	closed	: ((a.map f).take (g i)).toList = ((a.map f).toList.take (g i))
+dev_040	legacy_extract	closed	closed	closed	closed	: ((a.map f).take (g i)).toList = ((a.map f).extract 0 (g i)).toList
+dev_041	legacy_take	closed	closed	closed	closed	: ((a.map f).drop (i - k)).toList = List.take ((a.map f).size - (i - k)) (List.drop (i - k) (a.map f).toList)
+dev_042	getElem?	closed	closed	closed	closed	: (a.take (g i)).toList[k]? = (a.toList.take (g i))[k]?
+dev_043	size	closed	closed	closed	closed	: (a.take (g i)).size = (a.toList.take (g i)).length
+dev_044	roundtrip	open	closed	open	closed	: (a.take (g i)).toList.toArray = (a.take (g i))
+dev_045	vector	open	no_progress	open	closed	: (v.toArray.take (g i)).toList = (v.toList.take (g i))
+dev_046	mixed_extract	open	no_progress	open	closed	: ((a.take (g i)).extract k j).toList = ((a.toList.take (g i)).extract k j)
+dev_047	shape_drop	other_shape	n/a	other_shape	n/a	(h : P ((a.drop (i - k)).toList)) : P (List.drop (i - k) a.toList)
+dev_048	shape_old	closed	n/a	closed	n/a	(h : P ((a.drop (i - k)).toList)) : P (List.take (a.size - (i - k)) (List.drop (i - k) a.toList))
+dev_049	source	open	closed	open	closed	: ((s.toArray.drop i).drop i).toList = ((s.toArray.toList.drop i).drop i)
+dev_050	legacy_extract	closed	closed	closed	closed	: ((s.toArray.drop i).drop i).toList = ((s.toArray.extract i s.toArray.size).extract i (s.toArray.extract i s.toArray.size).size).toList
+dev_051	legacy_take	closed	closed	closed	closed	: (s.toArray.drop (g j)).toList = List.take (s.toArray.size - (g j)) (List.drop (g j) s.toArray.toList)
+dev_052	getElem?	open	closed	open	closed	: ((a.drop i).drop i).toList[k]? = ((a.toList.drop i).drop i)[k]?
+dev_053	size	open	no_progress	open	closed	: ((a.drop i).drop i).size = ((a.toList.drop i).drop i).length
+dev_054	roundtrip	open	closed	open	closed	: ((a.drop i).drop i).toList.toArray = ((a.drop i).drop i)
+dev_055	vector	open	open	open	closed	: ((v.toArray.drop i).drop i).toList = ((v.toList.drop i).drop i)
+dev_056	mixed_extract	open	open	open	closed	: (((a.drop i).extract k j).drop i).toList = (((a.toList.drop i).extract k j).drop i)
+dev_057	shape_drop	other_shape	n/a	other_shape	n/a	(h : P ((a.drop (g j)).toList)) : P (List.drop (g j) a.toList)
+dev_058	shape_old	closed	n/a	closed	n/a	(h : P ((a.drop (g j)).toList)) : P (List.take (a.size - (g j)) (List.drop (g j) a.toList))
+dev_059	source	open	closed	open	closed	: ((((a.take i) ++ b).take j).take j).toList = ((((a.take i) ++ b).toList.take j).take j)
+dev_060	legacy_extract	closed	closed	closed	closed	: ((((a.take i) ++ b).take j).take j).toList = ((((a.take i) ++ b).extract 0 j).extract 0 j).toList
+dev_061	legacy_take	open	closed	open	closed	: (((a.take i) ++ b).drop (i * 2)).toList = List.take (((a.take i) ++ b).size - (i * 2)) (List.drop (i * 2) ((a.take i) ++ b).toList)
+dev_062	getElem?	open	closed	open	closed	: ((a.take j).take j).toList[k]? = ((a.toList.take j).take j)[k]?
+dev_063	size	closed	closed	closed	closed	: ((a.take j).take j).size = ((a.toList.take j).take j).length
+dev_064	roundtrip	open	closed	open	closed	: ((a.take j).take j).toList.toArray = ((a.take j).take j)
+dev_065	vector	open	open	open	closed	: ((v.toArray.take j).take j).toList = ((v.toList.take j).take j)
+dev_066	mixed_extract	open	no_progress	open	closed	: (((a.take j).take j).extract k j).toList = (((a.toList.take j).take j).extract k j)
+dev_067	shape_drop	other_shape	n/a	other_shape	n/a	(h : P ((a.drop (i * 2)).toList)) : P (List.drop (i * 2) a.toList)
+dev_068	shape_old	closed	n/a	closed	n/a	(h : P ((a.drop (i * 2)).toList)) : P (List.take (a.size - (i * 2)) (List.drop (i * 2) a.toList))
+dev_069	source	open	closed	open	closed	: (((((a.drop j).map f).drop j).take (i - j)).drop k).toList = (((((a.drop j).map f).toList.drop j).take (i - j)).drop k)
+dev_070	legacy_extract	closed	closed	closed	closed	: (((((a.drop j).map f).drop j).take (i - j)).drop k).toList = (((((a.drop j).map f).extract j ((a.drop j).map f).size).extract 0 (i - j)).extract k ((((a.drop j).map f).extract j ((a.drop j).map f).size).extract 0 (i - j)).size).toList
+dev_071	legacy_take	open	closed	open	closed	: (((a.drop j).map f).drop (max (g k) j)).toList = List.take (((a.drop j).map f).size - (max (g k) j)) (List.drop (max (g k) j) ((a.drop j).map f).toList)
+dev_072	getElem?	open	closed	open	closed	: (((a.drop j).take (i - j)).drop k).toList[k]? = (((a.toList.drop j).take (i - j)).drop k)[k]?
+dev_073	size	open	no_progress	open	closed	: (((a.drop j).take (i - j)).drop k).size = (((a.toList.drop j).take (i - j)).drop k).length
+dev_074	roundtrip	open	closed	open	closed	: (((a.drop j).take (i - j)).drop k).toList.toArray = (((a.drop j).take (i - j)).drop k)
+dev_075	vector	open	no_progress	open	closed	: (((v.toArray.drop j).take (i - j)).drop k).toList = (((v.toList.drop j).take (i - j)).drop k)
+dev_076	mixed_extract	open	open	open	closed	: ((((a.drop j).take (i - j)).extract k j).drop k).toList = ((((a.toList.drop j).take (i - j)).extract k j).drop k)
+dev_077	shape_drop	other_shape	n/a	other_shape	n/a	(h : P ((a.drop (max (g k) j)).toList)) : P (List.drop (max (g k) j) a.toList)
+dev_078	shape_old	closed	n/a	closed	n/a	(h : P ((a.drop (max (g k) j)).toList)) : P (List.take (a.size - (max (g k) j)) (List.drop (max (g k) j) a.toList))
+dev_079	source	open	closed	open	closed	: ((((a.extract i j).take i).drop (g k)).take j).toList = ((((a.extract i j).toList.take i).drop (g k)).take j)
+dev_080	legacy_extract	closed	closed	closed	closed	: ((((a.extract i j).take i).drop (g k)).take j).toList = ((((a.extract i j).extract 0 i).extract (g k) ((a.extract i j).extract 0 i).size).extract 0 j).toList
+dev_081	legacy_take	open	closed	open	closed	: ((a.extract i j).drop (min i j)).toList = List.take ((a.extract i j).size - (min i j)) (List.drop (min i j) (a.extract i j).toList)
+dev_082	getElem?	open	closed	open	closed	: (((a.take i).drop (g k)).take j).toList[k]? = (((a.toList.take i).drop (g k)).take j)[k]?
+dev_083	size	open	no_progress	open	closed	: (((a.take i).drop (g k)).take j).size = (((a.toList.take i).drop (g k)).take j).length
+dev_084	roundtrip	open	closed	open	closed	: (((a.take i).drop (g k)).take j).toList.toArray = (((a.take i).drop (g k)).take j)
+dev_085	vector	open	open	open	closed	: (((v.toArray.take i).drop (g k)).take j).toList = (((v.toList.take i).drop (g k)).take j)
+dev_086	mixed_extract	open	no_progress	open	closed	: ((((a.take i).drop (g k)).take j).extract k j).toList = ((((a.toList.take i).drop (g k)).take j).extract k j)
+dev_087	shape_drop	other_shape	n/a	other_shape	n/a	(h : P ((a.drop (min i j)).toList)) : P (List.drop (min i j) a.toList)
+dev_088	shape_old	closed	n/a	closed	n/a	(h : P ((a.drop (min i j)).toList)) : P (List.take (a.size - (min i j)) (List.drop (min i j) a.toList))
+dev_089	negative	open	open	open	open	: ((#[1, 4] : Array Nat).drop 1).toList = []
+dev_090	negative	open	no_progress	open	open	: ((#[1, 4] : Array Nat).take 2).toList = [4]
+dev_091	negative	open	open	open	open	: ((#[1, 4] : Array Nat).drop 2).toList[0]? = some 4
+dev_092	negative	open	no_progress	open	open	: (((#[1, 4] : Array Nat).take 1).drop 1).size = 1
+held_001	bounds	open	closed	open	closed	: ((a ++ b).drop 0).toList = (a ++ b).toList
+held_002	bounds	closed	closed	closed	closed	: ((a ++ b).drop (a ++ b).size).toList = []
+held_003	bounds	open	closed	open	closed	: ((a ++ b).drop ((a ++ b).size + g i)).toList = []
+held_004	bounds	closed	closed	closed	closed	: ((#[] : Array α).drop (g j)).toList = []
+held_005	bounds	closed	closed	closed	closed	: ((a ++ b).take 0).toList = []
+held_006	bounds	open	closed	open	closed	: ((a ++ b).take (a ++ b).size).toList = (a ++ b).toList
+held_007	bounds	open	no_progress	open	closed	: ((a ++ b).take ((a ++ b).size + g i)).toList = (a ++ b).toList
+held_008	bounds	closed	closed	closed	closed	: ((#[] : Array α).take (g j)).toList = []
+held_009	source	open	closed	open	closed	: ((((((a ++ b).map f).take (g k)).drop (i + j)).take i).drop i).toList = ((((((a ++ b).map f).toList.take (g k)).drop (i + j)).take i).drop i)
+held_010	legacy_extract	closed	closed	closed	closed	: ((((((a ++ b).map f).take (g k)).drop (i + j)).take i).drop i).toList = ((((((a ++ b).map f).extract 0 (g k)).extract (i + j) (((a ++ b).map f).extract 0 (g k)).size).extract 0 i).extract i (((((a ++ b).map f).extract 0 (g k)).extract (i + j) (((a ++ b).map f).extract 0 (g k)).size).extract 0 i).size).toList
+held_011	legacy_take	open	closed	open	closed	: (((a ++ b).map f).drop (i + g k)).toList = List.take (((a ++ b).map f).size - (i + g k)) (List.drop (i + g k) ((a ++ b).map f).toList)
+held_012	getElem?	open	closed	open	closed	: (((((a ++ b).take (g k)).drop (i + j)).take i).drop i).toList[k]? = (((((a ++ b).toList.take (g k)).drop (i + j)).take i).drop i)[k]?
+held_013	size	open	no_progress	open	closed	: (((((a ++ b).take (g k)).drop (i + j)).take i).drop i).size = (((((a ++ b).toList.take (g k)).drop (i + j)).take i).drop i).length
+held_014	roundtrip	closed	closed	closed	closed	: (((((a ++ b).take (g k)).drop (i + j)).take i).drop i).toList.toArray = (((((a ++ b).take (g k)).drop (i + j)).take i).drop i)
+held_015	vector	open	closed	open	closed	: ((((v.toArray.take (g k)).drop (i + j)).take i).drop i).toList = ((((v.toList.take (g k)).drop (i + j)).take i).drop i)
+held_016	mixed_extract	open	closed	open	closed	: ((((((a ++ b).extract k (g i)).take (g k)).drop (i + j)).take i).drop i).toList = ((((((a ++ b).toList.extract k (g i)).take (g k)).drop (i + j)).take i).drop i)
+held_017	legacy_partial	closed	closed	closed	closed	: ((((a.take (g k)).drop (i + j)).take i).drop i).toList = ((((a.extract 0 (g k)).extract (i + j) (a.extract 0 (g k)).size).take i).drop i).toList
+held_018	shape_drop	other_shape	n/a	other_shape	n/a	(h : P ((a.drop (i + g k)).toList)) : P (List.drop (i + g k) a.toList)
+held_019	shape_old	closed	n/a	closed	n/a	(h : P ((a.drop (i + g k)).toList)) : P (List.take (a.size - (i + g k)) (List.drop (i + g k) a.toList))
+held_020	source	open	closed	open	closed	: (((((a.push x).reverse).drop (min i j)).take (max i j)).drop (g k)).toList = (((((a.push x).reverse).toList.drop (min i j)).take (max i j)).drop (g k))
+held_021	legacy_extract	closed	closed	closed	closed	: (((((a.push x).reverse).drop (min i j)).take (max i j)).drop (g k)).toList = (((((a.push x).reverse).extract (min i j) ((a.push x).reverse).size).extract 0 (max i j)).extract (g k) ((((a.push x).reverse).extract (min i j) ((a.push x).reverse).size).extract 0 (max i j)).size).toList
+held_022	legacy_take	open	closed	open	closed	: (((a.push x).reverse).drop (j * k)).toList = List.take (((a.push x).reverse).size - (j * k)) (List.drop (j * k) ((a.push x).reverse).toList)
+held_023	getElem?	open	closed	open	closed	: ((((a ++ b).drop (min i j)).take (max i j)).drop (g k)).toList[k]? = ((((a ++ b).toList.drop (min i j)).take (max i j)).drop (g k))[k]?
+held_024	size	open	no_progress	open	closed	: ((((a ++ b).drop (min i j)).take (max i j)).drop (g k)).size = ((((a ++ b).toList.drop (min i j)).take (max i j)).drop (g k)).length
+held_025	roundtrip	closed	closed	closed	closed	: ((((a ++ b).drop (min i j)).take (max i j)).drop (g k)).toList.toArray = ((((a ++ b).drop (min i j)).take (max i j)).drop (g k))
+held_026	vector	open	no_progress	open	closed	: (((v.toArray.drop (min i j)).take (max i j)).drop (g k)).toList = (((v.toList.drop (min i j)).take (max i j)).drop (g k))
+held_027	mixed_extract	open	open	open	closed	: (((((a ++ b).drop (min i j)).extract k (g i)).take (max i j)).drop (g k)).toList = (((((a ++ b).toList.drop (min i j)).extract k (g i)).take (max i j)).drop (g k))
+held_028	legacy_partial	closed	closed	closed	closed	: (((a.drop (min i j)).take (max i j)).drop (g k)).toList = (((a.extract (min i j) a.size).take (max i j)).drop (g k)).toList
+held_029	shape_drop	other_shape	n/a	other_shape	n/a	(h : P ((a.drop (j * k)).toList)) : P (List.drop (j * k) a.toList)
+held_030	shape_old	closed	n/a	closed	n/a	(h : P ((a.drop (j * k)).toList)) : P (List.take (a.size - (j * k)) (List.drop (j * k) a.toList))
+held_031	source	open	closed	open	closed	: ((((a.reverse ++ b).take k).drop j).drop (i - k)).toList = ((((a.reverse ++ b).toList.take k).drop j).drop (i - k))
+held_032	legacy_extract	closed	closed	closed	closed	: ((((a.reverse ++ b).take k).drop j).drop (i - k)).toList = ((((a.reverse ++ b).extract 0 k).extract j ((a.reverse ++ b).extract 0 k).size).extract (i - k) (((a.reverse ++ b).extract 0 k).extract j ((a.reverse ++ b).extract 0 k).size).size).toList
+held_033	legacy_take	open	closed	open	closed	: ((a.reverse ++ b).drop (max i k)).toList = List.take ((a.reverse ++ b).size - (max i k)) (List.drop (max i k) (a.reverse ++ b).toList)
+held_034	getElem?	open	closed	open	closed	: ((((a ++ b).take k).drop j).drop (i - k)).toList[k]? = ((((a ++ b).toList.take k).drop j).drop (i - k))[k]?
+held_035	size	open	no_progress	open	closed	: ((((a ++ b).take k).drop j).drop (i - k)).size = ((((a ++ b).toList.take k).drop j).drop (i - k)).length
+held_036	roundtrip	closed	closed	closed	closed	: ((((a ++ b).take k).drop j).drop (i - k)).toList.toArray = ((((a ++ b).take k).drop j).drop (i - k))
+held_037	vector	open	open	open	closed	: (((v.toArray.take k).drop j).drop (i - k)).toList = (((v.toList.take k).drop j).drop (i - k))
+held_038	mixed_extract	open	open	open	closed	: (((((a ++ b).take k).drop j).extract k (g i)).drop (i - k)).toList = (((((a ++ b).toList.take k).drop j).extract k (g i)).drop (i - k))
+held_039	legacy_partial	closed	closed	closed	closed	: (((a.take k).drop j).drop (i - k)).toList = (((a.extract 0 k).drop j).drop (i - k)).toList
+held_040	shape_drop	other_shape	n/a	other_shape	n/a	(h : P ((a.drop (max i k)).toList)) : P (List.drop (max i k) a.toList)
+held_041	shape_old	closed	n/a	closed	n/a	(h : P ((a.drop (max i k)).toList)) : P (List.take (a.size - (max i k)) (List.drop (max i k) a.toList))
+held_042	source	open	closed	open	closed	: (((((a.map f).push x).drop k).take (i + k)).take (g j)).toList = (((((a.map f).push x).toList.drop k).take (i + k)).take (g j))
+held_043	legacy_extract	closed	closed	closed	closed	: (((((a.map f).push x).drop k).take (i + k)).take (g j)).toList = (((((a.map f).push x).extract k ((a.map f).push x).size).extract 0 (i + k)).extract 0 (g j)).toList
+held_044	legacy_take	closed	closed	closed	closed	: (((a.map f).push x).drop (g (g j))).toList = List.take (((a.map f).push x).size - (g (g j))) (List.drop (g (g j)) ((a.map f).push x).toList)
+held_045	getElem?	open	closed	open	closed	: ((((a ++ b).drop k).take (i + k)).take (g j)).toList[k]? = ((((a ++ b).toList.drop k).take (i + k)).take (g j))[k]?
+held_046	size	open	no_progress	open	closed	: ((((a ++ b).drop k).take (i + k)).take (g j)).size = ((((a ++ b).toList.drop k).take (i + k)).take (g j)).length
+held_047	roundtrip	closed	closed	closed	closed	: ((((a ++ b).drop k).take (i + k)).take (g j)).toList.toArray = ((((a ++ b).drop k).take (i + k)).take (g j))
+held_048	vector	open	no_progress	open	closed	: (((v.toArray.drop k).take (i + k)).take (g j)).toList = (((v.toList.drop k).take (i + k)).take (g j))
+held_049	mixed_extract	open	no_progress	open	closed	: (((((a ++ b).drop k).take (i + k)).take (g j)).extract k (g i)).toList = (((((a ++ b).toList.drop k).take (i + k)).take (g j)).extract k (g i))
+held_050	legacy_partial	closed	closed	closed	closed	: (((a.drop k).take (i + k)).take (g j)).toList = (((a.extract k a.size).take (i + k)).take (g j)).toList
+held_051	shape_drop	other_shape	n/a	other_shape	n/a	(h : P ((a.drop (g (g j))).toList)) : P (List.drop (g (g j)) a.toList)
+held_052	shape_old	closed	n/a	closed	n/a	(h : P ((a.drop (g (g j))).toList)) : P (List.take (a.size - (g (g j))) (List.drop (g (g j)) a.toList))
+held_053	source	open	closed	open	closed	: (((((s.reverse.toArray.push x).take (i - k)).drop j).take k).drop (g i)).toList = (((((s.reverse.toArray.push x).toList.take (i - k)).drop j).take k).drop (g i))
+held_054	legacy_extract	closed	closed	closed	closed	: (((((s.reverse.toArray.push x).take (i - k)).drop j).take k).drop (g i)).toList = (((((s.reverse.toArray.push x).extract 0 (i - k)).extract j ((s.reverse.toArray.push x).extract 0 (i - k)).size).extract 0 k).extract (g i) ((((s.reverse.toArray.push x).extract 0 (i - k)).extract j ((s.reverse.toArray.push x).extract 0 (i - k)).size).extract 0 k).size).toList
+held_055	legacy_take	closed	closed	closed	closed	: ((s.reverse.toArray.push x).drop (g i - k)).toList = List.take ((s.reverse.toArray.push x).size - (g i - k)) (List.drop (g i - k) (s.reverse.toArray.push x).toList)
+held_056	getElem?	open	closed	open	closed	: (((((a ++ b).take (i - k)).drop j).take k).drop (g i)).toList[k]? = (((((a ++ b).toList.take (i - k)).drop j).take k).drop (g i))[k]?
+held_057	size	open	no_progress	open	closed	: (((((a ++ b).take (i - k)).drop j).take k).drop (g i)).size = (((((a ++ b).toList.take (i - k)).drop j).take k).drop (g i)).length
+held_058	roundtrip	closed	closed	closed	closed	: (((((a ++ b).take (i - k)).drop j).take k).drop (g i)).toList.toArray = (((((a ++ b).take (i - k)).drop j).take k).drop (g i))
+held_059	vector	open	open	open	closed	: ((((v.toArray.take (i - k)).drop j).take k).drop (g i)).toList = ((((v.toList.take (i - k)).drop j).take k).drop (g i))
+held_060	mixed_extract	open	no_progress	open	closed	: ((((((a ++ b).take (i - k)).drop j).take k).drop (g i)).extract k (g i)).toList = ((((((a ++ b).toList.take (i - k)).drop j).take k).drop (g i)).extract k (g i))
+held_061	legacy_partial	closed	closed	closed	closed	: ((((a.take (i - k)).drop j).take k).drop (g i)).toList = ((((a.extract 0 (i - k)).extract j (a.extract 0 (i - k)).size).take k).drop (g i)).toList
+held_062	shape_drop	other_shape	n/a	other_shape	n/a	(h : P ((a.drop (g i - k)).toList)) : P (List.drop (g i - k) a.toList)
+held_063	shape_old	closed	n/a	closed	n/a	(h : P ((a.drop (g i - k)).toList)) : P (List.take (a.size - (g i - k)) (List.drop (g i - k) a.toList))
+held_064	source	open	closed	open	closed	: (((((b ++ (a.drop (g k))).drop (g j)).take (i * k)).drop (j + i)).take k).toList = (((((b ++ (a.drop (g k))).toList.drop (g j)).take (i * k)).drop (j + i)).take k)
+held_065	legacy_extract	closed	closed	closed	closed	: (((((b ++ (a.drop (g k))).drop (g j)).take (i * k)).drop (j + i)).take k).toList = (((((b ++ (a.drop (g k))).extract (g j) (b ++ (a.drop (g k))).size).extract 0 (i * k)).extract (j + i) (((b ++ (a.drop (g k))).extract (g j) (b ++ (a.drop (g k))).size).extract 0 (i * k)).size).extract 0 k).toList
+held_066	legacy_take	open	closed	open	closed	: ((b ++ (a.drop (g k))).drop (g (min i j))).toList = List.take ((b ++ (a.drop (g k))).size - (g (min i j))) (List.drop (g (min i j)) (b ++ (a.drop (g k))).toList)
+held_067	getElem?	open	closed	open	closed	: (((((a ++ b).drop (g j)).take (i * k)).drop (j + i)).take k).toList[k]? = (((((a ++ b).toList.drop (g j)).take (i * k)).drop (j + i)).take k)[k]?
+held_068	size	open	no_progress	open	closed	: (((((a ++ b).drop (g j)).take (i * k)).drop (j + i)).take k).size = (((((a ++ b).toList.drop (g j)).take (i * k)).drop (j + i)).take k).length
+held_069	roundtrip	closed	closed	closed	closed	: (((((a ++ b).drop (g j)).take (i * k)).drop (j + i)).take k).toList.toArray = (((((a ++ b).drop (g j)).take (i * k)).drop (j + i)).take k)
+held_070	vector	open	no_progress	open	closed	: ((((v.toArray.drop (g j)).take (i * k)).drop (j + i)).take k).toList = ((((v.toList.drop (g j)).take (i * k)).drop (j + i)).take k)
+held_071	mixed_extract	open	open	open	closed	: ((((((a ++ b).extract k (g i)).drop (g j)).take (i * k)).drop (j + i)).take k).toList = ((((((a ++ b).toList.extract k (g i)).drop (g j)).take (i * k)).drop (j + i)).take k)
+held_072	legacy_partial	closed	closed	closed	closed	: ((((a.drop (g j)).take (i * k)).drop (j + i)).take k).toList = ((((a.extract (g j) a.size).extract 0 (i * k)).drop (j + i)).take k).toList
+held_073	shape_drop	other_shape	n/a	other_shape	n/a	(h : P ((a.drop (g (min i j))).toList)) : P (List.drop (g (min i j)) a.toList)
+held_074	shape_old	closed	n/a	closed	n/a	(h : P ((a.drop (g (min i j))).toList)) : P (List.take (a.size - (g (min i j))) (List.drop (g (min i j)) a.toList))
+held_075	source	open	closed	open	closed	: (((((((a.take k).reverse).take i).drop (g i)).take j).drop k).take j).toList = (((((((a.take k).reverse).toList.take i).drop (g i)).take j).drop k).take j)
+held_076	legacy_extract	closed	closed	closed	closed	: (((((((a.take k).reverse).take i).drop (g i)).take j).drop k).take j).toList = (((((((a.take k).reverse).extract 0 i).extract (g i) (((a.take k).reverse).extract 0 i).size).extract 0 j).extract k (((((a.take k).reverse).extract 0 i).extract (g i) (((a.take k).reverse).extract 0 i).size).extract 0 j).size).extract 0 j).toList
+held_077	legacy_take	closed	closed	closed	closed	: (((a.take k).reverse).drop (i + j + k)).toList = List.take (((a.take k).reverse).size - (i + j + k)) (List.drop (i + j + k) ((a.take k).reverse).toList)
+held_078	getElem?	open	closed	open	closed	: ((((((a ++ b).take i).drop (g i)).take j).drop k).take j).toList[k]? = ((((((a ++ b).toList.take i).drop (g i)).take j).drop k).take j)[k]?
+held_079	size	open	no_progress	open	closed	: ((((((a ++ b).take i).drop (g i)).take j).drop k).take j).size = ((((((a ++ b).toList.take i).drop (g i)).take j).drop k).take j).length
+held_080	roundtrip	closed	closed	closed	closed	: ((((((a ++ b).take i).drop (g i)).take j).drop k).take j).toList.toArray = ((((((a ++ b).take i).drop (g i)).take j).drop k).take j)
+held_081	vector	open	open	open	closed	: (((((v.toArray.take i).drop (g i)).take j).drop k).take j).toList = (((((v.toList.take i).drop (g i)).take j).drop k).take j)
+held_082	mixed_extract	open	open	open	closed	: (((((((a ++ b).extract k (g i)).take i).drop (g i)).take j).drop k).take j).toList = (((((((a ++ b).toList.extract k (g i)).take i).drop (g i)).take j).drop k).take j)
+held_083	legacy_partial	closed	closed	closed	closed	: (((((a.take i).drop (g i)).take j).drop k).take j).toList = (((((a.extract 0 i).extract (g i) (a.extract 0 i).size).take j).drop k).take j).toList
+held_084	shape_drop	other_shape	n/a	other_shape	n/a	(h : P ((a.drop (i + j + k)).toList)) : P (List.drop (i + j + k) a.toList)
+held_085	shape_old	closed	n/a	closed	n/a	(h : P ((a.drop (i + j + k)).toList)) : P (List.take (a.size - (i + j + k)) (List.drop (i + j + k) a.toList))
+held_086	source	open	closed	open	closed	: ((((((((a.extract j i).map f).drop i).take j).drop (g k)).take i).drop j).take k).toList = ((((((((a.extract j i).map f).toList.drop i).take j).drop (g k)).take i).drop j).take k)
+held_087	legacy_extract	closed	closed	closed	closed	: ((((((((a.extract j i).map f).drop i).take j).drop (g k)).take i).drop j).take k).toList = ((((((((a.extract j i).map f).extract i ((a.extract j i).map f).size).extract 0 j).extract (g k) ((((a.extract j i).map f).extract i ((a.extract j i).map f).size).extract 0 j).size).extract 0 i).extract j ((((((a.extract j i).map f).extract i ((a.extract j i).map f).size).extract 0 j).extract (g k) ((((a.extract j i).map f).extract i ((a.extract j i).map f).size).extract 0 j).size).extract 0 i).size).extract 0 k).toList
+held_088	legacy_take	open	closed	open	closed	: (((a.extract j i).map f).drop (g j + g i)).toList = List.take (((a.extract j i).map f).size - (g j + g i)) (List.drop (g j + g i) ((a.extract j i).map f).toList)
+held_089	getElem?	open	closed	open	closed	: (((((((a ++ b).drop i).take j).drop (g k)).take i).drop j).take k).toList[k]? = (((((((a ++ b).toList.drop i).take j).drop (g k)).take i).drop j).take k)[k]?
+held_090	size	open	no_progress	open	closed	: (((((((a ++ b).drop i).take j).drop (g k)).take i).drop j).take k).size = (((((((a ++ b).toList.drop i).take j).drop (g k)).take i).drop j).take k).length
+held_091	roundtrip	closed	closed	closed	closed	: (((((((a ++ b).drop i).take j).drop (g k)).take i).drop j).take k).toList.toArray = (((((((a ++ b).drop i).take j).drop (g k)).take i).drop j).take k)
+held_092	vector	open	no_progress	open	closed	: ((((((v.toArray.drop i).take j).drop (g k)).take i).drop j).take k).toList = ((((((v.toList.drop i).take j).drop (g k)).take i).drop j).take k)
+held_093	mixed_extract	open	open	open	closed	: ((((((((a ++ b).extract k (g i)).drop i).take j).drop (g k)).take i).drop j).take k).toList = ((((((((a ++ b).toList.extract k (g i)).drop i).take j).drop (g k)).take i).drop j).take k)
+held_094	legacy_partial	closed	closed	closed	closed	: ((((((a.drop i).take j).drop (g k)).take i).drop j).take k).toList = ((((((a.extract i a.size).extract 0 j).extract (g k) ((a.extract i a.size).extract 0 j).size).take i).drop j).take k).toList
+held_095	shape_drop	other_shape	n/a	other_shape	n/a	(h : P ((a.drop (g j + g i)).toList)) : P (List.drop (g j + g i) a.toList)
+held_096	shape_old	closed	n/a	closed	n/a	(h : P ((a.drop (g j + g i)).toList)) : P (List.take (a.size - (g j + g i)) (List.drop (g j + g i) a.toList))
+held_097	negative	open	open	open	open	: ((#[2, 5, 3] : Array Nat).drop 2).toList = []
+held_098	negative	open	no_progress	open	open	: ((#[2, 5, 3] : Array Nat).take 3).toList = [3]
+held_099	negative	open	open	open	open	: ((#[2, 5, 3] : Array Nat).drop 3).toList[0]? = some 3
+held_100	negative	open	no_progress	open	open	: (((#[2, 5, 3] : Array Nat).take 1).drop 1).size = 1
+extra_01	predicate	open	closed	open	closed	: P (a.drop (i + 1)).toList = P (a.toList.drop (i + 1))
+extra_02	predicate	open	closed	open	closed	: P ((a.take j).drop i).toList = P ((a.toList.take j).drop i)
+extra_03	predicate	open	closed	open	closed	: P ((a.drop i).take j).toList = P ((a.toList.drop i).take j)
+extra_04	predicate	open	closed	open	closed	: P ((a.drop j).toList ++ s) = P (a.toList.drop j ++ s)
+extra_05	predicate	closed	closed	closed	closed	: P (s ++ (a.take k).toList) = P (s ++ a.toList.take k)
+extra_06	predicate	open	closed	open	closed	: P ((a.drop i).toList.map f) = P ((a.toList.drop i).map f)
+extra_07	lists	open	closed	open	closed	: ((s.toArray.take j).drop i).toList = (s.take j).drop i
+extra_08	lists	open	closed	open	closed	: ((s.toArray.drop i).take k).toList = (s.drop i).take k
+extra_09	lists	open	closed	open	closed	: ((x :: s).toArray.drop k).toList = (x :: s).drop k
+extra_10	lists	closed	closed	closed	closed	: ((s ++ a.toList).toArray.take k).toList = (s ++ a.toList).take k
+extra_11	lists	open	closed	open	closed	: ((s.map f).toArray.drop j).toList = (s.map f).drop j
+extra_12	lists	open	closed	open	closed	: ((s.take k).toArray.drop j).toList = (s.take k).drop j
+extra_13	reverse	open	closed	open	closed	: a.toList.drop (i + k) = (a.drop (i + k)).toList
+extra_14	reverse	open	closed	open	closed	: (a.toList.take k).drop (i + j) = ((a.take k).drop (i + j)).toList
+extra_15	reverse	open	closed	open	closed	: (a.toList.drop i).take (g k) = ((a.drop i).take (g k)).toList
+extra_16	reverse	open	closed	open	closed	: s.drop (g i) = (s.toArray.drop (g i)).toList
+extra_17	reverse	open	closed	open	closed	: (s.take (j + k)).drop k = ((s.toArray.take (j + k)).drop k).toList
+extra_18	reverse	open	closed	open	closed	: P ((s.drop k).take i) = P ((s.toArray.drop k).take i).toList
+extra_19	extract	open	closed	open	closed	: ((s.toArray.extract j k).drop i).toList = (s.extract j k).drop i
+extra_20	extract	closed	closed	closed	closed	: ((s.toArray.take i).extract j k).toList = (s.take i).extract j k
+extra_21	extract	open	no_progress	open	closed	: ((a.drop i).extract j (g k)).toList.reverse = ((a.toList.drop i).extract j (g k)).reverse
+extra_22	extract	open	closed	open	closed	: P ((a.extract k i).take j).toList = P ((a.toList.extract k i).take j)
+extra_23	extract	open	no_progress	open	closed	: P ((a.take k).extract i j).toList = P ((a.toList.take k).extract i j)
+extra_24	extract	open	closed	open	closed	: s ++ ((b.extract i j).drop k).toList = s ++ (b.toList.extract i j).drop k
+extra_25	consumers	open	closed	open	closed	: (a.drop i).toList.reverse = (a.toList.drop i).reverse
+extra_26	consumers	open	closed	open	closed	: (a.drop i).toList.head? = (a.toList.drop i).head?
+extra_27	consumers	open	closed	open	closed	: x :: ((a.take k).drop j).toList = x :: (a.toList.take k).drop j
+extra_28	consumers	open	closed	open	closed	: ((a.drop j).take k).toList.map f = ((a.toList.drop j).take k).map f
+extra_29	consumers	open	closed	open	closed	: some ((a.drop i).take j).toList.toArray = some ((a.drop i).take j)
+extra_30	consumers	open	closed	open	closed	: ((b.take i).toList.toArray, s) = (b.take i, s)
+extra_31	empty	open	closed	open	closed	: P ((a.take j).drop j).toList = P []
+extra_32	empty	open	closed	open	closed	: ((a.take k).drop k).toList ++ s = [] ++ s
+extra_33	empty	open	closed	open	closed	: s ++ ((a.take i).drop i).toList = s ++ []
+extra_34	empty	open	closed	open	closed	: (((a.extract k j).take i).drop i).toList.reverse = ([] : List α).reverse
+extra_35	empty	closed	closed	closed	closed	: x :: ((s.toArray.take k).drop k).toList = x :: []
+extra_36	empty	open	closed	open	closed	: (((b.drop k).take j).drop j).toList.head? = (none : Option α)
+extra_37	negative	open	open	open	open	: ((#[1, 2, 3] : Array Nat).drop 1).toList.reverse = [2, 3]
+extra_38	negative	open	open	open	open	: ([1, 2, 3] : List Nat).drop 2 = ((#[1, 2, 3] : Array Nat).drop 1).toList
+extra_39	negative	open	no_progress	open	open	: ((#[4, 8] : Array Nat).extract 1 2).toList.head? = some 4
+extra_40	negative	open	open	open	open	: ((([4, 8] : List Nat).toArray.take 1).drop 1).toList ++ [4] = [4, 4]

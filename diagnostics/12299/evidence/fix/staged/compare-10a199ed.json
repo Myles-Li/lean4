@@ -1,0 +1,66 @@
+{
+  "combined": {
+    "module_sha256": "95f805b6a33827c15ce38d4bbb3194503a803f618a94cc431a91a187250c32fc",
+    "exit_code": 1,
+    "diagnostics": "ReverseLength.lean:19:67: error: Tactic `simp` failed with a nested error:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information\n"
+  },
+  "combined_plus_lengths": {
+    "module_sha256": "3123e2d6865ed9c85fec5870b25fb00752d33697ce0cdabc5b4cbcfec4692b57",
+    "exit_code": 0,
+    "diagnostics": ""
+  },
+  "staged_without_lengths": {
+    "module_sha256": "ea036043e8945af2a1f47096e279759878bdb9a29da042a0fe329520bffc3a91",
+    "exit_code": 1,
+    "diagnostics": "ReverseLength.lean:19:67: error: unsolved goals\nα : Type u\nxs : Array α\ni : Nat\n⊢ min (min (i + i) xs.size - i) (xs.size - i) = min i (xs.size - i)\n"
+  },
+  "staged": {
+    "module_sha256": "fc86fd89cc3a049720a39765e4bd01ea24e9a0abec2d3bff85f92b6c75e5c1d4",
+    "exit_code": 0,
+    "diagnostics": ""
+  },
+  "staged_tests": {
+    "lean": "Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)",
+    "module": {
+      "exit_code": 0,
+      "sha256": "fc86fd89cc3a049720a39765e4bd01ea24e9a0abec2d3bff85f92b6c75e5c1d4",
+      "output": ""
+    },
+    "ordinary": {
+      "exit_code": 1,
+      "sha256": "e115b4a9fb382fcce60d044b5947646f1c5e8b42c73929d52c47a1dd27a94f57",
+      "output": "<stdin>:24:51: error: unsolved goals\nα : Type u\nxs ys : Array α\nl : List α\ni j n₁ n₂ n₃ n₄ n₅ : Nat\nx : α\nf : α → α\n⊢ List.take (xs.size - i) (List.drop i xs.toList) = List.drop i xs.toList\n<stdin>:25:69: error: unsolved goals\nα : Type u\nxs ys : Array α\nl : List α\ni j n₁ n₂ n₃ n₄ n₅ : Nat\nx : α\nf : α → α\n⊢ min (min (i + j) xs.size - i) (xs.size - i) = min j (xs.size - i)\n<stdin>:26:67: error: unsolved goals\nα : Type u\nxs ys : Array α\nl : List α\ni j n₁ n₂ n₃ n₄ n₅ : Nat\nx : α\nf : α → α\n⊢ List.take (xs.size - i) (List.drop i (List.map f xs.toList)) = List.drop i (List.map f xs.toList)\n<stdin>:27:50: error: unsolved goals\nα : Type u\nxs ys : Array α\nl : List α\ni j n₁ n₂ n₃ n₄ n₅ : Nat\nx : α\nf : α → α\n⊢ List.take (l.length - i) (List.drop i l) = List.drop i l\n<stdin>:28:52: error: unsolved goals\nα : Type u\nxs ys : Array α\nl : List α\ni j n₁ n₂ n₃ n₄ n₅ : Nat\nx : α\nf : α → α\n⊢ (List.take (xs.size - i) (List.drop i xs.toList)).toArray = xs.extract i\n<stdin>:29:52: error: unsolved goals\nα : Type u\nxs ys : Array α\nl : List α\ni j n₁ n₂ n₃ n₄ n₅ : Nat\nx : α\nf : α → α\n⊢ (List.take i xs.toList).toArray = xs.extract 0 i\n",
+      "failed": [
+        "direct-drop",
+        "mixed-chain",
+        "direct-map",
+        "direct-list",
+        "roundtrip-drop",
+        "roundtrip-take"
+      ]
+    },
+    "opened": {
+      "exit_code": 1,
+      "sha256": "4fbeefe3bc73c990540bf25cfa5b52789d7a4f086b09cdecf1d472dededd8acf",
+      "output": "<stdin>:24:51: error: unsolved goals\nα : Type u\nxs ys : Array α\nl : List α\ni j n₁ n₂ n₃ n₄ n₅ : Nat\nx : α\nf : α → α\n⊢ List.take (xs.size - i) (List.drop i xs.toList) = List.drop i xs.toList\n<stdin>:25:69: error: unsolved goals\nα : Type u\nxs ys : Array α\nl : List α\ni j n₁ n₂ n₃ n₄ n₅ : Nat\nx : α\nf : α → α\n⊢ min (min (i + j) xs.size - i) (xs.size - i) = min j (xs.size - i)\n<stdin>:26:67: error: unsolved goals\nα : Type u\nxs ys : Array α\nl : List α\ni j n₁ n₂ n₃ n₄ n₅ : Nat\nx : α\nf : α → α\n⊢ List.take (xs.size - i) (List.drop i (List.map f xs.toList)) = List.drop i (List.map f xs.toList)\n<stdin>:27:50: error: unsolved goals\nα : Type u\nxs ys : Array α\nl : List α\ni j n₁ n₂ n₃ n₄ n₅ : Nat\nx : α\nf : α → α\n⊢ List.take (l.length - i) (List.drop i l) = List.drop i l\n<stdin>:28:52: error: unsolved goals\nα : Type u\nxs ys : Array α\nl : List α\ni j n₁ n₂ n₃ n₄ n₅ : Nat\nx : α\nf : α → α\n⊢ (List.take (xs.size - i) (List.drop i xs.toList)).toArray = xs.extract i\n<stdin>:29:52: error: unsolved goals\nα : Type u\nxs ys : Array α\nl : List α\ni j n₁ n₂ n₃ n₄ n₅ : Nat\nx : α\nf : α → α\n⊢ (List.take i xs.toList).toArray = xs.extract 0 i\n",
+      "failed": [
+        "direct-drop",
+        "mixed-chain",
+        "direct-map",
+        "direct-list",
+        "roundtrip-drop",
+        "roundtrip-take"
+      ]
+    },
+    "opt_in": {
+      "exit_code": 0,
+      "sha256": "20f1bea1c57b9e8c9a802fdb90049473cd7726b487f373b2dc5bd5a88d1d0a2b",
+      "output": "'ArraySlice.toList_take_extract' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ArraySlice.toList_take_eq_take' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ArraySlice.toList_drop_eq_drop' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ArraySlice.take_size_sub_drop_toList' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "boundaries": 25,
+      "extra_controls": 3,
+      "chain_checks": 62,
+      "failure_restores_goal": true,
+      "local_reverse_rule": true
+    }
+  }
+}

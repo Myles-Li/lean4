@@ -1,0 +1,25 @@
+fused-take-take	((xs.take i).take j).toList = (xs.extract 0 (min j i)).toList
+fused-take-drop	((xs.take i).drop j).toList = (xs.extract j (min (min i xs.size) i)).toList
+fused-drop-take	((xs.drop i).take j).toList = (xs.extract i (min (i + j) xs.size)).toList
+fused-drop-drop	((xs.drop i).drop j).toList = (xs.extract (i+j) (min (i+(xs.size-i)) xs.size)).toList
+post-map-rhs	((xs.map f).drop i).toList = ((xs.toList.map f).drop i).take ((xs.map f).size-i)
+post-list-rhs	(l.toArray.drop i).toList = (l.drop i).take (l.length-i)
+suffix-drop-all	((xs.toList.drop i).take (xs.size-i)).drop (xs.size-i) = []
+suffix-take-eq	((xs.toList.drop i).take (xs.size-i) = (xs.toList.drop i).take j) ↔ (xs.size-i = min j (xs.size-i))
+list-drop-all	((l.drop i).take (l.length-i)).drop (l.length-i) = []
+list-take-eq	((l.drop i).take (l.length-i) = (l.drop i).take j) ↔ (l.length-i = min j (l.length-i))
+take-pop	(xs.take (xs.size - 1)).toList = xs.pop.toList
+take-past-end	(xs.take (xs.size + 1)).toList = xs.toList
+suffix-push	((xs.push x).drop i).toList = ((xs.push x).toList.drop i).take ((xs.push x).size - i)
+suffix-map	((xs.map f).drop i).toList = ((xs.map f).toList.drop i).take ((xs.map f).size - i)
+suffix-reverse	(xs.reverse.drop i).toList = (xs.reverse.toList.drop i).take (xs.reverse.size - i)
+take-to-array	(xs.take i).toList.toArray = (xs.toList.take i).toArray
+suffix-base	(xs.drop i).toList = (xs.toList.drop i).take (xs.size-i)
+nested-take-pop	((xs.drop i).take ((xs.drop i).size - 1)).toList = (xs.drop i).pop.toList
+nested-take-past-end	((xs.take i).take ((xs.take i).size + 1)).toList = (xs.take i).toList
+direct-drop	(xs.drop i).toList = xs.toList.drop i
+mixed-chain	((xs.drop i).take j).toList = (xs.toList.drop i).take j
+direct-map	((xs.map f).drop i).toList = (xs.toList.map f).drop i
+direct-list	(l.toArray.drop i).toList = l.drop i
+roundtrip-drop	(xs.drop i).toList.toArray = xs.drop i
+roundtrip-take	(xs.take i).toList.toArray = xs.take i

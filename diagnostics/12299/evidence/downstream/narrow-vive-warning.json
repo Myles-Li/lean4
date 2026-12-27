@@ -1,0 +1,130 @@
+{
+  "lean": "Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)",
+  "files": [
+    {
+      "file": "Vive/BitMask/Pack.lean",
+      "role": "holdout_dep",
+      "sha256": "e40a33dd9be49e6c0a185555a2ddbce50c2751789ad82695245d5ff4674d018d",
+      "args": [
+        "-j1",
+        "-o",
+        "Vive/BitMask/Pack.olean"
+      ],
+      "exit": 0,
+      "output": "",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "Vive/BitMask/PackProof.lean",
+      "role": "holdout_dep",
+      "sha256": "e0291fcb1d7ff8bfca0af773b7b1605956dce4e6b40c17b82a6474a805151e81",
+      "args": [
+        "-j1",
+        "-o",
+        "Vive/BitMask/PackProof.olean"
+      ],
+      "exit": 0,
+      "output": "Vive/BitMask/PackProof.lean:26:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲\nVive/BitMask/PackProof.lean:27:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲\n",
+      "warnings": 2,
+      "errors": 0
+    },
+    {
+      "file": "Vive/Core/IndexedBuffer/Operations.lean",
+      "role": "holdout_port",
+      "sha256": "72fa14ef4da824e8a1c4f77a4ffdb71f81e3082e5112e6ca3ada087d8d6b5c8f",
+      "args": [
+        "-j1",
+        "-o",
+        "Vive/Core/IndexedBuffer/Operations.olean"
+      ],
+      "exit": 0,
+      "output": "Vive/Core/IndexedBuffer/Operations.lean:204:42: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲\n'Vive.Core.IndexedBuffer.size_materialize' depends on axioms: [propext]\n'_private.Vive.Core.IndexedBuffer.Operations.0.Vive.Core.IndexedBuffer.foldSlice' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'_private.Vive.Core.IndexedBuffer.Operations.0.Vive.Core.IndexedBuffer.splice_eq_updateRun' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "warnings": 1,
+      "errors": 0
+    },
+    {
+      "file": "Vive/Core/IndexedBuffer/Rotation.lean",
+      "role": "holdout_strict",
+      "sha256": "873a39ceca5f1a3f09a082636500819a5c666df4346b1eca365118a18f62bd4f",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "Vive/Core/IndexedBuffer/Rotation.olean"
+      ],
+      "exit": 1,
+      "output": "Vive/Core/IndexedBuffer/Rotation.lean:36:52: error: This simp argument is unused:\n  List.take_of_length_le\n\nHint: Omit it from the simp argument list.\n  [apply] simp [splice, Array.take, Array.drop, List.extract, List.drop_take, List.take_take, Nat.add_sub_of_le h.1,\n    Nat.add_sub_of_le (Nat.le_trans h.1 h.2.1), show min (cut - first) (stop - first) = cut - first by omega,\n    show stop - first - (cut - first) = stop - cut by omega]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n",
+      "warnings": 0,
+      "errors": 1
+    },
+    {
+      "file": "Vive/Core/Compaction/Unread.lean",
+      "role": "holdout_dep",
+      "sha256": "794073dbec9223fa9c78681640cfa730716fbe8384a23d5b61d163317aed5b33",
+      "args": [
+        "-j1",
+        "-o",
+        "Vive/Core/Compaction/Unread.olean"
+      ],
+      "exit": 0,
+      "output": "",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "Vive/Core/Compaction/Cursor.lean",
+      "role": "holdout_strict",
+      "sha256": "536b5c49ec8907290bb48baca02bfb5dbceb1c8a7bc0b39ce86d5bc8f92229de",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "Vive/Core/Compaction/Cursor.olean"
+      ],
+      "exit": 1,
+      "output": "Vive/Core/Compaction/Cursor.lean:55:25: error: This simp argument is unused:\n  Array.drop\n\nHint: Omit it from the simp argument list.\n  [apply] simp [Unread.ofList, List.extract, List.take_of_length_le]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nVive/Core/Compaction/Cursor.lean:55:37: error: This simp argument is unused:\n  List.extract\n\nHint: Omit it from the simp argument list.\n  [apply] simp [Unread.ofList, Array.drop, List.take_of_length_le]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nVive/Core/Compaction/Cursor.lean:55:51: error: This simp argument is unused:\n  List.take_of_length_le\n\nHint: Omit it from the simp argument list.\n  [apply] simp [Unread.ofList, Array.drop, List.extract]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n",
+      "warnings": 0,
+      "errors": 3
+    },
+    {
+      "file": "CursorExplicit.lean",
+      "role": "strict",
+      "sha256": "9f206820b9b874f806cc2886d4632e1e6383873c34e5df1a4b82a9b1525c9219",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 0,
+      "output": "'_private.CursorExplicit.0.Vive.Core.Compaction.startAt_eq_startAtArray' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "RotationExplicit.lean",
+      "role": "strict",
+      "sha256": "ecac4f547c72a3662278e1b422abf251e02b46a61f15b4ef958e492da6965461",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 0,
+      "output": "'Vive.Core.IndexedBuffer.rotateOccupied_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "IndexedBufferExplicit.lean",
+      "role": "strict",
+      "sha256": "a797b8c3e51ea46fd56c2cafa0dbf956b949d8987d29b1f61b58b2fedcde116e",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 0,
+      "output": "'Vive.Core.IndexedBuffer.reverseRange_ok' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    }
+  ]
+}

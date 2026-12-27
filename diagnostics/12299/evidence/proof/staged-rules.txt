@@ -1,0 +1,36 @@
+$ lean --version
+Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)
+Exit 0
+Mode staged
+Array.Lemmas.olean SHA-256 58bbd83b552d5da6ea2e205bbf7c7833beacd19980d05e6468681acba7934425
+ArraySlice.lean SHA-256 fc86fd89cc3a049720a39765e4bd01ea24e9a0abec2d3bff85f92b6c75e5c1d4
+$ lean -j1 -o ArraySlice.olean ArraySlice.lean
+Exit 0
+import ArraySlice
+universe u
+theorem Audit.take_size_sub_drop_toList {α : Type u} {xs : Array α} {i : Nat} : (xs.toList.drop i).take (xs.size - i) = xs.toList.drop i := ArraySlice.take_size_sub_drop_toList
+#print axioms Audit.take_size_sub_drop_toList
+theorem Audit.toList_drop_eq_drop {α : Type u} {xs : Array α} {i : Nat} : (xs.drop i).toList = xs.toList.drop i := ArraySlice.toList_drop_eq_drop
+#print axioms Audit.toList_drop_eq_drop
+theorem Audit.toList_take_extract {α : Type u} {xs : Array α} {i j k : Nat} : ((xs.extract i j).take k).toList = (xs.extract i j).toList.take k := ArraySlice.toList_take_extract
+#print axioms Audit.toList_take_extract
+theorem Audit.toList_take_eq_take {α : Type u} {xs : Array α} {i : Nat} : (xs.take i).toList = xs.toList.take i := ArraySlice.toList_take_eq_take
+#print axioms Audit.toList_take_eq_take
+open scoped ArraySlice
+theorem Audit.mixed {α : Type u} (xs : Array α) (i j : Nat) :
+    ((xs.drop i).take j).toList = (xs.toList.drop i).take j := by
+  simp_array_slices
+#print axioms Audit.mixed
+$ lean -j1 -o Audit.olean Audit.lean
+'Audit.take_size_sub_drop_toList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.toList_drop_eq_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.toList_take_extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.toList_take_eq_take' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0
+$ leanexport Audit -- Audit.take_size_sub_drop_toList Audit.toList_drop_eq_drop Audit.toList_take_extract Audit.toList_take_eq_take Audit.mixed > rules.ndjson
+Export bytes 6508388 SHA-256 03012bf6b74786a5c11ad65830880f47811b86ffb7d3ce78f4bd2a4747c5ed23
+Exit 0
+$ leanchecker --silent --from-export rules.ndjson
+Exit 0
+PASS

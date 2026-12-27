@@ -1,0 +1,31 @@
+[Meta.Tactic.simp.rewrite] direct:1000:
+      (a.drop i).toList
+    ==>
+      List.drop i a.toList
+[Meta.Tactic.simp.rewrite] Array.toList_extract:1000:
+      (a.drop i).toList
+    ==>
+      a.toList.extract i a.size
+[Meta.Tactic.simp.rewrite] Array.toList_extract:1000:
+      (a.drop i).toList
+    ==>
+      a.toList.extract i a.size
+[Meta.Tactic.simp.rewrite] Array.toList_extract:1000:
+      (a.drop i).toList
+    ==>
+      a.toList.extract i a.size
+[Meta.Tactic.simp.rewrite] ↓ direct:1000:
+      (a.drop i).toList
+    ==>
+      List.drop i a.toList
+[Meta.Tactic.simp.rewrite] ↓ direct:1000:
+      (a.drop i).toList
+    ==>
+      List.drop i a.toList
+'DropOverlap.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DropOverlap.directAlone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DropOverlap.extractAlone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DropOverlap.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DropOverlap.swapped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DropOverlap.pre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DropOverlap.preSwapped' depends on axioms: [propext, Classical.choice, Quot.sound]

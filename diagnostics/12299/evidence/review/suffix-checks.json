@@ -1,0 +1,108 @@
+{
+  "lean": "Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)",
+  "mode": "observe",
+  "cases": {
+    "desired-drop": {
+      "source": "70a87ae65049b341c73f88f9af8b914e52ae43e3f7ddbd6e432ab406144839b5",
+      "status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "old-drop": {
+      "source": "201131c4528bc9c2a89a78cf0b42371729a58f4b02e103652de649e7e6758e99",
+      "status": 1,
+      "stdout": "<stdin>:10:2: error: Hypothesis `h` has type\n  P (List.drop i xs.toList)\nbut was expected to have type\n  P (List.take (xs.size - i) (List.drop i xs.toList))\n",
+      "stderr": ""
+    },
+    "desired-take": {
+      "source": "00ffa9d3c8027e19f17119513397e072965ad17e1e3b0ba7fa4ef488830f8998",
+      "status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "desired-outer": {
+      "source": "ec957fabf586c356e0fe203e6ece0fefb51a2d906e58056d8ac4f8e60e98e8aa",
+      "status": 1,
+      "stdout": "<stdin>:10:2: error: Hypothesis `h` has type\n  P (List.take (min (i + j) xs.size - i) (List.drop i xs.toList))\nbut was expected to have type\n  P (List.take j (List.drop i xs.toList))\n",
+      "stderr": ""
+    },
+    "old-then-rw": {
+      "source": "05eca4f461b1d5655310b280c8403017ad4799bf59eeaaf13f36ab12df24e54d",
+      "status": 1,
+      "stdout": "<stdin>:10:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  List.take ?m.8 ?m.9\nin the target expression\n  P (List.drop i xs.toList)\n\nα : Type u\nxs : Array α\ni j : Nat\nP : List α → Prop\nh : P (List.drop i xs.toList)\n⊢ P (List.drop i xs.toList)\n",
+      "stderr": ""
+    },
+    "old-then-rw-pinned": {
+      "source": "e5b6cd2bcd9eb9800c0a683dcd2bd32f59729585215b24cbfa12ff825a20b277",
+      "status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "legacy-nested-drop": {
+      "source": "2fb116b0c7902f123405f3f53378460b5d1e0224d6c6e0857c753c5c5c3e1ee7",
+      "status": 1,
+      "stdout": "<stdin>:9:63: error: unsolved goals\nα : Type u\nxs : Array α\ni j : Nat\nP : List α → Prop\n⊢ min (min (i + (xs.size - i)) xs.size - (i + j)) (xs.size - (i + j)) = min (xs.size - i - j) (xs.size - (i + j))\n",
+      "stderr": ""
+    },
+    "legacy-nested-take": {
+      "source": "499518e0e487f2a62d44b3b6e0002ce6b58ec206877ac30b02b37a5a26d26a70",
+      "status": 1,
+      "stdout": "<stdin>:9:63: error: unsolved goals\nα : Type u\nxs : Array α\ni j : Nat\nP : List α → Prop\n⊢ List.take (min i xs.size - j) (List.drop j xs.toList) =\n    List.take (min i xs.size - j) (List.drop j (List.take i xs.toList))\n",
+      "stderr": ""
+    },
+    "legacy-push": {
+      "source": "73eff2234206258ca05f05762a07b9a833d989f430ba1e59e6aac92511c9da28",
+      "status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "legacy-list": {
+      "source": "e3dca4f8ab72d3e8db71407de89ad66e98fefc8fcc6272765cd25bfa30430d66",
+      "status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "legacy-extract": {
+      "source": "831c55edd89a4ca607001186b54fb0f46df73c16d541a6c879bd0b980ba4121b",
+      "status": 1,
+      "stdout": "<stdin>:9:73: error: unsolved goals\nα : Type u\nxs : Array α\ni j : Nat\nP : List α → Prop\n⊢ List.take (min (i + (min j xs.size - i)) j - (i + j)) (List.drop (i + j) xs.toList) =\n    List.take (min j xs.size - i - j) (List.drop j (List.take (j - i) (List.drop i xs.toList)))\n",
+      "stderr": ""
+    },
+    "legacy-map": {
+      "source": "74964e33469f60b9df123c0c06446e4eba4cabf1fb42d29c853b31b5cac7bac5",
+      "status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "legacy-append": {
+      "source": "b47261d0fc31d1face36d0fb7f79375bf4f87c30b63139e04f051712fc6d6914",
+      "status": 1,
+      "stdout": "<stdin>:9:61: error: unsolved goals\nα : Type u\nxs : Array α\ni j : Nat\nP : List α → Prop\nys : Array α\n⊢ List.take (xs.size + ys.size - i) (List.drop i xs.toList) ++ List.drop (i - xs.size) ys.toList =\n    List.take (xs.size + ys.size - i) (List.drop i (xs.toList ++ ys.toList))\n",
+      "stderr": ""
+    },
+    "invalid-interval": {
+      "source": "12c74f46e48a3a27073b86fb4726bfac97a915529c134f959f2b5f1cbf3af469",
+      "status": 1,
+      "stdout": "<stdin>:8:56: error: unsolved goals\nα : Type u\nxs : Array α\ni j : Nat\nP : List α → Prop\n⊢ List.take (j - i) (List.drop i xs.toList) = List.drop i xs.toList\n",
+      "stderr": ""
+    },
+    "interval-counterexample": {
+      "source": "339ad4e5831e78aa17f553373b877d822ff9d5e387715017757571e340e89928",
+      "status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "size": {
+      "source": "ecec5389625eec5de19cb184cb83703a5ff46cc7c7adc803b3dcc9fa548f85bd",
+      "status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "contract": {
+      "source": "ea8caa71f5228aa41240cf7183f0a00f4701d7dca77764742ec72abf882d5d2b",
+      "status": 1,
+      "stdout": "<stdin>:18:27: error: unsolved goals\nα : Type u\nxs : Array α\ni j : Nat\n⊢ min (min (i + j) xs.size - i) (xs.size - i) = min j (xs.size - i)\n<stdin>:18:36: error: unsolved goals\nα : Type u\nxs : Array α\ni j : Nat\n⊢ List.take (min i xs.size - j) (List.drop j xs.toList) = List.drop j (List.take i xs.toList)\n'Review12299.accepted' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  }
+}

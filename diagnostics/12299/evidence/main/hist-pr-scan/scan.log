@@ -1,0 +1,27 @@
+✔ [1/8] Built Batteries.Control.ForInStep.Basic (488ms)
+✔ [2/10] Built Batteries.Control.ForInStep.Lemmas (562ms)
+✔ [3/15] Built Batteries.CodeAction.Deprecated (1.6s)
+✔ [4/15] Built Batteries.Tactic.Unreachable (625ms)
+✔ [5/16] Built Batteries.Lean.TagAttribute (521ms)
+✔ [6/16] Built Batteries.Linter.UnreachableTactic (1.7s)
+✔ [7/21] Built Batteries.Tactic.Alias (3.8s)
+✔ [8/21] Built Batteries.Tactic.Init (2.2s)
+✔ [10/23] Built Batteries.Lean.AttributeExtra (838ms)
+✔ [11/23] Built Batteries.Tactic.SeqFocus (1.6s)
+✔ [12/23] Built Batteries.Util.ProofWanted (1.2s)
+✔ [13/23] Built Batteries.Linter.UnnecessarySeqFocus (2.9s)
+✔ [14/23] Built Batteries.Linter (615ms)
+✔ [15/23] Built Batteries.Tactic.Basic (551ms)
+✔ [16/23] Built Batteries.Classes.Order (1.8s)
+✔ [17/23] Built Batteries.Data.List.Basic (9.4s)
+✔ [18/23] Built Batteries.Data.UInt (1.6s)
+✔ [19/23] Built Batteries.Data.Array.Basic (11s)
+✔ [20/23] Built Batteries.Data.List.Lemmas (24s)
+✖ [21/23] Building Batteries.Data.Array.Lemmas (3.8s)
+trace: .> LEAN_PATH=WORK/work/.lake/build/lib/lean TOOL/bin/lean WORK/work/Batteries/Data/Array/Lemmas.lean -o WORK/work/.lake/build/lib/lean/Batteries/Data/Array/Lemmas.olean -i WORK/work/.lake/build/lib/lean/Batteries/Data/Array/Lemmas.ilean -c WORK/work/.lake/build/ir/Batteries/Data/Array/Lemmas.c --setup WORK/work/.lake/build/ir/Batteries/Data/Array/Lemmas.setup.json --json
+error: Batteries/Data/Array/Lemmas.lean:44:8: `Array.toList_drop` has already been declared
+error: Lean exited with code 1
+✔ [22/23] Built Batteries.Data.List.Scan (3.9s)
+Some required targets logged failures:
+- Batteries.Data.Array.Lemmas
+error: build failed

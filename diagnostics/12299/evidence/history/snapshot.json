@@ -1,0 +1,528 @@
+{
+  "checked_utc": "2026-12-27 UTC",
+  "issue": {
+    "repo": "leanprover/lean4",
+    "number": 12299,
+    "author": "cmlsharp",
+    "created": "2026-02-04T01:25:13Z",
+    "updated": "2026-02-20T10:50:51Z",
+    "release": {
+      "repo": "leanprover/lean4-nightly",
+      "tag": "nightly-2026-02-03",
+      "asset": "lean-4.29.0-nightly-2026-02-03-linux.tar.zst",
+      "size": 519260875,
+      "sha256": "6a0de69748f899ab8a694c6f7391e0a58d0c229dce249dc60d3af39a043cbb0b"
+    },
+    "state": "open",
+    "comments": 0,
+    "labels": [
+      "bug",
+      "P-high"
+    ],
+    "timeline": [
+      [
+        "labeled",
+        "bug",
+        "2026-02-04T01:25:15Z"
+      ],
+      [
+        "labeled",
+        "P-high",
+        "2026-02-20T10:50:51Z"
+      ]
+    ]
+  },
+  "draft": {
+    "repo": "leanprover/lean4",
+    "number": 12703,
+    "author": "datokrat",
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "updated": "2026-03-10T10:33:03Z",
+    "head": "035baff73b4071e9dfd7c70810fe85a274ab3080",
+    "files": 23,
+    "added": 865,
+    "deleted": 86,
+    "review_comments": 0,
+    "comments": 4,
+    "release": {
+      "repo": "leanprover/lean4-pr-releases",
+      "tag": "pr-release-12703-035baff",
+      "asset": "lean-4.30.0-pre-linux.tar.zst",
+      "size": 680278193,
+      "sha256": "1d07d10f0fc76e5d8c65eaa855e012178b6f524fd1c1033286f7e8b8eba19935"
+    },
+    "base_at_inspection": "007e082b1c04e2d2e168d146405f39e947412124",
+    "merge_base": "333ab1c6f0ce11f33551d6a736054cb72812cad9",
+    "ahead_by": 15,
+    "behind_by": 0,
+    "first_commit": "26a06e86e19725cc24b9018345a30d8212b8693c",
+    "march": {
+      "repo": "leanprover/lean4-nightly",
+      "tag": "nightly-2026-03-05",
+      "asset": "lean-4.30.0-nightly-2026-03-05-linux.tar.zst",
+      "size": 523919614,
+      "sha256": "1a0942f5943b31d6567cbdd393bb4bb051492614f1aa0ccf482bc2feee18340e"
+    },
+    "previous": {
+      "repo": "leanprover/lean4-pr-releases",
+      "tag": "pr-release-12703-8dae7f3",
+      "asset": "lean-4.30.0-pre-linux.tar.zst",
+      "size": 680256423,
+      "sha256": "1a935248eac63d8bc0ba2e84a760e05c77374cc76606db504cef10d7de6cb147"
+    },
+    "bot_replies": [
+      [
+        "2026-03-09T22:39:25Z",
+        4027380373
+      ],
+      [
+        "2026-03-10T10:33:03Z",
+        4030357628
+      ]
+    ]
+  },
+  "zulip": [
+    [
+      571782698,
+      "cmlsharp"
+    ],
+    [
+      571800347,
+      "cmlsharp"
+    ],
+    [
+      571817404,
+      "Kim Morrison"
+    ],
+    [
+      571819928,
+      "Eric Wieser"
+    ],
+    [
+      571820011,
+      "Eric Wieser"
+    ],
+    [
+      571849683,
+      "Robin Arnez"
+    ],
+    [
+      571856021,
+      "cmlsharp"
+    ],
+    [
+      571864322,
+      "Wrenna Robson"
+    ],
+    [
+      571865049,
+      "Wrenna Robson"
+    ],
+    [
+      571865530,
+      "Wrenna Robson"
+    ],
+    [
+      571973531,
+      "cmlsharp"
+    ]
+  ],
+  "review_batteries_1589": [
+    [
+      2738925733,
+      "fgdorais",
+      "2026-01-28T22:44:24Z"
+    ],
+    [
+      2756533652,
+      "eric-wieser",
+      "2026-02-03T00:07:27Z"
+    ],
+    [
+      2761277820,
+      "eric-wieser",
+      "2026-02-03T22:33:11Z"
+    ],
+    [
+      2761296626,
+      "cmlsharp",
+      "2026-02-03T22:37:08Z"
+    ],
+    [
+      2761326297,
+      "cmlsharp",
+      "2026-02-03T22:44:21Z"
+    ],
+    [
+      2762430483,
+      "eric-wieser",
+      "2026-02-04T06:31:50Z"
+    ]
+  ],
+  "sources": {
+    "mathlib": {
+      "repo": "leanprover-community/mathlib4",
+      "commit": "7add7c3c0f9542cc0b7111ba43b5473e48a228aa",
+      "files": [
+        {
+          "path": "Mathlib/Data/List/TakeDrop.lean",
+          "blob": "7d1d91a45a24145a453586016a252694969bac8b",
+          "lines": "42-46"
+        }
+      ]
+    },
+    "before_6860": {
+      "repo": "leanprover/lean4",
+      "commit": "21e8a99eff0f555723e3f59d896efe5d073193de",
+      "files": [
+        {
+          "path": "src/Init/Data/Array/Basic.lean",
+          "blob": "0bfbc138dca6f9055d96520dec2589a31535faab",
+          "lines": "273-281"
+        },
+        {
+          "path": "src/Init/Data/Array/Lemmas.lean",
+          "blob": "581b95340aa0c0726e72aacab50d8eb5d228318e",
+          "lines": "2568-2570"
+        }
+      ]
+    },
+    "merged_6860": {
+      "repo": "leanprover/lean4",
+      "commit": "5b1c6b558af3f78128ac2ea09c2d531f32c0d98a",
+      "files": [
+        {
+          "path": "src/Init/Data/Array/Basic.lean",
+          "blob": "1a30761a29523dbea0da83929dbd09f095cabb33",
+          "lines": "281-288"
+        },
+        {
+          "path": "src/Init/Data/Array/Lemmas.lean",
+          "blob": "30ef78c2bc46d3a02586cb3de1ca8024ee9549c6",
+          "lines": "2574-2576"
+        },
+        {
+          "path": "src/Init/Data/List/Basic.lean",
+          "blob": "ab59af0fa4dbce4b978e105b1dd374d0c7a46f96",
+          "lines": "831-836"
+        }
+      ]
+    },
+    "report": {
+      "repo": "leanprover/lean4-nightly",
+      "commit": "e02a140080b8d7d4b598bffa23fb8bdf6e95e8eb",
+      "ref": "tags/nightly-2026-02-03",
+      "files": [
+        {
+          "path": "src/Init/Data/Array/Basic.lean",
+          "blob": "2d5baf7b89cb185fb6edf9c2d16401b8a8e47546",
+          "lines": "449-465"
+        },
+        {
+          "path": "src/Init/Data/Array/Lemmas.lean",
+          "blob": "663a9c3261a24e532d58704803095b42495b0550",
+          "lines": "2829-2835"
+        },
+        {
+          "path": "src/Init/Data/List/Basic.lean",
+          "blob": "1f380c4130745558bbf26c8c11e48da7e62ff44b",
+          "lines": "958-962"
+        },
+        {
+          "path": "src/Init/Data/List/TakeDrop.lean",
+          "blob": "8ff5a9295f5c1bf394e25c8748788eac439c9611",
+          "lines": "64-66"
+        }
+      ]
+    },
+    "lean": {
+      "repo": "leanprover/lean4",
+      "commit": "10a199ed5bdc1a997d2c8f9775cda8db49d1159e",
+      "ref": "heads/master",
+      "files": [
+        {
+          "path": "src/Init/Data/Array/Basic.lean",
+          "blob": "ef70f05f006203b4b143c329270b8082e83b65aa",
+          "lines": "498-520"
+        },
+        {
+          "path": "src/Init/Data/Array/Lemmas.lean",
+          "blob": "adfc0f44d2bf68b4590f209d24f56c743fcf6530",
+          "lines": "2864-2870,2895-2902,4608-4611"
+        },
+        {
+          "path": "src/Init/Data/List/Basic.lean",
+          "blob": "91c11bbb7c4476d3546a005cfebb532409956385",
+          "lines": "1096-1105"
+        },
+        {
+          "path": "src/Init/Data/List/TakeDrop.lean",
+          "blob": "d4af7853dcae53e60111036a09259cbdf5aece86",
+          "lines": "70-79,262-264"
+        },
+        {
+          "path": "src/Init/Data/Vector/Lemmas.lean",
+          "blob": "d17b78f383a47ce33b8159f5137387f01f31c967",
+          "lines": "584-586,651-652"
+        },
+        {
+          "path": "src/Init/Data/Slice/Array/Lemmas.lean",
+          "blob": "d02dcc8e0b5b78a89b2d900fa83b5ed8c925a18b",
+          "lines": "273-281"
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "blob": "d19e5b11faa7027325c9c9dd732143adb32d911d",
+          "lines": "9,70-72"
+        },
+        {
+          "path": "LICENSE",
+          "blob": "813da297567374691eaae7a88739dbbefd2afdfd",
+          "lines": "1-4"
+        }
+      ]
+    },
+    "batteries": {
+      "repo": "leanprover-community/batteries",
+      "commit": "3424b3f227fd2cd7257cfb26a7f5ad44a6c0a470",
+      "ref": "heads/main",
+      "files": [
+        {
+          "path": "Batteries/Data/Array/Lemmas.lean",
+          "blob": "9f751c807fbafc92e656468fc3b9bb3c123740ad",
+          "lines": "47-49"
+        },
+        {
+          "path": "Batteries/Data/Array/Scan.lean",
+          "blob": "0eabc4578d55dabc2c3c662e910e3aa49180c54c",
+          "lines": "85-101,291-295"
+        },
+        {
+          "path": "lean-toolchain",
+          "blob": "9ba688c9b3a1edc3a40901371f8149ec12c36f88",
+          "lines": "1"
+        },
+        {
+          "path": "LICENSE",
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "lines": "1-3"
+        }
+      ]
+    },
+    "draft_12703": {
+      "repo": "leanprover/lean4",
+      "commit": "035baff73b4071e9dfd7c70810fe85a274ab3080",
+      "files": [
+        {
+          "path": "src/Init/Data/Array/Basic.lean",
+          "blob": "643c5df4fc0d2b137250976d910d6cdaa7cb243e",
+          "lines": "465-483"
+        },
+        {
+          "path": "src/Init/Data/Array/Lemmas.lean",
+          "blob": "83ad80ebcb14ca8257c3637f6c37ecd46f969dd4",
+          "lines": "2855-2866,4561-4567"
+        },
+        {
+          "path": "src/Init/Data/List/Basic.lean",
+          "blob": "e33969570a0b5a868d60b6b8eb4655b6a94ff53d",
+          "lines": "961-967"
+        },
+        {
+          "path": "src/Init/Data/List/Extract.lean",
+          "blob": "9c8d01dfa4c6138af3c32628fa7a49c815e306bd",
+          "lines": "237-251"
+        },
+        {
+          "path": "src/Init/Data/Array/TakeDrop.lean",
+          "blob": "502f00c1b8143bce8c2ace35e9f9c066f254ebb9",
+          "lines": "24-39"
+        }
+      ]
+    },
+    "batteries_before_adaptation": {
+      "repo": "leanprover-community/batteries",
+      "commit": "3d3d15b3de473ab621c0aa88585d75239be7755c",
+      "files": [
+        {
+          "path": "Batteries/Data/Array/Lemmas.lean",
+          "blob": "060a7db05d9f8100060fb65bf1b18d128ddfa90a",
+          "lines": "44-46"
+        },
+        {
+          "path": "Batteries/Data/Array/Scan.lean",
+          "blob": "a3d7910788b06d3655aabfb95bea371d0e109fb5",
+          "lines": "85-100,292"
+        },
+        {
+          "path": "lean-toolchain",
+          "blob": "4de3810e04e7817681a33652e783167571e67e64",
+          "lines": "1"
+        }
+      ]
+    },
+    "batteries_for_draft": {
+      "repo": "leanprover-community/batteries",
+      "commit": "f5a814eb5689959d7cab58b7bf8f51955bd401aa",
+      "files": [
+        {
+          "path": "Batteries/Data/Array/Lemmas.lean",
+          "blob": "e65879bcb66c15253f652f861b381fcd4b359d89",
+          "lines": "40-47"
+        },
+        {
+          "path": "Batteries/Data/Array/Scan.lean",
+          "blob": "562b65ab9ef6853cda779e68a6ea47d89e60f84a",
+          "lines": "85-101,294"
+        },
+        {
+          "path": "lean-toolchain",
+          "blob": "8cacdb0e0b07996dccfeb6c3670b926bd6441d63",
+          "lines": "1"
+        }
+      ]
+    },
+    "archive": {
+      "repo": "leanprover-community/archive",
+      "commit": "4a4a212bfcfdc1bd0bc5c675224bb8476fc6a5b7",
+      "files": [
+        {
+          "path": "zulip_json/113488-general/Over.20eager.20simplification.20of.20Array.2Edrop.json",
+          "blob": "01b08d5017e6254bc12bb7e60ed0e51fd42e861e",
+          "lines": "1"
+        }
+      ]
+    },
+    "vericoding": {
+      "repo": "Beneficial-AI-Foundation/vericoding",
+      "commit": "b265a3b2bce31e09d264306f419e810d02f98f44",
+      "files": [
+        {
+          "path": "vericoded/lean/verified-cogen/claude-sonnet-4/LJ0077.lean",
+          "blob": "6ddd84e9907a69ae905ecb04e73da9e1a799eea9",
+          "lines": "9-15,28-30"
+        }
+      ]
+    },
+    "verso": {
+      "repo": "leanprover/verso",
+      "commit": "95df61b455b669bba319f2b0600dfbae8c47fe79",
+      "files": [
+        {
+          "path": "src/verso-gen/VersoGen/Edit/Basic.lean",
+          "blob": "af6cc0531c2437a71b2702b8ee7cfa62a0dc1584",
+          "lines": "553-561"
+        }
+      ]
+    },
+    "march": {
+      "repo": "leanprover/lean4-nightly",
+      "commit": "333ab1c6f0ce11f33551d6a736054cb72812cad9",
+      "files": [
+        {
+          "path": "src/Init/Data/Array/Basic.lean",
+          "blob": "7f7887b7bfd1b00ff42cfc1c8fac59177c99f515",
+          "lines": "465-481"
+        },
+        {
+          "path": "src/Init/Data/Array/Lemmas.lean",
+          "blob": "0f1ef6d3df90c3dd0ecd4477ae6f0ece12f3a82a",
+          "lines": "2855-2861"
+        },
+        {
+          "path": "src/Init/Data/List/Basic.lean",
+          "blob": "d4deb9493ee02312b9e6c939dc2d30a2153c2daf",
+          "lines": "962-966"
+        }
+      ],
+      "ref": "tags/nightly-2026-03-05"
+    },
+    "draft_previous": {
+      "repo": "leanprover/lean4",
+      "commit": "8dae7f3705f9aec5f955dbb080e97bfe15f4ec32",
+      "files": [
+        {
+          "path": "src/Init/Data/Array/TakeDrop.lean",
+          "blob": "827adee72a85907d6ecc92a11f89496804088226",
+          "lines": "22-26"
+        }
+      ]
+    },
+    "batteries_march": {
+      "repo": "leanprover-community/batteries",
+      "commit": "62d8b462f0a9e25728779c692286e4e2ff287f21",
+      "files": [
+        {
+          "path": "lean-toolchain",
+          "blob": "fd315255c53152e42fd7e58c7962a6768d4accc5",
+          "lines": "1"
+        },
+        {
+          "path": "Batteries/Data/Array/Lemmas.lean",
+          "blob": "060a7db05d9f8100060fb65bf1b18d128ddfa90a",
+          "lines": "44-46"
+        },
+        {
+          "path": "Batteries/Data/Array/Scan.lean",
+          "blob": "a3d7910788b06d3655aabfb95bea371d0e109fb5",
+          "lines": "85-100,292"
+        }
+      ]
+    },
+    "batteries_adaptation": {
+      "repo": "leanprover-community/batteries",
+      "commit": "41fed52f6d4aedca9a491a6c407ffd5bb19b786d",
+      "files": [
+        {
+          "path": "lean-toolchain",
+          "blob": "4de3810e04e7817681a33652e783167571e67e64",
+          "lines": "1"
+        },
+        {
+          "path": "Batteries/Data/Array/Lemmas.lean",
+          "blob": "e65879bcb66c15253f652f861b381fcd4b359d89",
+          "lines": "40-47"
+        },
+        {
+          "path": "Batteries/Data/Array/Scan.lean",
+          "blob": "562b65ab9ef6853cda779e68a6ea47d89e60f84a",
+          "lines": "85-101,294"
+        }
+      ]
+    },
+    "mathlib_before": {
+      "repo": "leanprover-community/mathlib4-nightly-testing",
+      "commit": "299d0a4af8930fecfab5fed3d84c4303ff3eb260",
+      "files": [
+        {
+          "path": "lean-toolchain",
+          "blob": "4de3810e04e7817681a33652e783167571e67e64",
+          "lines": "1"
+        },
+        {
+          "path": "lake-manifest.json",
+          "blob": "8f5b5f1dbc017c26ca4a7c06bcb44195c0d3efec",
+          "lines": "65-73"
+        }
+      ]
+    },
+    "mathlib_after": {
+      "repo": "leanprover-community/mathlib4-nightly-testing",
+      "commit": "66c60e25f3930222e491bf821234551b3c0b7885",
+      "files": [
+        {
+          "path": "lean-toolchain",
+          "blob": "8cacdb0e0b07996dccfeb6c3670b926bd6441d63",
+          "lines": "1"
+        },
+        {
+          "path": "lake-manifest.json",
+          "blob": "34a7b24ce7960b6c79277422dd9d3d6125d887ae",
+          "lines": "65-73"
+        }
+      ]
+    }
+  }
+}

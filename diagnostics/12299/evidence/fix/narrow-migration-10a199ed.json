@@ -1,0 +1,141 @@
+{
+  "lean": "Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)",
+  "patch_sha256": "a232f53a59d9e89a39b8a64d2f5f64c9fc2ec683d17171cdf254f4444500d4de",
+  "runs": {
+    "installed": {
+      "source_sha256": "413881c7a70a38be1bad27dcd1845181d394719a6aab9e540ff5231a30152cab",
+      "exit_code": 1,
+      "passed": [
+        "list-drop-all",
+        "list-take-eq",
+        "take-pop",
+        "take-past-end",
+        "suffix-push",
+        "suffix-map",
+        "suffix-reverse",
+        "take-to-array",
+        "suffix-base",
+        "direct-drop",
+        "mixed-chain",
+        "direct-map",
+        "direct-list"
+      ],
+      "failed": [
+        "fused-take-take",
+        "fused-take-drop",
+        "fused-drop-take",
+        "fused-drop-drop",
+        "post-map-rhs",
+        "post-list-rhs",
+        "suffix-drop-all",
+        "suffix-take-eq",
+        "nested-take-pop",
+        "nested-take-past-end",
+        "roundtrip-drop",
+        "roundtrip-take"
+      ],
+      "diagnostics": "<stdin>:3:75: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j : Nat\nx : α\nf : α → α\n⊢ List.take j (List.take i xs.toList) = List.take (min j i) xs.toList\n<stdin>:4:89: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j : Nat\nx : α\nf : α → α\n⊢ List.drop j (List.take i xs.toList) = List.take (min i xs.size - j) (List.drop j xs.toList)\n<stdin>:5:87: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j : Nat\nx : α\nf : α → α\n⊢ min j (xs.size - i) = min (min (i + j) xs.size - i) (xs.size - i)\n<stdin>:6:99: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j : Nat\nx : α\nf : α → α\n⊢ List.drop (i + j) xs.toList = List.take (min (i + (xs.size - i)) xs.size - (i + j)) (List.drop (i + j) xs.toList)\n<stdin>:7:94: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j : Nat\nx : α\nf : α → α\n⊢ List.drop i (List.map f xs.toList) = List.take (xs.size - i) (List.drop i (List.map f xs.toList))\n<stdin>:8:70: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j : Nat\nx : α\nf : α → α\n⊢ List.drop i l = List.take (l.length - i) (List.drop i l)\n<stdin>:9:73: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j : Nat\nx : α\nf : α → α\n⊢ xs.size ≤ i + (xs.size - i)\n<stdin>:10:113: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j : Nat\nx : α\nf : α → α\n⊢ List.drop i xs.toList = List.take j (List.drop i xs.toList) ↔ xs.size - i = min j (xs.size - i)\n<stdin>:20:87: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j : Nat\nx : α\nf : α → α\n⊢ List.take (xs.size - i - 1) (List.drop i xs.toList) = (List.drop i xs.toList).dropLast\n<stdin>:21:83: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j : Nat\nx : α\nf : α → α\n⊢ List.take (min i xs.size + 1) (List.take i xs.toList) = List.take i xs.toList\n<stdin>:26:52: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j : Nat\nx : α\nf : α → α\n⊢ (List.drop i xs.toList).toArray = xs.extract i\n<stdin>:27:52: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j : Nat\nx : α\nf : α → α\n⊢ (List.take i xs.toList).toArray = xs.extract 0 i\n"
+    },
+    "disabled": {
+      "source_sha256": "acfa09361467638f90e926cef375b255177e56413364b78e16fc8809fd66eb3b",
+      "exit_code": 1,
+      "passed": [
+        "fused-take-take",
+        "fused-take-drop",
+        "fused-drop-take",
+        "fused-drop-drop",
+        "post-map-rhs",
+        "post-list-rhs",
+        "suffix-drop-all",
+        "suffix-take-eq",
+        "list-drop-all",
+        "list-take-eq",
+        "take-pop",
+        "take-past-end",
+        "suffix-push",
+        "suffix-map",
+        "suffix-reverse",
+        "take-to-array",
+        "suffix-base",
+        "nested-take-pop",
+        "nested-take-past-end"
+      ],
+      "failed": [
+        "direct-drop",
+        "mixed-chain",
+        "direct-map",
+        "direct-list",
+        "roundtrip-drop",
+        "roundtrip-take"
+      ],
+      "diagnostics": "<stdin>:22:51: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j : Nat\nx : α\nf : α → α\n⊢ List.take (xs.size - i) (List.drop i xs.toList) = List.drop i xs.toList\n<stdin>:23:69: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j : Nat\nx : α\nf : α → α\n⊢ min (min (i + j) xs.size - i) (xs.size - i) = min j (xs.size - i)\n<stdin>:24:67: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j : Nat\nx : α\nf : α → α\n⊢ List.take (xs.size - i) (List.drop i (List.map f xs.toList)) = List.drop i (List.map f xs.toList)\n<stdin>:25:50: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j : Nat\nx : α\nf : α → α\n⊢ List.take (l.length - i) (List.drop i l) = List.drop i l\n<stdin>:26:52: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j : Nat\nx : α\nf : α → α\n⊢ (List.take (xs.size - i) (List.drop i xs.toList)).toArray = xs.extract i\n<stdin>:27:52: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j : Nat\nx : α\nf : α → α\n⊢ (List.take i xs.toList).toArray = xs.extract 0 i\n"
+    },
+    "fallback": {
+      "source_sha256": "89ca547a616c9b87323812c03739a4f5ecdf98b5031c0e224c7ef5c3cb71d187",
+      "exit_code": 1,
+      "passed": [
+        "fused-take-take",
+        "fused-take-drop",
+        "fused-drop-take",
+        "fused-drop-drop",
+        "post-map-rhs",
+        "post-list-rhs",
+        "suffix-drop-all",
+        "suffix-take-eq",
+        "list-drop-all",
+        "list-take-eq",
+        "take-pop",
+        "take-past-end",
+        "suffix-push",
+        "suffix-map",
+        "suffix-reverse",
+        "take-to-array",
+        "suffix-base",
+        "nested-take-pop",
+        "nested-take-past-end",
+        "direct-drop",
+        "mixed-chain",
+        "direct-map",
+        "direct-list"
+      ],
+      "failed": [
+        "roundtrip-drop",
+        "roundtrip-take"
+      ],
+      "diagnostics": "<stdin>:26:55: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j : Nat\nx : α\nf : α → α\n⊢ (List.take (xs.size - i) (List.drop i xs.toList)).toArray = xs.extract i\n<stdin>:27:55: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j : Nat\nx : α\nf : α → α\n⊢ (List.take i xs.toList).toArray = xs.extract 0 i\n"
+    },
+    "migration": {
+      "source_sha256": "a40a4ca66e5f432d0c01614988c2737b5d43bc56434325b0eff0b351b6c636f0",
+      "exit_code": 0,
+      "passed": [
+        "fused-take-take",
+        "fused-take-drop",
+        "fused-drop-take",
+        "fused-drop-drop",
+        "post-map-rhs",
+        "post-list-rhs",
+        "suffix-drop-all",
+        "suffix-take-eq",
+        "list-drop-all",
+        "list-take-eq",
+        "take-pop",
+        "take-past-end",
+        "suffix-push",
+        "suffix-map",
+        "suffix-reverse",
+        "take-to-array",
+        "suffix-base",
+        "nested-take-pop",
+        "nested-take-past-end",
+        "direct-drop",
+        "mixed-chain",
+        "direct-map",
+        "direct-list",
+        "roundtrip-drop",
+        "roundtrip-take"
+      ],
+      "failed": [],
+      "diagnostics": ""
+    }
+  }
+}

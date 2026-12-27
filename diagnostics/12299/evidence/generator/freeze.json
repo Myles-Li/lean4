@@ -1,0 +1,39 @@
+{
+  "dev": {
+    "by_group": {
+      "bounds": 8,
+      "getElem?": 8,
+      "legacy_extract": 8,
+      "legacy_take": 8,
+      "mixed_extract": 8,
+      "negative": 4,
+      "roundtrip": 8,
+      "shape_drop": 8,
+      "shape_old": 8,
+      "size": 8,
+      "source": 8,
+      "vector": 8
+    },
+    "cases": 92,
+    "sha256": "2404f0f1c72f060a513c92e8bcc59fc499f16d851d76f89e6ad3ac79f3d64a39"
+  },
+  "held": {
+    "by_group": {
+      "bounds": 8,
+      "getElem?": 8,
+      "legacy_extract": 8,
+      "legacy_partial": 8,
+      "legacy_take": 8,
+      "mixed_extract": 8,
+      "negative": 4,
+      "roundtrip": 8,
+      "shape_drop": 8,
+      "shape_old": 8,
+      "size": 8,
+      "source": 8,
+      "vector": 8
+    },
+    "cases": 100,
+    "sha256": "fc0062b6d260daf2b79461cdbd0253ab83cdcea176e75dbdba270b132a9664ec"
+  }
+}

@@ -1,0 +1,14 @@
+src.tar.gz: OK
+latest.tar.zst: OK
+uv.tar.gz: OK
+cadical.tar.gz: OK
+cmake.whl: OK
+main/src/Init/Data/Array/Lemmas.lean: OK
+matched main
+matched source
+matched latest
+identical deps/uv-out/libuv.a False e414ff1dbc8140a5bb92fac6dafb8177f617372ad5acc9bd1e436ad0a675e956 6a031188a9bdd709d052a6766255b84e3f3e88348b5da0440a7ea63b1ae4f290
+identical deps/cad/libcadical.a False 997fa3c8b3131c026bd55dbde4c0d46f8101263138e2aa2af55e7a729469fda1 80cfec8b1b8db6a64853ff418f72817ea749223aa379b3121ffb6b80f821e7d9
+identical deps/cad/cadical False fccc3352414785ea116cace0a7d274b77b9e032d8f1fde77d1c881a239bbd077 5eb72ab98e4941bde7f4721e01d377c0da9c56f1c31b73602a5976065bb9a237
+identical deps/tool/cmake/data/bin/cmake True 8a9076d26dde5fc77f7d9dbe001c047fa2817e53e82983ce9de05e2f6432e704 8a9076d26dde5fc77f7d9dbe001c047fa2817e53e82983ce9de05e2f6432e704
+scratch_exists False

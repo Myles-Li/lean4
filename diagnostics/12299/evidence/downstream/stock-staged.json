@@ -1,0 +1,275 @@
+{
+  "lean": "Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)",
+  "files": [
+    {
+      "file": "ArraySlice.lean",
+      "role": "module",
+      "sha256": "fc86fd89cc3a049720a39765e4bd01ea24e9a0abec2d3bff85f92b6c75e5c1d4",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "ArraySlice.olean"
+      ],
+      "exit": 0,
+      "output": "",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "HumanEval70Import.lean",
+      "role": "strict",
+      "sha256": "350e6649c2ca97a3f780de9dd56b00d6b31ca17e08978dc8a2768d3cc4783823",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 0,
+      "output": "'_private.HumanEval70Import.0.List.Pairwise.toList_arrayTake' depends on axioms: [propext, Classical.choice, Quot.sound]\n'_private.HumanEval70Import.0.List.Pairwise.toList_arrayDrop' depends on axioms: [propext, Classical.choice, Quot.sound]\n'_private.HumanEval70Import.0.Array.count_drop_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n'_private.HumanEval70Import.0.strangeSortArray_of_two_le_size' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "HumanEval70Use.lean",
+      "role": "strict",
+      "sha256": "3cc6290ca763132ba7982c83b7b7d160118b5e2b2216edfed6fa885e4a8382c8",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 0,
+      "output": "'_private.HumanEval70Use.0.List.Pairwise.toList_arrayTake' depends on axioms: [propext, Classical.choice, Quot.sound]\n'_private.HumanEval70Use.0.List.Pairwise.toList_arrayDrop' depends on axioms: [propext, Classical.choice, Quot.sound]\n'_private.HumanEval70Use.0.Array.count_drop_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n'_private.HumanEval70Use.0.strangeSortArray_of_two_le_size' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "OldTake.lean",
+      "role": "strict",
+      "sha256": "051bb2f53bc0acaabb2388f8b7e79ca972dc86c05c94a5cb5fe170638a253eac",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 0,
+      "output": "'_private.OldTake.0.List.Pairwise.toList_arrayTake' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "OldDrop.lean",
+      "role": "strict",
+      "sha256": "1c0723a0ffeab1835220ec7b37f07bf85aee8ff0b73d2aaefae12639c2f0b04b",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 0,
+      "output": "'_private.OldDrop.0.List.Pairwise.toList_arrayDrop' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "OldCount.lean",
+      "role": "strict",
+      "sha256": "3da54a1504637ab208000d5f516dcf4c42a2463cd7346c1d583c70247d8a9796",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 0,
+      "output": "'_private.OldCount.0.Array.count_drop_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "ShortTake.lean",
+      "role": "strict",
+      "sha256": "7210b861e7f03b6a9d7044dc3d15062741f0ee21abe308988b39aa0eaf8fceed",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 0,
+      "output": "'_private.ShortTake.0.List.Pairwise.toList_arrayTake' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "ShortDrop.lean",
+      "role": "strict",
+      "sha256": "2cd2c9c24add0000683d1c7830887915cd8abb5dad3477b02040699920c37938",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 1,
+      "output": "ShortDrop.lean:6:2: error: Type mismatch: After simplification, term\n  drop h\n has type\n  Pairwise R (List.drop i xs.toList)\nbut is expected to have type\n  Pairwise R (List.take (xs.size - i) (List.drop i xs.toList))\n'_private.ShortDrop.0.List.Pairwise.toList_arrayDrop' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n",
+      "warnings": 0,
+      "errors": 1
+    },
+    {
+      "file": "ShortCount.lean",
+      "role": "strict",
+      "sha256": "5ef1af4b0b1b4be3f35fecd786f7d2ead6e68abd01b28baa6f0df7ef8ab1e8fd",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 1,
+      "output": "ShortCount.lean:10:76: error: unsolved goals\nα : Type u_1\ninst✝ : BEq α\nxs : Array α\na : α\nthis : List.count a xs.toList.tail = List.count a xs.toList - if (xs.toList.head? == some a) = true then 1 else 0\n⊢ List.count a (List.take (xs.size - 1) xs.toList.tail) =\n    List.count a xs.toList - if (xs[0]? == some a) = true then 1 else 0\nShortCount.lean:12:24: error: This simp argument is unused:\n  this\n\nHint: Omit it from the simp argument list.\n  [apply] simp [← count_toList, head?_toList]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nShortCount.lean:12:30: error: This simp argument is unused:\n  head?_toList\n\nHint: Omit it from the simp argument list.\n  [apply] simp [← count_toList, this]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n'_private.ShortCount.0.Array.count_drop_one' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 3
+    },
+    {
+      "file": "UseDrop.lean",
+      "role": "strict",
+      "sha256": "14ec6cfd1a51fa849c721a57f2c26aad1488aa48b1eb9332843e4b121b256576",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 0,
+      "output": "'_private.UseDrop.0.List.Pairwise.toList_arrayDrop' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "UseCount.lean",
+      "role": "strict",
+      "sha256": "6497895e3a8ebc56c54813ad3cfd450cc0f23551c44f742497213472fe049058",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 0,
+      "output": "'_private.UseCount.0.Array.count_drop_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "PostCount.lean",
+      "role": "strict",
+      "sha256": "921b3bcef009c269feed3cb5c12fadca18deaf7ca43e538b3361230352c70c2f",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 1,
+      "output": "PostCount.lean:10:76: error: unsolved goals\nα : Type u_1\ninst✝ : BEq α\nxs : Array α\na : α\n⊢ List.count a (List.take (xs.size - 1) xs.toList.tail) =\n    List.count a xs.toList - if (xs[0]? == some a) = true then 1 else 0\nPostCount.lean:11:24: error: This simp argument is unused:\n  ArraySlice.toList_drop_eq_drop\n\nHint: Omit it from the simp argument list.\n  [apply] simp [← count_toList, List.count_tail, head?_toList]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nPostCount.lean:11:56: error: This simp argument is unused:\n  List.count_tail\n\nHint: Omit it from the simp argument list.\n  [apply] simp [← count_toList, ArraySlice.toList_drop_eq_drop, head?_toList]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nPostCount.lean:11:73: error: This simp argument is unused:\n  head?_toList\n\nHint: Omit it from the simp argument list.\n  [apply] simp [← count_toList, ArraySlice.toList_drop_eq_drop, List.count_tail]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n'_private.PostCount.0.Array.count_drop_one' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 4
+    },
+    {
+      "file": "BareDrop.lean",
+      "role": "strict",
+      "sha256": "69e54ff628522f6e6033df7841d7fc9015df96d3a29310d253d40e057fe428c9",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 1,
+      "output": "BareDrop.lean:6:2: error: `simp` made no progress\n'_private.BareDrop.0.List.Pairwise.toList_arrayDrop' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 1
+    },
+    {
+      "file": "BareCount.lean",
+      "role": "strict",
+      "sha256": "222548a05540faf268aad8d36eb10e4432bb3142243b3d1c0c771384eb1315c0",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 1,
+      "output": "BareCount.lean:11:2: error: `simp` made no progress\n'_private.BareCount.0.Array.count_drop_one' depends on axioms: [sorryAx]\n",
+      "warnings": 0,
+      "errors": 1
+    },
+    {
+      "file": "UseSplit.lean",
+      "role": "strict",
+      "sha256": "7b5feb7106c2635c442dd106ea964f0ccf606274b62df5448e90e7844b6c3ddb",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 0,
+      "output": "'_private.UseSplit.0.splitArray_spec_satisfied' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "PreSplit.lean",
+      "role": "strict",
+      "sha256": "af636d3970b908d282911125cfe82644898429c5db3c58c96cc59c0bbde07dbe",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 1,
+      "output": "PreSplit.lean:21:74: error: unsolved goals\nlist : Array Int\nl : Nat\nh_precond : splitArray_precond list l\n⊢ List.take (list.size - l) (List.drop l list.toList) = List.drop l list.toList\nPreSplit.lean:23:8: error: This simp argument is unused:\n  ↓ArraySlice.toList_drop_eq_drop\n\nHint: Omit it from the simp argument list.\n  [apply] simp\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n'_private.PreSplit.0.splitArray_spec_satisfied' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 2
+    },
+    {
+      "file": "CoeffOld.lean",
+      "role": "strict",
+      "sha256": "43899af3aaf3cb8f269cb9c186306c5d2ea9d87de7c0c3752d4f608a2e42c293",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true",
+        "-DautoImplicit=true",
+        "-DrelaxedAutoImplicit=false"
+      ],
+      "exit": 0,
+      "output": "'_private.CoeffOld.0.LeviCivita.Core.LC.coeffAtExp_extract' depends on axioms: [propext, Classical.choice, Quot.sound]\n'_private.CoeffOld.0.LeviCivita.Core.LC.coeffAtExp_extract_cons' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "CoeffPlain.lean",
+      "role": "strict",
+      "sha256": "49a020bc69127cdf8774c49a944cd81b3c9d5bdaefa3f5302632af4fd024ed98",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true",
+        "-DautoImplicit=true",
+        "-DrelaxedAutoImplicit=false"
+      ],
+      "exit": 1,
+      "output": "CoeffPlain.lean:48:90: error: unsolved goals\nxs : Array Term\ni : Nat\ne : Exp\n⊢ List.foldl (fun acc t => if t.exp = e then acc + t.coeff else acc) 0\n      (List.take (xs.size - i) (List.drop i xs.toList)) =\n    List.foldl (fun acc t => if t.exp = e then acc + t.coeff else acc) 0 (List.drop i xs.toList)\n'_private.CoeffPlain.0.LeviCivita.Core.LC.coeffAtExp_extract' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'_private.CoeffPlain.0.LeviCivita.Core.LC.coeffAtExp_extract_cons' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n",
+      "warnings": 0,
+      "errors": 1
+    },
+    {
+      "file": "CoeffUse.lean",
+      "role": "strict",
+      "sha256": "bea7bba10e1456674d3b4c6da53467e17d66ad0e2d0497850f0dfb5265fb9373",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true",
+        "-DautoImplicit=true",
+        "-DrelaxedAutoImplicit=false"
+      ],
+      "exit": 0,
+      "output": "'_private.CoeffUse.0.LeviCivita.Core.LC.coeffAtExp_extract' depends on axioms: [propext, Classical.choice, Quot.sound]\n'_private.CoeffUse.0.LeviCivita.Core.LC.coeffAtExp_extract_cons' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "CoeffExplicit.lean",
+      "role": "strict",
+      "sha256": "400ef6305d07bc390b34170141ad0b3b86cb0be60387e5d604780397a89b0166",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true",
+        "-DautoImplicit=true",
+        "-DrelaxedAutoImplicit=false"
+      ],
+      "exit": 0,
+      "output": "'_private.CoeffExplicit.0.LeviCivita.Core.LC.coeffAtExp_extract' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'_private.CoeffExplicit.0.LeviCivita.Core.LC.coeffAtExp_extract_cons' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    }
+  ]
+}

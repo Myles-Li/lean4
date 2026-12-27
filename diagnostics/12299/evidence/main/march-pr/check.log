@@ -1,0 +1,2 @@
+Lean (version 4.30.0-pre, x86_64-unknown-linux-gnu, commit 035baff73b4071e9dfd7c70810fe85a274ab3080, Release)
+checked 15 positive claims of 113 [('base', [5, 21]), ('bound', [6, 10]), ('context', [3, 20]), ('word', [1, 62])]

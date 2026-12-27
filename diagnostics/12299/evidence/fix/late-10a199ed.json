@@ -1,0 +1,60 @@
+{
+  "lean": "Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)",
+  "source_sha256": "f9f1298fcd4cbdb273e50a33ead9902f82f3f5d732ddaa9ef982ef55a452c513",
+  "runs": {
+    "direct": {
+      "module_sha256": "777794e11ae3041bfdad0f74a9a26249f6be25bab5759655aac5a672d52fb836",
+      "open_goals": [
+        8,
+        13
+      ],
+      "recursion": [
+        23
+      ],
+      "exit": 1,
+      "log": "<stdin>:8:79: error: unsolved goals\nα : Type u\nxs : Array α\ni : Nat\nl : List α\n⊢ List.take (xs.size - 1 - i) (List.drop i xs.toList.dropLast) = List.drop i xs.toList.dropLast\n<stdin>:13:49: error: unsolved goals\nα : Type u\nxs : Array α\ni : Nat\nl : List α\n⊢ List.take (l.length - 1) l.reverse = l.tail.reverse\n<stdin>:23:57: warning: Possibly looping simp theorem: `List.dropLast_eq_take`\n\nNote: Possibly caused by: `trimOne`\n\nHint: You can disable a simp theorem from the default simp set by passing `- theoremName` to `simp`.\n<stdin>:23:51: error: Tactic `simp` failed with a nested error:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information\n",
+      "strict_replay_sha256": "f73ba3f29226d59e40b4240c355b7c98c874915927a83ee4ce560b478b03272d"
+    },
+    "length": {
+      "module_sha256": "f2c5fbde1d211e9a8b1a7e1f450761c0b3cbb0824b8ac26c77cbdcb46b9fd087",
+      "open_goals": [
+        8,
+        13
+      ],
+      "recursion": [
+        23
+      ],
+      "exit": 1,
+      "log": "<stdin>:8:79: error: unsolved goals\nα : Type u\nxs : Array α\ni : Nat\nl : List α\n⊢ List.take (xs.size - 1 - i) (List.drop i xs.toList.dropLast) = List.drop i xs.toList.dropLast\n<stdin>:13:49: error: unsolved goals\nα : Type u\nxs : Array α\ni : Nat\nl : List α\n⊢ List.take (l.length - 1) l.reverse = l.tail.reverse\n<stdin>:23:57: warning: Possibly looping simp theorem: `List.dropLast_eq_take`\n\nNote: Possibly caused by: `trimOne`\n\nHint: You can disable a simp theorem from the default simp set by passing `- theoremName` to `simp`.\n<stdin>:23:51: error: Tactic `simp` failed with a nested error:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information\n",
+      "strict_replay_sha256": "f73ba3f29226d59e40b4240c355b7c98c874915927a83ee4ce560b478b03272d"
+    },
+    "last": {
+      "module_sha256": "129531122d978c0639e15957672bf2322f168fb34948c8be8b8200c6337a3d69",
+      "open_goals": [
+        9,
+        13
+      ],
+      "recursion": [
+        21,
+        23
+      ],
+      "exit": 1,
+      "log": "<stdin>:9:86: error: unsolved goals\nα : Type u\nxs : Array α\ni : Nat\nl : List α\n⊢ (List.take (xs.size - i) (List.drop i xs.toList)).tail = List.drop (i + 1) xs.toList\n<stdin>:13:49: error: unsolved goals\nα : Type u\nxs : Array α\ni : Nat\nl : List α\n⊢ List.take (l.length - 1) l.reverse = l.tail.reverse\n<stdin>:21:93: warning: Possibly looping simp theorem: `List.dropLast_eq_take`\n\nNote: Possibly caused by: `trimOne`\n\nHint: You can disable a simp theorem from the default simp set by passing `- theoremName` to `simp`.\n<stdin>:21:93: error: Tactic `simp` failed with a nested error:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information\n<stdin>:23:57: warning: Possibly looping simp theorem: `List.dropLast_eq_take`\n\nNote: Possibly caused by: `trimOne`\n\nHint: You can disable a simp theorem from the default simp set by passing `- theoremName` to `simp`.\n<stdin>:23:51: error: Tactic `simp` failed with a nested error:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information\n",
+      "strict_replay_sha256": "8b15c6a5119d374b1cf4ef8a47d5ebf16d1bd053e1b1c6456fd5e754773890bd"
+    },
+    "late": {
+      "module_sha256": "b8b48ee6b64c7d99ca0dbe9b425be19a1555cfd9d65029f4a4ee3b913ff71aec",
+      "open_goals": [
+        9,
+        13
+      ],
+      "recursion": [
+        21,
+        23
+      ],
+      "exit": 1,
+      "log": "<stdin>:9:86: error: unsolved goals\nα : Type u\nxs : Array α\ni : Nat\nl : List α\n⊢ (List.take (xs.size - i) (List.drop i xs.toList)).tail = List.drop (i + 1) xs.toList\n<stdin>:13:49: error: unsolved goals\nα : Type u\nxs : Array α\ni : Nat\nl : List α\n⊢ List.take (l.length - 1) l.reverse = l.tail.reverse\n<stdin>:21:93: warning: Possibly looping simp theorem: `List.dropLast_eq_take`\n\nNote: Possibly caused by: `trimOne`\n\nHint: You can disable a simp theorem from the default simp set by passing `- theoremName` to `simp`.\n<stdin>:21:93: error: Tactic `simp` failed with a nested error:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information\n<stdin>:23:57: warning: Possibly looping simp theorem: `List.dropLast_eq_take`\n\nNote: Possibly caused by: `trimOne`\n\nHint: You can disable a simp theorem from the default simp set by passing `- theoremName` to `simp`.\n<stdin>:23:51: error: Tactic `simp` failed with a nested error:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information\n",
+      "strict_replay_sha256": "8b15c6a5119d374b1cf4ef8a47d5ebf16d1bd053e1b1c6456fd5e754773890bd"
+    }
+  }
+}

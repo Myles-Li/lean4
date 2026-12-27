@@ -1,0 +1,12 @@
+diff --git a/src/Init/Data/ByteArray/Basic.lean b/src/Init/Data/ByteArray/Basic.lean
+--- a/src/Init/Data/ByteArray/Basic.lean
++++ b/src/Init/Data/ByteArray/Basic.lean
+@@ -188,7 +188,7 @@
+   funext a b
+   ext1
+   apply Array.ext'
+-  simp [ByteArray.fastAppend, copySlice, ← size_data, - Array.append_assoc]
++  simp [ByteArray.fastAppend, copySlice, ← size_data, - Array.append_assoc, List.drop_eq_nil_of_le]
+ 
+ -- Needs to come after the `csimp` lemma
+ instance : Append ByteArray where

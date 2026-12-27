@@ -1,0 +1,74 @@
+{
+  "archive": "ee64801c1aee01560e541ed48b93f6dfc06d32699db6225692ee30fc9978d7b7",
+  "builds": {
+    "e02a140080b8": {
+      "version": "Lean (version 4.29.0-nightly-2026-02-03, x86_64-unknown-linux-gnu, commit e02a140080b8d7d4b598bffa23fb8bdf6e95e8eb, Release)",
+      "independent": {
+        "sha256": "87b456daf15a7db24c823caec2f769c8dd94b06c0e1c377d8d160e689d6e30a2",
+        "status": 0,
+        "log": ""
+      },
+      "minimal": {
+        "sha256": "9308facebc8e480aa461e8ba1f00dd0cd383bc24a23631b6978fee27cc325195",
+        "status": 0,
+        "log": ""
+      },
+      "trace": {
+        "sha256": "05c0e127bbdcd8190edfbbb746e6ec2da35f96921f914c1d5bcab926276d521b",
+        "status": 0,
+        "log": "[Meta.Tactic.simp.rewrite] ↓d:1000:\n      (xs.extract xs.size).toList\n    ==>\n      List.drop xs.size xs.toList\n[Meta.Tactic.simp.rewrite] List.drop_eq_nil_iff:1000:\n      List.drop xs.size xs.toList = []\n    ==>\n      xs.toList.length ≤ xs.size\n[Meta.Tactic.simp.rewrite] Array.length_toList:1000:\n      xs.toList.length\n    ==>\n      xs.size\n[Meta.Tactic.simp.rewrite] Nat.le_refl:1000:\n      xs.size ≤ xs.size\n    ==>\n      True\n"
+      },
+      "list": {
+        "sha256": "c2aff6d4d443360c0498fe9c1e6f1a195726749019e338841c9a156756fde4ec",
+        "status": 0,
+        "log": "[Meta.Tactic.simp.rewrite] ↓d:1000:\n      (xs.extract xs.size).toList\n    ==>\n      List.drop xs.size xs.toList\n[Meta.Tactic.simp.rewrite] List.drop_eq_nil_iff:1000:\n      List.drop xs.size xs.toList = []\n    ==>\n      xs.toList.length ≤ xs.size\n[Meta.Tactic.simp.rewrite] Array.length_toList:1000:\n      xs.toList.length\n    ==>\n      xs.size\n[Meta.Tactic.simp.rewrite] Nat.le_refl:1000:\n      xs.size ≤ xs.size\n    ==>\n      True\n"
+      }
+    },
+    "333ab1c6f0ce": {
+      "version": "Lean (version 4.30.0-nightly-2026-03-05, x86_64-unknown-linux-gnu, commit 333ab1c6f0ce11f33551d6a736054cb72812cad9, Release)",
+      "independent": {
+        "sha256": "87b456daf15a7db24c823caec2f769c8dd94b06c0e1c377d8d160e689d6e30a2",
+        "status": 0,
+        "log": ""
+      },
+      "minimal": {
+        "sha256": "9308facebc8e480aa461e8ba1f00dd0cd383bc24a23631b6978fee27cc325195",
+        "status": 1,
+        "log": "<stdin>:11:48: error: unsolved goals\nxs : Array Nat\nd : ∀ (a : Array Nat) (i : Nat), (a.drop i).toList = List.drop i a.toList\n⊢ List.drop xs.size xs.toList = []\n"
+      },
+      "trace": {
+        "sha256": "05c0e127bbdcd8190edfbbb746e6ec2da35f96921f914c1d5bcab926276d521b",
+        "status": 1,
+        "log": "<stdin>:12:48: error: unsolved goals\nxs : Array Nat\nd : ∀ (a : Array Nat) (i : Nat), (a.drop i).toList = List.drop i a.toList\n⊢ List.drop xs.size xs.toList = []\n[Meta.Tactic.simp.rewrite] ↓d:1000:\n      (xs.extract xs.size).toList\n    ==>\n      List.drop xs.size xs.toList\n"
+      },
+      "list": {
+        "sha256": "c2aff6d4d443360c0498fe9c1e6f1a195726749019e338841c9a156756fde4ec",
+        "status": 0,
+        "log": "[Meta.Tactic.simp.rewrite] ↓d:1000:\n      (xs.extract xs.size).toList\n    ==>\n      List.drop xs.size xs.toList\n[Meta.Tactic.simp.rewrite] List.drop_eq_nil_iff:1000:\n      List.drop xs.size xs.toList = []\n    ==>\n      xs.toList.length ≤ xs.size\n[Meta.Tactic.simp.rewrite] Array.length_toList:1000:\n      xs.toList.length\n    ==>\n      xs.size\n[Meta.Tactic.simp.rewrite] Nat.le_refl:1000:\n      xs.size ≤ xs.size\n    ==>\n      True\n"
+      }
+    },
+    "7ce91483473c": {
+      "version": "Lean (version 4.39.0-nightly-2026-12-26, x86_64-unknown-linux-gnu, commit 7ce91483473c10498e939add51e96b26f0008bbb, Release)",
+      "independent": {
+        "sha256": "87b456daf15a7db24c823caec2f769c8dd94b06c0e1c377d8d160e689d6e30a2",
+        "status": 0,
+        "log": ""
+      },
+      "minimal": {
+        "sha256": "9308facebc8e480aa461e8ba1f00dd0cd383bc24a23631b6978fee27cc325195",
+        "status": 1,
+        "log": "<stdin>:11:48: error: unsolved goals\nxs : Array Nat\nd : ∀ (a : Array Nat) (i : Nat), (a.drop i).toList = List.drop i a.toList\n⊢ List.drop xs.size xs.toList = []\n"
+      },
+      "trace": {
+        "sha256": "05c0e127bbdcd8190edfbbb746e6ec2da35f96921f914c1d5bcab926276d521b",
+        "status": 1,
+        "log": "<stdin>:12:48: error: unsolved goals\nxs : Array Nat\nd : ∀ (a : Array Nat) (i : Nat), (a.drop i).toList = List.drop i a.toList\n⊢ List.drop xs.size xs.toList = []\n[Meta.Tactic.simp.rewrite] ↓d:1000:\n      (xs.extract xs.size).toList\n    ==>\n      List.drop xs.size xs.toList\n"
+      },
+      "list": {
+        "sha256": "c2aff6d4d443360c0498fe9c1e6f1a195726749019e338841c9a156756fde4ec",
+        "status": 0,
+        "log": "[Meta.Tactic.simp.rewrite] ↓d:1000:\n      (xs.extract xs.size).toList\n    ==>\n      List.drop xs.size xs.toList\n[Meta.Tactic.simp.rewrite] List.drop_eq_nil_iff:1000:\n      List.drop xs.size xs.toList = []\n    ==>\n      xs.toList.length ≤ xs.size\n[Meta.Tactic.simp.rewrite] Array.length_toList:1000:\n      xs.toList.length\n    ==>\n      xs.size\n[Meta.Tactic.simp.rewrite] Nat.le_refl:1000:\n      xs.size ≤ xs.size\n    ==>\n      True\n"
+      }
+    }
+  }
+}

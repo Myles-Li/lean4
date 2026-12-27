@@ -1,0 +1,55 @@
+four exit 0
+[Meta.Tactic.simp.rewrite] Array.toList_extract:1000:
+      ((xs.drop i).drop j).toList
+    ==>
+      (xs.drop i).toList.extract j (xs.drop i).size
+[Meta.Tactic.simp.rewrite] unfold List.extract, (xs.drop i).toList.extract j
+      (xs.drop i).size ==> List.take ((xs.drop i).size - j) (List.drop j (xs.drop i).toList)
+[Meta.Tactic.simp.rewrite] Array.size_eq_length_toList:1000:
+      (xs.drop i).size
+    ==>
+      (xs.drop i).toList.length
+[Meta.Tactic.simp.rewrite] Array.toList_extract:1000:
+      (xs.drop i).toList
+    ==>
+      xs.toList.extract i xs.size
+[Meta.Tactic.simp.rewrite] unfold List.extract, xs.toList.extract i
+      xs.size ==> List.take (xs.size - i) (List.drop i xs.toList)
+[Meta.Tactic.simp.rewrite] Array.size_eq_length_toList:1000:
+      xs.size
+    ==>
+      xs.toList.length
+[Meta.Tactic.simp.rewrite] ← List.drop_eq_extract:1000:
+      List.take (xs.toList.length - i) (List.drop i xs.toList)
+    ==>
+      List.drop i xs.toList
+[Meta.Tactic.simp.rewrite] ← List.drop_eq_extract:1000:
+      List.take ((List.drop i xs.toList).length - j) (List.drop j (List.drop i xs.toList))
+    ==>
+      List.drop j (List.drop i xs.toList)
+[Meta.Tactic.simp.rewrite] List.drop_drop:1000:
+      List.drop j (List.drop i xs.toList)
+    ==>
+      List.drop (i + j) xs.toList
+[Meta.Tactic.simp.rewrite] eq_self:1000:
+      List.drop (i + j) xs.toList = List.drop (i + j) xs.toList
+    ==>
+      True
+omit List.extract exit 1
+<stdin>:6:66: error: unsolved goals
+α : Type
+xs : Array α
+i j k : Nat
+f : List α → Nat
+⊢ List.take (xs.size - i - j) (List.drop j (List.take (xs.size - i) (List.drop i xs.toList))) =
+    List.drop (i + j) xs.toList
+omit only exit 1
+<stdin>:7:30: warning: Possibly looping simp theorem: `Array.size_eq_length_toList`
+
+Note: Possibly caused by: `Array.length_toList`
+
+Hint: You can disable a simp theorem from the default simp set by passing `- theoremName` to `simp`.
+<stdin>:7:2: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information

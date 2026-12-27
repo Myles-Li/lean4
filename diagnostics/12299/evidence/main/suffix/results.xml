@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Linux-g++"
+	tests="52"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname="redacted"
+	time="30"
+	timestamp="2026-12-28T01:14:12"
+	>
+	<testcase name="elab/PArray_forM.lean" classname="elab/PArray_forM.lean" time="1.06403" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false PArray_forM.lean
+ok
+ok
+ok
+ok
+ok
+</system-out>
+	</testcase>
+	<testcase name="elab/array1.lean" classname="elab/array1.lean" time="1.12553" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false array1.lean
+@Array.mk : {α : Type u_1} → List α → Array α
+@Array.casesOn : {α : Type u_2} →
+  {motive : Array α → Sort u_1} → (t : Array α) → ((toList : List α) → motive { toList := toList }) → motive t
+array1.lean:22:0-22:24: warning: declaration uses `sorry`
+array1.lean:24:0-24:24: warning: declaration uses `sorry`
+</system-out>
+	</testcase>
+	<testcase name="elab/arrayDecEq.lean" classname="elab/arrayDecEq.lean" time="0.581925" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false arrayDecEq.lean
+</system-out>
+	</testcase>
+	<testcase name="elab/arrayGetU.lean" classname="elab/arrayGetU.lean" time="0.563675" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false arrayGetU.lean
+i j : Nat
+a : Array Nat
+v : Nat
+h₁ : i &lt; a.size
+h₂ : j &lt; a.size
+h₃ : i = j
+⊢ f a i v h₁ = f a j v h₂
+i j : Nat
+a : Array Nat
+v : Nat
+h₁ : 0 + i &lt; a.size
+h₂ : j &lt; a.size
+h₃ : i = j
+⊢ f a i v (Nat.zero_add i ▸ h₁) = f a j v h₂
+</system-out>
+	</testcase>
+	<testcase name="elab/array_decidable_eq_module.lean" classname="elab/array_decidable_eq_module.lean" time="0.501579" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false array_decidable_eq_module.lean
+</system-out>
+	</testcase>
+	<testcase name="elab/array_isEqvAux.lean" classname="elab/array_isEqvAux.lean" time="1.29152" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false array_isEqvAux.lean
+</system-out>
+	</testcase>
+	<testcase name="elab/array_map_module.lean" classname="elab/array_map_module.lean" time="0.49881" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false array_map_module.lean
+</system-out>
+	</testcase>
+	<testcase name="elab/array_mark_linear.lean" classname="elab/array_mark_linear.lean" time="0.541301" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false array_mark_linear.lean
+</system-out>
+	</testcase>
+	<testcase name="elab/array_modify_module.lean" classname="elab/array_modify_module.lean" time="0.512371" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false array_modify_module.lean
+</system-out>
+	</testcase>
+	<testcase name="elab/array_offn_module.lean" classname="elab/array_offn_module.lean" time="0.468902" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false array_offn_module.lean
+</system-out>
+	</testcase>
+	<testcase name="elab/array_simp.lean" classname="elab/array_simp.lean" time="0.572423" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false array_simp.lean
+</system-out>
+	</testcase>
+	<testcase name="elab/array_zipWith_module.lean" classname="elab/array_zipWith_module.lean" time="0.467246" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false array_zipWith_module.lean
+</system-out>
+	</testcase>
+	<testcase name="elab/bv_extract.lean" classname="elab/bv_extract.lean" time="0.739737" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false bv_extract.lean
+</system-out>
+	</testcase>
+	<testcase name="elab/byteSliceIssue.lean" classname="elab/byteSliceIssue.lean" time="0.657855" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false byteSliceIssue.lean
+@forIn.loop.eq_1 : ∀ {m : Type u_1 → Type u_2} {β : Type u_1} [inst : Monad m] (f : UInt8 → β → m (ForInStep β))
+  (arr : ByteArray) (off _end i : Nat) (b : β),
+  forIn.loop f arr off _end i b =
+    if h : i &lt; _end then do
+      let __do_lift ← f (arr.get! i) b
+      match __do_lift with
+        | ForInStep.done b =&gt; pure b
+        | ForInStep.yield b =&gt; forIn.loop f arr off _end (i + 1) b
+    else pure b
+</system-out>
+	</testcase>
+	<testcase name="elab/bytearray.lean" classname="elab/bytearray.lean" time="0.602984" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false bytearray.lean
+[1, 2, 3]
+[1, 20, 3, 4]
+[1, 20, 30, 4]
+[1, 20, 3, 4]
+4
+[1, 20, 3, 4, 1, 20, 3, 4]
+[20, 3]
+11774739814239950349
+11774739814239950349
+true
+true
+</system-out>
+	</testcase>
+	<testcase name="elab/bytearray_eq.lean" classname="elab/bytearray_eq.lean" time="0.609457" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false bytearray_eq.lean
+</system-out>
+	</testcase>
+	<testcase name="elab/bytearray_order.lean" classname="elab/bytearray_order.lean" time="2.21792" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false bytearray_order.lean
+</system-out>
+	</testcase>
+	<testcase name="elab/bytearray_wide_accessors.lean" classname="elab/bytearray_wide_accessors.lean" time="0.726506" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false bytearray_wide_accessors.lean
+</system-out>
+	</testcase>
+	<testcase name="elab/byteslice.lean" classname="elab/byteslice.lean" time="1.03058" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false byteslice.lean
+</system-out>
+	</testcase>
+	<testcase name="elab/cbv_array.lean" classname="elab/cbv_array.lean" time="0.718926" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false cbv_array.lean
+</system-out>
+	</testcase>
+	<testcase name="elab/compile_array_exchange.lean" classname="elab/compile_array_exchange.lean" time="0.635625" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false compile_array_exchange.lean
+</system-out>
+	</testcase>
+	<testcase name="elab/compile_recursive_array_access.lean" classname="elab/compile_recursive_array_access.lean" time="0.506839" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false compile_recursive_array_access.lean
+</system-out>
+	</testcase>
+	<testcase name="elab/exposeArrayBack.lean" classname="elab/exposeArrayBack.lean" time="0.47698" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false exposeArrayBack.lean
+</system-out>
+	</testcase>
+	<testcase name="elab/extractClosed.lean" classname="elab/extractClosed.lean" time="0.490676" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false extractClosed.lean
+</system-out>
+	</testcase>
+	<testcase name="elab/extract_array_lit.lean" classname="elab/extract_array_lit.lean" time="0.802698" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false extract_array_lit.lean
+</system-out>
+	</testcase>
+	<testcase name="elab/extract_lets.lean" classname="elab/extract_lets.lean" time="0.748862" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false extract_lets.lean
+</system-out>
+	</testcase>
+	<testcase name="elab/floatarray.lean" classname="elab/floatarray.lean" time="0.536146" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false floatarray.lean
+</system-out>
+	</testcase>
+	<testcase name="elab/forInPArray.lean" classname="elab/forInPArray.lean" time="0.691391" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false forInPArray.lean
+</system-out>
+	</testcase>
+	<testcase name="elab/grind_array.lean" classname="elab/grind_array.lean" time="0.497891" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false grind_array.lean
+</system-out>
+	</testcase>
+	<testcase name="elab/grind_array_attach.lean" classname="elab/grind_array_attach.lean" time="11.6876" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false grind_array_attach.lean
+</system-out>
+	</testcase>
+	<testcase name="elab/grind_array_set_chain.lean" classname="elab/grind_array_set_chain.lean" time="1.32557" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false grind_array_set_chain.lean
+</system-out>
+	</testcase>
+	<testcase name="elab/grind_lint_array.lean" classname="elab/grind_lint_array.lean" time="8.31487" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false grind_lint_array.lean
+</system-out>
+	</testcase>
+	<testcase name="elab/grind_vector.lean" classname="elab/grind_vector.lean" time="0.696734" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false grind_vector.lean
+</system-out>
+	</testcase>
+	<testcase name="elab/matchArrayLit.lean" classname="elab/matchArrayLit.lean" time="0.58002" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false matchArrayLit.lean
+</system-out>
+	</testcase>
+	<testcase name="elab/missingSizeOfArrayGetThm.lean" classname="elab/missingSizeOfArrayGetThm.lean" time="0.620687" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false missingSizeOfArrayGetThm.lean
+</system-out>
+	</testcase>
+	<testcase name="elab/never_extract.lean" classname="elab/never_extract.lean" time="0.476115" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false never_extract.lean
+</system-out>
+	</testcase>
+	<testcase name="elab/parray1.lean" classname="elab/parray1.lean" time="0.547827" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false parray1.lean
+</system-out>
+	</testcase>
+	<testcase name="elab/ppVector.lean" classname="elab/ppVector.lean" time="0.390683" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false ppVector.lean
+</system-out>
+	</testcase>
+	<testcase name="elab/sarray.lean" classname="elab/sarray.lean" time="0.602132" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false sarray.lean
+[Compiler.IR] [result]
+    def ByteArray.foldlMUnsafe.fold._at_.computeByteHash.spec_0 (x_1 : @&amp; obj) (x_2 : usize) (x_3 : usize) (x_4 : u64) : u64 :=
+      let x_5 : u8 := USize.decEq x_2 x_3;
+      case x_5 : u8 of
+      Bool.false →
+        let x_6 : u8 := ByteArray.uget x_1 x_2 ◾;
+        let x_7 : u64 := UInt8.toUInt64 x_6;
+        let x_8 : u64 := mixHash x_4 x_7;
+        let x_9 : usize := 1;
+        let x_10 : usize := USize.add x_2 x_9;
+        let x_11 : u64 := ByteArray.foldlMUnsafe.fold._at_.computeByteHash.spec_0 x_1 x_10 x_3 x_8;
+        ret x_11
+      Bool.true →
+        ret x_4
+    def ByteArray.foldlMUnsafe.fold._at_.computeByteHash.spec_0._boxed (x_1 : obj) (x_2 : tobj) (x_3 : tobj) (x_4 : obj) : obj :=
+      let x_5 : usize := unbox x_2;
+      dec x_2;
+      let x_6 : ...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="elab/sarray_mark_linear.lean" classname="elab/sarray_mark_linear.lean" time="0.6507" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false sarray_mark_linear.lean
+</system-out>
+	</testcase>
+	<testcase name="elab/simpArrayIdx.lean" classname="elab/simpArrayIdx.lean" time="0.502439" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false simpArrayIdx.lean
+</system-out>
+	</testcase>
+	<testcase name="elab/simpLoopBug.lean" classname="elab/simpLoopBug.lean" time="0.499449" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false simpLoopBug.lean
+</system-out>
+	</testcase>
+	<testcase name="elab/simpLoopProtection.lean" classname="elab/simpLoopProtection.lean" time="1.41788" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false simpLoopProtection.lean
+</system-out>
+	</testcase>
+	<testcase name="elab/simple_ground_extraction.lean" classname="elab/simple_ground_extraction.lean" time="0.735318" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false simple_ground_extraction.lean
+</system-out>
+	</testcase>
+	<testcase name="elab/slice.lean" classname="elab/slice.lean" time="2.38528" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false slice.lean
+</system-out>
+	</testcase>
+	<testcase name="elab/slice_order.lean" classname="elab/slice_order.lean" time="1.10404" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false slice_order.lean
+</system-out>
+	</testcase>
+	<testcase name="elab/string_slice.lean" classname="elab/string_slice.lean" time="3.29478" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false string_slice.lean
+</system-out>
+	</testcase>
+	<testcase name="elab/subarray_split.lean" classname="elab/subarray_split.lean" time="1.09899" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false subarray_split.lean
+</system-out>
+	</testcase>
+	<testcase name="elab/toArrayEq.lean" classname="elab/toArrayEq.lean" time="0.543313" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false toArrayEq.lean
+</system-out>
+	</testcase>
+	<testcase name="elab/to_array_csimp.lean" classname="elab/to_array_csimp.lean" time="0.499358" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false to_array_csimp.lean
+</system-out>
+	</testcase>
+	<testcase name="elab/vector_decidable_eq_module.lean" classname="elab/vector_decidable_eq_module.lean" time="0.452204" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false vector_decidable_eq_module.lean
+</system-out>
+	</testcase>
+	<testcase name="elab/vector_mark_linear.lean" classname="elab/vector_mark_linear.lean" time="0.532354" status="run">
+		<properties/>
+		<system-out>++ lean --root=.. -DprintMessageEndPos=true -Dlinter.all=false -Dlinter.deprecated=true -Dlinter.deprecated.syntax=true -Dlinter.deprecatedCoercions=true -DElab.inServer=true -Dcompiler.postponeCompile=false vector_mark_linear.lean
+</system-out>
+	</testcase>
+</testsuite>

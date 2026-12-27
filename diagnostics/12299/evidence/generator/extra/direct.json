@@ -1,0 +1,1624 @@
+{
+ "version": "Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)",
+ "module_sha256": "777794e11ae3041bfdad0f74a9a26249f6be25bab5759655aac5a672d52fb836",
+ "split": "extra",
+ "baseline_sha256": "874ef3a2665cf3ce4b8147a6d9b11e96ceb76490e7963a47fee142bed60e97cb",
+ "compile": {
+  "args": [
+   "-j1",
+   "-o",
+   "DirectSlices.olean",
+   "DirectSlices.lean"
+  ],
+  "exit": 0,
+  "stdout": "",
+  "stderr": ""
+ },
+ "ordinary": {
+  "attempts": {
+   "args": [
+    "-j1",
+    "--stdin",
+    "--json"
+   ],
+   "input_sha256": "ace88eb0271fd9f2ebd353eae7c86d1fdc0c6c2ae3253c0119081f853b687975",
+   "exit": 1,
+   "messages": [
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na : Array α\ni : Nat\nP : List α → Prop\n⊢ P (List.take (a.size - (i + 1)) (List.drop (i + 1) a.toList)) ↔ P (List.drop (i + 1) a.toList)",
+     "endPos": {
+      "column": 83,
+      "line": 9
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 76,
+      "line": 9
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na : Array α\ni j : Nat\nP : List α → Prop\n⊢ P (List.take (min j a.size - i) (List.drop i a.toList)) ↔ P (List.drop i (List.take j a.toList))",
+     "endPos": {
+      "column": 89,
+      "line": 10
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 82,
+      "line": 10
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na : Array α\ni j : Nat\nP : List α → Prop\n⊢ P (List.take (min (i + j) a.size - i) (List.drop i a.toList)) ↔ P (List.take j (List.drop i a.toList))",
+     "endPos": {
+      "column": 89,
+      "line": 11
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 82,
+      "line": 11
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na : Array α\nj : Nat\ns : List α\nP : List α → Prop\n⊢ P (List.take (a.size - j) (List.drop j a.toList) ++ s) ↔ P (List.drop j a.toList ++ s)",
+     "endPos": {
+      "column": 83,
+      "line": 12
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 76,
+      "line": 12
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na : Array α\ni : Nat\nf : α → α\nP : List α → Prop\n⊢ P (List.take (a.size - i) (List.drop i (List.map f a.toList))) ↔ P (List.drop i (List.map f a.toList))",
+     "endPos": {
+      "column": 87,
+      "line": 14
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 80,
+      "line": 14
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\ni j : Nat\ns : List α\n⊢ List.take (min j s.length - i) (List.drop i (List.take j s)) = List.drop i (List.take j s)",
+     "endPos": {
+      "column": 84,
+      "line": 15
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 77,
+      "line": 15
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\ni k : Nat\ns : List α\n⊢ List.take k (List.take (s.length - i) (List.drop i s)) = List.take k (List.drop i s)",
+     "endPos": {
+      "column": 84,
+      "line": 16
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 77,
+      "line": 16
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\nk : Nat\nx : α\ns : List α\n⊢ List.take (s.length + 1 - k) (List.drop k (x :: s)) = List.drop k (x :: s)",
+     "endPos": {
+      "column": 80,
+      "line": 17
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 73,
+      "line": 17
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\nj : Nat\nf : α → α\ns : List α\n⊢ List.take (s.length - j) (List.drop j (List.map f s)) = List.drop j (List.map f s)",
+     "endPos": {
+      "column": 82,
+      "line": 19
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 75,
+      "line": 19
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\nj k : Nat\ns : List α\n⊢ List.take (min k s.length - j) (List.drop j (List.take k s)) = List.drop j (List.take k s)",
+     "endPos": {
+      "column": 84,
+      "line": 20
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 77,
+      "line": 20
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na : Array α\ni k : Nat\n⊢ List.drop (i + k) a.toList = List.take (a.size - (i + k)) (List.drop (i + k) a.toList)",
+     "endPos": {
+      "column": 77,
+      "line": 21
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 70,
+      "line": 21
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na : Array α\ni j k : Nat\n⊢ List.drop (i + j) (List.take k a.toList) = List.take (min k a.size - (i + j)) (List.drop (i + j) a.toList)",
+     "endPos": {
+      "column": 95,
+      "line": 22
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 88,
+      "line": 22
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na : Array α\ni k : Nat\ng : Nat → Nat\n⊢ min (g k) (a.size - i) = min (min (i + g k) a.size - i) (a.size - i)",
+     "endPos": {
+      "column": 91,
+      "line": 23
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 84,
+      "line": 23
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\ni : Nat\ng : Nat → Nat\ns : List α\n⊢ List.drop (g i) s = List.take (s.length - g i) (List.drop (g i) s)",
+     "endPos": {
+      "column": 74,
+      "line": 24
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 67,
+      "line": 24
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\nj k : Nat\ns : List α\n⊢ List.drop k (List.take (j + k) s) = List.take (min (j + k) s.length - k) (List.drop k (List.take (j + k) s))",
+     "endPos": {
+      "column": 96,
+      "line": 25
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 89,
+      "line": 25
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\ni k : Nat\ns : List α\nP : List α → Prop\n⊢ P (List.take i (List.drop k s)) ↔ P (List.take i (List.take (s.length - k) (List.drop k s)))",
+     "endPos": {
+      "column": 90,
+      "line": 26
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 83,
+      "line": 26
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\ni j k : Nat\ns : List α\n⊢ List.take (min (k - j) (s.length - j) - i) (List.drop i (List.take (k - j) (List.drop j s))) =\n    List.drop i (List.take (k - j) (List.drop j s))",
+     "endPos": {
+      "column": 94,
+      "line": 27
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 87,
+      "line": 27
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na : Array α\ni j k : Nat\ng : Nat → Nat\n⊢ min (min (i + g k) a.size - (i + j)) (a.size - (i + j)) = min (g k - j) (a.size - (i + j))",
+     "endPos": {
+      "column": 119,
+      "line": 29
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 112,
+      "line": 29
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na : Array α\ni j k : Nat\nP : List α → Prop\n⊢ P (List.take (min (k + j) i - k) (List.drop k a.toList)) ↔ P (List.take j (List.take (i - k) (List.drop k a.toList)))",
+     "endPos": {
+      "column": 99,
+      "line": 30
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 92,
+      "line": 30
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na : Array α\ni j k : Nat\nP : List α → Prop\n⊢ P (List.take (min j k - i) (List.drop i a.toList)) ↔ P (List.take (j - i) (List.drop i (List.take k a.toList)))",
+     "endPos": {
+      "column": 99,
+      "line": 31
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 92,
+      "line": 31
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\nb : Array α\ni j k : Nat\ns : List α\n⊢ List.take (min (i + (min j b.size - i)) j - (i + k)) (List.drop (i + k) b.toList) =\n    List.drop k (List.take (j - i) (List.drop i b.toList))",
+     "endPos": {
+      "column": 103,
+      "line": 32
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 96,
+      "line": 32
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na : Array α\ni : Nat\n⊢ List.take (a.size - i) (List.drop i a.toList) = List.drop i a.toList",
+     "endPos": {
+      "column": 83,
+      "line": 33
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 76,
+      "line": 33
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na : Array α\ni : Nat\n⊢ (List.take (a.size - i) (List.drop i a.toList)).head? = a[i]?",
+     "endPos": {
+      "column": 79,
+      "line": 34
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 72,
+      "line": 34
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na : Array α\nj k : Nat\nx : α\n⊢ List.take (min k a.size - j) (List.drop j a.toList) = List.drop j (List.take k a.toList)",
+     "endPos": {
+      "column": 93,
+      "line": 35
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 86,
+      "line": 35
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na : Array α\nj k : Nat\nf : α → α\n⊢ min (min (j + k) a.size - j) (a.size - j) = min k (a.size - j)",
+     "endPos": {
+      "column": 97,
+      "line": 36
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 90,
+      "line": 36
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na : Array α\ni j : Nat\n⊢ (List.take (min (i + j) a.size - i) (List.drop i a.toList)).toArray = a.extract i (min (i + j) a.size)",
+     "endPos": {
+      "column": 96,
+      "line": 37
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 89,
+      "line": 37
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\nb : Array α\ni : Nat\ns : List α\n⊢ (List.take i b.toList).toArray = b.extract 0 i",
+     "endPos": {
+      "column": 76,
+      "line": 38
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 69,
+      "line": 38
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na : Array α\nj : Nat\nP : List α → Prop\n⊢ P (List.take (min j a.size - j) (List.drop j a.toList)) ↔ P []",
+     "endPos": {
+      "column": 65,
+      "line": 39
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 58,
+      "line": 39
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na : Array α\nk : Nat\ns : List α\n⊢ min k a.size - k = 0 ∨ a.size ≤ k",
+     "endPos": {
+      "column": 71,
+      "line": 40
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 64,
+      "line": 40
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na : Array α\ni : Nat\ns : List α\n⊢ min i a.size - i = 0 ∨ a.size ≤ i",
+     "endPos": {
+      "column": 71,
+      "line": 41
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 64,
+      "line": 41
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na : Array α\ni j k : Nat\n⊢ min (k + (min (k + i) (min j a.size) - k)) (min (k + i) j) - (k + i) = 0 ∨ a.size ≤ k + i",
+     "endPos": {
+      "column": 102,
+      "line": 42
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 95,
+      "line": 42
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\nb : Array α\nj k : Nat\n⊢ min (k + (min (k + j) b.size - k)) (min (k + j) b.size) - (k + j) = 0 ∨ b.size ≤ k + j",
+     "endPos": {
+      "column": 91,
+      "line": 44
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 84,
+      "line": 44
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\n⊢ False",
+     "endPos": {
+      "column": 87,
+      "line": 45
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 80,
+      "line": 45
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\n⊢ False",
+     "endPos": {
+      "column": 102,
+      "line": 46
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 95,
+      "line": 46
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\n⊢ False",
+     "endPos": {
+      "column": 87,
+      "line": 47
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 80,
+      "line": 47
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\n⊢ False",
+     "endPos": {
+      "column": 98,
+      "line": 48
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 91,
+      "line": 48
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "Nat.succ (n : Nat) : Nat",
+     "endPos": {
+      "column": 6,
+      "line": 49
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 49
+     },
+     "severity": "information"
+    }
+   ]
+  },
+  "replay": {
+   "args": [
+    "-j1",
+    "--stdin",
+    "--json"
+   ],
+   "input_sha256": "6062f5327a5098083271992808ea04a693b033184db23ea4dc121a4d8e029ac8",
+   "exit": 0,
+   "messages": [
+    {
+     "caption": "",
+     "data": "'extra_05' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 13
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 13
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'extra_10' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 14
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 14
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'extra_20' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 15
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 15
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'extra_35' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 16
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 16
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "Nat.succ (n : Nat) : Nat",
+     "endPos": {
+      "column": 6,
+      "line": 17
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 17
+     },
+     "severity": "information"
+    }
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "statuses": {
+   "extra_01": "open",
+   "extra_02": "open",
+   "extra_03": "open",
+   "extra_04": "open",
+   "extra_05": "closed",
+   "extra_06": "open",
+   "extra_07": "open",
+   "extra_08": "open",
+   "extra_09": "open",
+   "extra_10": "closed",
+   "extra_11": "open",
+   "extra_12": "open",
+   "extra_13": "open",
+   "extra_14": "open",
+   "extra_15": "open",
+   "extra_16": "open",
+   "extra_17": "open",
+   "extra_18": "open",
+   "extra_19": "open",
+   "extra_20": "closed",
+   "extra_21": "open",
+   "extra_22": "open",
+   "extra_23": "open",
+   "extra_24": "open",
+   "extra_25": "open",
+   "extra_26": "open",
+   "extra_27": "open",
+   "extra_28": "open",
+   "extra_29": "open",
+   "extra_30": "open",
+   "extra_31": "open",
+   "extra_32": "open",
+   "extra_33": "open",
+   "extra_34": "open",
+   "extra_35": "closed",
+   "extra_36": "open",
+   "extra_37": "open",
+   "extra_38": "open",
+   "extra_39": "open",
+   "extra_40": "open"
+  },
+  "identical_statuses": true,
+  "identical_diagnostics": true
+ },
+ "tactic": {
+  "attempts": {
+   "args": [
+    "-j1",
+    "--stdin",
+    "--json"
+   ],
+   "input_sha256": "4b5c1bb29e56764a2f35109b10052f9feabe3cf378a70cf249fbc299e0ca4dc1",
+   "exit": 1,
+   "messages": [
+    {
+     "caption": "",
+     "data": "unsolved goals\n⊢ False",
+     "endPos": {
+      "column": 96,
+      "line": 45
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 83,
+      "line": 45
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\n⊢ False",
+     "endPos": {
+      "column": 111,
+      "line": 46
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 98,
+      "line": 46
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\n⊢ False",
+     "endPos": {
+      "column": 96,
+      "line": 47
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 83,
+      "line": 47
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\n⊢ False",
+     "endPos": {
+      "column": 107,
+      "line": 48
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 94,
+      "line": 48
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "Nat.succ (n : Nat) : Nat",
+     "endPos": {
+      "column": 6,
+      "line": 49
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 49
+     },
+     "severity": "information"
+    }
+   ]
+  },
+  "replay": {
+   "args": [
+    "-j1",
+    "--stdin",
+    "--json"
+   ],
+   "input_sha256": "bceb433f7c4571b42bd43de6aaf204b0efcd77d1fcaef1fcd69072bebd9485cc",
+   "exit": 0,
+   "messages": [
+    {
+     "caption": "",
+     "data": "'extra_01' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 45
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 45
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'extra_02' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 46
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 46
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'extra_03' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 47
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 47
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'extra_04' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 48
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 48
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'extra_05' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 49
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 49
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'extra_06' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 50
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 50
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'extra_07' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 51
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 51
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'extra_08' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 52
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 52
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'extra_09' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 53
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 53
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'extra_10' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 54
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 54
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'extra_11' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 55
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 55
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'extra_12' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 56
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 56
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'extra_13' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 57
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 57
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'extra_14' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 58
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 58
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'extra_15' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 59
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 59
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'extra_16' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 60
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 60
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'extra_17' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 61
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 61
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'extra_18' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 62
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 62
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'extra_19' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 63
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 63
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'extra_20' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 64
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 64
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'extra_21' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 65
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 65
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'extra_22' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 66
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 66
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'extra_23' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 67
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 67
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'extra_24' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 68
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 68
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'extra_25' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 69
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 69
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'extra_26' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 70
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 70
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'extra_27' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 71
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 71
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'extra_28' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 72
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 72
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'extra_29' depends on axioms: [propext]",
+     "endPos": {
+      "column": 6,
+      "line": 73
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 73
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'extra_30' depends on axioms: [propext]",
+     "endPos": {
+      "column": 6,
+      "line": 74
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 74
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'extra_31' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 75
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 75
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'extra_32' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 76
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 76
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'extra_33' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 77
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 77
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'extra_34' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 78
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 78
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'extra_35' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 79
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 79
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'extra_36' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 80
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 80
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "Nat.succ (n : Nat) : Nat",
+     "endPos": {
+      "column": 6,
+      "line": 81
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 81
+     },
+     "severity": "information"
+    }
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "statuses": {
+   "extra_01": "closed",
+   "extra_02": "closed",
+   "extra_03": "closed",
+   "extra_04": "closed",
+   "extra_05": "closed",
+   "extra_06": "closed",
+   "extra_07": "closed",
+   "extra_08": "closed",
+   "extra_09": "closed",
+   "extra_10": "closed",
+   "extra_11": "closed",
+   "extra_12": "closed",
+   "extra_13": "closed",
+   "extra_14": "closed",
+   "extra_15": "closed",
+   "extra_16": "closed",
+   "extra_17": "closed",
+   "extra_18": "closed",
+   "extra_19": "closed",
+   "extra_20": "closed",
+   "extra_21": "closed",
+   "extra_22": "closed",
+   "extra_23": "closed",
+   "extra_24": "closed",
+   "extra_25": "closed",
+   "extra_26": "closed",
+   "extra_27": "closed",
+   "extra_28": "closed",
+   "extra_29": "closed",
+   "extra_30": "closed",
+   "extra_31": "closed",
+   "extra_32": "closed",
+   "extra_33": "closed",
+   "extra_34": "closed",
+   "extra_35": "closed",
+   "extra_36": "closed",
+   "extra_37": "open",
+   "extra_38": "open",
+   "extra_39": "open",
+   "extra_40": "open"
+  },
+  "gained": [
+   "extra_01",
+   "extra_02",
+   "extra_03",
+   "extra_04",
+   "extra_06",
+   "extra_07",
+   "extra_08",
+   "extra_09",
+   "extra_11",
+   "extra_12",
+   "extra_13",
+   "extra_14",
+   "extra_15",
+   "extra_16",
+   "extra_17",
+   "extra_18",
+   "extra_19",
+   "extra_21",
+   "extra_22",
+   "extra_23",
+   "extra_24",
+   "extra_25",
+   "extra_26",
+   "extra_27",
+   "extra_28",
+   "extra_29",
+   "extra_30",
+   "extra_31",
+   "extra_32",
+   "extra_33",
+   "extra_34",
+   "extra_36"
+  ],
+  "lost": []
+ }
+}

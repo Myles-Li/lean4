@@ -1,0 +1,25 @@
+report 142 modules including root, 242 public edges
+  Sorted edges SHA-256 3eb1372944f2efd5ef29cf88315498c9575f6cb2aefbca10c00eb9e1ad730cee
+  List.drop_eq_nil_iff and List.drop_length at Init/Data/List/TakeDrop.lean 124 71
+  List.drop_eq_nil_of_le public via Init/Data/List/Basic.lean 938
+  Init.Data.Array.Lemmas:12 -> Init.Data.Range.Lemmas:11 -> Init.Data.List.Range:10 -> Init.Data.List.Zip:9 -> Init.Data.List.TakeDrop
+march 82 modules including root, 153 public edges
+  Sorted edges SHA-256 aa4a62ffff92de5aa7805a9cb1f21774aca5f9110f3844c8be1548aa2e5ce18f
+  List.drop_eq_nil_iff and List.drop_length at Init/Data/List/TakeDrop.lean 130 77
+  List.drop_eq_nil_of_le public via Init/Data/List/Basic.lean 942
+  No public path to Init.Data.List.TakeDrop
+december 84 modules including root, 159 public edges
+  Sorted edges SHA-256 d190219a609b59aaf88d291ba64d4632a509f34051dc3c8b5fae79d4e9e3332d
+  List.drop_eq_nil_iff and List.drop_length at Init/Data/List/TakeDrop.lean 130 77
+  List.drop_eq_nil_of_le public via Init/Data/List/Basic.lean 1076
+  No public path to Init.Data.List.TakeDrop
+96ef09186f1cfe31bf5af69adb6ead4fad218ced 142 modules including root, 242 public edges
+  Sorted edges SHA-256 3eb1372944f2efd5ef29cf88315498c9575f6cb2aefbca10c00eb9e1ad730cee
+  List.drop_eq_nil_iff and List.drop_length at Init/Data/List/TakeDrop.lean 124 71
+  List.drop_eq_nil_of_le public via Init/Data/List/Basic.lean 938
+  Init.Data.Array.Lemmas:12 -> Init.Data.Range.Lemmas:11 -> Init.Data.List.Range:10 -> Init.Data.List.Zip:9 -> Init.Data.List.TakeDrop
+b4d4e371d263c827659efeaeb0f09d03e4fcfe19 81 modules including root, 150 public edges
+  Sorted edges SHA-256 ffcc924e5e2f905f28522513ba9b06af283e0b83a8e045b617ed150f0882f1f5
+  List.drop_eq_nil_iff and List.drop_length at Init/Data/List/TakeDrop.lean 130 77
+  List.drop_eq_nil_of_le public via Init/Data/List/Basic.lean 941
+  No public path to Init.Data.List.TakeDrop

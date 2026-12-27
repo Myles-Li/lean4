@@ -1,0 +1,40 @@
+{
+  "archive": "ee64801c1aee01560e541ed48b93f6dfc06d32699db6225692ee30fc9978d7b7",
+  "files": 19,
+  "local_links": 15,
+  "lean": "Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)",
+  "profile": "A",
+  "lemmas_sha256": "a1e4ef5edec99b4b166837e990a8421a03b9fdb4b8c9710e884d630a19c124cb",
+  "runs": [
+    {
+      "label": "manifest",
+      "status": 0,
+      "stdout": "ArraySlice.lean: OK\nDirect.lean: OK\nDirect.md: OK\nDirectSlices.lean: OK\nEnd.lean: OK\nExamples.lean: OK\nIssue.lean: OK\nLICENSE: OK\nLean-LICENSE: OK\nREADME.md: OK\nReverseLength.lean: OK\nShape.lean: OK\nTarget.lean: OK\nTryBoth.lean: OK\nboundaries.tsv: OK\ncheck.py: OK\ncheck_optin.py: OK\ndirect.py: OK\n",
+      "sha256": null
+    },
+    {
+      "label": "plain direct",
+      "status": 1,
+      "stdout": "Direct.lean:12:69: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j k : Nat\nP : List α → Prop\n⊢ min (min (i + j) xs.size - i) (xs.size - i) = min j (xs.size - i)\nDirect.lean:17:66: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j k : Nat\nP : List α → Prop\n⊢ List.take (min (i + (xs.size - i)) xs.size - (i + j)) (List.drop (i + j) xs.toList) = List.drop (i + j) xs.toList\nDirect.lean:19:77: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j k : Nat\nP : List α → Prop\n⊢ xs.size ≤ i + (xs.size - i)\nDirect.lean:20:58: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j k : Nat\nP : List α → Prop\n⊢ List.drop k (List.take (j - i) (List.drop i l)) = List.take (j - (i + k)) (List.drop (i + k) l)\nDirect.lean:25:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  List.take ?m.8 ?m.9\nin the target expression\n  P (List.drop i xs.toList)\n\nα : Type u\nxs : Array α\nl : List α\ni j k : Nat\nP : List α → Prop\nh : P (List.drop i xs.toList)\n⊢ P (List.drop i xs.toList)\nBool.true : Bool\n",
+      "sha256": null
+    },
+    {
+      "label": "direct driver",
+      "status": 0,
+      "stdout": "{\n  \"version\": \"Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)\",\n  \"profile\": \"A\",\n  \"local\": false,\n  \"failed\": [\n    12,\n    17,\n    19,\n    20,\n    25\n  ],\n  \"full\": {\n    \"source\": \"a40055c5e541fe6b7decd3d06b823a319dcd82de1784a2d12e3c4c49de47f82e\",\n    \"status\": 1,\n    \"log\": \"<stdin>:12:69: error: unsolved goals\\nα : Type u\\nxs : Array α\\nl : List α\\ni j k : Nat\\nP : List α → Prop\\n⊢ min (min (i + j) xs.size - i) (xs.size - i) = min j (xs.size - i)\\n<stdin>:17:66: error: unsolved goals\\nα : Type u\\nxs : Array α\\nl : List α\\ni j k : Nat\\nP : List α → Prop\\n⊢ List.take (min (i + (xs.size - i)) xs.size - (i + j)) (List.drop (i + j) xs.toList) = List.drop (i + j) xs.toList\\n<stdin>:19:77: error: unsolved goals\\nα : Type u\\nxs : Array α\\nl : List α\\ni j k : Nat\\nP : List α → Prop\\n⊢ xs.size ≤ i + (xs.size - i)\\n<stdin>:20:58: error: unsolved goals\\nα : Type u\\nxs : Array α\\nl : List α\\ni j k : Nat\\nP : List α → Prop\\n⊢ List.drop k (List.take (j - i) (List.drop i l)) = List.take (j - (i + k)) (List.drop (i + k) l)\\n<stdin>:25:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\\n  List.take ?m.8 ?m.9\\nin the target expression\\n  P (List.drop i xs.toList)\\n\\nα : Type u\\nxs : Array α\\nl : List α\\ni j k : Nat\\nP : List α → Prop\\nh : P (List.drop i xs.toList)\\n⊢ P (List.drop i xs.toList)\\nBool.true : Bool\\n\"\n  },\n  \"clean\": {\n    \"source\": \"46cf83e8993e1384e9393e2b35219f13517a361207eda5b790bc2bb12fd91e5b\",\n    \"status\": 0,\n    \"log\": \"Bool.true : Bool\\n\"\n  }\n}\n",
+      "sha256": null
+    },
+    {
+      "label": "minimal import",
+      "status": 1,
+      "stdout": "End.lean:11:48: error: unsolved goals\nxs : Array Nat\nd : ∀ (a : Array Nat) (i : Nat), (a.drop i).toList = List.drop i a.toList\n⊢ List.drop xs.size xs.toList = []\n",
+      "sha256": null
+    },
+    {
+      "label": "list import",
+      "status": 0,
+      "stdout": "",
+      "sha256": "26daf3c22794eaf0e2fea6c0d785f1dda21457b413bc40f7264906b2a8862031"
+    }
+  ]
+}

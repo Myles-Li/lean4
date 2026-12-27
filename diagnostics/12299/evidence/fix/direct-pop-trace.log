@@ -1,0 +1,136 @@
+<stdin>:6:79: error: unsolved goals
+α : Type u
+xs ys : Array α
+i j : Nat
+x : α
+f : α → α
+l : List α
+⊢ List.take (xs.size - 1 - i) (List.drop i xs.toList.dropLast) = List.drop i xs.toList.dropLast
+[Meta.Tactic.simp.rewrite] Array.size_eq_length_toList:1000:
+      xs.size
+    ==>
+      xs.toList.length
+[Meta.Tactic.simp.rewrite] ← List.length_drop:1000:
+      xs.toList.length - 1
+    ==>
+      (List.drop 1 xs.toList).length
+[Meta.Tactic.simp.rewrite] Array.toList_extract:1000:
+      ((xs.take (List.drop 1 xs.toList).length).drop i).toList
+    ==>
+      (xs.take (List.drop 1 xs.toList).length).toList.extract i (xs.take (List.drop 1 xs.toList).length).size
+[Meta.Tactic.simp.rewrite] unfold List.extract, (xs.take (List.drop 1 xs.toList).length).toList.extract i
+      (xs.take
+          (List.drop 1
+              xs.toList).length).size ==> List.take ((xs.take (List.drop 1 xs.toList).length).size - i)
+      (List.drop i (xs.take (List.drop 1 xs.toList).length).toList)
+[Meta.Tactic.simp.rewrite] Array.size_eq_length_toList:1000:
+      (xs.take (List.drop 1 xs.toList).length).size
+    ==>
+      (xs.take (List.drop 1 xs.toList).length).toList.length
+[Meta.Tactic.simp.rewrite] Array.toList_extract:1000:
+      (xs.take (List.drop 1 xs.toList).length).toList
+    ==>
+      xs.toList.extract 0 (List.drop 1 xs.toList).length
+[Meta.Tactic.simp.rewrite] unfold List.extract, xs.toList.extract 0
+      (List.drop 1 xs.toList).length ==> List.take ((List.drop 1 xs.toList).length - 0) (List.drop 0 xs.toList)
+[Meta.Tactic.simp.rewrite] Nat.sub_zero:1000:
+      (List.drop 1 xs.toList).length - 0
+    ==>
+      (List.drop 1 xs.toList).length
+[Meta.Tactic.simp.rewrite] List.drop_zero:1000:
+      List.drop 0 xs.toList
+    ==>
+      xs.toList
+[Meta.Tactic.simp.rewrite] ← List.length_drop:1000:
+      (List.take (List.drop 1 xs.toList).length xs.toList).length - i
+    ==>
+      (List.drop i (List.take (List.drop 1 xs.toList).length xs.toList)).length
+[Meta.Tactic.simp.rewrite] List.take_length:1000:
+      List.take (List.drop i (List.take (List.drop 1 xs.toList).length xs.toList)).length
+        (List.drop i (List.take (List.drop 1 xs.toList).length xs.toList))
+    ==>
+      List.drop i (List.take (List.drop 1 xs.toList).length xs.toList)
+[Meta.Tactic.simp.rewrite] List.drop_one:1000:
+      List.drop 1 xs.toList
+    ==>
+      xs.toList.tail
+[Meta.Tactic.simp.rewrite] List.length_tail:1000:
+      xs.toList.tail.length
+    ==>
+      xs.toList.length - 1
+[Meta.Tactic.simp.rewrite] Array.length_toList:1000:
+      xs.toList.length
+    ==>
+      xs.size
+[Meta.Tactic.simp.rewrite] Array.toList_pop:1000:
+      xs.pop.toList
+    ==>
+      xs.toList.dropLast
+[Meta.Tactic.simp.rewrite] Array.take_eq_extract:1000:
+      xs.take (xs.size - 1)
+    ==>
+      xs.extract 0 (xs.size - 1)
+[Meta.Tactic.simp.rewrite] eq_self:1000:
+      xs.size - 1 = xs.size - 1
+    ==>
+      True
+[Meta.Tactic.simp.rewrite] Array.extract_eq_pop:1000:
+      xs.extract 0 (xs.size - 1)
+    ==>
+      xs.pop
+[Meta.Tactic.simp.rewrite] Array.size_pop:1000:
+      xs.pop.size
+    ==>
+      xs.size - 1
+[Meta.Tactic.simp.rewrite] Array.size_pop:1000:
+      xs.pop.size
+    ==>
+      xs.size - 1
+[Meta.Tactic.simp.rewrite] Nat.lt_irrefl:1000:
+      xs.size - 1 < xs.size - 1
+    ==>
+      False
+[Meta.Tactic.simp.rewrite] Array.drop_eq_extract:1000:
+      xs.pop.drop i
+    ==>
+      xs.pop.extract i
+[Meta.Tactic.simp.rewrite] Array.size_pop:1000:
+      xs.pop.size
+    ==>
+      xs.size - 1
+[Meta.Tactic.simp.rewrite] Array.size_pop:1000:
+      xs.pop.size
+    ==>
+      xs.size - 1
+[Meta.Tactic.simp.rewrite] Nat.lt_irrefl:1000:
+      xs.size - 1 < xs.size - 1
+    ==>
+      False
+[Meta.Tactic.simp.rewrite] Array.size_pop:1000:
+      xs.pop.size
+    ==>
+      xs.size - 1
+[Meta.Tactic.simp.rewrite] Nat.lt_irrefl:1000:
+      xs.size - 1 < xs.size - 1
+    ==>
+      False
+[Meta.Tactic.simp.rewrite] Array.toList_extract:1000:
+      (xs.pop.extract i (xs.size - 1)).toList
+    ==>
+      xs.pop.toList.extract i (xs.size - 1)
+[Meta.Tactic.simp.rewrite] Array.toList_pop:1000:
+      xs.pop.toList
+    ==>
+      xs.toList.dropLast
+[Meta.Tactic.simp.rewrite] List.extract_eq_take_drop:1000:
+      xs.toList.dropLast.extract i (xs.size - 1)
+    ==>
+      List.take (xs.size - 1 - i) (List.drop i xs.toList.dropLast)
+[Meta.Tactic.simp.rewrite] Nat.sub_le_iff_le_add:1000:
+      xs.size - 1 ≤ i
+    ==>
+      xs.size ≤ i + 1
+[Meta.Tactic.simp.rewrite] Array.toList_pop:1000:
+      xs.pop.toList
+    ==>
+      xs.toList.dropLast

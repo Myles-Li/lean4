@@ -1,0 +1,7 @@
+    (xs.extract i (min (i + j) xs.size)).toList := by simp only [Array.take_eq_extract, Array.drop_eq_extract, Array.extract_extract, Nat.add_zero]
+Array.toList_drop.{u_1} {α : Type u_1} (as : Array α) (n : Nat) : (as.drop n).toList = List.drop n as.toList
+'Array.getElem_scanr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArraySlice.toList_drop_eq_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+fc86fd89cc3a049720a39765e4bd01ea24e9a0abec2d3bff85f92b6c75e5c1d4  ArraySlice.lean
+baaa1c8a67912abbd98a12ab29e772d9fd5a3adb10ba44f885f9232db1bd1c77  BatteriesClient.lean
+0516cd3da2b170bf6ed08cc1df045a21dc45c1bcfaf76e1d4af26d762a243a5f  Fused.lean

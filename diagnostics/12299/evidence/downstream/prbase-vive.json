@@ -1,0 +1,103 @@
+{
+  "lean": "Lean (version 4.30.0-nightly-2026-03-05, x86_64-unknown-linux-gnu, commit 333ab1c6f0ce11f33551d6a736054cb72812cad9, Release)",
+  "files": [
+    {
+      "file": "Vive/BitMask/Pack.lean",
+      "role": "holdout_dep",
+      "sha256": "e40a33dd9be49e6c0a185555a2ddbce50c2751789ad82695245d5ff4674d018d",
+      "args": [
+        "-j1",
+        "-o",
+        "Vive/BitMask/Pack.olean"
+      ],
+      "exit": 0,
+      "output": "",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "Vive/BitMask/PackProof.lean",
+      "role": "holdout_dep",
+      "sha256": "e0291fcb1d7ff8bfca0af773b7b1605956dce4e6b40c17b82a6474a805151e81",
+      "args": [
+        "-j1",
+        "-o",
+        "Vive/BitMask/PackProof.olean"
+      ],
+      "exit": 0,
+      "output": "",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "Vive/Core/IndexedBuffer/Operations.lean",
+      "role": "holdout",
+      "sha256": "76a6e7b2c44d7f921458cda2f0f0831a1062cab573cc55adfedbad24242162f1",
+      "args": [
+        "-j1",
+        "-o",
+        "Vive/Core/IndexedBuffer/Operations.olean"
+      ],
+      "exit": 1,
+      "output": "Vive/Core/IndexedBuffer/Operations.lean:147:20: error(lean.unknownIdentifier): Unknown constant `Subarray.size`\n\nHint: Perhaps you meant one of these in place of `Subarray.size`:\n  [apply] `Subarray.size_eq`\n  [apply] `Std.Slice.size`\nVive/Core/IndexedBuffer/Operations.lean:146:83: error: unsolved goals\nα : Type u_1\nsrc : Subarray α\n⊢ src.stop - src.start = Std.Slice.size src\nVive/Core/IndexedBuffer/Operations.lean:151:2: error: Type mismatch\n  Eq.symm Array.foldlM_start_stop\nhas type\n  Array.foldlM ?m.18 ?m.19 (Array.extract ?m.17 ?m.20 ?m.21) = Array.foldlM ?m.18 ?m.19 ?m.17 ?m.20 ?m.21\nbut is expected to have type\n  Array.foldl f init (materialize src) = Std.Slice.foldl f init src\n",
+      "warnings": 0,
+      "errors": 3
+    },
+    {
+      "file": "Vive/Core/IndexedBuffer/Rotation.lean",
+      "role": "holdout",
+      "sha256": "873a39ceca5f1a3f09a082636500819a5c666df4346b1eca365118a18f62bd4f",
+      "args": [
+        "-j1",
+        "-o",
+        "Vive/Core/IndexedBuffer/Rotation.olean"
+      ],
+      "exit": 1,
+      "output": "Vive/Core/IndexedBuffer/Rotation.lean:2:0: error: object file '<work>/Vive/Core/IndexedBuffer/Operations.olean' of module Vive.Core.IndexedBuffer.Operations does not exist\n",
+      "warnings": 0,
+      "errors": 1
+    },
+    {
+      "file": "Vive/Core/IndexedBuffer.lean",
+      "role": "holdout",
+      "sha256": "82422e9278389459dd47c885527354c6d8624fdb74e30b086889b5a011b93898",
+      "args": [
+        "-j1",
+        "-o",
+        "Vive/Core/IndexedBuffer.olean"
+      ],
+      "exit": 1,
+      "output": "Vive/Core/IndexedBuffer.lean:2:0: error: object file '<work>/Vive/Core/IndexedBuffer/Operations.olean' of module Vive.Core.IndexedBuffer.Operations does not exist\n",
+      "warnings": 0,
+      "errors": 1
+    },
+    {
+      "file": "Vive/Core/Compaction/Unread.lean",
+      "role": "holdout_dep",
+      "sha256": "794073dbec9223fa9c78681640cfa730716fbe8384a23d5b61d163317aed5b33",
+      "args": [
+        "-j1",
+        "-o",
+        "Vive/Core/Compaction/Unread.olean"
+      ],
+      "exit": 0,
+      "output": "",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "Vive/Core/Compaction/Cursor.lean",
+      "role": "holdout",
+      "sha256": "536b5c49ec8907290bb48baca02bfb5dbceb1c8a7bc0b39ce86d5bc8f92229de",
+      "args": [
+        "-j1",
+        "-o",
+        "Vive/Core/Compaction/Cursor.olean"
+      ],
+      "exit": 0,
+      "output": "",
+      "warnings": 0,
+      "errors": 0
+    }
+  ]
+}

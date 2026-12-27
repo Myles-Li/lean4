@@ -1,0 +1,15 @@
+f6cca70a5a82fb0cd7fadd66b8d7483188fc6944e09f092e2798233356e2bdaf  src/Init/Data/Array/Lemmas.lean
+088e958b87fbe7563febcc672bf7ce3a3892ab87996b5e03f5df95ccc55eb4e9  tests/elab/arraySuffixToList.lean
+✔ [1262/8721] Built Init.Data.Array.Lemmas (6.2s)
+Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)
+WORK/suffix
+49/52 Test #2248: elab/extractClosed.lean ....................   Passed    0.49 sec
+      Start 3969: elab/simpLoopBug.lean
+50/52 Test #1583: elab/array_decidable_eq_module.lean ........   Passed    0.50 sec
+      Start 1588: elab/array_offn_module.lean
+51/52 Test #3969: elab/simpLoopBug.lean ......................   Passed    0.50 sec
+52/52 Test #1588: elab/array_offn_module.lean ................   Passed    0.47 sec
+
+100% tests passed, 0 tests failed out of 52
+
+Total Test time (real) =  30.47 sec

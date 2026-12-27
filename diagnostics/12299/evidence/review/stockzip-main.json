@@ -1,0 +1,124 @@
+{
+  "archive": "ee64801c1aee01560e541ed48b93f6dfc06d32699db6225692ee30fc9978d7b7",
+  "files": 19,
+  "local_links": 15,
+  "lean": "Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)",
+  "profile": "stock",
+  "lemmas_sha256": "58bbd83b552d5da6ea2e205bbf7c7833beacd19980d05e6468681acba7934425",
+  "runs": [
+    {
+      "label": "manifest",
+      "status": 0,
+      "stdout": "ArraySlice.lean: OK\nDirect.lean: OK\nDirect.md: OK\nDirectSlices.lean: OK\nEnd.lean: OK\nExamples.lean: OK\nIssue.lean: OK\nLICENSE: OK\nLean-LICENSE: OK\nREADME.md: OK\nReverseLength.lean: OK\nShape.lean: OK\nTarget.lean: OK\nTryBoth.lean: OK\nboundaries.tsv: OK\ncheck.py: OK\ncheck_optin.py: OK\ndirect.py: OK\n",
+      "sha256": null
+    },
+    {
+      "label": "plain direct",
+      "status": 1,
+      "stdout": "Direct.lean:8:2: error: Hypothesis `h` has type\n  P (List.take (xs.size - i) (List.drop i xs.toList))\nbut was expected to have type\n  P (List.drop i xs.toList)\nDirect.lean:12:69: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j k : Nat\nP : List α → Prop\n⊢ min (min (i + j) xs.size - i) (xs.size - i) = min j (xs.size - i)\nDirect.lean:17:66: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j k : Nat\nP : List α → Prop\n⊢ List.take (min (i + (xs.size - i)) xs.size - (i + j)) (List.drop (i + j) xs.toList) = List.drop (i + j) xs.toList\nDirect.lean:20:58: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j k : Nat\nP : List α → Prop\n⊢ List.drop k (List.take (j - i) (List.drop i l)) = List.take (j - (i + k)) (List.drop (i + k) l)\nBool.true : Bool\n",
+      "sha256": null
+    },
+    {
+      "label": "direct driver",
+      "status": 0,
+      "stdout": "{\n  \"version\": \"Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)\",\n  \"profile\": \"stock\",\n  \"local\": false,\n  \"failed\": [\n    8,\n    12,\n    17,\n    20\n  ],\n  \"full\": {\n    \"source\": \"a40055c5e541fe6b7decd3d06b823a319dcd82de1784a2d12e3c4c49de47f82e\",\n    \"status\": 1,\n    \"log\": \"<stdin>:8:2: error: Hypothesis `h` has type\\n  P (List.take (xs.size - i) (List.drop i xs.toList))\\nbut was expected to have type\\n  P (List.drop i xs.toList)\\n<stdin>:12:69: error: unsolved goals\\nα : Type u\\nxs : Array α\\nl : List α\\ni j k : Nat\\nP : List α → Prop\\n⊢ min (min (i + j) xs.size - i) (xs.size - i) = min j (xs.size - i)\\n<stdin>:17:66: error: unsolved goals\\nα : Type u\\nxs : Array α\\nl : List α\\ni j k : Nat\\nP : List α → Prop\\n⊢ List.take (min (i + (xs.size - i)) xs.size - (i + j)) (List.drop (i + j) xs.toList) = List.drop (i + j) xs.toList\\n<stdin>:20:58: error: unsolved goals\\nα : Type u\\nxs : Array α\\nl : List α\\ni j k : Nat\\nP : List α → Prop\\n⊢ List.drop k (List.take (j - i) (List.drop i l)) = List.take (j - (i + k)) (List.drop (i + k) l)\\nBool.true : Bool\\n\"\n  },\n  \"clean\": {\n    \"source\": \"2a85a07a5b8b6c738c3c45b74bdae8f7bffbd1c93c76932f31f6cb3db0a3b040\",\n    \"status\": 0,\n    \"log\": \"Bool.true : Bool\\n\"\n  }\n}\n",
+      "sha256": null
+    },
+    {
+      "label": "minimal import",
+      "status": 1,
+      "stdout": "End.lean:11:48: error: unsolved goals\nxs : Array Nat\nd : ∀ (a : Array Nat) (i : Nat), (a.drop i).toList = List.drop i a.toList\n⊢ List.drop xs.size xs.toList = []\n",
+      "sha256": null
+    },
+    {
+      "label": "list import",
+      "status": 0,
+      "stdout": "",
+      "sha256": "26daf3c22794eaf0e2fea6c0d785f1dda21457b413bc40f7264906b2a8862031"
+    },
+    {
+      "label": "package driver",
+      "status": 0,
+      "stdout": "Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)\nEnd.lean with minimal imports exited 1 as expected. Extra import passed.\nIssue.lean exited 0 as expected\nTarget.lean exited 1 as expected\n<stdin>:5:56: error: unsolved goals\nα : Type u\nas : Array α\nn : Nat\n⊢ List.take (as.size - n) (List.drop n as.toList) = List.drop n as.toList\nShape.lean exited 1 as expected\nDirect.lean stock expected failing lines [8, 12, 17, 20]\nDirect.lean A expected failing lines [12, 17, 19, 20, 25]\nDirect.lean B expected failing lines [14, 16, 18, 19, 20, 25]\nArraySlice.lean passed\nDirectSlices.lean passed\nExamples.lean passed\nReverseLength.lean passed\nTryBoth.lean passed\nOpt-in tactic passed its 25 boundary tests, 3 additional controls and 62 chain goals.\nOrdinary simp produced the same diagnostics on the 25 tests before and after import.\n",
+      "sha256": null
+    },
+    {
+      "label": "README build",
+      "status": 0,
+      "stdout": "",
+      "sha256": null
+    },
+    {
+      "label": "README examples",
+      "status": 0,
+      "stdout": "",
+      "sha256": null
+    },
+    {
+      "label": "README second build",
+      "status": 0,
+      "stdout": "",
+      "sha256": null
+    },
+    {
+      "label": "README both tools",
+      "status": 0,
+      "stdout": "",
+      "sha256": null
+    },
+    {
+      "label": "README verbatim",
+      "status": 0,
+      "stdout": "",
+      "sha256": "a7a45fa5916bb1be8ceee86c6e13c65185ab2912c2199cb9e2c50b80d0d601f9"
+    },
+    {
+      "label": "imported",
+      "status": 1,
+      "stdout": "<stdin>:8:2: error: Hypothesis `h` has type\n  P (List.take (xs.size - i) (List.drop i xs.toList))\nbut was expected to have type\n  P (List.drop i xs.toList)\n<stdin>:12:69: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j k : Nat\nP : List α → Prop\n⊢ min (min (i + j) xs.size - i) (xs.size - i) = min j (xs.size - i)\n<stdin>:17:66: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j k : Nat\nP : List α → Prop\n⊢ List.take (min (i + (xs.size - i)) xs.size - (i + j)) (List.drop (i + j) xs.toList) = List.drop (i + j) xs.toList\n<stdin>:20:58: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j k : Nat\nP : List α → Prop\n⊢ List.drop k (List.take (j - i) (List.drop i l)) = List.take (j - (i + k)) (List.drop (i + k) l)\nBool.true : Bool\n",
+      "sha256": "9f790f67e5284b1ae03fb6d374e1542e62926d0be5e6dc644018fd7b0bdc2403"
+    },
+    {
+      "label": "opened",
+      "status": 1,
+      "stdout": "<stdin>:8:2: error: Hypothesis `h` has type\n  P (List.take (xs.size - i) (List.drop i xs.toList))\nbut was expected to have type\n  P (List.drop i xs.toList)\n<stdin>:12:69: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j k : Nat\nP : List α → Prop\n⊢ min (min (i + j) xs.size - i) (xs.size - i) = min j (xs.size - i)\n<stdin>:17:66: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j k : Nat\nP : List α → Prop\n⊢ List.take (min (i + (xs.size - i)) xs.size - (i + j)) (List.drop (i + j) xs.toList) = List.drop (i + j) xs.toList\n<stdin>:20:58: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j k : Nat\nP : List α → Prop\n⊢ List.drop k (List.take (j - i) (List.drop i l)) = List.take (j - (i + k)) (List.drop (i + k) l)\nBool.true : Bool\n",
+      "sha256": "ec573937a32586ade52f0da22f3cb3530ed671e672a69460cbbaa763251f3a3b"
+    },
+    {
+      "label": "both imported",
+      "status": 1,
+      "stdout": "<stdin>:8:2: error: Hypothesis `h` has type\n  P (List.take (xs.size - i) (List.drop i xs.toList))\nbut was expected to have type\n  P (List.drop i xs.toList)\n<stdin>:12:69: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j k : Nat\nP : List α → Prop\n⊢ min (min (i + j) xs.size - i) (xs.size - i) = min j (xs.size - i)\n<stdin>:17:66: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j k : Nat\nP : List α → Prop\n⊢ List.take (min (i + (xs.size - i)) xs.size - (i + j)) (List.drop (i + j) xs.toList) = List.drop (i + j) xs.toList\n<stdin>:20:58: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j k : Nat\nP : List α → Prop\n⊢ List.drop k (List.take (j - i) (List.drop i l)) = List.take (j - (i + k)) (List.drop (i + k) l)\nBool.true : Bool\n",
+      "sha256": "4619c46768e3f99289a4c96db81d0f82fb8f206e81ef6acf7e17d9dc7d90d80e"
+    },
+    {
+      "label": "both opened",
+      "status": 1,
+      "stdout": "<stdin>:8:2: error: Hypothesis `h` has type\n  P (List.take (xs.size - i) (List.drop i xs.toList))\nbut was expected to have type\n  P (List.drop i xs.toList)\n<stdin>:12:69: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j k : Nat\nP : List α → Prop\n⊢ min (min (i + j) xs.size - i) (xs.size - i) = min j (xs.size - i)\n<stdin>:17:66: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j k : Nat\nP : List α → Prop\n⊢ List.take (min (i + (xs.size - i)) xs.size - (i + j)) (List.drop (i + j) xs.toList) = List.drop (i + j) xs.toList\n<stdin>:20:58: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j k : Nat\nP : List α → Prop\n⊢ List.drop k (List.take (j - i) (List.drop i l)) = List.take (j - (i + k)) (List.drop (i + k) l)\nBool.true : Bool\n",
+      "sha256": "de0b08db24ef7506b42eb523c6e9dedd279e617396bf1836a27df7cbbd202647"
+    },
+    {
+      "label": "pop staged",
+      "status": 0,
+      "stdout": "",
+      "sha256": "f0881fb39e843c0328386f46aa98a2299eacecdc06ac91dcdc2b51dd067b45e5"
+    },
+    {
+      "label": "pop direct",
+      "status": 1,
+      "stdout": "<stdin>:32:2: error: unsolved goals\nα : Type u\nn : Nat\nxs : Array α\nv : Vector α n\ni j k : Nat\n⊢ List.take (xs.size - 1 - i) (List.drop i xs.toList.dropLast) = List.drop i xs.toList.dropLast\n",
+      "sha256": "f8a122dd92d482437b4dd0a4c8c7f2d07df034791760d8950ff9349abedf9f80"
+    },
+    {
+      "label": "second tool alone",
+      "status": 0,
+      "stdout": "",
+      "sha256": "eb705898703417b0c49727ef26334afd262a7377b8e4e2ba684615a770f1b417"
+    },
+    {
+      "label": "87 named checks",
+      "status": 0,
+      "stdout": "'witness0' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness2' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness3' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness4' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness5' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness6' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness7' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness8' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness9' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness10' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness11' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness12' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness13' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness14' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness15' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness16' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness17' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness18' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness19' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness20' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness21' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness22' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness23' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness24' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness25' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness26' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness27' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness28' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness29' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness30' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness31' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness32' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness33' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness34' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness35' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness36' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness37' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness38' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness39' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness40' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness41' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness42' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness43' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness44' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness45' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness46' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness47' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness48' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness49' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness50' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness51' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness52' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness53' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness54' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness55' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness56' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness57' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness58' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness59' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness60' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness61' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness62' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness63' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness64' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness65' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness66' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness67' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness68' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness69' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness70' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness71' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness72' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness73' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness74' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness75' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness76' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness77' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness78' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness79' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness80' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness81' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness82' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness83' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness84' depends on axioms: [propext, Classical.choice, Quot.sound]\n'witness85' depends on axioms: [propext]\n'witness86' depends on axioms: [propext]\n",
+      "sha256": "8af61586ddc0537a88c23f4b1b107a9e13dbd321df2ffac41b759ad68168286a"
+    }
+  ]
+}

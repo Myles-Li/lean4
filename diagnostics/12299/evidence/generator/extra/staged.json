@@ -1,0 +1,1561 @@
+{
+ "frozen": {
+  "attempts_sha256": "874ef3a2665cf3ce4b8147a6d9b11e96ceb76490e7963a47fee142bed60e97cb",
+  "checked_earlier_rows": 269,
+  "groups": {
+   "consumers": 6,
+   "empty": 6,
+   "extract": 6,
+   "lists": 6,
+   "negative": 4,
+   "predicate": 6,
+   "reverse": 6
+  },
+  "overlap": [],
+  "validity_sha256": "e3202b1aff4130a57a6b64b10fe54bb7f28a2c70ce205ca3e5463e0c03bc5f53"
+ },
+ "version": "Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)",
+ "validity": {
+  "args": [
+   "-j1",
+   "--stdin",
+   "--json"
+  ],
+  "input_sha256": "be43f415ceeb7221c9224ba339c8f94eb4eba3c6f437bdb356a1b0a23073f52a",
+  "exit": 0,
+  "messages": [
+   {
+    "caption": "",
+    "data": "'checkDrop' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 56
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 56
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'checkTake' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 57
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 57
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_01' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 58
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 58
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_02' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 59
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 59
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_03' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 60
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 60
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_04' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 61
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 61
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_05' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 62
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 62
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_06' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 63
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 63
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_07' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 64
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 64
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_08' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 65
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 65
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_09' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 66
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 66
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_10' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 67
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 67
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_11' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 68
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 68
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_12' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 69
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 69
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_13' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 70
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 70
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_14' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 71
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 71
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_15' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 72
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 72
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_16' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 73
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 73
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_17' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 74
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 74
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_18' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 75
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 75
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_19' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 76
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 76
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_20' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 77
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 77
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_21' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 78
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 78
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_22' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 79
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 79
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_23' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 80
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 80
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_24' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 81
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 81
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_25' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 82
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 82
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_26' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 83
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 83
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_27' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 84
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 84
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_28' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 85
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 85
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_29' does not depend on any axioms",
+    "endPos": {
+     "column": 6,
+     "line": 86
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 86
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_30' does not depend on any axioms",
+    "endPos": {
+     "column": 6,
+     "line": 87
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 87
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_31' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 88
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 88
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_32' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 89
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 89
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_33' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 90
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 90
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_34' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 91
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 91
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_35' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 92
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 92
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_36' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 93
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 93
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_37' does not depend on any axioms",
+    "endPos": {
+     "column": 6,
+     "line": 94
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 94
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_38' does not depend on any axioms",
+    "endPos": {
+     "column": 6,
+     "line": 95
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 95
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_39' does not depend on any axioms",
+    "endPos": {
+     "column": 6,
+     "line": 96
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 96
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_40' does not depend on any axioms",
+    "endPos": {
+     "column": 6,
+     "line": 97
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 97
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "Nat.succ (n : Nat) : Nat",
+    "endPos": {
+     "column": 6,
+     "line": 98
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 98
+    },
+    "severity": "information"
+   }
+  ],
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "proof_change": "Append List.head?_nil to the rewrites for extra_36.",
+ "module_sha256": "fc86fd89cc3a049720a39765e4bd01ea24e9a0abec2d3bff85f92b6c75e5c1d4",
+ "compile": {
+  "args": [
+   "-j1",
+   "-o",
+   "ArraySlice.olean",
+   "ArraySlice.lean"
+  ],
+  "exit": 0,
+  "stdout": "",
+  "stderr": ""
+ },
+ "attempts": {
+  "args": [
+   "-j1",
+   "--stdin",
+   "--json"
+  ],
+  "input_sha256": "9a8acfccecb695d871cef9fc51bdf7b22d598b4f1727d2e43dfb769449cb2f5f",
+  "exit": 1,
+  "messages": [
+   {
+    "caption": "",
+    "data": "`simp` made no progress",
+    "endPos": {
+     "column": 132,
+     "line": 29
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 115,
+     "line": 29
+    },
+    "severity": "error"
+   },
+   {
+    "caption": "",
+    "data": "`simp` made no progress",
+    "endPos": {
+     "column": 112,
+     "line": 31
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 95,
+     "line": 31
+    },
+    "severity": "error"
+   },
+   {
+    "caption": "",
+    "data": "unsolved goals\n⊢ False",
+    "endPos": {
+     "column": 100,
+     "line": 45
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "Tactic.unsolvedGoals",
+    "pos": {
+     "column": 83,
+     "line": 45
+    },
+    "severity": "error"
+   },
+   {
+    "caption": "",
+    "data": "unsolved goals\n⊢ False",
+    "endPos": {
+     "column": 115,
+     "line": 46
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "Tactic.unsolvedGoals",
+    "pos": {
+     "column": 98,
+     "line": 46
+    },
+    "severity": "error"
+   },
+   {
+    "caption": "",
+    "data": "`simp` made no progress",
+    "endPos": {
+     "column": 100,
+     "line": 47
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 83,
+     "line": 47
+    },
+    "severity": "error"
+   },
+   {
+    "caption": "",
+    "data": "unsolved goals\n⊢ False",
+    "endPos": {
+     "column": 111,
+     "line": 48
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "Tactic.unsolvedGoals",
+    "pos": {
+     "column": 94,
+     "line": 48
+    },
+    "severity": "error"
+   },
+   {
+    "caption": "",
+    "data": "Nat.succ (n : Nat) : Nat",
+    "endPos": {
+     "column": 6,
+     "line": 49
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 49
+    },
+    "severity": "information"
+   }
+  ]
+ },
+ "statuses": {
+  "extra_01": "closed",
+  "extra_02": "closed",
+  "extra_03": "closed",
+  "extra_04": "closed",
+  "extra_05": "closed",
+  "extra_06": "closed",
+  "extra_07": "closed",
+  "extra_08": "closed",
+  "extra_09": "closed",
+  "extra_10": "closed",
+  "extra_11": "closed",
+  "extra_12": "closed",
+  "extra_13": "closed",
+  "extra_14": "closed",
+  "extra_15": "closed",
+  "extra_16": "closed",
+  "extra_17": "closed",
+  "extra_18": "closed",
+  "extra_19": "closed",
+  "extra_20": "closed",
+  "extra_21": "no_progress",
+  "extra_22": "closed",
+  "extra_23": "no_progress",
+  "extra_24": "closed",
+  "extra_25": "closed",
+  "extra_26": "closed",
+  "extra_27": "closed",
+  "extra_28": "closed",
+  "extra_29": "closed",
+  "extra_30": "closed",
+  "extra_31": "closed",
+  "extra_32": "closed",
+  "extra_33": "closed",
+  "extra_34": "closed",
+  "extra_35": "closed",
+  "extra_36": "closed",
+  "extra_37": "open",
+  "extra_38": "open",
+  "extra_39": "no_progress",
+  "extra_40": "open"
+ },
+ "replay": {
+  "args": [
+   "-j1",
+   "--stdin",
+   "--json"
+  ],
+  "input_sha256": "ff6a1d6f629da80cf7a35cef82559266452fc083a0b0658c3e5a13bb4a1ace43",
+  "exit": 0,
+  "messages": [
+   {
+    "caption": "",
+    "data": "'extra_01' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 43
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 43
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_02' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 44
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 44
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_03' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 45
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 45
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_04' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 46
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 46
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_05' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 47
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 47
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_06' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 48
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 48
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_07' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 49
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 49
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_08' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 50
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 50
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_09' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 51
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 51
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_10' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 52
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 52
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_11' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 53
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 53
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_12' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 54
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 54
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_13' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 55
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 55
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_14' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 56
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 56
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_15' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 57
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 57
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_16' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 58
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 58
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_17' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 59
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 59
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_18' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 60
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 60
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_19' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 61
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 61
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_20' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 62
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 62
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_22' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 63
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 63
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_24' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 64
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 64
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_25' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 65
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 65
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_26' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 66
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 66
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_27' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 67
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 67
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_28' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 68
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 68
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_29' depends on axioms: [propext]",
+    "endPos": {
+     "column": 6,
+     "line": 69
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 69
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_30' depends on axioms: [propext]",
+    "endPos": {
+     "column": 6,
+     "line": 70
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 70
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_31' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 71
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 71
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_32' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 72
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 72
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_33' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 73
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 73
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_34' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 74
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 74
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_35' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 75
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 75
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'extra_36' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 76
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 76
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "Nat.succ (n : Nat) : Nat",
+    "endPos": {
+     "column": 6,
+     "line": 77
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 77
+    },
+    "severity": "information"
+   }
+  ],
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ }
+}

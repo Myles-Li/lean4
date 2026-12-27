@@ -1,0 +1,37 @@
+stock exit 0
+conditional exit 1 (expected)
+Possibly looping simp theorem: `List.toArray_drop`
+
+Note: Possibly caused by: `List.size_toArray`, `List.extract_toArray`, `List.length_drop`, `Std.le_refl`, and `List.take_of_length_le`
+
+Hint: You can disable a simp theorem from the default simp set by passing `- theoremName` to `simp`.
+Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+low_conditional exit 1 (expected)
+Possibly looping simp theorem: `List.toArray_drop`
+
+Note: Possibly caused by: `List.size_toArray`, `List.extract_toArray`, `List.extract_eq_take_drop`, `List.length_drop`, `Std.le_refl`, and `List.take_of_length_le`
+
+Hint: You can disable a simp theorem from the default simp set by passing `- theoremName` to `simp`.
+Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+pre_low_conditional exit 1 (expected)
+Possibly looping simp theorem: `List.toArray_drop`
+
+Note: Possibly caused by: `List.size_toArray`, `List.extract_toArray`, `List.extract_eq_take_drop`, `List.length_drop`, `Std.le_refl`, and `List.take_of_length_le`
+
+Hint: You can disable a simp theorem from the default simp set by passing `- theoremName` to `simp`.
+Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+pre_trim exit 0
+trim exit 0
+trim_bound exit 0
+narrow exit 0
+narrow_bound exit 0
+narrow_round exit 0

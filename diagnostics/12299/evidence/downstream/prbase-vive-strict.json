@@ -1,0 +1,336 @@
+{
+  "lean": "Lean (version 4.30.0-nightly-2026-03-05, x86_64-unknown-linux-gnu, commit 333ab1c6f0ce11f33551d6a736054cb72812cad9, Release)",
+  "files": [
+    {
+      "file": "ArraySlice.lean",
+      "role": "module",
+      "sha256": "fc86fd89cc3a049720a39765e4bd01ea24e9a0abec2d3bff85f92b6c75e5c1d4",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "ArraySlice.olean"
+      ],
+      "exit": 0,
+      "output": "",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "Vive/BitMask/Pack.lean",
+      "role": "holdout_dep",
+      "sha256": "e40a33dd9be49e6c0a185555a2ddbce50c2751789ad82695245d5ff4674d018d",
+      "args": [
+        "-j1",
+        "-o",
+        "Vive/BitMask/Pack.olean"
+      ],
+      "exit": 0,
+      "output": "",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "Vive/BitMask/PackProof.lean",
+      "role": "holdout_dep",
+      "sha256": "e0291fcb1d7ff8bfca0af773b7b1605956dce4e6b40c17b82a6474a805151e81",
+      "args": [
+        "-j1",
+        "-o",
+        "Vive/BitMask/PackProof.olean"
+      ],
+      "exit": 0,
+      "output": "",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "Vive/Core/IndexedBuffer/Operations.lean",
+      "role": "holdout_port",
+      "sha256": "72fa14ef4da824e8a1c4f77a4ffdb71f81e3082e5112e6ca3ada087d8d6b5c8f",
+      "args": [
+        "-j1",
+        "-o",
+        "Vive/Core/IndexedBuffer/Operations.olean"
+      ],
+      "exit": 0,
+      "output": "'Vive.Core.IndexedBuffer.size_materialize' depends on axioms: [propext]\n'_private.Vive.Core.IndexedBuffer.Operations.0.Vive.Core.IndexedBuffer.foldSlice' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'_private.Vive.Core.IndexedBuffer.Operations.0.Vive.Core.IndexedBuffer.splice_eq_updateRun' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "Vive/Core/Compaction/Unread.lean",
+      "role": "holdout_dep",
+      "sha256": "794073dbec9223fa9c78681640cfa730716fbe8384a23d5b61d163317aed5b33",
+      "args": [
+        "-j1",
+        "-o",
+        "Vive/Core/Compaction/Unread.olean"
+      ],
+      "exit": 0,
+      "output": "",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "CursorOld.lean",
+      "role": "strict",
+      "sha256": "b8ec1f367519db730baa42e225f006bc2d64b3d70ad26b3ca20416f71255467c",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 0,
+      "output": "'_private.CursorOld.0.Vive.Core.Compaction.startAt_eq_startAtArray' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "CursorCompact.lean",
+      "role": "strict",
+      "sha256": "4f9ddf56eea2712bb36d5dba0e1bf1f1eafd9963551a235e5de67400c28f0767",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 0,
+      "output": "'_private.CursorCompact.0.Vive.Core.Compaction.startAt_eq_startAtArray' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "CursorShort.lean",
+      "role": "strict",
+      "sha256": "c596f1fd74803c53724b878de2df16f8def659317315b0802bd0838960ed2ca0",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 1,
+      "output": "CursorShort.lean:51:2: error: unsolved goals\ncase h.h.h.e_pending\nα : Type\ncells : Array α\nposition : Nat\n⊢ List.foldr Unread.cons Unread.empty (List.drop position cells.toList) =\n    List.foldr Unread.cons Unread.empty (List.take (cells.size - position) (List.drop position cells.toList))\n'_private.CursorShort.0.Vive.Core.Compaction.startAt_eq_startAtArray' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n",
+      "warnings": 0,
+      "errors": 1
+    },
+    {
+      "file": "CursorImport.lean",
+      "role": "strict",
+      "sha256": "ab53d09018a40727b78f4e95fde1c93f6be1e5f6b519e8c8ab224f3fa727facc",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 0,
+      "output": "'_private.CursorImport.0.Vive.Core.Compaction.startAt_eq_startAtArray' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "CursorUse.lean",
+      "role": "strict",
+      "sha256": "86c0d0d6af57c478e815d890d0145c0afafc4c6b72081536bdece545a3a22760",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 0,
+      "output": "'_private.CursorUse.0.Vive.Core.Compaction.startAt_eq_startAtArray' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "OperationsOld.lean",
+      "role": "strict",
+      "sha256": "4df1a61ef5d3f397873b643266a9165a593f49472d2ba5d7b32f69e7ce438c97",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 1,
+      "output": "OperationsOld.lean:204:42: error(lean.unknownIdentifier): Unknown identifier `ite_eq_left`\nOperationsOld.lean:205:14: error: Tactic `rfl` failed: The left-hand side\n  some\n    (if first + Std.Slice.size src = stop ∧ stop ≤ live.size then\n      (Array.foldl putCell (first, live) (materialize src) 0 (Std.Slice.size src)).snd\n    else splice live first stop (materialize src))\nis not definitionally equal to the right-hand side\n  some (Array.foldl putCell (first, live) (materialize src) 0 (Std.Slice.size src)).snd\n\ncase h.h.h.h.h.isTrue.isFalse\nα : Type u_1\nlive : Array α\nfirst stop : Nat\nsrc : Subarray α\nfit : first ≤ stop ∧ stop ≤ live.size ∧ stop - first = Std.Slice.size src\nh✝ : ¬(first = 0 ∧ stop = live.size)\n⊢ some\n      (if first + Std.Slice.size src = stop ∧ stop ≤ live.size then\n        (Array.foldl putCell (first, live) (materialize src) 0 (Std.Slice.size src)).snd\n      else splice live first stop (materialize src)) =\n    some (Array.foldl putCell (first, live) (materialize src) 0 (Std.Slice.size src)).snd\n'Vive.Core.IndexedBuffer.size_materialize' depends on axioms: [propext]\n'_private.OperationsOld.0.Vive.Core.IndexedBuffer.foldSlice' depends on axioms: [propext, Classical.choice, Quot.sound]\n'_private.OperationsOld.0.Vive.Core.IndexedBuffer.splice_eq_updateRun' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "warnings": 0,
+      "errors": 2
+    },
+    {
+      "file": "OperationsCompact.lean",
+      "role": "strict",
+      "sha256": "01b5071f25e44c74e9dafefebad53a7871429e2d5a9b8b1f3a5d3e0b9b5f8007",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 1,
+      "output": "OperationsCompact.lean:204:42: error(lean.unknownIdentifier): Unknown identifier `ite_eq_left`\nOperationsCompact.lean:205:14: error: Tactic `rfl` failed: The left-hand side\n  some\n    (if first + Std.Slice.size src = stop ∧ stop ≤ live.size then\n      (Array.foldl putCell (first, live) (materialize src) 0 (Std.Slice.size src)).snd\n    else splice live first stop (materialize src))\nis not definitionally equal to the right-hand side\n  some (Array.foldl putCell (first, live) (materialize src) 0 (Std.Slice.size src)).snd\n\ncase h.h.h.h.h.isTrue.isFalse\nα : Type u_1\nlive : Array α\nfirst stop : Nat\nsrc : Subarray α\nfit : first ≤ stop ∧ stop ≤ live.size ∧ stop - first = Std.Slice.size src\nh✝ : ¬(first = 0 ∧ stop = live.size)\n⊢ some\n      (if first + Std.Slice.size src = stop ∧ stop ≤ live.size then\n        (Array.foldl putCell (first, live) (materialize src) 0 (Std.Slice.size src)).snd\n      else splice live first stop (materialize src)) =\n    some (Array.foldl putCell (first, live) (materialize src) 0 (Std.Slice.size src)).snd\n'Vive.Core.IndexedBuffer.size_materialize' depends on axioms: [propext]\n'_private.OperationsCompact.0.Vive.Core.IndexedBuffer.foldSlice' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'_private.OperationsCompact.0.Vive.Core.IndexedBuffer.splice_eq_updateRun' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "warnings": 0,
+      "errors": 2
+    },
+    {
+      "file": "OperationsShort.lean",
+      "role": "strict",
+      "sha256": "f07929cda849cb5fbc302d547afcdf61a45b583560ac99c437ee280c68964f72",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 1,
+      "output": "OperationsShort.lean:90:4: error: Type mismatch: After simplification, term\n  congrArg Array.toList (Eq.symm put)\n has type\n  List.take first cells.toList ++ (items.toList ++ List.drop (first + items.size) cells.toList) =\n    (Array.foldl putCell (first, cells) items).snd.toList\nbut is expected to have type\n  List.take first cells.toList ++\n      (items.toList ++ List.take (cells.size - (first + items.size)) (List.drop (first + items.size) cells.toList)) =\n    (Array.foldl putCell (first, cells) items).snd.toList\nOperationsShort.lean:204:42: error(lean.unknownIdentifier): Unknown identifier `ite_eq_left`\nOperationsShort.lean:205:14: error: Tactic `rfl` failed: The left-hand side\n  some\n    (if first + Std.Slice.size src = stop ∧ stop ≤ live.size then\n      (Array.foldl putCell (first, live) (materialize src) 0 (Std.Slice.size src)).snd\n    else splice live first stop (materialize src))\nis not definitionally equal to the right-hand side\n  some (Array.foldl putCell (first, live) (materialize src) 0 (Std.Slice.size src)).snd\n\ncase h.h.h.h.h.isTrue.isFalse\nα : Type u_1\nlive : Array α\nfirst stop : Nat\nsrc : Subarray α\nfit : first ≤ stop ∧ stop ≤ live.size ∧ stop - first = Std.Slice.size src\nh✝ : ¬(first = 0 ∧ stop = live.size)\n⊢ some\n      (if first + Std.Slice.size src = stop ∧ stop ≤ live.size then\n        (Array.foldl putCell (first, live) (materialize src) 0 (Std.Slice.size src)).snd\n      else splice live first stop (materialize src)) =\n    some (Array.foldl putCell (first, live) (materialize src) 0 (Std.Slice.size src)).snd\n'Vive.Core.IndexedBuffer.size_materialize' depends on axioms: [propext]\n'_private.OperationsShort.0.Vive.Core.IndexedBuffer.foldSlice' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'_private.OperationsShort.0.Vive.Core.IndexedBuffer.splice_eq_updateRun' depends on axioms: [propext,\n sorryAx,\n Quot.sound]\n",
+      "warnings": 0,
+      "errors": 3
+    },
+    {
+      "file": "OperationsImport.lean",
+      "role": "strict",
+      "sha256": "bd90c3d89f9d42dd9c6ddfc5267f7cefead6c988a110fb0f1be2a1a1c4c49530",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 1,
+      "output": "OperationsImport.lean:206:42: error(lean.unknownIdentifier): Unknown identifier `ite_eq_left`\nOperationsImport.lean:207:14: error: Tactic `rfl` failed: The left-hand side\n  some\n    (if first + Std.Slice.size src = stop ∧ stop ≤ live.size then\n      (Array.foldl putCell (first, live) (materialize src) 0 (Std.Slice.size src)).snd\n    else splice live first stop (materialize src))\nis not definitionally equal to the right-hand side\n  some (Array.foldl putCell (first, live) (materialize src) 0 (Std.Slice.size src)).snd\n\ncase h.h.h.h.h.isTrue.isFalse\nα : Type u_1\nlive : Array α\nfirst stop : Nat\nsrc : Subarray α\nfit : first ≤ stop ∧ stop ≤ live.size ∧ stop - first = Std.Slice.size src\nh✝ : ¬(first = 0 ∧ stop = live.size)\n⊢ some\n      (if first + Std.Slice.size src = stop ∧ stop ≤ live.size then\n        (Array.foldl putCell (first, live) (materialize src) 0 (Std.Slice.size src)).snd\n      else splice live first stop (materialize src)) =\n    some (Array.foldl putCell (first, live) (materialize src) 0 (Std.Slice.size src)).snd\n'Vive.Core.IndexedBuffer.size_materialize' depends on axioms: [propext]\n'_private.OperationsImport.0.Vive.Core.IndexedBuffer.foldSlice' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'_private.OperationsImport.0.Vive.Core.IndexedBuffer.splice_eq_updateRun' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "warnings": 0,
+      "errors": 2
+    },
+    {
+      "file": "OperationsUse.lean",
+      "role": "strict",
+      "sha256": "3205f5b3eea85c3750f20d9dca745a145312f70f53cbafd65bc96d8b35910f43",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 1,
+      "output": "OperationsUse.lean:206:42: error(lean.unknownIdentifier): Unknown identifier `ite_eq_left`\nOperationsUse.lean:207:14: error: Tactic `rfl` failed: The left-hand side\n  some\n    (if first + Std.Slice.size src = stop ∧ stop ≤ live.size then\n      (Array.foldl putCell (first, live) (materialize src) 0 (Std.Slice.size src)).snd\n    else splice live first stop (materialize src))\nis not definitionally equal to the right-hand side\n  some (Array.foldl putCell (first, live) (materialize src) 0 (Std.Slice.size src)).snd\n\ncase h.h.h.h.h.isTrue.isFalse\nα : Type u_1\nlive : Array α\nfirst stop : Nat\nsrc : Subarray α\nfit : first ≤ stop ∧ stop ≤ live.size ∧ stop - first = Std.Slice.size src\nh✝ : ¬(first = 0 ∧ stop = live.size)\n⊢ some\n      (if first + Std.Slice.size src = stop ∧ stop ≤ live.size then\n        (Array.foldl putCell (first, live) (materialize src) 0 (Std.Slice.size src)).snd\n      else splice live first stop (materialize src)) =\n    some (Array.foldl putCell (first, live) (materialize src) 0 (Std.Slice.size src)).snd\n'Vive.Core.IndexedBuffer.size_materialize' depends on axioms: [propext]\n'_private.OperationsUse.0.Vive.Core.IndexedBuffer.foldSlice' depends on axioms: [propext, Classical.choice, Quot.sound]\n'_private.OperationsUse.0.Vive.Core.IndexedBuffer.splice_eq_updateRun' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "warnings": 0,
+      "errors": 2
+    },
+    {
+      "file": "RotationOld.lean",
+      "role": "strict",
+      "sha256": "01c0dc7caaff18a30a2dfc86fe72b7878bbc347beaf8ea352a632fae528d640a",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 0,
+      "output": "'Vive.Core.IndexedBuffer.rotateOccupied_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "RotationCompact.lean",
+      "role": "strict",
+      "sha256": "82f1ee7c441202a2b1027f7eeb673b4b8aff45da31627d33955588dc0106077e",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 0,
+      "output": "'Vive.Core.IndexedBuffer.rotateOccupied_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "RotationShort.lean",
+      "role": "strict",
+      "sha256": "5a5842f9fe758040ca072c7699f8d51bb4470dd317c223a7d01664330b2f73a9",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 1,
+      "output": "RotationShort.lean:33:2: error: unsolved goals\ncase isTrue.e_val\nα : Type u_1\ncells : Array (Option α)\nfirst cut stop : Nat\nh :\n  first ≤ cut ∧\n    cut ≤ stop ∧ stop ≤ cells.size ∧ (List.take (stop - first) (List.drop first cells.toList)).all Option.isSome = true\n⊢ List.take (cells.size - stop) (List.drop stop cells.toList) = List.drop stop cells.toList\n'Vive.Core.IndexedBuffer.rotateOccupied_eq' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 1
+    },
+    {
+      "file": "RotationImport.lean",
+      "role": "strict",
+      "sha256": "ae426159c6539b743bd5ac382d6bf36e2cb4640cfc17bd978a63fd5e5d1b726b",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 0,
+      "output": "'Vive.Core.IndexedBuffer.rotateOccupied_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "RotationUse.lean",
+      "role": "strict",
+      "sha256": "7b58e8afdb9c168b1e4d25cdd365f58d4be950b4c6e96498e84040b964992255",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 0,
+      "output": "'Vive.Core.IndexedBuffer.rotateOccupied_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "IndexedBufferOld.lean",
+      "role": "strict",
+      "sha256": "f2da59186ee79daeefb1b089f5636d50dc129057d0a9afab12b54a067978c671",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 1,
+      "output": "IndexedBufferOld.lean:57:4: error: Tactic `assumption` failed\n\ncase refl\nα : Type u_1\ncells : Array α\ni : Nat\nitem : α\nh : i < cells.size\n⊢ (cells[i] :: cells.toList.set i item).Perm (item :: cells.toList)\nIndexedBufferOld.lean:52:59: error: unsolved goals\ncase isFalse\nα : Type u_1\ncells : Array α\ni : Nat\nitem old : α\nupdated : Array α\nh✝ : ¬i < cells.size\nstep : none = some (updated, old)\n⊢ (old :: updated.toList).Perm (item :: cells.toList)\nIndexedBufferOld.lean:57:10: error: unexpected identifier; expected command\nIndexedBufferOld.lean:109:26: error(lean.unknownIdentifier): Unknown identifier `ite_eq_left`\nIndexedBufferOld.lean:110:2: error: Tactic `apply` failed: could not unify the conclusion of `Array.toList_inj.mp`\n  ?m.35 = ?m.36\nwith the goal\n  (if first + count ≤ cells.size then\n      some (splice cells first (first + count) (cells.extract first (first + count)).reverse)\n    else none) =\n    some\n      (List.take first cells.toList ++ (List.take count (List.drop first cells.toList)).reverse ++\n          List.drop count (List.drop first cells.toList)).toArray\n\nNote: The full type of `Array.toList_inj.mp` is\n  Array.toList ?m.35 = Array.toList ?m.36 → ?m.35 = ?m.36\n\nα : Type u_1\nfirst count : Nat\ncells : Array α\nfits : first + count ≤ cells.size\n⊢ (if first + count ≤ cells.size then\n      some (splice cells first (first + count) (cells.extract first (first + count)).reverse)\n    else none) =\n    some\n      (List.take first cells.toList ++ (List.take count (List.drop first cells.toList)).reverse ++\n          List.drop count (List.drop first cells.toList)).toArray\nIndexedBufferOld.lean:109:43: error: This simp argument is unused:\n  Option.some.injEq\n\nHint: Omit it from the simp argument list.\n  simp only [̵r̵e̵v̵e̵r̵s̵e̵R̵a̵n̵g̵e̵,̵i̵t̵e̵_̵e̵q̵_̵l̵e̵f̵t̵ ̵f̵i̵t̵s̵,̵O̵p̵t̵i̵o̵n̵.̵s̵o̵m̵e̵.̵i̵n̵j̵E̵q̵]̵[̲r̲e̲v̲e̲r̲s̲e̲R̲a̲n̲g̲e̲,̲ ̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲ ̲f̲i̲t̲s̲]̲\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nIndexedBufferOld.lean:144:26: error(lean.unknownIdentifier): Unknown identifier `ite_eq_left`\nIndexedBufferOld.lean:145:4: error: Tactic `constructor` failed: no applicable constructor found\n\nα : Type u_1\ncells : Array (Option α)\nfirst stop dest : Nat\nbounds : first ≤ stop ∧ stop ≤ cells.size ∧ dest ≤ cells.size ∧ stop - first ≤ cells.size - dest\nsource : ∀ (i : Nat), i < stop - first → cells[first + i]!.isSome = true\nspace : ∀ (i : Nat), i < stop - first → first ≤ dest + i ∧ dest + i < stop ∨ cells[dest + i]!.isNone = true\n⊢ (if first ≤ stop ∧ stop ≤ cells.size ∧ dest ≤ cells.size ∧ stop - first ≤ cells.size - dest then\n      cells.all Option.isSome first stop &&\n        if dest < first then cells.all Option.isNone dest (min first (dest + (stop - first)))\n        else cells.all Option.isNone (max dest stop) (dest + (stop - first))\n    else false) =\n    true\nIndexedBufferOld.lean:144:45: error: This simp argument is unused:\n  Bool.and_eq_true\n\nHint: Omit it from the simp argument list.\n  simp only [̵a̵d̵m̵i̵t̵s̵M̵o̵v̵e̵,̵i̵t̵e̵_̵e̵q̵_̵l̵e̵f̵t̵ ̵b̵o̵u̵n̵d̵s̵,̵B̵o̵o̵l̵.̵a̵n̵d̵_̵e̵q̵_̵t̵r̵u̵e̵]̵[̲a̲d̲m̲i̲t̲s̲M̲o̲v̲e̲,̲ ̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲ ̲b̲o̲u̲n̲d̲s̲]̲\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n'Vive.Core.IndexedBuffer.reverseRange_ok' depends on axioms: [propext, sorryAx]\n",
+      "warnings": 0,
+      "errors": 9
+    },
+    {
+      "file": "IndexedBufferCompact.lean",
+      "role": "strict",
+      "sha256": "d9ba5b80945d71844d2d86b2471eceabe0d8f459b41e254105b451eb21a916bd",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 1,
+      "output": "IndexedBufferCompact.lean:57:4: error: Tactic `assumption` failed\n\ncase refl\nα : Type u_1\ncells : Array α\ni : Nat\nitem : α\nh : i < cells.size\n⊢ (cells[i] :: cells.toList.set i item).Perm (item :: cells.toList)\nIndexedBufferCompact.lean:52:59: error: unsolved goals\ncase isFalse\nα : Type u_1\ncells : Array α\ni : Nat\nitem old : α\nupdated : Array α\nh✝ : ¬i < cells.size\nstep : none = some (updated, old)\n⊢ (old :: updated.toList).Perm (item :: cells.toList)\nIndexedBufferCompact.lean:57:10: error: unexpected identifier; expected command\nIndexedBufferCompact.lean:109:26: error(lean.unknownIdentifier): Unknown identifier `ite_eq_left`\nIndexedBufferCompact.lean:110:2: error: Tactic `apply` failed: could not unify the conclusion of `Array.toList_inj.mp`\n  ?m.35 = ?m.36\nwith the goal\n  (if first + count ≤ cells.size then\n      some (splice cells first (first + count) (cells.extract first (first + count)).reverse)\n    else none) =\n    some\n      (List.take first cells.toList ++ (List.take count (List.drop first cells.toList)).reverse ++\n          List.drop count (List.drop first cells.toList)).toArray\n\nNote: The full type of `Array.toList_inj.mp` is\n  Array.toList ?m.35 = Array.toList ?m.36 → ?m.35 = ?m.36\n\nα : Type u_1\nfirst count : Nat\ncells : Array α\nfits : first + count ≤ cells.size\n⊢ (if first + count ≤ cells.size then\n      some (splice cells first (first + count) (cells.extract first (first + count)).reverse)\n    else none) =\n    some\n      (List.take first cells.toList ++ (List.take count (List.drop first cells.toList)).reverse ++\n          List.drop count (List.drop first cells.toList)).toArray\nIndexedBufferCompact.lean:109:43: error: This simp argument is unused:\n  Option.some.injEq\n\nHint: Omit it from the simp argument list.\n  simp only [̵r̵e̵v̵e̵r̵s̵e̵R̵a̵n̵g̵e̵,̵i̵t̵e̵_̵e̵q̵_̵l̵e̵f̵t̵ ̵f̵i̵t̵s̵,̵O̵p̵t̵i̵o̵n̵.̵s̵o̵m̵e̵.̵i̵n̵j̵E̵q̵]̵[̲r̲e̲v̲e̲r̲s̲e̲R̲a̲n̲g̲e̲,̲ ̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲ ̲f̲i̲t̲s̲]̲\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nIndexedBufferCompact.lean:144:26: error(lean.unknownIdentifier): Unknown identifier `ite_eq_left`\nIndexedBufferCompact.lean:145:4: error: Tactic `constructor` failed: no applicable constructor found\n\nα : Type u_1\ncells : Array (Option α)\nfirst stop dest : Nat\nbounds : first ≤ stop ∧ stop ≤ cells.size ∧ dest ≤ cells.size ∧ stop - first ≤ cells.size - dest\nsource : ∀ (i : Nat), i < stop - first → cells[first + i]!.isSome = true\nspace : ∀ (i : Nat), i < stop - first → first ≤ dest + i ∧ dest + i < stop ∨ cells[dest + i]!.isNone = true\n⊢ (if first ≤ stop ∧ stop ≤ cells.size ∧ dest ≤ cells.size ∧ stop - first ≤ cells.size - dest then\n      cells.all Option.isSome first stop &&\n        if dest < first then cells.all Option.isNone dest (min first (dest + (stop - first)))\n        else cells.all Option.isNone (max dest stop) (dest + (stop - first))\n    else false) =\n    true\nIndexedBufferCompact.lean:144:45: error: This simp argument is unused:\n  Bool.and_eq_true\n\nHint: Omit it from the simp argument list.\n  simp only [̵a̵d̵m̵i̵t̵s̵M̵o̵v̵e̵,̵i̵t̵e̵_̵e̵q̵_̵l̵e̵f̵t̵ ̵b̵o̵u̵n̵d̵s̵,̵B̵o̵o̵l̵.̵a̵n̵d̵_̵e̵q̵_̵t̵r̵u̵e̵]̵[̲a̲d̲m̲i̲t̲s̲M̲o̲v̲e̲,̲ ̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲ ̲b̲o̲u̲n̲d̲s̲]̲\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n'Vive.Core.IndexedBuffer.reverseRange_ok' depends on axioms: [propext, sorryAx]\n",
+      "warnings": 0,
+      "errors": 9
+    },
+    {
+      "file": "IndexedBufferShort.lean",
+      "role": "strict",
+      "sha256": "4d8e45b0ed63fe964eda2cd35e5152e24f40f87a5597b3b19dfbe0fb2727cda3",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 1,
+      "output": "IndexedBufferShort.lean:57:4: error: Tactic `assumption` failed\n\ncase refl\nα : Type u_1\ncells : Array α\ni : Nat\nitem : α\nh : i < cells.size\n⊢ (cells[i] :: cells.toList.set i item).Perm (item :: cells.toList)\nIndexedBufferShort.lean:52:59: error: unsolved goals\ncase isFalse\nα : Type u_1\ncells : Array α\ni : Nat\nitem old : α\nupdated : Array α\nh✝ : ¬i < cells.size\nstep : none = some (updated, old)\n⊢ (old :: updated.toList).Perm (item :: cells.toList)\nIndexedBufferShort.lean:57:10: error: unexpected identifier; expected command\nIndexedBufferShort.lean:109:26: error(lean.unknownIdentifier): Unknown identifier `ite_eq_left`\nIndexedBufferShort.lean:110:2: error: Tactic `apply` failed: could not unify the conclusion of `Array.toList_inj.mp`\n  ?m.35 = ?m.36\nwith the goal\n  (if first + count ≤ cells.size then\n      some (splice cells first (first + count) (cells.extract first (first + count)).reverse)\n    else none) =\n    some\n      (List.take first cells.toList ++ (List.take count (List.drop first cells.toList)).reverse ++\n          List.drop count (List.drop first cells.toList)).toArray\n\nNote: The full type of `Array.toList_inj.mp` is\n  Array.toList ?m.35 = Array.toList ?m.36 → ?m.35 = ?m.36\n\nα : Type u_1\nfirst count : Nat\ncells : Array α\nfits : first + count ≤ cells.size\n⊢ (if first + count ≤ cells.size then\n      some (splice cells first (first + count) (cells.extract first (first + count)).reverse)\n    else none) =\n    some\n      (List.take first cells.toList ++ (List.take count (List.drop first cells.toList)).reverse ++\n          List.drop count (List.drop first cells.toList)).toArray\nIndexedBufferShort.lean:109:43: error: This simp argument is unused:\n  Option.some.injEq\n\nHint: Omit it from the simp argument list.\n  simp only [̵r̵e̵v̵e̵r̵s̵e̵R̵a̵n̵g̵e̵,̵i̵t̵e̵_̵e̵q̵_̵l̵e̵f̵t̵ ̵f̵i̵t̵s̵,̵O̵p̵t̵i̵o̵n̵.̵s̵o̵m̵e̵.̵i̵n̵j̵E̵q̵]̵[̲r̲e̲v̲e̲r̲s̲e̲R̲a̲n̲g̲e̲,̲ ̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲ ̲f̲i̲t̲s̲]̲\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nIndexedBufferShort.lean:144:26: error(lean.unknownIdentifier): Unknown identifier `ite_eq_left`\nIndexedBufferShort.lean:145:4: error: Tactic `constructor` failed: no applicable constructor found\n\nα : Type u_1\ncells : Array (Option α)\nfirst stop dest : Nat\nbounds : first ≤ stop ∧ stop ≤ cells.size ∧ dest ≤ cells.size ∧ stop - first ≤ cells.size - dest\nsource : ∀ (i : Nat), i < stop - first → cells[first + i]!.isSome = true\nspace : ∀ (i : Nat), i < stop - first → first ≤ dest + i ∧ dest + i < stop ∨ cells[dest + i]!.isNone = true\n⊢ (if first ≤ stop ∧ stop ≤ cells.size ∧ dest ≤ cells.size ∧ stop - first ≤ cells.size - dest then\n      cells.all Option.isSome first stop &&\n        if dest < first then cells.all Option.isNone dest (min first (dest + (stop - first)))\n        else cells.all Option.isNone (max dest stop) (dest + (stop - first))\n    else false) =\n    true\nIndexedBufferShort.lean:144:45: error: This simp argument is unused:\n  Bool.and_eq_true\n\nHint: Omit it from the simp argument list.\n  simp only [̵a̵d̵m̵i̵t̵s̵M̵o̵v̵e̵,̵i̵t̵e̵_̵e̵q̵_̵l̵e̵f̵t̵ ̵b̵o̵u̵n̵d̵s̵,̵B̵o̵o̵l̵.̵a̵n̵d̵_̵e̵q̵_̵t̵r̵u̵e̵]̵[̲a̲d̲m̲i̲t̲s̲M̲o̲v̲e̲,̲ ̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲ ̲b̲o̲u̲n̲d̲s̲]̲\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n'Vive.Core.IndexedBuffer.reverseRange_ok' depends on axioms: [propext, sorryAx]\n",
+      "warnings": 0,
+      "errors": 9
+    },
+    {
+      "file": "IndexedBufferImport.lean",
+      "role": "strict",
+      "sha256": "379c72e8c9c726c4bfce2cbbfd043ee4e585c652376286f6b761fe0fb128ffd3",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 1,
+      "output": "IndexedBufferImport.lean:59:4: error: Tactic `assumption` failed\n\ncase refl\nα : Type u_1\ncells : Array α\ni : Nat\nitem : α\nh : i < cells.size\n⊢ (cells[i] :: cells.toList.set i item).Perm (item :: cells.toList)\nIndexedBufferImport.lean:54:59: error: unsolved goals\ncase isFalse\nα : Type u_1\ncells : Array α\ni : Nat\nitem old : α\nupdated : Array α\nh✝ : ¬i < cells.size\nstep : none = some (updated, old)\n⊢ (old :: updated.toList).Perm (item :: cells.toList)\nIndexedBufferImport.lean:59:10: error: unexpected identifier; expected command\nIndexedBufferImport.lean:111:26: error(lean.unknownIdentifier): Unknown identifier `ite_eq_left`\nIndexedBufferImport.lean:112:2: error: Tactic `apply` failed: could not unify the conclusion of `Array.toList_inj.mp`\n  ?m.35 = ?m.36\nwith the goal\n  (if first + count ≤ cells.size then\n      some (splice cells first (first + count) (cells.extract first (first + count)).reverse)\n    else none) =\n    some\n      (List.take first cells.toList ++ (List.take count (List.drop first cells.toList)).reverse ++\n          List.drop count (List.drop first cells.toList)).toArray\n\nNote: The full type of `Array.toList_inj.mp` is\n  Array.toList ?m.35 = Array.toList ?m.36 → ?m.35 = ?m.36\n\nα : Type u_1\nfirst count : Nat\ncells : Array α\nfits : first + count ≤ cells.size\n⊢ (if first + count ≤ cells.size then\n      some (splice cells first (first + count) (cells.extract first (first + count)).reverse)\n    else none) =\n    some\n      (List.take first cells.toList ++ (List.take count (List.drop first cells.toList)).reverse ++\n          List.drop count (List.drop first cells.toList)).toArray\nIndexedBufferImport.lean:111:43: error: This simp argument is unused:\n  Option.some.injEq\n\nHint: Omit it from the simp argument list.\n  simp only [̵r̵e̵v̵e̵r̵s̵e̵R̵a̵n̵g̵e̵,̵i̵t̵e̵_̵e̵q̵_̵l̵e̵f̵t̵ ̵f̵i̵t̵s̵,̵O̵p̵t̵i̵o̵n̵.̵s̵o̵m̵e̵.̵i̵n̵j̵E̵q̵]̵[̲r̲e̲v̲e̲r̲s̲e̲R̲a̲n̲g̲e̲,̲ ̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲ ̲f̲i̲t̲s̲]̲\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nIndexedBufferImport.lean:146:26: error(lean.unknownIdentifier): Unknown identifier `ite_eq_left`\nIndexedBufferImport.lean:147:4: error: Tactic `constructor` failed: no applicable constructor found\n\nα : Type u_1\ncells : Array (Option α)\nfirst stop dest : Nat\nbounds : first ≤ stop ∧ stop ≤ cells.size ∧ dest ≤ cells.size ∧ stop - first ≤ cells.size - dest\nsource : ∀ (i : Nat), i < stop - first → cells[first + i]!.isSome = true\nspace : ∀ (i : Nat), i < stop - first → first ≤ dest + i ∧ dest + i < stop ∨ cells[dest + i]!.isNone = true\n⊢ (if first ≤ stop ∧ stop ≤ cells.size ∧ dest ≤ cells.size ∧ stop - first ≤ cells.size - dest then\n      cells.all Option.isSome first stop &&\n        if dest < first then cells.all Option.isNone dest (min first (dest + (stop - first)))\n        else cells.all Option.isNone (max dest stop) (dest + (stop - first))\n    else false) =\n    true\nIndexedBufferImport.lean:146:45: error: This simp argument is unused:\n  Bool.and_eq_true\n\nHint: Omit it from the simp argument list.\n  simp only [̵a̵d̵m̵i̵t̵s̵M̵o̵v̵e̵,̵i̵t̵e̵_̵e̵q̵_̵l̵e̵f̵t̵ ̵b̵o̵u̵n̵d̵s̵,̵B̵o̵o̵l̵.̵a̵n̵d̵_̵e̵q̵_̵t̵r̵u̵e̵]̵[̲a̲d̲m̲i̲t̲s̲M̲o̲v̲e̲,̲ ̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲ ̲b̲o̲u̲n̲d̲s̲]̲\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n'Vive.Core.IndexedBuffer.reverseRange_ok' depends on axioms: [propext, sorryAx]\n",
+      "warnings": 0,
+      "errors": 9
+    },
+    {
+      "file": "IndexedBufferUse.lean",
+      "role": "strict",
+      "sha256": "fe36aa337b2986c4fcc83cb37e1666fb6dfaa069b5482abb91cc03a910b82ec1",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 1,
+      "output": "IndexedBufferUse.lean:59:4: error: Tactic `assumption` failed\n\ncase refl\nα : Type u_1\ncells : Array α\ni : Nat\nitem : α\nh : i < cells.size\n⊢ (cells[i] :: cells.toList.set i item).Perm (item :: cells.toList)\nIndexedBufferUse.lean:54:59: error: unsolved goals\ncase isFalse\nα : Type u_1\ncells : Array α\ni : Nat\nitem old : α\nupdated : Array α\nh✝ : ¬i < cells.size\nstep : none = some (updated, old)\n⊢ (old :: updated.toList).Perm (item :: cells.toList)\nIndexedBufferUse.lean:59:10: error: unexpected identifier; expected command\nIndexedBufferUse.lean:111:26: error(lean.unknownIdentifier): Unknown identifier `ite_eq_left`\nIndexedBufferUse.lean:112:2: error: Tactic `apply` failed: could not unify the conclusion of `Array.toList_inj.mp`\n  ?m.35 = ?m.36\nwith the goal\n  (if first + count ≤ cells.size then\n      some (splice cells first (first + count) (cells.extract first (first + count)).reverse)\n    else none) =\n    some\n      (List.take first cells.toList ++ (List.take count (List.drop first cells.toList)).reverse ++\n          List.drop count (List.drop first cells.toList)).toArray\n\nNote: The full type of `Array.toList_inj.mp` is\n  Array.toList ?m.35 = Array.toList ?m.36 → ?m.35 = ?m.36\n\nα : Type u_1\nfirst count : Nat\ncells : Array α\nfits : first + count ≤ cells.size\n⊢ (if first + count ≤ cells.size then\n      some (splice cells first (first + count) (cells.extract first (first + count)).reverse)\n    else none) =\n    some\n      (List.take first cells.toList ++ (List.take count (List.drop first cells.toList)).reverse ++\n          List.drop count (List.drop first cells.toList)).toArray\nIndexedBufferUse.lean:111:43: error: This simp argument is unused:\n  Option.some.injEq\n\nHint: Omit it from the simp argument list.\n  simp only [̵r̵e̵v̵e̵r̵s̵e̵R̵a̵n̵g̵e̵,̵i̵t̵e̵_̵e̵q̵_̵l̵e̵f̵t̵ ̵f̵i̵t̵s̵,̵O̵p̵t̵i̵o̵n̵.̵s̵o̵m̵e̵.̵i̵n̵j̵E̵q̵]̵[̲r̲e̲v̲e̲r̲s̲e̲R̲a̲n̲g̲e̲,̲ ̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲ ̲f̲i̲t̲s̲]̲\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nIndexedBufferUse.lean:146:26: error(lean.unknownIdentifier): Unknown identifier `ite_eq_left`\nIndexedBufferUse.lean:147:4: error: Tactic `constructor` failed: no applicable constructor found\n\nα : Type u_1\ncells : Array (Option α)\nfirst stop dest : Nat\nbounds : first ≤ stop ∧ stop ≤ cells.size ∧ dest ≤ cells.size ∧ stop - first ≤ cells.size - dest\nsource : ∀ (i : Nat), i < stop - first → cells[first + i]!.isSome = true\nspace : ∀ (i : Nat), i < stop - first → first ≤ dest + i ∧ dest + i < stop ∨ cells[dest + i]!.isNone = true\n⊢ (if first ≤ stop ∧ stop ≤ cells.size ∧ dest ≤ cells.size ∧ stop - first ≤ cells.size - dest then\n      cells.all Option.isSome first stop &&\n        if dest < first then cells.all Option.isNone dest (min first (dest + (stop - first)))\n        else cells.all Option.isNone (max dest stop) (dest + (stop - first))\n    else false) =\n    true\nIndexedBufferUse.lean:146:45: error: This simp argument is unused:\n  Bool.and_eq_true\n\nHint: Omit it from the simp argument list.\n  simp only [̵a̵d̵m̵i̵t̵s̵M̵o̵v̵e̵,̵i̵t̵e̵_̵e̵q̵_̵l̵e̵f̵t̵ ̵b̵o̵u̵n̵d̵s̵,̵B̵o̵o̵l̵.̵a̵n̵d̵_̵e̵q̵_̵t̵r̵u̵e̵]̵[̲a̲d̲m̲i̲t̲s̲M̲o̲v̲e̲,̲ ̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲ ̲b̲o̲u̲n̲d̲s̲]̲\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n'Vive.Core.IndexedBuffer.reverseRange_ok' depends on axioms: [propext, sorryAx]\n",
+      "warnings": 0,
+      "errors": 9
+    }
+  ]
+}

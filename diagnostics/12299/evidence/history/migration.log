@@ -1,0 +1,11 @@
+Checked 316 archive entries, three changes including lean-toolchain
+Lemmas.lean deleted lines 44-47, Scan.lean added hints at original lines 90 and 98
+prbase original remove=0 hints=0 pin=0 pass
+prbase name remove=1 hints=0 pin=0 Batteries/Data/Array/Scan.lean:292:9: Unknown constant `toList_drop`
+prbase scan remove=0 hints=1 pin=0 pass
+prbase migrated remove=1 hints=1 pin=1 Batteries/Data/Array/Scan.lean:294:9: Unknown constant `toList_drop`
+pr original remove=0 hints=0 pin=0 Batteries/Data/Array/Lemmas.lean:44:8: `Array.toList_drop` has already been declared
+pr name remove=1 hints=0 pin=0 Batteries/Data/Array/Scan.lean:91:2: `grind` failed | Batteries/Data/Array/Scan.lean:99:2: `grind` failed
+pr scan remove=0 hints=1 pin=0 Batteries/Data/Array/Lemmas.lean:44:8: `Array.toList_drop` has already been declared
+pr migrated remove=1 hints=1 pin=1 pass
+8/8 cells consistent. The migrated checkout also switches the toolchain file.

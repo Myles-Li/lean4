@@ -1,0 +1,3513 @@
+{
+ "version": "Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)",
+ "module_sha256": "777794e11ae3041bfdad0f74a9a26249f6be25bab5759655aac5a672d52fb836",
+ "split": "held",
+ "baseline_sha256": "fc0062b6d260daf2b79461cdbd0253ab83cdcea176e75dbdba270b132a9664ec",
+ "compile": {
+  "args": [
+   "-j1",
+   "-o",
+   "DirectSlices.olean",
+   "DirectSlices.lean"
+  ],
+  "exit": 0,
+  "stdout": "",
+  "stderr": ""
+ },
+ "ordinary": {
+  "attempts": {
+   "args": [
+    "-j1",
+    "--stdin",
+    "--json"
+   ],
+   "input_sha256": "5302bfc7fef2e5009df4a7f1e1c1e83c7e6de09587d228ed6fe893097cf9c18c",
+   "exit": 1,
+   "messages": [
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na b : Array α\n⊢ List.take (a.size + b.size) a.toList = a.toList",
+     "endPos": {
+      "column": 72,
+      "line": 9
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 65,
+      "line": 9
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na b : Array α\ni : Nat\ng : Nat → Nat\n⊢ b.size - (a.size + b.size + g i - a.size) = 0 ∨ b.size ≤ a.size + b.size + g i - a.size",
+     "endPos": {
+      "column": 79,
+      "line": 11
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 72,
+      "line": 11
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na b : Array α\n⊢ List.take (a.size + b.size) a.toList = a.toList",
+     "endPos": {
+      "column": 84,
+      "line": 14
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 77,
+      "line": 14
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na b : Array α\ni : Nat\ng : Nat → Nat\n⊢ List.take (a.size + b.size + g i) a.toList ++ List.take (a.size + b.size + g i - a.size) b.toList =\n    a.toList ++ b.toList",
+     "endPos": {
+      "column": 92,
+      "line": 15
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 85,
+      "line": 15
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na b : Array α\ni j k : Nat\ng : Nat → Nat\nf : α → α\n⊢ (min\n            (i + j +\n              (min (i + j + i) (min (g k) a.size) - (i + j) +\n                (min (i + j - min (g k) a.size + (i - (min (g k) a.size - (i + j)))) (min (g k - a.size) b.size) -\n                  (i + j - min (g k) a.size))))\n            (min (i + j + i) (min (min (g k) a.size + min (g k - a.size) b.size) (g k))) -\n          (i + j + i) =\n        0 ∨\n      a.size ≤ i + j + i) ∧\n    (min\n            (i + j - min (g k) a.size +\n              (min (i + j - min (g k) a.size + (i - (min (g k) a.size - (i + j)))) (min (g k - a.size) b.size) -\n                (i + j - min (g k) a.size)))\n            (min (i + j - min (g k) a.size + (i - (min (g k) a.size - (i + j)))) (min (g k - a.size) b.size)) -\n          (i + j - min (g k) a.size + (i - (min (i + j + i) (min (g k) a.size) - (i + j)))) =\n        0 ∨\n      b.size ≤ i + j - min (g k) a.size + (i - (min (i + j + i) (min (g k) a.size) - (i + j))))",
+     "endPos": {
+      "column": 171,
+      "line": 17
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 164,
+      "line": 17
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na b : Array α\ni k : Nat\ng : Nat → Nat\nf : α → α\n⊢ List.take (a.size + b.size - (i + g k)) (List.drop (i + g k) (List.map f a.toList)) ++\n      List.take (b.size - (i + g k - a.size)) (List.drop (i + g k - a.size) (List.map f b.toList)) =\n    List.take (a.size + b.size - (i + g k)) (List.drop (i + g k) (List.map f a.toList ++ List.map f b.toList))",
+     "endPos": {
+      "column": 164,
+      "line": 19
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 157,
+      "line": 19
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na b : Array α\ni j k : Nat\ng : Nat → Nat\n⊢ min\n        (min\n            (i + j +\n              (min (i + j + i) (min (g k) a.size) - (i + j) +\n                (min (i + j - min (g k) a.size + (i - (min (g k) a.size - (i + j)))) (min (g k - a.size) b.size) -\n                  (i + j - min (g k) a.size))))\n            (min (i + j + i) (min (min (g k) a.size + min (g k - a.size) b.size) (g k))) -\n          (i + j + i))\n        (a.size - (i + j + i)) +\n      min\n        (min\n            (i + j - min (g k) a.size +\n              (min (i + j - min (g k) a.size + (i - (min (g k) a.size - (i + j)))) (min (g k - a.size) b.size) -\n                (i + j - min (g k) a.size)))\n            (min (i + j - min (g k) a.size + (i - (min (g k) a.size - (i + j)))) (min (g k - a.size) b.size)) -\n          (i + j - min (g k) a.size + (i - (min (i + j + i) (min (g k) a.size) - (i + j)))))\n        (b.size - (i + j - min (g k) a.size + (i - (min (i + j + i) (min (g k) a.size) - (i + j))))) ≤\n    k",
+     "endPos": {
+      "column": 163,
+      "line": 20
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 156,
+      "line": 20
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na b : Array α\ni j k : Nat\ng : Nat → Nat\n⊢ min\n          (i + j +\n            (min (i + j + i) (min (g k) a.size) - (i + j) +\n              (min (i + j - min (g k) a.size + (i - (min (g k) a.size - (i + j)))) (min (g k - a.size) b.size) -\n                (i + j - min (g k) a.size))))\n          (min (i + j + i) (min (g k) a.size)) -\n        (i + j + i) =\n      0 ∧\n    min\n          (i + j - min (g k) a.size +\n            (min (i + j - min (g k) a.size + (i - (min (g k) a.size - (i + j)))) (min (g k - a.size) b.size) -\n              (i + j - min (g k) a.size)))\n          (min (i + j - min (g k) a.size + (i - (min (g k) a.size - (i + j)))) (min (g k - a.size) b.size)) -\n        (i + j - min (g k) a.size + (i - (min (i + j + i) (min (g k) a.size) - (i + j)))) =\n      0",
+     "endPos": {
+      "column": 160,
+      "line": 21
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 153,
+      "line": 21
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\nn : Nat\nv : Vector α n\ni j k : Nat\ng : Nat → Nat\n⊢ min (i + j + (min (i + j + i) (min (g k) n) - (i + j))) (min (i + j + i) (min (g k) n)) - (i + j + i) = 0 ∨\n    n ≤ i + j + i",
+     "endPos": {
+      "column": 149,
+      "line": 23
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 142,
+      "line": 23
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na b : Array α\ni j k : Nat\ng : Nat → Nat\n⊢ (min\n            (k + (i + j) +\n              (min (k + (i + j) + i)\n                    (min\n                      (k +\n                        (min (k + g k) (min (g i) a.size) - k +\n                          (min (k - a.size + (g k - (min (g i) a.size - k))) (min (g i - a.size) b.size) -\n                            (k - a.size))))\n                      (min (k + g k) (min (g i) a.size))) -\n                  (k + (i + j)) +\n                (min\n                    (k - a.size + (i + j - (min (k + g k) (min (g i) a.size) - k)) +\n                      (i -\n                        (min\n                            (k +\n                              (min (k + g k) (min (g i) a.size) - k +\n                                (min (k - a.size + (g k - (min (g i) a.size - k))) (min (g i - a.size) b.size) -\n                                  (k - a.size))))\n                            (min (k + g k) (min (g i) a.size)) -\n                          (k + (i + j)))))\n                    (min\n                      (k - a.size +\n                        (min (k - a.size + (g k - (min (g i) a.size - k))) (min (g i - a.size) b.size) - (k - a.size)))\n                      (min (k - a.size + (g k - (min (g i) a.size - k))) (min (g i - a.size) b.size))) -\n                  (k - a.size + (i + j - (min (k + g k) (min (g i) a.size) - k))))))\n            (min (k + (i + j) + i)\n              (min\n                (k +\n                  (min (k + g k) (min (g i) a.size) - k +\n                    (min (k - a.size + (g k - (min (g i) a.size - k))) (min (g i - a.size) b.size) - (k - a.size))))\n                (min (k + g k) (g i)))) -\n          (k + (i + j) + i) =\n        0 ∨\n      a.size ≤ k + (i + j) + i) ∧\n    (min\n            (k - a.size + (i + j - (min (k + g k) (min (g i) a.size) - k)) +\n              (min\n                  (k - a.size + (i + j - (min (k + g k) (min (g i) a.size) - k)) +\n                    (i -\n                      (min\n                          (k +\n                            (min (k + g k) (min (g i) a.size) - k +\n                              (min (k - a.size + (g k - (min (g i) a.size - k))) (min (g i - a.size) b.size) -\n                                (k - a.size))))\n                          (min (k + g k) (min (g i) a.size)) -\n                        (k + (i + j)))))\n                  (min\n                    (k - a.size +\n                      (min (k - a.size + (g k - (min (g i) a.size - k))) (min (g i - a.size) b.size) - (k - a.size)))\n                    (min (k - a.size + (g k - (min (g i) a.size - k))) (min (g i - a.size) b.size))) -\n                (k - a.size + (i + j - (min (k + g k) (min (g i) a.size) - k)))))\n            (min\n              (k - a.size + (i + j - (min (k + g k) (min (g i) a.size) - k)) +\n                (i -\n                  (min\n                      (k +\n                        (min (k + g k) (min (g i) a.size) - k +\n                          (min (k - a.size + (g k - (min (g i) a.size - k))) (min (g i - a.size) b.size) -\n                            (k - a.size))))\n                      (min (k + g k) (min (g i) a.size)) -\n                    (k + (i + j)))))\n              (min\n                (k - a.size +\n                  (min (k - a.size + (g k - (min (g i) a.size - k))) (min (g i - a.size) b.size) - (k - a.size)))\n                (min (k - a.size + (g k - (min (g i) a.size - k))) (g i - a.size)))) -\n          (k - a.size + (i + j - (min (k + g k) (min (g i) a.size) - k)) +\n            (i -\n              (min (k + (i + j) + i)\n                  (min\n                    (k +\n                      (min (k + g k) (min (g i) a.size) - k +\n                        (min (k - a.size + (g k - (min (g i) a.size - k))) (min (g i - a.size) b.size) - (k - a.size))))\n                    (min (k + g k) (min (g i) a.size))) -\n                (k + (i + j))))) =\n        0 ∨\n      b.size ≤\n        k - a.size + (i + j - (min (k + g k) (min (g i) a.size) - k)) +\n          (i -\n            (min (k + (i + j) + i)\n                (min\n                  (k +\n                    (min (k + g k) (min (g i) a.size) - k +\n                      (min (k - a.size + (g k - (min (g i) a.size - k))) (min (g i - a.size) b.size) - (k - a.size))))\n                  (min (k + g k) (min (g i) a.size))) -\n              (k + (i + j)))))",
+     "endPos": {
+      "column": 191,
+      "line": 24
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 184,
+      "line": 24
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "Type mismatch\n  h\nhas type\n  P (List.take (a.size - (i + g k)) (List.drop (i + g k) a.toList))\nbut is expected to have type\n  P (List.drop (i + g k) a.toList)",
+     "endPos": {
+      "column": 115,
+      "line": 26
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 108,
+      "line": 26
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na : Array α\ni j k : Nat\ng : Nat → Nat\nx : α\n⊢ List.take\n        (min (max i j) (min (1 + a.size - min i j) (1 - min i j)) +\n            (min (min i j - 1 + (max i j - min (1 + a.size - min i j) (1 - min i j))) a.size - (min i j - 1)) -\n          g k)\n        (List.drop (g k) (List.take (max i j) (List.take (1 + a.size - min i j) (List.drop (min i j) [x])))) ++\n      List.take\n        (min\n            (min i j - 1 +\n              (min (min i j - 1 + (max i j - min (1 + a.size - min i j) (1 - min i j))) a.size - (min i j - 1)))\n            (min (min i j - 1 + (max i j - min (1 + a.size - min i j) (1 - min i j))) a.size) -\n          (min i j - 1 + (g k - min (max i j) (min (1 + a.size - min i j) (1 - min i j)))))\n        (List.drop (min i j - 1 + (g k - min (max i j) (min (1 + a.size - min i j) (1 - min i j)))) a.toList.reverse) =\n    List.drop (g k) (List.take (max i j) (List.drop (min i j) (x :: a.toList.reverse)))",
+     "endPos": {
+      "column": 181,
+      "line": 28
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 174,
+      "line": 28
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na : Array α\nj k : Nat\nx : α\n⊢ List.take (1 + a.size - j * k) (List.drop (j * k) [x]) ++\n      List.take (a.size - (j * k - 1)) (List.drop (j * k - 1) a.toList.reverse) =\n    List.take (1 + a.size - j * k) (List.drop (j * k) (x :: a.toList.reverse))",
+     "endPos": {
+      "column": 170,
+      "line": 30
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 163,
+      "line": 30
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na b : Array α\ni j k : Nat\ng : Nat → Nat\n⊢ (List.take\n          (min\n              (min i j +\n                (min (min i j + max i j) a.size - min i j +\n                  (min (min i j - a.size + (max i j - (a.size - min i j))) b.size - (min i j - a.size))))\n              (min (min i j + max i j) (a.size + b.size)) -\n            (min i j + g k))\n          (List.drop (min i j + g k) a.toList) ++\n        List.take\n          (min\n              (min i j - a.size + (min (min i j - a.size + (max i j - (a.size - min i j))) b.size - (min i j - a.size)))\n              (min (min i j - a.size + (max i j - (a.size - min i j))) b.size) -\n            (min i j - a.size + (g k - (min (min i j + max i j) a.size - min i j))))\n          (List.drop (min i j - a.size + (g k - (min (min i j + max i j) a.size - min i j))) b.toList))[k]? =\n    (List.take (max i j) (List.drop (min i j) (a.toList ++ b.toList)))[g k + k]?",
+     "endPos": {
+      "column": 165,
+      "line": 31
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 158,
+      "line": 31
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na b : Array α\ni j k : Nat\ng : Nat → Nat\n⊢ min\n          (min i j +\n            (min (min i j + max i j) a.size - min i j +\n              (min (min i j - a.size + (max i j - (a.size - min i j))) b.size - (min i j - a.size))))\n          (min (min i j + max i j) a.size) -\n        (min i j + g k) +\n      (min (min i j - a.size + (min (min i j - a.size + (max i j - (a.size - min i j))) b.size - (min i j - a.size)))\n          (min (min i j - a.size + (max i j - (a.size - min i j))) b.size) -\n        (min i j - a.size + (g k - (min (min i j + max i j) a.size - min i j)))) =\n    min (max i j) (a.size + b.size - min i j) - g k",
+     "endPos": {
+      "column": 162,
+      "line": 32
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 155,
+      "line": 32
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\nn : Nat\nv : Vector α n\ni j k : Nat\ng : Nat → Nat\n⊢ List.take (min (min i j + (min (min i j + max i j) n - min i j)) (min (min i j + max i j) n) - (min i j + g k))\n      (List.drop (min i j + g k) v.toArray.toList) =\n    List.drop (g k) (List.take (max i j) (List.drop (min i j) v.toList))",
+     "endPos": {
+      "column": 151,
+      "line": 34
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 144,
+      "line": 34
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na b : Array α\ni j k : Nat\ng : Nat → Nat\n⊢ List.take\n        (min\n            (min i j + k +\n              (min (min i j + k + max i j) (min (min i j + g i) a.size) - (min i j + k) +\n                (min\n                    (min i j - a.size + (k - (a.size - min i j)) +\n                      (max i j - (min (min i j + g i) a.size - (min i j + k))))\n                    (min (min i j - a.size + (g i - (a.size - min i j))) b.size) -\n                  (min i j - a.size + (k - (a.size - min i j))))))\n            (min (min i j + k + max i j) (min (min i j + g i) (a.size + b.size))) -\n          (min i j + k + g k))\n        (List.drop (min i j + k + g k) a.toList) ++\n      List.take\n        (min\n            (min i j - a.size + (k - (a.size - min i j)) +\n              (min\n                  (min i j - a.size + (k - (a.size - min i j)) +\n                    (max i j - (min (min i j + g i) a.size - (min i j + k))))\n                  (min (min i j - a.size + (g i - (a.size - min i j))) b.size) -\n                (min i j - a.size + (k - (a.size - min i j)))))\n            (min\n              (min i j - a.size + (k - (a.size - min i j)) + (max i j - (min (min i j + g i) a.size - (min i j + k))))\n              (min (min i j - a.size + (g i - (a.size - min i j))) b.size)) -\n          (min i j - a.size + (k - (a.size - min i j)) +\n            (g k - (min (min i j + k + max i j) (min (min i j + g i) a.size) - (min i j + k)))))\n        (List.drop\n          (min i j - a.size + (k - (a.size - min i j)) +\n            (g k - (min (min i j + k + max i j) (min (min i j + g i) a.size) - (min i j + k))))\n          b.toList) =\n    List.drop (g k) (List.take (max i j) (List.take (g i - k) (List.drop (min i j + k) (a.toList ++ b.toList))))",
+     "endPos": {
+      "column": 193,
+      "line": 35
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 186,
+      "line": 35
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "Type mismatch\n  h\nhas type\n  P (List.take (a.size - j * k) (List.drop (j * k) a.toList))\nbut is expected to have type\n  P (List.drop (j * k) a.toList)",
+     "endPos": {
+      "column": 111,
+      "line": 37
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 104,
+      "line": 37
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na b : Array α\ni j k : Nat\n⊢ List.take\n        (min (j + (min k a.size - j + (min (k - a.size) b.size - (j - min k a.size))))\n            (min (min k a.size + min (k - a.size) b.size) k) -\n          (j + (i - k)))\n        (List.drop (j + (i - k)) a.toList.reverse) ++\n      List.take\n        (min (j - min k a.size + (min (k - a.size) b.size - (j - min k a.size))) (min (k - a.size) b.size) -\n          (j - min k a.size + (i - k - (min k a.size - j))))\n        (List.drop (j - min k a.size + (i - k - (min k a.size - j))) b.toList) =\n    List.drop (j + (i - k)) (List.take k (a.toList.reverse ++ b.toList))",
+     "endPos": {
+      "column": 145,
+      "line": 39
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 138,
+      "line": 39
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na b : Array α\ni k : Nat\n⊢ List.take (a.size + b.size - max i k) (List.drop (max i k) a.toList.reverse) ++\n      List.take (b.size - (max i k - a.size)) (List.drop (max i k - a.size) b.toList) =\n    List.take (a.size + b.size - max i k) (List.drop (max i k) (a.toList.reverse ++ b.toList))",
+     "endPos": {
+      "column": 164,
+      "line": 41
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 157,
+      "line": 41
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na b : Array α\ni j k : Nat\n⊢ (List.take\n          (min (j + (min k a.size - j + (min (k - a.size) b.size - (j - min k a.size))))\n              (min (min k a.size + min (k - a.size) b.size) k) -\n            (j + (i - k)))\n          (List.drop (j + (i - k)) a.toList) ++\n        List.take\n          (min (j - min k a.size + (min (k - a.size) b.size - (j - min k a.size))) (min (k - a.size) b.size) -\n            (j - min k a.size + (i - k - (min k a.size - j))))\n          (List.drop (j - min k a.size + (i - k - (min k a.size - j))) b.toList))[k]? =\n    (List.take k (a.toList ++ b.toList))[j + (i - k) + k]?",
+     "endPos": {
+      "column": 137,
+      "line": 42
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 130,
+      "line": 42
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na b : Array α\ni j k : Nat\n⊢ min (j + (min k a.size - j + (min (k - a.size) b.size - (j - min k a.size)))) (min k a.size) - (j + (i - k)) +\n      (min (j - min k a.size + (min (k - a.size) b.size - (j - min k a.size))) (min (k - a.size) b.size) -\n        (j - min k a.size + (i - k - (min k a.size - j)))) =\n    min k (a.size + b.size) - (j + (i - k))",
+     "endPos": {
+      "column": 134,
+      "line": 43
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 127,
+      "line": 43
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\nn : Nat\nv : Vector α n\ni j k : Nat\n⊢ List.take (min (j + (min k n - j)) (min k n) - (j + (i - k))) (List.drop (j + (i - k)) v.toArray.toList) =\n    List.drop (j + (i - k)) (List.take k v.toList)",
+     "endPos": {
+      "column": 123,
+      "line": 45
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 116,
+      "line": 45
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na b : Array α\ni j k : Nat\ng : Nat → Nat\n⊢ List.take\n        (min\n            (j + k +\n              (min (j + g i) (min k a.size) - (j + k) +\n                (min (j - min k a.size + (g i - (min k a.size - j))) (min (k - a.size) b.size) -\n                  (j - min k a.size + (k - (min k a.size - j))))))\n            (min (j + g i) (min (min k a.size + min (k - a.size) b.size) k)) -\n          (j + k + (i - k)))\n        (List.drop (j + k + (i - k)) a.toList) ++\n      List.take\n        (min\n            (j - min k a.size + (k - (min k a.size - j)) +\n              (min (j - min k a.size + (g i - (min k a.size - j))) (min (k - a.size) b.size) -\n                (j - min k a.size + (k - (min k a.size - j)))))\n            (min (j - min k a.size + (g i - (min k a.size - j))) (min (k - a.size) b.size)) -\n          (j - min k a.size + (k - (min k a.size - j)) + (i - k - (min (j + g i) (min k a.size) - (j + k)))))\n        (List.drop (j - min k a.size + (k - (min k a.size - j)) + (i - k - (min (j + g i) (min k a.size) - (j + k))))\n          b.toList) =\n    List.drop (i - k) (List.take (g i - k) (List.drop (j + k) (List.take k (a.toList ++ b.toList))))",
+     "endPos": {
+      "column": 165,
+      "line": 46
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 158,
+      "line": 46
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "Type mismatch\n  h\nhas type\n  P (List.take (a.size - max i k) (List.drop (max i k) a.toList))\nbut is expected to have type\n  P (List.drop (max i k) a.toList)",
+     "endPos": {
+      "column": 115,
+      "line": 48
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 108,
+      "line": 48
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na : Array α\ni j k : Nat\ng : Nat → Nat\nf : α → α\nx : α\n⊢ List.take (min (k + g j) (min (k + (i + k)) (a.size + 1)) - k) (List.drop k (List.map f a.toList ++ [x])) =\n    List.take (g j) (List.take (i + k) (List.drop k (List.map f a.toList ++ [x])))",
+     "endPos": {
+      "column": 157,
+      "line": 50
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 150,
+      "line": 50
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na b : Array α\ni j k : Nat\ng : Nat → Nat\n⊢ (List.take (min (k + g j) (min (k + (i + k)) (a.size + b.size)) - k) (List.drop k a.toList) ++\n        List.take\n          (min (k - a.size + (g j - (min (k + (i + k)) a.size - k)))\n              (min (k - a.size + (i + k - (a.size - k))) b.size) -\n            (k - a.size))\n          (List.drop (k - a.size) b.toList))[k]? =\n    (List.take (g j) (List.take (i + k) (List.drop k (a.toList ++ b.toList))))[k]?",
+     "endPos": {
+      "column": 145,
+      "line": 53
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 138,
+      "line": 53
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na b : Array α\ni j k : Nat\ng : Nat → Nat\n⊢ min (k + g j) (min (k + (i + k)) a.size) - k +\n      (min (k - a.size + (g j - (min (k + (i + k)) a.size - k))) (min (k - a.size + (i + k - (a.size - k))) b.size) -\n        (k - a.size)) =\n    min (g j) (min (i + k) (a.size + b.size - k))",
+     "endPos": {
+      "column": 142,
+      "line": 54
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 135,
+      "line": 54
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\nn : Nat\nv : Vector α n\ni j k : Nat\ng : Nat → Nat\n⊢ List.take (min (k + g j) (min (k + (i + k)) n) - k) (List.drop k v.toArray.toList) =\n    List.take (g j) (List.take (i + k) (List.drop k v.toList))",
+     "endPos": {
+      "column": 131,
+      "line": 56
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 124,
+      "line": 56
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na b : Array α\ni j k : Nat\ng : Nat → Nat\n⊢ List.take (min (k + g i) (min (k + g j) (min (k + (i + k)) (a.size + b.size))) - (k + k))\n        (List.drop (k + k) a.toList) ++\n      List.take\n        (min (k - a.size + (g i - (min (k + g j) (min (k + (i + k)) a.size) - k)))\n            (min (k - a.size + (g j - (min (k + (i + k)) a.size - k)))\n              (min (k - a.size + (i + k - (a.size - k))) b.size)) -\n          (k - a.size + (k - (min (k + g j) (min (k + (i + k)) a.size) - k))))\n        (List.drop (k - a.size + (k - (min (k + g j) (min (k + (i + k)) a.size) - k))) b.toList) =\n    List.take (g i - k) (List.drop k (List.take (g j) (List.take (i + k) (List.drop k (a.toList ++ b.toList)))))",
+     "endPos": {
+      "column": 173,
+      "line": 57
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 166,
+      "line": 57
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "Type mismatch\n  h\nhas type\n  P (List.take (a.size - g (g j)) (List.drop (g (g j)) a.toList))\nbut is expected to have type\n  P (List.drop (g (g j)) a.toList)",
+     "endPos": {
+      "column": 115,
+      "line": 59
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 108,
+      "line": 59
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\ni j k : Nat\ng : Nat → Nat\nx : α\ns : List α\n⊢ List.take (min k (min (i - k) (s.length + 1) - j) - g i)\n      (List.drop (g i)\n        (List.take k\n          (List.take (min (i - k) (s.length + 1) - j) (List.drop j (List.take (i - k) (s.reverse ++ [x])))))) =\n    List.drop (g i) (List.take k (List.drop j (List.take (i - k) (s.reverse ++ [x]))))",
+     "endPos": {
+      "column": 191,
+      "line": 61
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 184,
+      "line": 61
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na b : Array α\ni j k : Nat\ng : Nat → Nat\n⊢ (List.take\n          (min\n              (j +\n                (min (j + k) (min (i - k) a.size) - j +\n                  (min (j - min (i - k) a.size + (k - (min (i - k) a.size - j))) (min (i - k - a.size) b.size) -\n                    (j - min (i - k) a.size))))\n              (min (j + k) (min (min (i - k) a.size + min (i - k - a.size) b.size) (i - k))) -\n            (j + g i))\n          (List.drop (j + g i) a.toList) ++\n        List.take\n          (min\n              (j - min (i - k) a.size +\n                (min (j - min (i - k) a.size + (k - (min (i - k) a.size - j))) (min (i - k - a.size) b.size) -\n                  (j - min (i - k) a.size)))\n              (min (j - min (i - k) a.size + (k - (min (i - k) a.size - j))) (min (i - k - a.size) b.size)) -\n            (j - min (i - k) a.size + (g i - (min (j + k) (min (i - k) a.size) - j))))\n          (List.drop (j - min (i - k) a.size + (g i - (min (j + k) (min (i - k) a.size) - j))) b.toList))[k]? =\n    (List.take k (List.drop j (List.take (i - k) (a.toList ++ b.toList))))[g i + k]?",
+     "endPos": {
+      "column": 163,
+      "line": 64
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 156,
+      "line": 64
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na b : Array α\ni j k : Nat\ng : Nat → Nat\n⊢ min\n          (j +\n            (min (j + k) (min (i - k) a.size) - j +\n              (min (j - min (i - k) a.size + (k - (min (i - k) a.size - j))) (min (i - k - a.size) b.size) -\n                (j - min (i - k) a.size))))\n          (min (j + k) (min (i - k) a.size)) -\n        (j + g i) +\n      (min\n          (j - min (i - k) a.size +\n            (min (j - min (i - k) a.size + (k - (min (i - k) a.size - j))) (min (i - k - a.size) b.size) -\n              (j - min (i - k) a.size)))\n          (min (j - min (i - k) a.size + (k - (min (i - k) a.size - j))) (min (i - k - a.size) b.size)) -\n        (j - min (i - k) a.size + (g i - (min (j + k) (min (i - k) a.size) - j)))) =\n    min k (min (i - k) (a.size + b.size) - j) - g i",
+     "endPos": {
+      "column": 160,
+      "line": 65
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 153,
+      "line": 65
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\nn : Nat\nv : Vector α n\ni j k : Nat\ng : Nat → Nat\n⊢ List.take (min (j + (min (j + k) (min (i - k) n) - j)) (min (j + k) (min (i - k) n)) - (j + g i))\n      (List.drop (j + g i) v.toArray.toList) =\n    List.drop (g i) (List.take k (List.drop j (List.take (i - k) v.toList)))",
+     "endPos": {
+      "column": 149,
+      "line": 67
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 142,
+      "line": 67
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na b : Array α\ni j k : Nat\ng : Nat → Nat\n⊢ List.take\n        (min (j + g i + g i)\n            (min\n              (j +\n                (min (j + k) (min (i - k) a.size) - j +\n                  (min (j - min (i - k) a.size + (k - (min (i - k) a.size - j))) (min (i - k - a.size) b.size) -\n                    (j - min (i - k) a.size))))\n              (min (j + k) (min (min (i - k) a.size + min (i - k - a.size) b.size) (i - k)))) -\n          (j + g i + k))\n        (List.drop (j + g i + k) a.toList) ++\n      List.take\n        (min\n            (j - min (i - k) a.size + (g i - (min (j + k) (min (i - k) a.size) - j)) +\n              (g i -\n                (min\n                    (j +\n                      (min (j + k) (min (i - k) a.size) - j +\n                        (min (j - min (i - k) a.size + (k - (min (i - k) a.size - j))) (min (i - k - a.size) b.size) -\n                          (j - min (i - k) a.size))))\n                    (min (j + k) (min (i - k) a.size)) -\n                  (j + g i))))\n            (min\n              (j - min (i - k) a.size +\n                (min (j - min (i - k) a.size + (k - (min (i - k) a.size - j))) (min (i - k - a.size) b.size) -\n                  (j - min (i - k) a.size)))\n              (min (j - min (i - k) a.size + (k - (min (i - k) a.size - j))) (min (i - k - a.size) b.size))) -\n          (j - min (i - k) a.size + (g i - (min (j + k) (min (i - k) a.size) - j)) +\n            (k -\n              (min\n                  (j +\n                    (min (j + k) (min (i - k) a.size) - j +\n                      (min (j - min (i - k) a.size + (k - (min (i - k) a.size - j))) (min (i - k - a.size) b.size) -\n                        (j - min (i - k) a.size))))\n                  (min (j + k) (min (i - k) a.size)) -\n                (j + g i)))))\n        (List.drop\n          (j - min (i - k) a.size + (g i - (min (j + k) (min (i - k) a.size) - j)) +\n            (k -\n              (min\n                  (j +\n                    (min (j + k) (min (i - k) a.size) - j +\n                      (min (j - min (i - k) a.size + (k - (min (i - k) a.size - j))) (min (i - k - a.size) b.size) -\n                        (j - min (i - k) a.size))))\n                  (min (j + k) (min (i - k) a.size)) -\n                (j + g i))))\n          b.toList) =\n    List.take (g i - k) (List.drop (g i + k) (List.take k (List.drop j (List.take (i - k) (a.toList ++ b.toList)))))",
+     "endPos": {
+      "column": 191,
+      "line": 68
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 184,
+      "line": 68
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "Type mismatch\n  h\nhas type\n  P (List.take (a.size - (g i - k)) (List.drop (g i - k) a.toList))\nbut is expected to have type\n  P (List.drop (g i - k) a.toList)",
+     "endPos": {
+      "column": 115,
+      "line": 70
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 108,
+      "line": 70
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na b : Array α\ni j k : Nat\ng : Nat → Nat\n⊢ List.take\n        (min (g j + (j + i) + k)\n            (min\n              (g j +\n                (min (g j + i * k) b.size - g j +\n                  (min (g k + (g j - b.size) + (i * k - (b.size - g j))) (min (g k + (a.size - g k)) a.size) -\n                    (g k + (g j - b.size)))))\n              (min (g j + i * k) (b.size + (a.size - g k)))) -\n          (g j + (j + i)))\n        (List.drop (g j + (j + i)) b.toList) ++\n      List.take\n        (min\n            (g k + (g j - b.size) + (j + i - (min (g j + i * k) b.size - g j)) +\n              (k -\n                (min\n                    (g j +\n                      (min (g j + i * k) b.size - g j +\n                        (min (g k + (g j - b.size) + (i * k - (b.size - g j))) (min (g k + (a.size - g k)) a.size) -\n                          (g k + (g j - b.size)))))\n                    (min (g j + i * k) b.size) -\n                  (g j + (j + i)))))\n            (min\n              (g k + (g j - b.size) +\n                (min (g k + (g j - b.size) + (i * k - (b.size - g j))) (min (g k + (a.size - g k)) a.size) -\n                  (g k + (g j - b.size))))\n              (min (g k + (g j - b.size) + (i * k - (b.size - g j))) (min (g k + (a.size - g k)) a.size))) -\n          (g k + (g j - b.size) + (j + i - (min (g j + i * k) b.size - g j))))\n        (List.drop (g k + (g j - b.size) + (j + i - (min (g j + i * k) b.size - g j))) a.toList) =\n    List.take k\n      (List.drop (j + i)\n        (List.take (i * k) (List.drop (g j) (b.toList ++ List.take (a.size - g k) (List.drop (g k) a.toList)))))",
+     "endPos": {
+      "column": 193,
+      "line": 72
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 186,
+      "line": 72
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na b : Array α\ni j k : Nat\ng : Nat → Nat\n⊢ List.take (b.size + (a.size - g k) - g (min i j)) (List.drop (g (min i j)) b.toList) ++\n      List.take (min (g k + (a.size - g k)) a.size - (g k + (g (min i j) - b.size)))\n        (List.drop (g k + (g (min i j) - b.size)) a.toList) =\n    List.take (b.size + (a.size - g k) - g (min i j))\n      (List.drop (g (min i j)) (b.toList ++ List.take (a.size - g k) (List.drop (g k) a.toList)))",
+     "endPos": {
+      "column": 191,
+      "line": 74
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 184,
+      "line": 74
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na b : Array α\ni j k : Nat\ng : Nat → Nat\n⊢ (List.take\n          (min (g j + (j + i) + k)\n              (min\n                (g j +\n                  (min (g j + i * k) a.size - g j +\n                    (min (g j - a.size + (i * k - (a.size - g j))) b.size - (g j - a.size))))\n                (min (g j + i * k) (a.size + b.size))) -\n            (g j + (j + i)))\n          (List.drop (g j + (j + i)) a.toList) ++\n        List.take\n          (min\n              (g j - a.size + (j + i - (min (g j + i * k) a.size - g j)) +\n                (k -\n                  (min\n                      (g j +\n                        (min (g j + i * k) a.size - g j +\n                          (min (g j - a.size + (i * k - (a.size - g j))) b.size - (g j - a.size))))\n                      (min (g j + i * k) a.size) -\n                    (g j + (j + i)))))\n              (min (g j - a.size + (min (g j - a.size + (i * k - (a.size - g j))) b.size - (g j - a.size)))\n                (min (g j - a.size + (i * k - (a.size - g j))) b.size)) -\n            (g j - a.size + (j + i - (min (g j + i * k) a.size - g j))))\n          (List.drop (g j - a.size + (j + i - (min (g j + i * k) a.size - g j))) b.toList))[k]? =\n    (List.take k (List.drop (j + i) (List.take (i * k) (List.drop (g j) (a.toList ++ b.toList)))))[k]?",
+     "endPos": {
+      "column": 175,
+      "line": 75
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 168,
+      "line": 75
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na b : Array α\ni j k : Nat\ng : Nat → Nat\n⊢ min (g j + (j + i) + k)\n          (min\n            (g j +\n              (min (g j + i * k) a.size - g j +\n                (min (g j - a.size + (i * k - (a.size - g j))) b.size - (g j - a.size))))\n            (min (g j + i * k) a.size)) -\n        (g j + (j + i)) +\n      (min\n          (g j - a.size + (j + i - (min (g j + i * k) a.size - g j)) +\n            (k -\n              (min\n                  (g j +\n                    (min (g j + i * k) a.size - g j +\n                      (min (g j - a.size + (i * k - (a.size - g j))) b.size - (g j - a.size))))\n                  (min (g j + i * k) a.size) -\n                (g j + (j + i)))))\n          (min (g j - a.size + (min (g j - a.size + (i * k - (a.size - g j))) b.size - (g j - a.size)))\n            (min (g j - a.size + (i * k - (a.size - g j))) b.size)) -\n        (g j - a.size + (j + i - (min (g j + i * k) a.size - g j)))) =\n    min k (min (i * k) (a.size + b.size - g j) - (j + i))",
+     "endPos": {
+      "column": 172,
+      "line": 76
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 165,
+      "line": 76
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\nn : Nat\nv : Vector α n\ni j k : Nat\ng : Nat → Nat\n⊢ List.take (min (g j + (j + i) + k) (min (g j + (min (g j + i * k) n - g j)) (min (g j + i * k) n)) - (g j + (j + i)))\n      (List.drop (g j + (j + i)) v.toArray.toList) =\n    List.take k (List.drop (j + i) (List.take (i * k) (List.drop (g j) v.toList)))",
+     "endPos": {
+      "column": 161,
+      "line": 78
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 154,
+      "line": 78
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na b : Array α\ni j k : Nat\ng : Nat → Nat\n⊢ List.take\n        (min (k + g j + (j + i) + k)\n            (min\n              (k + g j +\n                (min (k + g j + i * k)\n                      (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                        (min (g i) a.size)) -\n                    (k + g j) +\n                  (min\n                      (k - a.size + (g j - (min (g i) a.size - k)) +\n                        (i * k -\n                          (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                              (min (g i) a.size) -\n                            (k + g j))))\n                      (min (k - a.size + (min (g i - a.size) b.size - (k - a.size))) (min (g i - a.size) b.size)) -\n                    (k - a.size + (g j - (min (g i) a.size - k))))))\n              (min (k + g j + i * k)\n                (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size)))) (g i)))) -\n          (k + g j + (j + i)))\n        (List.drop (k + g j + (j + i)) a.toList) ++\n      List.take\n        (min\n            (k - a.size + (g j - (min (g i) a.size - k)) +\n                (j + i -\n                  (min (k + g j + i * k)\n                      (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                        (min (g i) a.size)) -\n                    (k + g j))) +\n              (k -\n                (min\n                    (k + g j +\n                      (min (k + g j + i * k)\n                            (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                              (min (g i) a.size)) -\n                          (k + g j) +\n                        (min\n                            (k - a.size + (g j - (min (g i) a.size - k)) +\n                              (i * k -\n                                (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                                    (min (g i) a.size) -\n                                  (k + g j))))\n                            (min (k - a.size + (min (g i - a.size) b.size - (k - a.size)))\n                              (min (g i - a.size) b.size)) -\n                          (k - a.size + (g j - (min (g i) a.size - k))))))\n                    (min (k + g j + i * k)\n                      (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                        (min (g i) a.size))) -\n                  (k + g j + (j + i)))))\n            (min\n              (k - a.size + (g j - (min (g i) a.size - k)) +\n                (min\n                    (k - a.size + (g j - (min (g i) a.size - k)) +\n                      (i * k -\n                        (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                            (min (g i) a.size) -\n                          (k + g j))))\n                    (min (k - a.size + (min (g i - a.size) b.size - (k - a.size))) (min (g i - a.size) b.size)) -\n                  (k - a.size + (g j - (min (g i) a.size - k)))))\n              (min\n                (k - a.size + (g j - (min (g i) a.size - k)) +\n                  (i * k -\n                    (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size)))) (min (g i) a.size) -\n                      (k + g j))))\n                (min (k - a.size + (min (g i - a.size) b.size - (k - a.size))) (g i - a.size)))) -\n          (k - a.size + (g j - (min (g i) a.size - k)) +\n            (j + i -\n              (min (k + g j + i * k)\n                  (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size)))) (min (g i) a.size)) -\n                (k + g j)))))\n        (List.drop\n          (k - a.size + (g j - (min (g i) a.size - k)) +\n            (j + i -\n              (min (k + g j + i * k)\n                  (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size)))) (min (g i) a.size)) -\n                (k + g j))))\n          b.toList) =\n    List.take k\n      (List.drop (j + i)\n        (List.take (i * k) (List.drop (g j) (List.take (g i - k) (List.drop k (a.toList ++ b.toList))))))",
+     "endPos": {
+      "column": 203,
+      "line": 79
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 196,
+      "line": 79
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "Type mismatch\n  h\nhas type\n  P (List.take (a.size - g (min i j)) (List.drop (g (min i j)) a.toList))\nbut is expected to have type\n  P (List.drop (g (min i j)) a.toList)",
+     "endPos": {
+      "column": 123,
+      "line": 81
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 116,
+      "line": 81
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na : Array α\ni j k : Nat\ng : Nat → Nat\n⊢ List.take\n      (min (g i + k + j)\n          (min (g i + (min (g i + j) (min i (min k (min a.size (min i (min k a.size))))) - g i))\n            (min (g i + j) (min i (min k (min a.size i))))) -\n        (g i + k))\n      (List.drop (g i + k) (List.take k a.toList).reverse) =\n    List.take j (List.drop k (List.take j (List.drop (g i) (List.take i (List.take k a.toList).reverse))))",
+     "endPos": {
+      "column": 185,
+      "line": 83
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 178,
+      "line": 83
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na b : Array α\ni j k : Nat\ng : Nat → Nat\n⊢ (List.take\n          (min (g i + k + j)\n              (min\n                (g i +\n                  (min (g i + j) (min i a.size) - g i +\n                    (min (g i - min i a.size + (j - (min i a.size - g i))) (min (i - a.size) b.size) -\n                      (g i - min i a.size))))\n                (min (g i + j) (min (min i a.size + min (i - a.size) b.size) i))) -\n            (g i + k))\n          (List.drop (g i + k) a.toList) ++\n        List.take\n          (min\n              (g i - min i a.size + (k - (min (g i + j) (min i a.size) - g i)) +\n                (j -\n                  (min\n                      (g i +\n                        (min (g i + j) (min i a.size) - g i +\n                          (min (g i - min i a.size + (j - (min i a.size - g i))) (min (i - a.size) b.size) -\n                            (g i - min i a.size))))\n                      (min (g i + j) (min i a.size)) -\n                    (g i + k))))\n              (min\n                (g i - min i a.size +\n                  (min (g i - min i a.size + (j - (min i a.size - g i))) (min (i - a.size) b.size) -\n                    (g i - min i a.size)))\n                (min (g i - min i a.size + (j - (min i a.size - g i))) (min (i - a.size) b.size))) -\n            (g i - min i a.size + (k - (min (g i + j) (min i a.size) - g i))))\n          (List.drop (g i - min i a.size + (k - (min (g i + j) (min i a.size) - g i))) b.toList))[k]? =\n    (List.take j (List.drop k (List.take j (List.drop (g i) (List.take i (a.toList ++ b.toList))))))[k]?",
+     "endPos": {
+      "column": 169,
+      "line": 86
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 162,
+      "line": 86
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na b : Array α\ni j k : Nat\ng : Nat → Nat\n⊢ min (g i + k + j)\n          (min\n            (g i +\n              (min (g i + j) (min i a.size) - g i +\n                (min (g i - min i a.size + (j - (min i a.size - g i))) (min (i - a.size) b.size) -\n                  (g i - min i a.size))))\n            (min (g i + j) (min i a.size))) -\n        (g i + k) +\n      (min\n          (g i - min i a.size + (k - (min (g i + j) (min i a.size) - g i)) +\n            (j -\n              (min\n                  (g i +\n                    (min (g i + j) (min i a.size) - g i +\n                      (min (g i - min i a.size + (j - (min i a.size - g i))) (min (i - a.size) b.size) -\n                        (g i - min i a.size))))\n                  (min (g i + j) (min i a.size)) -\n                (g i + k))))\n          (min\n            (g i - min i a.size +\n              (min (g i - min i a.size + (j - (min i a.size - g i))) (min (i - a.size) b.size) - (g i - min i a.size)))\n            (min (g i - min i a.size + (j - (min i a.size - g i))) (min (i - a.size) b.size))) -\n        (g i - min i a.size + (k - (min (g i + j) (min i a.size) - g i)))) =\n    min j (min j (min i (a.size + b.size) - g i) - k)",
+     "endPos": {
+      "column": 166,
+      "line": 87
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 159,
+      "line": 87
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\nn : Nat\nv : Vector α n\ni j k : Nat\ng : Nat → Nat\n⊢ List.take (min (g i + k + j) (min (g i + (min (g i + j) (min i n) - g i)) (min (g i + j) (min i n))) - (g i + k))\n      (List.drop (g i + k) v.toArray.toList) =\n    List.take j (List.drop k (List.take j (List.drop (g i) (List.take i v.toList))))",
+     "endPos": {
+      "column": 155,
+      "line": 89
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 148,
+      "line": 89
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na b : Array α\ni j k : Nat\ng : Nat → Nat\n⊢ List.take\n        (min (k + g i + k + j)\n            (min\n              (k + g i +\n                (min (k + g i + j)\n                      (min\n                        (k +\n                          (min (k + i) (min (g i) a.size) - k +\n                            (min (k - a.size + (i - (min (g i) a.size - k))) (min (g i - a.size) b.size) -\n                              (k - a.size))))\n                        (min (k + i) (min (g i) a.size))) -\n                    (k + g i) +\n                  (min\n                      (k - a.size + (g i - (min (k + i) (min (g i) a.size) - k)) +\n                        (j -\n                          (min\n                              (k +\n                                (min (k + i) (min (g i) a.size) - k +\n                                  (min (k - a.size + (i - (min (g i) a.size - k))) (min (g i - a.size) b.size) -\n                                    (k - a.size))))\n                              (min (k + i) (min (g i) a.size)) -\n                            (k + g i))))\n                      (min\n                        (k - a.size +\n                          (min (k - a.size + (i - (min (g i) a.size - k))) (min (g i - a.size) b.size) - (k - a.size)))\n                        (min (k - a.size + (i - (min (g i) a.size - k))) (min (g i - a.size) b.size))) -\n                    (k - a.size + (g i - (min (k + i) (min (g i) a.size) - k))))))\n              (min (k + g i + j)\n                (min\n                  (k +\n                    (min (k + i) (min (g i) a.size) - k +\n                      (min (k - a.size + (i - (min (g i) a.size - k))) (min (g i - a.size) b.size) - (k - a.size))))\n                  (min (k + i) (g i))))) -\n          (k + g i + k))\n        (List.drop (k + g i + k) a.toList) ++\n      List.take\n        (min\n            (k - a.size + (g i - (min (k + i) (min (g i) a.size) - k)) +\n                (k -\n                  (min (k + g i + j)\n                      (min\n                        (k +\n                          (min (k + i) (min (g i) a.size) - k +\n                            (min (k - a.size + (i - (min (g i) a.size - k))) (min (g i - a.size) b.size) -\n                              (k - a.size))))\n                        (min (k + i) (min (g i) a.size))) -\n                    (k + g i))) +\n              (j -\n                (min\n                    (k + g i +\n                      (min (k + g i + j)\n                            (min\n                              (k +\n                                (min (k + i) (min (g i) a.size) - k +\n                                  (min (k - a.size + (i - (min (g i) a.size - k))) (min (g i - a.size) b.size) -\n                                    (k - a.size))))\n                              (min (k + i) (min (g i) a.size))) -\n                          (k + g i) +\n                        (min\n                            (k - a.size + (g i - (min (k + i) (min (g i) a.size) - k)) +\n                              (j -\n                                (min\n                                    (k +\n                                      (min (k + i) (min (g i) a.size) - k +\n                                        (min (k - a.size + (i - (min (g i) a.size - k))) (min (g i - a.size) b.size) -\n                                          (k - a.size))))\n                                    (min (k + i) (min (g i) a.size)) -\n                                  (k + g i))))\n                            (min\n                              (k - a.size +\n                                (min (k - a.size + (i - (min (g i) a.size - k))) (min (g i - a.size) b.size) -\n                                  (k - a.size)))\n                              (min (k - a.size + (i - (min (g i) a.size - k))) (min (g i - a.size) b.size))) -\n                          (k - a.size + (g i - (min (k + i) (min (g i) a.size) - k))))))\n                    (min (k + g i + j)\n                      (min\n                        (k +\n                          (min (k + i) (min (g i) a.size) - k +\n                            (min (k - a.size + (i - (min (g i) a.size - k))) (min (g i - a.size) b.size) -\n                              (k - a.size))))\n                        (min (k + i) (min (g i) a.size)))) -\n                  (k + g i + k))))\n            (min\n              (k - a.size + (g i - (min (k + i) (min (g i) a.size) - k)) +\n                (min\n                    (k - a.size + (g i - (min (k + i) (min (g i) a.size) - k)) +\n                      (j -\n                        (min\n                            (k +\n                              (min (k + i) (min (g i) a.size) - k +\n                                (min (k - a.size + (i - (min (g i) a.size - k))) (min (g i - a.size) b.size) -\n                                  (k - a.size))))\n                            (min (k + i) (min (g i) a.size)) -\n                          (k + g i))))\n                    (min\n                      (k - a.size +\n                        (min (k - a.size + (i - (min (g i) a.size - k))) (min (g i - a.size) b.size) - (k - a.size)))\n                      (min (k - a.size + (i - (min (g i) a.size - k))) (min (g i - a.size) b.size))) -\n                  (k - a.size + (g i - (min (k + i) (min (g i) a.size) - k)))))\n              (min\n                (k - a.size + (g i - (min (k + i) (min (g i) a.size) - k)) +\n                  (j -\n                    (min\n                        (k +\n                          (min (k + i) (min (g i) a.size) - k +\n                            (min (k - a.size + (i - (min (g i) a.size - k))) (min (g i - a.size) b.size) -\n                              (k - a.size))))\n                        (min (k + i) (min (g i) a.size)) -\n                      (k + g i))))\n                (min\n                  (k - a.size +\n                    (min (k - a.size + (i - (min (g i) a.size - k))) (min (g i - a.size) b.size) - (k - a.size)))\n                  (min (k - a.size + (i - (min (g i) a.size - k))) (g i - a.size))))) -\n          (k - a.size + (g i - (min (k + i) (min (g i) a.size) - k)) +\n            (k -\n              (min (k + g i + j)\n                  (min\n                    (k +\n                      (min (k + i) (min (g i) a.size) - k +\n                        (min (k - a.size + (i - (min (g i) a.size - k))) (min (g i - a.size) b.size) - (k - a.size))))\n                    (min (k + i) (min (g i) a.size))) -\n                (k + g i)))))\n        (List.drop\n          (k - a.size + (g i - (min (k + i) (min (g i) a.size) - k)) +\n            (k -\n              (min (k + g i + j)\n                  (min\n                    (k +\n                      (min (k + i) (min (g i) a.size) - k +\n                        (min (k - a.size + (i - (min (g i) a.size - k))) (min (g i - a.size) b.size) - (k - a.size))))\n                    (min (k + i) (min (g i) a.size))) -\n                (k + g i))))\n          b.toList) =\n    List.take j\n      (List.drop k\n        (List.take j (List.drop (g i) (List.take i (List.take (g i - k) (List.drop k (a.toList ++ b.toList)))))))",
+     "endPos": {
+      "column": 197,
+      "line": 90
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 190,
+      "line": 90
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "Type mismatch\n  h\nhas type\n  P (List.take (a.size - (i + j + k)) (List.drop (i + j + k) a.toList))\nbut is expected to have type\n  P (List.drop (i + j + k) a.toList)",
+     "endPos": {
+      "column": 119,
+      "line": 92
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 112,
+      "line": 92
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na : Array α\ni j k : Nat\ng : Nat → Nat\nf : α → α\n⊢ List.take\n      (min (j + i + g k + j + k)\n          (min\n            (j + i + g k +\n              (min (j + i + g k + i)\n                  (min (j + i + (min (j + i + j) (min (j + (min i a.size - j)) (min i a.size)) - (j + i)))\n                    (min (j + i + j) (min (j + (min i a.size - j)) (min i a.size)))) -\n                (j + i + g k)))\n            (min (j + i + g k + i)\n              (min (j + i + (min (j + i + j) (min (j + (min i a.size - j)) (min i a.size)) - (j + i)))\n                (min (j + i + j) (min (j + (min i a.size - j)) i))))) -\n        (j + i + g k + j))\n      (List.drop (j + i + g k + j) (List.map f a.toList)) =\n    List.take k\n      (List.drop j\n        (List.take i\n          (List.drop (g k) (List.take j (List.drop i (List.take (i - j) (List.drop j (List.map f a.toList))))))))",
+     "endPos": {
+      "column": 209,
+      "line": 94
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 202,
+      "line": 94
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na : Array α\ni j : Nat\ng : Nat → Nat\nf : α → α\n⊢ List.take (min (j + (min i a.size - j)) i - (j + (g j + g i))) (List.drop (j + (g j + g i)) (List.map f a.toList)) =\n    List.take (min i a.size - j - (g j + g i))\n      (List.drop (g j + g i) (List.take (i - j) (List.drop j (List.map f a.toList))))",
+     "endPos": {
+      "column": 191,
+      "line": 96
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 184,
+      "line": 96
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na b : Array α\ni j k : Nat\ng : Nat → Nat\n⊢ (List.take\n          (min (i + g k + j + k)\n              (min\n                (i + g k +\n                  (min (i + g k + i)\n                        (min\n                          (i + (min (i + j) a.size - i + (min (i - a.size + (j - (a.size - i))) b.size - (i - a.size))))\n                          (min (i + j) a.size)) -\n                      (i + g k) +\n                    (min\n                        (i - a.size + (g k - (min (i + j) a.size - i)) +\n                          (i -\n                            (min\n                                (i +\n                                  (min (i + j) a.size - i +\n                                    (min (i - a.size + (j - (a.size - i))) b.size - (i - a.size))))\n                                (min (i + j) a.size) -\n                              (i + g k))))\n                        (min (i - a.size + (min (i - a.size + (j - (a.size - i))) b.size - (i - a.size)))\n                          (min (i - a.size + (j - (a.size - i))) b.size)) -\n                      (i - a.size + (g k - (min (i + j) a.size - i))))))\n                (min (i + g k + i)\n                  (min (i + (min (i + j) a.size - i + (min (i - a.size + (j - (a.size - i))) b.size - (i - a.size))))\n                    (min (i + j) (a.size + b.size))))) -\n            (i + g k + j))\n          (List.drop (i + g k + j) a.toList) ++\n        List.take\n          (min\n              (i - a.size + (g k - (min (i + j) a.size - i)) +\n                  (j -\n                    (min (i + g k + i)\n                        (min\n                          (i + (min (i + j) a.size - i + (min (i - a.size + (j - (a.size - i))) b.size - (i - a.size))))\n                          (min (i + j) a.size)) -\n                      (i + g k))) +\n                (k -\n                  (min\n                      (i + g k +\n                        (min (i + g k + i)\n                              (min\n                                (i +\n                                  (min (i + j) a.size - i +\n                                    (min (i - a.size + (j - (a.size - i))) b.size - (i - a.size))))\n                                (min (i + j) a.size)) -\n                            (i + g k) +\n                          (min\n                              (i - a.size + (g k - (min (i + j) a.size - i)) +\n                                (i -\n                                  (min\n                                      (i +\n                                        (min (i + j) a.size - i +\n                                          (min (i - a.size + (j - (a.size - i))) b.size - (i - a.size))))\n                                      (min (i + j) a.size) -\n                                    (i + g k))))\n                              (min (i - a.size + (min (i - a.size + (j - (a.size - i))) b.size - (i - a.size)))\n                                (min (i - a.size + (j - (a.size - i))) b.size)) -\n                            (i - a.size + (g k - (min (i + j) a.size - i))))))\n                      (min (i + g k + i)\n                        (min\n                          (i + (min (i + j) a.size - i + (min (i - a.size + (j - (a.size - i))) b.size - (i - a.size))))\n                          (min (i + j) a.size))) -\n                    (i + g k + j))))\n              (min\n                (i - a.size + (g k - (min (i + j) a.size - i)) +\n                  (min\n                      (i - a.size + (g k - (min (i + j) a.size - i)) +\n                        (i -\n                          (min\n                              (i +\n                                (min (i + j) a.size - i +\n                                  (min (i - a.size + (j - (a.size - i))) b.size - (i - a.size))))\n                              (min (i + j) a.size) -\n                            (i + g k))))\n                      (min (i - a.size + (min (i - a.size + (j - (a.size - i))) b.size - (i - a.size)))\n                        (min (i - a.size + (j - (a.size - i))) b.size)) -\n                    (i - a.size + (g k - (min (i + j) a.size - i)))))\n                (min\n                  (i - a.size + (g k - (min (i + j) a.size - i)) +\n                    (i -\n                      (min\n                          (i + (min (i + j) a.size - i + (min (i - a.size + (j - (a.size - i))) b.size - (i - a.size))))\n                          (min (i + j) a.size) -\n                        (i + g k))))\n                  (min (i - a.size + (min (i - a.size + (j - (a.size - i))) b.size - (i - a.size)))\n                    (min (i - a.size + (j - (a.size - i))) b.size)))) -\n            (i - a.size + (g k - (min (i + j) a.size - i)) +\n              (j -\n                (min (i + g k + i)\n                    (min (i + (min (i + j) a.size - i + (min (i - a.size + (j - (a.size - i))) b.size - (i - a.size))))\n                      (min (i + j) a.size)) -\n                  (i + g k)))))\n          (List.drop\n            (i - a.size + (g k - (min (i + j) a.size - i)) +\n              (j -\n                (min (i + g k + i)\n                    (min (i + (min (i + j) a.size - i + (min (i - a.size + (j - (a.size - i))) b.size - (i - a.size))))\n                      (min (i + j) a.size)) -\n                  (i + g k))))\n            b.toList))[k]? =\n    (List.take k (List.drop j (List.take i (List.drop (g k) (List.take j (List.drop i (a.toList ++ b.toList)))))))[k]?",
+     "endPos": {
+      "column": 187,
+      "line": 97
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 180,
+      "line": 97
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na b : Array α\ni j k : Nat\ng : Nat → Nat\n⊢ min (i + g k + j + k)\n          (min\n            (i + g k +\n              (min (i + g k + i)\n                    (min (i + (min (i + j) a.size - i + (min (i - a.size + (j - (a.size - i))) b.size - (i - a.size))))\n                      (min (i + j) a.size)) -\n                  (i + g k) +\n                (min\n                    (i - a.size + (g k - (min (i + j) a.size - i)) +\n                      (i -\n                        (min\n                            (i +\n                              (min (i + j) a.size - i + (min (i - a.size + (j - (a.size - i))) b.size - (i - a.size))))\n                            (min (i + j) a.size) -\n                          (i + g k))))\n                    (min (i - a.size + (min (i - a.size + (j - (a.size - i))) b.size - (i - a.size)))\n                      (min (i - a.size + (j - (a.size - i))) b.size)) -\n                  (i - a.size + (g k - (min (i + j) a.size - i))))))\n            (min (i + g k + i)\n              (min (i + (min (i + j) a.size - i + (min (i - a.size + (j - (a.size - i))) b.size - (i - a.size))))\n                (min (i + j) a.size)))) -\n        (i + g k + j) +\n      (min\n          (i - a.size + (g k - (min (i + j) a.size - i)) +\n              (j -\n                (min (i + g k + i)\n                    (min (i + (min (i + j) a.size - i + (min (i - a.size + (j - (a.size - i))) b.size - (i - a.size))))\n                      (min (i + j) a.size)) -\n                  (i + g k))) +\n            (k -\n              (min\n                  (i + g k +\n                    (min (i + g k + i)\n                          (min\n                            (i +\n                              (min (i + j) a.size - i + (min (i - a.size + (j - (a.size - i))) b.size - (i - a.size))))\n                            (min (i + j) a.size)) -\n                        (i + g k) +\n                      (min\n                          (i - a.size + (g k - (min (i + j) a.size - i)) +\n                            (i -\n                              (min\n                                  (i +\n                                    (min (i + j) a.size - i +\n                                      (min (i - a.size + (j - (a.size - i))) b.size - (i - a.size))))\n                                  (min (i + j) a.size) -\n                                (i + g k))))\n                          (min (i - a.size + (min (i - a.size + (j - (a.size - i))) b.size - (i - a.size)))\n                            (min (i - a.size + (j - (a.size - i))) b.size)) -\n                        (i - a.size + (g k - (min (i + j) a.size - i))))))\n                  (min (i + g k + i)\n                    (min (i + (min (i + j) a.size - i + (min (i - a.size + (j - (a.size - i))) b.size - (i - a.size))))\n                      (min (i + j) a.size))) -\n                (i + g k + j))))\n          (min\n            (i - a.size + (g k - (min (i + j) a.size - i)) +\n              (min\n                  (i - a.size + (g k - (min (i + j) a.size - i)) +\n                    (i -\n                      (min\n                          (i + (min (i + j) a.size - i + (min (i - a.size + (j - (a.size - i))) b.size - (i - a.size))))\n                          (min (i + j) a.size) -\n                        (i + g k))))\n                  (min (i - a.size + (min (i - a.size + (j - (a.size - i))) b.size - (i - a.size)))\n                    (min (i - a.size + (j - (a.size - i))) b.size)) -\n                (i - a.size + (g k - (min (i + j) a.size - i)))))\n            (min\n              (i - a.size + (g k - (min (i + j) a.size - i)) +\n                (i -\n                  (min (i + (min (i + j) a.size - i + (min (i - a.size + (j - (a.size - i))) b.size - (i - a.size))))\n                      (min (i + j) a.size) -\n                    (i + g k))))\n              (min (i - a.size + (min (i - a.size + (j - (a.size - i))) b.size - (i - a.size)))\n                (min (i - a.size + (j - (a.size - i))) b.size)))) -\n        (i - a.size + (g k - (min (i + j) a.size - i)) +\n          (j -\n            (min (i + g k + i)\n                (min (i + (min (i + j) a.size - i + (min (i - a.size + (j - (a.size - i))) b.size - (i - a.size))))\n                  (min (i + j) a.size)) -\n              (i + g k))))) =\n    min k (min i (min j (a.size + b.size - i) - g k) - j)",
+     "endPos": {
+      "column": 184,
+      "line": 98
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 177,
+      "line": 98
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\nn : Nat\nv : Vector α n\ni j k : Nat\ng : Nat → Nat\n⊢ List.take\n      (min (i + g k + j + k)\n          (min (i + g k + (min (i + g k + i) (min (i + (min (i + j) n - i)) (min (i + j) n)) - (i + g k)))\n            (min (i + g k + i) (min (i + (min (i + j) n - i)) (min (i + j) n)))) -\n        (i + g k + j))\n      (List.drop (i + g k + j) v.toArray.toList) =\n    List.take k (List.drop j (List.take i (List.drop (g k) (List.take j (List.drop i v.toList)))))",
+     "endPos": {
+      "column": 173,
+      "line": 100
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 166,
+      "line": 100
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na b : Array α\ni j k : Nat\ng : Nat → Nat\n⊢ List.take\n        (min (k + i + g k + j + k)\n            (min\n              (k + i + g k +\n                (min (k + i + g k + i)\n                      (min\n                        (k + i +\n                          (min (k + i + j)\n                                (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                                  (min (g i) a.size)) -\n                              (k + i) +\n                            (min\n                                (k - a.size + (i - (min (g i) a.size - k)) +\n                                  (j -\n                                    (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                                        (min (g i) a.size) -\n                                      (k + i))))\n                                (min (k - a.size + (min (g i - a.size) b.size - (k - a.size)))\n                                  (min (g i - a.size) b.size)) -\n                              (k - a.size + (i - (min (g i) a.size - k))))))\n                        (min (k + i + j)\n                          (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                            (min (g i) a.size)))) -\n                    (k + i + g k) +\n                  (min\n                      (k - a.size + (i - (min (g i) a.size - k)) +\n                          (g k -\n                            (min (k + i + j)\n                                (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                                  (min (g i) a.size)) -\n                              (k + i))) +\n                        (i -\n                          (min\n                              (k + i +\n                                (min (k + i + j)\n                                      (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                                        (min (g i) a.size)) -\n                                    (k + i) +\n                                  (min\n                                      (k - a.size + (i - (min (g i) a.size - k)) +\n                                        (j -\n                                          (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                                              (min (g i) a.size) -\n                                            (k + i))))\n                                      (min (k - a.size + (min (g i - a.size) b.size - (k - a.size)))\n                                        (min (g i - a.size) b.size)) -\n                                    (k - a.size + (i - (min (g i) a.size - k))))))\n                              (min (k + i + j)\n                                (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                                  (min (g i) a.size))) -\n                            (k + i + g k))))\n                      (min\n                        (k - a.size + (i - (min (g i) a.size - k)) +\n                          (min\n                              (k - a.size + (i - (min (g i) a.size - k)) +\n                                (j -\n                                  (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                                      (min (g i) a.size) -\n                                    (k + i))))\n                              (min (k - a.size + (min (g i - a.size) b.size - (k - a.size)))\n                                (min (g i - a.size) b.size)) -\n                            (k - a.size + (i - (min (g i) a.size - k)))))\n                        (min\n                          (k - a.size + (i - (min (g i) a.size - k)) +\n                            (j -\n                              (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                                  (min (g i) a.size) -\n                                (k + i))))\n                          (min (k - a.size + (min (g i - a.size) b.size - (k - a.size)))\n                            (min (g i - a.size) b.size)))) -\n                    (k - a.size + (i - (min (g i) a.size - k)) +\n                      (g k -\n                        (min (k + i + j)\n                            (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                              (min (g i) a.size)) -\n                          (k + i)))))))\n              (min (k + i + g k + i)\n                (min\n                  (k + i +\n                    (min (k + i + j)\n                          (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                            (min (g i) a.size)) -\n                        (k + i) +\n                      (min\n                          (k - a.size + (i - (min (g i) a.size - k)) +\n                            (j -\n                              (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                                  (min (g i) a.size) -\n                                (k + i))))\n                          (min (k - a.size + (min (g i - a.size) b.size - (k - a.size))) (min (g i - a.size) b.size)) -\n                        (k - a.size + (i - (min (g i) a.size - k))))))\n                  (min (k + i + j)\n                    (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size)))) (g i)))))) -\n          (k + i + g k + j))\n        (List.drop (k + i + g k + j) a.toList) ++\n      List.take\n        (min\n            (k - a.size + (i - (min (g i) a.size - k)) +\n                  (g k -\n                    (min (k + i + j)\n                        (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                          (min (g i) a.size)) -\n                      (k + i))) +\n                (j -\n                  (min (k + i + g k + i)\n                      (min\n                        (k + i +\n                          (min (k + i + j)\n                                (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                                  (min (g i) a.size)) -\n                              (k + i) +\n                            (min\n                                (k - a.size + (i - (min (g i) a.size - k)) +\n                                  (j -\n                                    (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                                        (min (g i) a.size) -\n                                      (k + i))))\n                                (min (k - a.size + (min (g i - a.size) b.size - (k - a.size)))\n                                  (min (g i - a.size) b.size)) -\n                              (k - a.size + (i - (min (g i) a.size - k))))))\n                        (min (k + i + j)\n                          (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                            (min (g i) a.size)))) -\n                    (k + i + g k))) +\n              (k -\n                (min\n                    (k + i + g k +\n                      (min (k + i + g k + i)\n                            (min\n                              (k + i +\n                                (min (k + i + j)\n                                      (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                                        (min (g i) a.size)) -\n                                    (k + i) +\n                                  (min\n                                      (k - a.size + (i - (min (g i) a.size - k)) +\n                                        (j -\n                                          (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                                              (min (g i) a.size) -\n                                            (k + i))))\n                                      (min (k - a.size + (min (g i - a.size) b.size - (k - a.size)))\n                                        (min (g i - a.size) b.size)) -\n                                    (k - a.size + (i - (min (g i) a.size - k))))))\n                              (min (k + i + j)\n                                (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                                  (min (g i) a.size)))) -\n                          (k + i + g k) +\n                        (min\n                            (k - a.size + (i - (min (g i) a.size - k)) +\n                                (g k -\n                                  (min (k + i + j)\n                                      (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                                        (min (g i) a.size)) -\n                                    (k + i))) +\n                              (i -\n                                (min\n                                    (k + i +\n                                      (min (k + i + j)\n                                            (min\n                                              (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                                              (min (g i) a.size)) -\n                                          (k + i) +\n                                        (min\n                                            (k - a.size + (i - (min (g i) a.size - k)) +\n                                              (j -\n                                                (min\n                                                    (k +\n                                                      (min (g i) a.size - k +\n                                                        (min (g i - a.size) b.size - (k - a.size))))\n                                                    (min (g i) a.size) -\n                                                  (k + i))))\n                                            (min (k - a.size + (min (g i - a.size) b.size - (k - a.size)))\n                                              (min (g i - a.size) b.size)) -\n                                          (k - a.size + (i - (min (g i) a.size - k))))))\n                                    (min (k + i + j)\n                                      (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                                        (min (g i) a.size))) -\n                                  (k + i + g k))))\n                            (min\n                              (k - a.size + (i - (min (g i) a.size - k)) +\n                                (min\n                                    (k - a.size + (i - (min (g i) a.size - k)) +\n                                      (j -\n                                        (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                                            (min (g i) a.size) -\n                                          (k + i))))\n                                    (min (k - a.size + (min (g i - a.size) b.size - (k - a.size)))\n                                      (min (g i - a.size) b.size)) -\n                                  (k - a.size + (i - (min (g i) a.size - k)))))\n                              (min\n                                (k - a.size + (i - (min (g i) a.size - k)) +\n                                  (j -\n                                    (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                                        (min (g i) a.size) -\n                                      (k + i))))\n                                (min (k - a.size + (min (g i - a.size) b.size - (k - a.size)))\n                                  (min (g i - a.size) b.size)))) -\n                          (k - a.size + (i - (min (g i) a.size - k)) +\n                            (g k -\n                              (min (k + i + j)\n                                  (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                                    (min (g i) a.size)) -\n                                (k + i)))))))\n                    (min (k + i + g k + i)\n                      (min\n                        (k + i +\n                          (min (k + i + j)\n                                (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                                  (min (g i) a.size)) -\n                              (k + i) +\n                            (min\n                                (k - a.size + (i - (min (g i) a.size - k)) +\n                                  (j -\n                                    (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                                        (min (g i) a.size) -\n                                      (k + i))))\n                                (min (k - a.size + (min (g i - a.size) b.size - (k - a.size)))\n                                  (min (g i - a.size) b.size)) -\n                              (k - a.size + (i - (min (g i) a.size - k))))))\n                        (min (k + i + j)\n                          (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                            (min (g i) a.size))))) -\n                  (k + i + g k + j))))\n            (min\n              (k - a.size + (i - (min (g i) a.size - k)) +\n                  (g k -\n                    (min (k + i + j)\n                        (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                          (min (g i) a.size)) -\n                      (k + i))) +\n                (min\n                    (k - a.size + (i - (min (g i) a.size - k)) +\n                        (g k -\n                          (min (k + i + j)\n                              (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                                (min (g i) a.size)) -\n                            (k + i))) +\n                      (i -\n                        (min\n                            (k + i +\n                              (min (k + i + j)\n                                    (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                                      (min (g i) a.size)) -\n                                  (k + i) +\n                                (min\n                                    (k - a.size + (i - (min (g i) a.size - k)) +\n                                      (j -\n                                        (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                                            (min (g i) a.size) -\n                                          (k + i))))\n                                    (min (k - a.size + (min (g i - a.size) b.size - (k - a.size)))\n                                      (min (g i - a.size) b.size)) -\n                                  (k - a.size + (i - (min (g i) a.size - k))))))\n                            (min (k + i + j)\n                              (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                                (min (g i) a.size))) -\n                          (k + i + g k))))\n                    (min\n                      (k - a.size + (i - (min (g i) a.size - k)) +\n                        (min\n                            (k - a.size + (i - (min (g i) a.size - k)) +\n                              (j -\n                                (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                                    (min (g i) a.size) -\n                                  (k + i))))\n                            (min (k - a.size + (min (g i - a.size) b.size - (k - a.size)))\n                              (min (g i - a.size) b.size)) -\n                          (k - a.size + (i - (min (g i) a.size - k)))))\n                      (min\n                        (k - a.size + (i - (min (g i) a.size - k)) +\n                          (j -\n                            (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                                (min (g i) a.size) -\n                              (k + i))))\n                        (min (k - a.size + (min (g i - a.size) b.size - (k - a.size))) (min (g i - a.size) b.size)))) -\n                  (k - a.size + (i - (min (g i) a.size - k)) +\n                    (g k -\n                      (min (k + i + j)\n                          (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                            (min (g i) a.size)) -\n                        (k + i))))))\n              (min\n                (k - a.size + (i - (min (g i) a.size - k)) +\n                    (g k -\n                      (min (k + i + j)\n                          (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                            (min (g i) a.size)) -\n                        (k + i))) +\n                  (i -\n                    (min\n                        (k + i +\n                          (min (k + i + j)\n                                (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                                  (min (g i) a.size)) -\n                              (k + i) +\n                            (min\n                                (k - a.size + (i - (min (g i) a.size - k)) +\n                                  (j -\n                                    (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                                        (min (g i) a.size) -\n                                      (k + i))))\n                                (min (k - a.size + (min (g i - a.size) b.size - (k - a.size)))\n                                  (min (g i - a.size) b.size)) -\n                              (k - a.size + (i - (min (g i) a.size - k))))))\n                        (min (k + i + j)\n                          (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                            (min (g i) a.size))) -\n                      (k + i + g k))))\n                (min\n                  (k - a.size + (i - (min (g i) a.size - k)) +\n                    (min\n                        (k - a.size + (i - (min (g i) a.size - k)) +\n                          (j -\n                            (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                                (min (g i) a.size) -\n                              (k + i))))\n                        (min (k - a.size + (min (g i - a.size) b.size - (k - a.size))) (min (g i - a.size) b.size)) -\n                      (k - a.size + (i - (min (g i) a.size - k)))))\n                  (min\n                    (k - a.size + (i - (min (g i) a.size - k)) +\n                      (j -\n                        (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                            (min (g i) a.size) -\n                          (k + i))))\n                    (min (k - a.size + (min (g i - a.size) b.size - (k - a.size))) (g i - a.size)))))) -\n          (k - a.size + (i - (min (g i) a.size - k)) +\n              (g k -\n                (min (k + i + j)\n                    (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size)))) (min (g i) a.size)) -\n                  (k + i))) +\n            (j -\n              (min (k + i + g k + i)\n                  (min\n                    (k + i +\n                      (min (k + i + j)\n                            (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                              (min (g i) a.size)) -\n                          (k + i) +\n                        (min\n                            (k - a.size + (i - (min (g i) a.size - k)) +\n                              (j -\n                                (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                                    (min (g i) a.size) -\n                                  (k + i))))\n                            (min (k - a.size + (min (g i - a.size) b.size - (k - a.size)))\n                              (min (g i - a.size) b.size)) -\n                          (k - a.size + (i - (min (g i) a.size - k))))))\n                    (min (k + i + j)\n                      (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                        (min (g i) a.size)))) -\n                (k + i + g k)))))\n        (List.drop\n          (k - a.size + (i - (min (g i) a.size - k)) +\n              (g k -\n                (min (k + i + j)\n                    (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size)))) (min (g i) a.size)) -\n                  (k + i))) +\n            (j -\n              (min (k + i + g k + i)\n                  (min\n                    (k + i +\n                      (min (k + i + j)\n                            (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                              (min (g i) a.size)) -\n                          (k + i) +\n                        (min\n                            (k - a.size + (i - (min (g i) a.size - k)) +\n                              (j -\n                                (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                                    (min (g i) a.size) -\n                                  (k + i))))\n                            (min (k - a.size + (min (g i - a.size) b.size - (k - a.size)))\n                              (min (g i - a.size) b.size)) -\n                          (k - a.size + (i - (min (g i) a.size - k))))))\n                    (min (k + i + j)\n                      (min (k + (min (g i) a.size - k + (min (g i - a.size) b.size - (k - a.size))))\n                        (min (g i) a.size)))) -\n                (k + i + g k))))\n          b.toList) =\n    List.take k\n      (List.drop j\n        (List.take i\n          (List.drop (g k) (List.take j (List.drop i (List.take (g i - k) (List.drop k (a.toList ++ b.toList))))))))",
+     "endPos": {
+      "column": 215,
+      "line": 101
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 208,
+      "line": 101
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "Type mismatch\n  h\nhas type\n  P (List.take (a.size - (g j + g i)) (List.drop (g j + g i) a.toList))\nbut is expected to have type\n  P (List.drop (g j + g i) a.toList)",
+     "endPos": {
+      "column": 119,
+      "line": 103
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 112,
+      "line": 103
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\n⊢ False",
+     "endPos": {
+      "column": 75,
+      "line": 105
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 68,
+      "line": 105
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\n⊢ False",
+     "endPos": {
+      "column": 76,
+      "line": 106
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 69,
+      "line": 106
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\n⊢ False",
+     "endPos": {
+      "column": 83,
+      "line": 107
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 76,
+      "line": 107
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\n⊢ False",
+     "endPos": {
+      "column": 81,
+      "line": 108
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 74,
+      "line": 108
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "Nat.succ (n : Nat) : Nat",
+     "endPos": {
+      "column": 6,
+      "line": 109
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 109
+     },
+     "severity": "information"
+    }
+   ]
+  },
+  "replay": {
+   "args": [
+    "-j1",
+    "--stdin",
+    "--json"
+   ],
+   "input_sha256": "0c7e50f5f3102fe03083a4452145ebfb60e2f757a91461fb13fe63dfe5181bef",
+   "exit": 0,
+   "messages": [
+    {
+     "caption": "",
+     "data": "'held_002' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 48
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 48
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_004' depends on axioms: [propext]",
+     "endPos": {
+      "column": 6,
+      "line": 49
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 49
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_005' depends on axioms: [propext]",
+     "endPos": {
+      "column": 6,
+      "line": 50
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 50
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_008' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 51
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 51
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_010' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 52
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 52
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_014' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 53
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 53
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_017' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 54
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 54
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_019' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 55
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 55
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_021' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 56
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 56
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_025' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 57
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 57
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_028' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 58
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 58
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_030' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 59
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 59
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_032' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 60
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 60
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_036' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 61
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 61
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_039' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 62
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 62
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_041' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 63
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 63
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_043' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 64
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 64
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_044' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 65
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 65
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_047' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 66
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 66
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_050' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 67
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 67
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_052' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 68
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 68
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_054' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 69
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 69
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_055' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 70
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 70
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_058' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 71
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 71
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_061' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 72
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 72
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_063' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 73
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 73
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_065' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 74
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 74
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_069' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 75
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 75
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_072' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 76
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 76
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_074' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 77
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 77
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_076' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 78
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 78
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_077' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 79
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 79
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_080' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 80
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 80
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_083' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 81
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 81
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_085' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 82
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 82
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_087' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 83
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 83
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_091' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 84
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 84
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_094' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 85
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 85
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_096' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 86
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 86
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "Nat.succ (n : Nat) : Nat",
+     "endPos": {
+      "column": 6,
+      "line": 87
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 87
+     },
+     "severity": "information"
+    }
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "statuses": {
+   "held_001": "open",
+   "held_002": "closed",
+   "held_003": "open",
+   "held_004": "closed",
+   "held_005": "closed",
+   "held_006": "open",
+   "held_007": "open",
+   "held_008": "closed",
+   "held_009": "open",
+   "held_010": "closed",
+   "held_011": "open",
+   "held_012": "open",
+   "held_013": "open",
+   "held_014": "closed",
+   "held_015": "open",
+   "held_016": "open",
+   "held_017": "closed",
+   "held_018": "other_shape",
+   "held_019": "closed",
+   "held_020": "open",
+   "held_021": "closed",
+   "held_022": "open",
+   "held_023": "open",
+   "held_024": "open",
+   "held_025": "closed",
+   "held_026": "open",
+   "held_027": "open",
+   "held_028": "closed",
+   "held_029": "other_shape",
+   "held_030": "closed",
+   "held_031": "open",
+   "held_032": "closed",
+   "held_033": "open",
+   "held_034": "open",
+   "held_035": "open",
+   "held_036": "closed",
+   "held_037": "open",
+   "held_038": "open",
+   "held_039": "closed",
+   "held_040": "other_shape",
+   "held_041": "closed",
+   "held_042": "open",
+   "held_043": "closed",
+   "held_044": "closed",
+   "held_045": "open",
+   "held_046": "open",
+   "held_047": "closed",
+   "held_048": "open",
+   "held_049": "open",
+   "held_050": "closed",
+   "held_051": "other_shape",
+   "held_052": "closed",
+   "held_053": "open",
+   "held_054": "closed",
+   "held_055": "closed",
+   "held_056": "open",
+   "held_057": "open",
+   "held_058": "closed",
+   "held_059": "open",
+   "held_060": "open",
+   "held_061": "closed",
+   "held_062": "other_shape",
+   "held_063": "closed",
+   "held_064": "open",
+   "held_065": "closed",
+   "held_066": "open",
+   "held_067": "open",
+   "held_068": "open",
+   "held_069": "closed",
+   "held_070": "open",
+   "held_071": "open",
+   "held_072": "closed",
+   "held_073": "other_shape",
+   "held_074": "closed",
+   "held_075": "open",
+   "held_076": "closed",
+   "held_077": "closed",
+   "held_078": "open",
+   "held_079": "open",
+   "held_080": "closed",
+   "held_081": "open",
+   "held_082": "open",
+   "held_083": "closed",
+   "held_084": "other_shape",
+   "held_085": "closed",
+   "held_086": "open",
+   "held_087": "closed",
+   "held_088": "open",
+   "held_089": "open",
+   "held_090": "open",
+   "held_091": "closed",
+   "held_092": "open",
+   "held_093": "open",
+   "held_094": "closed",
+   "held_095": "other_shape",
+   "held_096": "closed",
+   "held_097": "open",
+   "held_098": "open",
+   "held_099": "open",
+   "held_100": "open"
+  },
+  "identical_statuses": true,
+  "identical_diagnostics": true
+ },
+ "tactic": {
+  "attempts": {
+   "args": [
+    "-j1",
+    "--stdin",
+    "--json"
+   ],
+   "input_sha256": "43d4999c6a1e08c1bfe14d1d6e90dbbca9d54196040a01624d47d6e0f9db0b3f",
+   "exit": 1,
+   "messages": [
+    {
+     "caption": "",
+     "data": "unsolved goals\n⊢ False",
+     "endPos": {
+      "column": 84,
+      "line": 89
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 71,
+      "line": 89
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\n⊢ False",
+     "endPos": {
+      "column": 85,
+      "line": 90
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 72,
+      "line": 90
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\n⊢ False",
+     "endPos": {
+      "column": 92,
+      "line": 91
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 79,
+      "line": 91
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\n⊢ False",
+     "endPos": {
+      "column": 90,
+      "line": 92
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 77,
+      "line": 92
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "Nat.succ (n : Nat) : Nat",
+     "endPos": {
+      "column": 6,
+      "line": 93
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 93
+     },
+     "severity": "information"
+    }
+   ]
+  },
+  "replay": {
+   "args": [
+    "-j1",
+    "--stdin",
+    "--json"
+   ],
+   "input_sha256": "d02f0d76e1155cf9770d82eac0e61adc006de850fed10cd9f3cd8fa34bee0e39",
+   "exit": 0,
+   "messages": [
+    {
+     "caption": "",
+     "data": "'held_001' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 89
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 89
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_002' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 90
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 90
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_003' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 91
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 91
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_004' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 92
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 92
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_005' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 93
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 93
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_006' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 94
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 94
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_007' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 95
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 95
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_008' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 96
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 96
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_009' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 97
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 97
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_010' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 98
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 98
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_011' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 99
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 99
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_012' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 100
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 100
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_013' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 101
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 101
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_014' depends on axioms: [propext]",
+     "endPos": {
+      "column": 6,
+      "line": 102
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 102
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_015' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 103
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 103
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_016' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 104
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 104
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_017' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 105
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 105
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_020' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 106
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 106
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_021' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 107
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 107
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_022' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 108
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 108
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_023' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 109
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 109
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_024' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 110
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 110
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_025' depends on axioms: [propext]",
+     "endPos": {
+      "column": 6,
+      "line": 111
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 111
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_026' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 112
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 112
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_027' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 113
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 113
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_028' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 114
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 114
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_031' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 115
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 115
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_032' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 116
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 116
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_033' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 117
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 117
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_034' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 118
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 118
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_035' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 119
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 119
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_036' depends on axioms: [propext]",
+     "endPos": {
+      "column": 6,
+      "line": 120
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 120
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_037' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 121
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 121
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_038' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 122
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 122
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_039' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 123
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 123
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_042' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 124
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 124
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_043' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 125
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 125
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_044' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 126
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 126
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_045' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 127
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 127
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_046' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 128
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 128
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_047' depends on axioms: [propext]",
+     "endPos": {
+      "column": 6,
+      "line": 129
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 129
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_048' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 130
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 130
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_049' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 131
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 131
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_050' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 132
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 132
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_053' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 133
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 133
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_054' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 134
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 134
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_055' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 135
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 135
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_056' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 136
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 136
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_057' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 137
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 137
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_058' depends on axioms: [propext]",
+     "endPos": {
+      "column": 6,
+      "line": 138
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 138
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_059' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 139
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 139
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_060' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 140
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 140
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_061' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 141
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 141
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_064' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 142
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 142
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_065' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 143
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 143
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_066' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 144
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 144
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_067' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 145
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 145
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_068' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 146
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 146
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_069' depends on axioms: [propext]",
+     "endPos": {
+      "column": 6,
+      "line": 147
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 147
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_070' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 148
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 148
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_071' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 149
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 149
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_072' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 150
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 150
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_075' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 151
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 151
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_076' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 152
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 152
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_077' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 153
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 153
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_078' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 154
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 154
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_079' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 155
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 155
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_080' depends on axioms: [propext]",
+     "endPos": {
+      "column": 6,
+      "line": 156
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 156
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_081' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 157
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 157
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_082' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 158
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 158
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_083' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 159
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 159
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_086' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 160
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 160
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_087' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 161
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 161
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_088' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 162
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 162
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_089' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 163
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 163
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_090' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 164
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 164
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_091' depends on axioms: [propext]",
+     "endPos": {
+      "column": 6,
+      "line": 165
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 165
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_092' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 166
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 166
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_093' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 167
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 167
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'held_094' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 168
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 168
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "Nat.succ (n : Nat) : Nat",
+     "endPos": {
+      "column": 6,
+      "line": 169
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 169
+     },
+     "severity": "information"
+    }
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "statuses": {
+   "held_001": "closed",
+   "held_002": "closed",
+   "held_003": "closed",
+   "held_004": "closed",
+   "held_005": "closed",
+   "held_006": "closed",
+   "held_007": "closed",
+   "held_008": "closed",
+   "held_009": "closed",
+   "held_010": "closed",
+   "held_011": "closed",
+   "held_012": "closed",
+   "held_013": "closed",
+   "held_014": "closed",
+   "held_015": "closed",
+   "held_016": "closed",
+   "held_017": "closed",
+   "held_020": "closed",
+   "held_021": "closed",
+   "held_022": "closed",
+   "held_023": "closed",
+   "held_024": "closed",
+   "held_025": "closed",
+   "held_026": "closed",
+   "held_027": "closed",
+   "held_028": "closed",
+   "held_031": "closed",
+   "held_032": "closed",
+   "held_033": "closed",
+   "held_034": "closed",
+   "held_035": "closed",
+   "held_036": "closed",
+   "held_037": "closed",
+   "held_038": "closed",
+   "held_039": "closed",
+   "held_042": "closed",
+   "held_043": "closed",
+   "held_044": "closed",
+   "held_045": "closed",
+   "held_046": "closed",
+   "held_047": "closed",
+   "held_048": "closed",
+   "held_049": "closed",
+   "held_050": "closed",
+   "held_053": "closed",
+   "held_054": "closed",
+   "held_055": "closed",
+   "held_056": "closed",
+   "held_057": "closed",
+   "held_058": "closed",
+   "held_059": "closed",
+   "held_060": "closed",
+   "held_061": "closed",
+   "held_064": "closed",
+   "held_065": "closed",
+   "held_066": "closed",
+   "held_067": "closed",
+   "held_068": "closed",
+   "held_069": "closed",
+   "held_070": "closed",
+   "held_071": "closed",
+   "held_072": "closed",
+   "held_075": "closed",
+   "held_076": "closed",
+   "held_077": "closed",
+   "held_078": "closed",
+   "held_079": "closed",
+   "held_080": "closed",
+   "held_081": "closed",
+   "held_082": "closed",
+   "held_083": "closed",
+   "held_086": "closed",
+   "held_087": "closed",
+   "held_088": "closed",
+   "held_089": "closed",
+   "held_090": "closed",
+   "held_091": "closed",
+   "held_092": "closed",
+   "held_093": "closed",
+   "held_094": "closed",
+   "held_097": "open",
+   "held_098": "open",
+   "held_099": "open",
+   "held_100": "open"
+  },
+  "gained": [
+   "held_001",
+   "held_003",
+   "held_006",
+   "held_007",
+   "held_009",
+   "held_011",
+   "held_012",
+   "held_013",
+   "held_015",
+   "held_016",
+   "held_020",
+   "held_022",
+   "held_023",
+   "held_024",
+   "held_026",
+   "held_027",
+   "held_031",
+   "held_033",
+   "held_034",
+   "held_035",
+   "held_037",
+   "held_038",
+   "held_042",
+   "held_045",
+   "held_046",
+   "held_048",
+   "held_049",
+   "held_053",
+   "held_056",
+   "held_057",
+   "held_059",
+   "held_060",
+   "held_064",
+   "held_066",
+   "held_067",
+   "held_068",
+   "held_070",
+   "held_071",
+   "held_075",
+   "held_078",
+   "held_079",
+   "held_081",
+   "held_082",
+   "held_086",
+   "held_088",
+   "held_089",
+   "held_090",
+   "held_092",
+   "held_093"
+  ],
+  "lost": []
+ }
+}

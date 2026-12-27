@@ -1,0 +1,1623 @@
+{
+ "version": "Lean (version 4.39.0-nightly-2026-12-26, x86_64-unknown-linux-gnu, commit 7ce91483473c10498e939add51e96b26f0008bbb, Release)",
+ "validity": {
+  "args": [
+   "-j1",
+   "--stdin",
+   "--json"
+  ],
+  "input_sha256": "49015802968b67b7c11807d135221752085693304a24f89c8d4f0a9f8cd1d234",
+  "exit": 0,
+  "messages": [
+   {
+    "caption": "",
+    "data": "'plain_full' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 19
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 19
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'plain_extra' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 20
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 20
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'plain_pop' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 21
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 21
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'prefix_full' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 22
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 22
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'prefix_extra' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 23
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 23
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'prefix_pop' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 24
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 24
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'suffix_full' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 25
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 25
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'suffix_extra' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 26
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 26
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'suffix_pop' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 27
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 27
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'segment_full' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 28
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 28
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'segment_extra' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 29
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 29
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'segment_pop' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 30
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 30
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "Nat.succ (n : Nat) : Nat",
+    "endPos": {
+     "column": 6,
+     "line": 31
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 31
+    },
+    "severity": "information"
+   }
+  ],
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "default": {
+  "attempts": {
+   "args": [
+    "-j1",
+    "--stdin",
+    "--json"
+   ],
+   "input_sha256": "74338be156d09c1c5369b0227eb63abae315fcdd338df80eb673fba26f3069f6",
+   "exit": 1,
+   "messages": [
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na : Array α\ni : Nat\n⊢ min (min (i + (a.size - i)) a.size - i) (a.size - i) = a.size - i",
+     "endPos": {
+      "column": 95,
+      "line": 13
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 88,
+      "line": 13
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na : Array α\ni : Nat\n⊢ min (min (i + (a.size - i)) a.size - i) (a.size - i) = a.size - i",
+     "endPos": {
+      "column": 100,
+      "line": 14
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 93,
+      "line": 14
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na : Array α\ni j : Nat\n⊢ min (min (i + (min j a.size - i)) j - i) (a.size - i) = min (j - i) (a.size - i)",
+     "endPos": {
+      "column": 111,
+      "line": 16
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 104,
+      "line": 16
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na : Array α\ni j : Nat\n⊢ min (min (i + (min j a.size - i)) j - i) (a.size - i) = min (j - i) (a.size - i)",
+     "endPos": {
+      "column": 116,
+      "line": 17
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 109,
+      "line": 17
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "Nat.succ (n : Nat) : Nat",
+     "endPos": {
+      "column": 6,
+      "line": 19
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 19
+     },
+     "severity": "information"
+    }
+   ]
+  },
+  "closed": [
+   "plain_full",
+   "plain_extra",
+   "plain_pop",
+   "prefix_full",
+   "prefix_extra",
+   "prefix_pop",
+   "suffix_pop",
+   "segment_pop"
+  ],
+  "replay": {
+   "args": [
+    "-j1",
+    "--stdin",
+    "--json"
+   ],
+   "input_sha256": "8b624da1e9800e8344b9c80f792ed6a1d6d0b046e054ebe2e4d873e2b368d295",
+   "exit": 0,
+   "messages": [
+    {
+     "caption": "",
+     "data": "'plain_full' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 15
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 15
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'plain_extra' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 16
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 16
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'plain_pop' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 17
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 17
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'prefix_full' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 18
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 18
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'prefix_extra' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 19
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 19
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'prefix_pop' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 20
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 20
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'suffix_pop' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 21
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 21
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'segment_pop' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 22
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 22
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "Nat.succ (n : Nat) : Nat",
+     "endPos": {
+      "column": 6,
+      "line": 23
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 23
+     },
+     "severity": "information"
+    }
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  }
+ },
+ "narrow": {
+  "attempts": {
+   "args": [
+    "-j1",
+    "--stdin",
+    "--json"
+   ],
+   "input_sha256": "fe4549c6dde78c8ae89632404cc1e130644063ee1abb76873d1f0354dbd7a01d",
+   "exit": 1,
+   "messages": [
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na : Array α\ni : Nat\n⊢ List.take (min i a.size + 1) (List.take i a.toList) = List.take i a.toList",
+     "endPos": {
+      "column": 100,
+      "line": 26
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 93,
+      "line": 26
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na : Array α\ni : Nat\n⊢ List.take (min i a.size - 1) (List.take i a.toList) = (List.take i a.toList).dropLast",
+     "endPos": {
+      "column": 102,
+      "line": 27
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 95,
+      "line": 27
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na : Array α\ni : Nat\n⊢ List.take (a.size - i + 1) (List.drop i a.toList) = List.drop i a.toList",
+     "endPos": {
+      "column": 100,
+      "line": 29
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 93,
+      "line": 29
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na : Array α\ni : Nat\n⊢ List.take (a.size - i - 1) (List.drop i a.toList) = (List.drop i a.toList).dropLast",
+     "endPos": {
+      "column": 102,
+      "line": 30
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 95,
+      "line": 30
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na : Array α\ni j : Nat\n⊢ List.take (min j a.size - i + 1) (List.take (j - i) (List.drop i a.toList)) = List.take (j - i) (List.drop i a.toList)",
+     "endPos": {
+      "column": 116,
+      "line": 32
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 109,
+      "line": 32
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na : Array α\ni j : Nat\n⊢ List.take (min j a.size - i - 1) (List.take (j - i) (List.drop i a.toList)) =\n    (List.take (j - i) (List.drop i a.toList)).dropLast",
+     "endPos": {
+      "column": 118,
+      "line": 33
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 111,
+      "line": 33
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "Nat.succ (n : Nat) : Nat",
+     "endPos": {
+      "column": 6,
+      "line": 34
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 34
+     },
+     "severity": "information"
+    }
+   ]
+  },
+  "closed": [
+   "plain_full",
+   "plain_extra",
+   "plain_pop",
+   "prefix_full",
+   "suffix_full",
+   "segment_full"
+  ],
+  "replay": {
+   "args": [
+    "-j1",
+    "--stdin",
+    "--json"
+   ],
+   "input_sha256": "931d0eef74ea5e251ba4c2dcc846c78b00634fbcddc03f134fe7070f8873b633",
+   "exit": 0,
+   "messages": [
+    {
+     "caption": "",
+     "data": "'plain_full' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 28
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 28
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'plain_extra' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 29
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 29
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'plain_pop' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 30
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 30
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'prefix_full' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 31
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 31
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'suffix_full' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 32
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 32
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'segment_full' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 33
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 33
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "Nat.succ (n : Nat) : Nat",
+     "endPos": {
+      "column": 6,
+      "line": 34
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 34
+     },
+     "severity": "information"
+    }
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  }
+ },
+ "pre": {
+  "attempts": {
+   "args": [
+    "-j1",
+    "--stdin",
+    "--json"
+   ],
+   "input_sha256": "0928d968413c9b46807af7dd910eb9f403782f1ca2609ae321bdee1dfde181a1",
+   "exit": 1,
+   "messages": [
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na : Array α\n⊢ List.take (a.size + 1) a.toList = a.toList",
+     "endPos": {
+      "column": 72,
+      "line": 25
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 65,
+      "line": 25
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na : Array α\n⊢ List.take (a.size - 1) a.toList = a.toList.dropLast",
+     "endPos": {
+      "column": 74,
+      "line": 26
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 67,
+      "line": 26
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na : Array α\ni : Nat\n⊢ List.take (min i a.size + 1) (List.take i a.toList) = List.take i a.toList",
+     "endPos": {
+      "column": 100,
+      "line": 28
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 93,
+      "line": 28
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na : Array α\ni : Nat\n⊢ List.take (min i a.size - 1) (List.take i a.toList) = (List.take i a.toList).dropLast",
+     "endPos": {
+      "column": 102,
+      "line": 29
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 95,
+      "line": 29
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na : Array α\ni : Nat\n⊢ List.take (a.size - i + 1) (List.drop i a.toList) = List.drop i a.toList",
+     "endPos": {
+      "column": 100,
+      "line": 31
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 93,
+      "line": 31
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na : Array α\ni : Nat\n⊢ List.take (a.size - i - 1) (List.drop i a.toList) = (List.drop i a.toList).dropLast",
+     "endPos": {
+      "column": 102,
+      "line": 32
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 95,
+      "line": 32
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na : Array α\ni j : Nat\n⊢ List.take (min j a.size - i + 1) (List.take (j - i) (List.drop i a.toList)) = List.take (j - i) (List.drop i a.toList)",
+     "endPos": {
+      "column": 116,
+      "line": 34
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 109,
+      "line": 34
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na : Array α\ni j : Nat\n⊢ List.take (min j a.size - i - 1) (List.take (j - i) (List.drop i a.toList)) =\n    (List.take (j - i) (List.drop i a.toList)).dropLast",
+     "endPos": {
+      "column": 118,
+      "line": 35
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 111,
+      "line": 35
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "Nat.succ (n : Nat) : Nat",
+     "endPos": {
+      "column": 6,
+      "line": 36
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 36
+     },
+     "severity": "information"
+    }
+   ]
+  },
+  "closed": [
+   "plain_full",
+   "prefix_full",
+   "suffix_full",
+   "segment_full"
+  ],
+  "replay": {
+   "args": [
+    "-j1",
+    "--stdin",
+    "--json"
+   ],
+   "input_sha256": "6797fe454ffda54544cd935c1afa63af4ac6ac0b82a37b8af7ac8c073a2a435e",
+   "exit": 0,
+   "messages": [
+    {
+     "caption": "",
+     "data": "'plain_full' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 28
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 28
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'prefix_full' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 29
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 29
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'suffix_full' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 30
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 30
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'segment_full' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 31
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 31
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "Nat.succ (n : Nat) : Nat",
+     "endPos": {
+      "column": 6,
+      "line": 32
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 32
+     },
+     "severity": "information"
+    }
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  }
+ },
+ "bound": {
+  "attempts": {
+   "args": [
+    "-j1",
+    "--stdin",
+    "--json"
+   ],
+   "input_sha256": "3319fcfdec04b6b92206031919b407e87b1cea02afccdc188b6fc5925c3fd7e5",
+   "exit": 1,
+   "messages": [
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na : Array α\n⊢ List.take (a.size - 1) a.toList = a.toList.dropLast",
+     "endPos": {
+      "column": 74,
+      "line": 33
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 67,
+      "line": 33
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na : Array α\ni : Nat\n⊢ List.take (min i a.size - 1) (List.take i a.toList) = (List.take i a.toList).dropLast",
+     "endPos": {
+      "column": 102,
+      "line": 36
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 95,
+      "line": 36
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na : Array α\ni : Nat\n⊢ List.take (a.size - i - 1) (List.drop i a.toList) = (List.drop i a.toList).dropLast",
+     "endPos": {
+      "column": 102,
+      "line": 39
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 95,
+      "line": 39
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "unsolved goals\nα : Type\na : Array α\ni j : Nat\n⊢ List.take (min j a.size - i - 1) (List.take (j - i) (List.drop i a.toList)) =\n    (List.take (j - i) (List.drop i a.toList)).dropLast",
+     "endPos": {
+      "column": 118,
+      "line": 42
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "Tactic.unsolvedGoals",
+     "pos": {
+      "column": 111,
+      "line": 42
+     },
+     "severity": "error"
+    },
+    {
+     "caption": "",
+     "data": "Nat.succ (n : Nat) : Nat",
+     "endPos": {
+      "column": 6,
+      "line": 43
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 43
+     },
+     "severity": "information"
+    }
+   ]
+  },
+  "closed": [
+   "plain_full",
+   "plain_extra",
+   "prefix_full",
+   "prefix_extra",
+   "suffix_full",
+   "suffix_extra",
+   "segment_full",
+   "segment_extra"
+  ],
+  "replay": {
+   "args": [
+    "-j1",
+    "--stdin",
+    "--json"
+   ],
+   "input_sha256": "b694d20a612b18f87540d2fc518921b3c7bd6b22dd863d48144d5de14d2a2049",
+   "exit": 0,
+   "messages": [
+    {
+     "caption": "",
+     "data": "'plain_full' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 39
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 39
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'plain_extra' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 40
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 40
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'prefix_full' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 41
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 41
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'prefix_extra' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 42
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 42
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'suffix_full' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 43
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 43
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'suffix_extra' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 44
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 44
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'segment_full' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 45
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 45
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'segment_extra' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 46
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 46
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "Nat.succ (n : Nat) : Nat",
+     "endPos": {
+      "column": 6,
+      "line": 47
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 47
+     },
+     "severity": "information"
+    }
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  }
+ },
+ "protected": {
+  "attempts": {
+   "args": [
+    "-j1",
+    "--stdin",
+    "--json"
+   ],
+   "input_sha256": "de9cffc2f2907571cd6b295f32e6037e7c1664fca8022c90c80fefc46313dac9",
+   "exit": 0,
+   "messages": [
+    {
+     "caption": "",
+     "data": "Nat.succ (n : Nat) : Nat",
+     "endPos": {
+      "column": 6,
+      "line": 48
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 48
+     },
+     "severity": "information"
+    }
+   ]
+  },
+  "closed": [
+   "plain_full",
+   "plain_extra",
+   "plain_pop",
+   "prefix_full",
+   "prefix_extra",
+   "prefix_pop",
+   "suffix_full",
+   "suffix_extra",
+   "suffix_pop",
+   "segment_full",
+   "segment_extra",
+   "segment_pop"
+  ],
+  "replay": {
+   "args": [
+    "-j1",
+    "--stdin",
+    "--json"
+   ],
+   "input_sha256": "1800a9c457d484986e15540cc803f6d9f9b15be55e0ff78f085b3998fcac9294",
+   "exit": 0,
+   "messages": [
+    {
+     "caption": "",
+     "data": "'plain_full' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 48
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 48
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'plain_extra' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 49
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 49
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'plain_pop' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 50
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 50
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'prefix_full' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 51
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 51
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'prefix_extra' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 52
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 52
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'prefix_pop' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 53
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 53
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'suffix_full' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 54
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 54
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'suffix_extra' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 55
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 55
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'suffix_pop' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 56
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 56
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'segment_full' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 57
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 57
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'segment_extra' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 58
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 58
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "'segment_pop' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "endPos": {
+      "column": 6,
+      "line": 59
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 59
+     },
+     "severity": "information"
+    },
+    {
+     "caption": "",
+     "data": "Nat.succ (n : Nat) : Nat",
+     "endPos": {
+      "column": 6,
+      "line": 60
+     },
+     "fileName": "<stdin>",
+     "isSilent": false,
+     "keepFullRange": false,
+     "kind": "[anonymous]",
+     "pos": {
+      "column": 0,
+      "line": 60
+     },
+     "severity": "information"
+    }
+   ],
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  }
+ }
+}

@@ -1,0 +1,22 @@
+-- SPDX-License-Identifier: MIT
+-- Appended to Probe.lean by depth.py after adding both opt-in imports.
+open Lean Elab Tactic
+open scoped ArraySlice DirectSlices
+
+elab "depth_hb " tag:ident " => " t:tacticSeq : tactic => do
+  let goal ← getMainGoal
+  let target ← instantiateMVars (← goal.getType)
+  let before ← IO.getNumHeartbeats
+  try
+    withoutRecover <| evalTactic t
+  catch ex =>
+    let raw := (← IO.getNumHeartbeats) - before
+    logInfo m!"FAILED {tag.getId} {raw}"
+    throw ex
+  let raw := (← IO.getNumHeartbeats) - before
+  unless (← getUnsolvedGoals).isEmpty do throwError "expected complete proof"
+  let prf ← instantiateMVars (mkMVar goal)
+  if prf.hasExprMVar then throwError "incomplete proof"
+  let (gt, gd) := SliceCost.sizes target
+  let (pt, pd) := SliceCost.sizes prf
+  logInfo m!"PROVED {tag.getId} {raw} {gt} {gd} {pt} {pd}"

@@ -1,0 +1,19 @@
+{
+  "lean": "Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)",
+  "suffix": {
+    "patch": "672b5293c5449abc4579bc611f19a42051e29c3ae47ae6fd122bcf9c572e4928",
+    "test": "088e958b87fbe7563febcc672bf7ce3a3892ab87996b5e03f5df95ccc55eb4e9",
+    "failed": [
+      16
+    ],
+    "exit": 1,
+    "log": "<stdin>:16:75: error: unsolved goals\nα : Type u\nxs : Array α\ni j : Nat\n⊢ List.take j (List.take i xs.toList) = List.take (min j i) xs.toList\n"
+  },
+  "narrow": {
+    "patch": "a232f53a59d9e89a39b8a64d2f5f64c9fc2ec683d17171cdf254f4444500d4de",
+    "test": "c3e687e4e8bb2ab87c60196a3d6cd46215a6deab06854d6fcff4558eb8dcfdd3",
+    "failed": [],
+    "exit": 0,
+    "log": ""
+  }
+}

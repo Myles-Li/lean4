@@ -1,0 +1,16 @@
+[
+  {
+    "role": "control",
+    "repo": "argumentcomputer/ix",
+    "commit": "c160d10a6ef6959f48dbc7e68c3a400a0b361207",
+    "path": "IxCC/IxCC/Src/ArraySpec.lean",
+    "git_blob": "f6713a7a68320d3c4306668209a4ae45e2f18a5b"
+  },
+  {
+    "role": "control",
+    "repo": "tacitresearch/lanes",
+    "commit": "4d4488ebcc3dc89da4ae43463f02dfee09028e52",
+    "path": "Lanes/Proof/ByteArray.lean",
+    "git_blob": "31a8d1062499cd26d67e53d4788f05ca5e4effc8"
+  }
+]

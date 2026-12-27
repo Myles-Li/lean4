@@ -1,0 +1,65 @@
+[
+  {
+    "role": "development",
+    "repo": "leanprover/human-eval-lean",
+    "commit": "ebb161b8692fdf5059424f73d9d7389f389dd1a6",
+    "path": "HumanEvalLean/HumanEval70.lean",
+    "git_blob": "f0c10382f64c6e686fe816599305a72ffff719f4"
+  },
+  {
+    "role": "port",
+    "repo": "Beneficial-AI-Foundation/vericoding",
+    "commit": "b265a3b2bce31e09d264306f419e810d02f98f44",
+    "path": "vericoded/lean/verified-cogen/claude-sonnet-4/LJ0077.lean",
+    "git_blob": "6ddd84e9907a69ae905ecb04e73da9e1a799eea9"
+  },
+  {
+    "role": "holdout_dep",
+    "repo": "vive-code-lang/vive",
+    "commit": "578b8cbd47a40c5ce46f0ed8293ec93e4bf4254b",
+    "path": "core/Vive/BitMask/Pack.lean",
+    "git_blob": "d0151cc44c3438c7514b1b7a82aad9a8e8183898"
+  },
+  {
+    "role": "holdout_dep",
+    "repo": "vive-code-lang/vive",
+    "commit": "578b8cbd47a40c5ce46f0ed8293ec93e4bf4254b",
+    "path": "core/Vive/BitMask/PackProof.lean",
+    "git_blob": "33f9b27c631c9ee34424f17ba0a472c0d681d8b1"
+  },
+  {
+    "role": "holdout",
+    "repo": "vive-code-lang/vive",
+    "commit": "578b8cbd47a40c5ce46f0ed8293ec93e4bf4254b",
+    "path": "core/Vive/Core/IndexedBuffer/Operations.lean",
+    "git_blob": "63d50441edded27c7037de09d8175ef2d5bd8d59"
+  },
+  {
+    "role": "holdout",
+    "repo": "vive-code-lang/vive",
+    "commit": "578b8cbd47a40c5ce46f0ed8293ec93e4bf4254b",
+    "path": "core/Vive/Core/IndexedBuffer/Rotation.lean",
+    "git_blob": "4c9d026233433276b6cf2b863d300db161423e7b"
+  },
+  {
+    "role": "holdout",
+    "repo": "vive-code-lang/vive",
+    "commit": "578b8cbd47a40c5ce46f0ed8293ec93e4bf4254b",
+    "path": "core/Vive/Core/IndexedBuffer.lean",
+    "git_blob": "489cfeb5a56e8777172ed003cc6a1f53c5a1e834"
+  },
+  {
+    "role": "holdout_dep",
+    "repo": "vive-code-lang/vive",
+    "commit": "578b8cbd47a40c5ce46f0ed8293ec93e4bf4254b",
+    "path": "core/Vive/Core/Compaction/Unread.lean",
+    "git_blob": "27cb17510d0862d5a2be9a6e7366529612b7e277"
+  },
+  {
+    "role": "holdout",
+    "repo": "vive-code-lang/vive",
+    "commit": "578b8cbd47a40c5ce46f0ed8293ec93e4bf4254b",
+    "path": "core/Vive/Core/Compaction/Cursor.lean",
+    "git_blob": "3fd740df813f6e9a256f4a0a310a2007b7a31be7"
+  }
+]

@@ -1,0 +1,3 @@
+Lean (version 4.30.0-nightly-2026-03-05, x86_64-unknown-linux-gnu, commit 333ab1c6f0ce11f33551d6a736054cb72812cad9, Release)
+checked 113 positive claims of 113 [('base', [21, 21]), ('bound', [10, 10]), ('context', [20, 20]), ('word', [62, 62])]
+staged tactic 113 of 113 module fc86fd89cc3a049720a39765e4bd01ea24e9a0abec2d3bff85f92b6c75e5c1d4

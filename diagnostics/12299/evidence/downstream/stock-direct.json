@@ -1,0 +1,340 @@
+{
+  "lean": "Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)",
+  "files": [
+    {
+      "file": "DirectSlices.lean",
+      "role": "module",
+      "sha256": "777794e11ae3041bfdad0f74a9a26249f6be25bab5759655aac5a672d52fb836",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "DirectSlices.olean"
+      ],
+      "exit": 0,
+      "output": "",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "Vive/BitMask/Pack.lean",
+      "role": "holdout_dep",
+      "sha256": "e40a33dd9be49e6c0a185555a2ddbce50c2751789ad82695245d5ff4674d018d",
+      "args": [
+        "-j1",
+        "-o",
+        "Vive/BitMask/Pack.olean"
+      ],
+      "exit": 0,
+      "output": "",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "Vive/BitMask/PackProof.lean",
+      "role": "holdout_dep",
+      "sha256": "e0291fcb1d7ff8bfca0af773b7b1605956dce4e6b40c17b82a6474a805151e81",
+      "args": [
+        "-j1",
+        "-o",
+        "Vive/BitMask/PackProof.olean"
+      ],
+      "exit": 0,
+      "output": "Vive/BitMask/PackProof.lean:26:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲\nVive/BitMask/PackProof.lean:27:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲\n",
+      "warnings": 2,
+      "errors": 0
+    },
+    {
+      "file": "Vive/Core/IndexedBuffer/Operations.lean",
+      "role": "holdout_port",
+      "sha256": "72fa14ef4da824e8a1c4f77a4ffdb71f81e3082e5112e6ca3ada087d8d6b5c8f",
+      "args": [
+        "-j1",
+        "-o",
+        "Vive/Core/IndexedBuffer/Operations.olean"
+      ],
+      "exit": 0,
+      "output": "Vive/Core/IndexedBuffer/Operations.lean:204:42: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲\n'Vive.Core.IndexedBuffer.size_materialize' depends on axioms: [propext]\n'_private.Vive.Core.IndexedBuffer.Operations.0.Vive.Core.IndexedBuffer.foldSlice' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'_private.Vive.Core.IndexedBuffer.Operations.0.Vive.Core.IndexedBuffer.splice_eq_updateRun' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "warnings": 1,
+      "errors": 0
+    },
+    {
+      "file": "Vive/Core/Compaction/Unread.lean",
+      "role": "holdout_dep",
+      "sha256": "794073dbec9223fa9c78681640cfa730716fbe8384a23d5b61d163317aed5b33",
+      "args": [
+        "-j1",
+        "-o",
+        "Vive/Core/Compaction/Unread.olean"
+      ],
+      "exit": 0,
+      "output": "",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "CursorDirectImport.lean",
+      "role": "strict",
+      "sha256": "3fab699622ec475da64fcf48722f99e4cbded2f2e02d623428a665476d69a233",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 0,
+      "output": "'_private.CursorDirectImport.0.Vive.Core.Compaction.startAt_eq_startAtArray' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "CursorDirectBare.lean",
+      "role": "strict",
+      "sha256": "94ff5d8485b3fd84890826617a5bc90c12308641b6d29b0a286250cc0bcdf24c",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 1,
+      "output": "CursorDirectBare.lean:57:4: error: unsolved goals\ncase e_pending\nα : Type\ncells : Array α\nposition : Nat\n⊢ Unread.ofList (List.drop position cells.toList) =\n    List.foldr Unread.cons Unread.empty (List.take (cells.size - position) (List.drop position cells.toList))\n'_private.CursorDirectBare.0.Vive.Core.Compaction.startAt_eq_startAtArray' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n",
+      "warnings": 0,
+      "errors": 1
+    },
+    {
+      "file": "CursorDirectUse.lean",
+      "role": "strict",
+      "sha256": "5704f346239280ad33e754327f2d1c214575490da12a510c00f7fbcf22a83f50",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 0,
+      "output": "'_private.CursorDirectUse.0.Vive.Core.Compaction.startAt_eq_startAtArray' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "OperationsDirectImport.lean",
+      "role": "strict",
+      "sha256": "97e02d5412592878c5bb5c6202426e97fd40f0d4cc9661a314cda71269a852d0",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 0,
+      "output": "'Vive.Core.IndexedBuffer.size_materialize' depends on axioms: [propext]\n'_private.OperationsDirectImport.0.Vive.Core.IndexedBuffer.foldSlice' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'_private.OperationsDirectImport.0.Vive.Core.IndexedBuffer.splice_eq_updateRun' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "OperationsDirectBare.lean",
+      "role": "strict",
+      "sha256": "a6af7576c9b1c692867fe3473a12b76302548fef592624107d328bd9dc806cb4",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 1,
+      "output": "OperationsDirectBare.lean:92:4: error: unsolved goals\ncase isFalse.isTrue\nα : Type u_1\ncells : Array α\nfirst : Nat\nitems : Array α\nh✝ : ¬(first = 0 ∧ first + items.size = cells.size)\nbound : first + items.size ≤ cells.size\nput :\n  (List.foldl putCell\n        ((List.take first cells.toList).length, (List.take first cells.toList ++ List.drop first cells.toList).toArray)\n        items.toList).snd =\n    (List.take first cells.toList ++ items.toList ++\n        List.drop items.toList.length (List.drop first cells.toList)).toArray\n⊢ List.take first cells.toList ++\n      (items.toList ++ List.take (cells.size - (first + items.size)) (List.drop (first + items.size) cells.toList)) =\n    (Array.foldl putCell (first, cells) items).snd.toList\n'Vive.Core.IndexedBuffer.size_materialize' depends on axioms: [propext]\n'_private.OperationsDirectBare.0.Vive.Core.IndexedBuffer.foldSlice' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'_private.OperationsDirectBare.0.Vive.Core.IndexedBuffer.splice_eq_updateRun' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n",
+      "warnings": 0,
+      "errors": 1
+    },
+    {
+      "file": "OperationsDirectUse.lean",
+      "role": "strict",
+      "sha256": "f2957401305c2983d1de23538bdbea9a8f0856b2e30b89af6a6cc84d9fc423d6",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 0,
+      "output": "'Vive.Core.IndexedBuffer.size_materialize' depends on axioms: [propext]\n'_private.OperationsDirectUse.0.Vive.Core.IndexedBuffer.foldSlice' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'_private.OperationsDirectUse.0.Vive.Core.IndexedBuffer.splice_eq_updateRun' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "RotationDirectImport.lean",
+      "role": "strict",
+      "sha256": "ea10b257243117e3d9c4f224b3064caa727f009461d7c726b8d5e98ea5770f35",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 0,
+      "output": "'Vive.Core.IndexedBuffer.rotateOccupied_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "RotationDirectBare.lean",
+      "role": "strict",
+      "sha256": "2a2985e96ff95029efd39bf6197bb1b631c1826b3f7c661bb92597d4f48719df",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 1,
+      "output": "RotationDirectBare.lean:38:4: error: unsolved goals\ncase isTrue\nα : Type u_1\ncells : Array (Option α)\nfirst cut stop : Nat\nh :\n  first ≤ cut ∧\n    cut ≤ stop ∧ stop ≤ cells.size ∧ (List.take (stop - first) (List.drop first cells.toList)).all Option.isSome = true\n⊢ List.take (stop - cut) (List.drop cut cells.toList) ++\n      (List.take (cut - first) (List.drop first cells.toList) ++\n        List.take (cells.size - stop) (List.drop stop cells.toList)) =\n    List.drop (cut - first) (List.take (stop - first) (List.drop first cells.toList)) ++\n      (List.take (cut - first) (List.take (stop - first) (List.drop first cells.toList)) ++\n        List.drop (first + (stop - first)) cells.toList)\n'Vive.Core.IndexedBuffer.rotateOccupied_eq' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 1
+    },
+    {
+      "file": "RotationDirectUse.lean",
+      "role": "strict",
+      "sha256": "5ea2e6ab0b2ff0dce902585b72b940c9104ec65bd19566c16fb48560ccb788f7",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 1,
+      "output": "RotationDirectUse.lean:41:4: error: unsolved goals\ncase isTrue\nα : Type u_1\ncells : Array (Option α)\nfirst cut stop : Nat\nh :\n  first ≤ cut ∧\n    cut ≤ stop ∧ stop ≤ cells.size ∧ (List.take (stop - first) (List.drop first cells.toList)).all Option.isSome = true\n⊢ List.take (stop - cut) (List.drop cut cells.toList) ++\n      (List.take (cut - first) (List.drop first cells.toList) ++\n        List.take (cells.size - stop) (List.drop stop cells.toList)) =\n    List.take (stop - cut) (List.drop (first + (cut - first)) cells.toList) ++\n      (List.take (cut - first) (List.drop first cells.toList) ++ List.drop (first + (stop - first)) cells.toList)\nRotationDirectUse.lean:39:6: error: This simp argument is unused:\n  Nat.add_sub_of_le h.1\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [splice, Array.toList_append, List.drop_take, List.take_take,\n    Nat.add_sub_of_le (Nat.le_trans h.1 h.2.1), show min (cut - first) (stop - first) = cut - first by omega,\n    show stop - first - (cut - first) = stop - cut by omega]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nRotationDirectUse.lean:39:29: error: This simp argument is unused:\n  Nat.add_sub_of_le (Nat.le_trans h.1 h.2.1)\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [splice, Array.toList_append, List.drop_take, List.take_take, Nat.add_sub_of_le h.1,\n    show min (cut - first) (stop - first) = cut - first by omega,\n    show stop - first - (cut - first) = stop - cut by omega]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n'Vive.Core.IndexedBuffer.rotateOccupied_eq' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 3
+    },
+    {
+      "file": "RotationDirectDropDrop.lean",
+      "role": "strict",
+      "sha256": "70a46643b85a3a79c12d404fd88c1d9d0f2cf9064934a86807f70656f78a4c01",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 0,
+      "output": "'Vive.Core.IndexedBuffer.rotateOccupied_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "IndexedBufferDirectImport.lean",
+      "role": "strict",
+      "sha256": "410050f403741c4bc2b519bd96031b46136ce48d9660f676d1b4864666ed2505",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 0,
+      "output": "'Vive.Core.IndexedBuffer.reverseRange_ok' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "IndexedBufferDirectBare.lean",
+      "role": "strict",
+      "sha256": "b1f6162725f92eaaeed482ce0af76b3ad346ee18d3aa640c48751698a277c360",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 1,
+      "output": "IndexedBufferDirectBare.lean:113:2: error: unsolved goals\nα : Type u_1\nfirst count : Nat\ncells : Array α\nfits : first + count ≤ cells.size\n⊢ List.take (cells.size - (first + count)) (List.drop (first + count) cells.toList) =\n    List.drop (first + count) cells.toList\n'Vive.Core.IndexedBuffer.reverseRange_ok' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 1
+    },
+    {
+      "file": "IndexedBufferDirectUse.lean",
+      "role": "strict",
+      "sha256": "c5d978d692a444733e9794e37c07aaca6554db2aa405b104375546936da02a0d",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 0,
+      "output": "'Vive.Core.IndexedBuffer.reverseRange_ok' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "HumanEval70Import.lean",
+      "role": "strict",
+      "sha256": "be22ffe89d8ba39d149a2074410b85437c45a1aee44914c42b2e60fba356224a",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 0,
+      "output": "'_private.HumanEval70Import.0.List.Pairwise.toList_arrayTake' depends on axioms: [propext, Classical.choice, Quot.sound]\n'_private.HumanEval70Import.0.List.Pairwise.toList_arrayDrop' depends on axioms: [propext, Classical.choice, Quot.sound]\n'_private.HumanEval70Import.0.Array.count_drop_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n'_private.HumanEval70Import.0.strangeSortArray_of_two_le_size' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "BareDrop.lean",
+      "role": "strict",
+      "sha256": "714576109732e64570b19b2ae4b21d76c8708e384c636c9b34c395b64435ef1e",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 1,
+      "output": "BareDrop.lean:6:2: error: unsolved goals\nα : Type u_1\nR : α → α → Prop\ni : Nat\nxs : Array α\nh : Pairwise R xs.toList\n⊢ Pairwise R (List.take (xs.size - i) (List.drop i xs.toList))\n'_private.BareDrop.0.List.Pairwise.toList_arrayDrop' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 1
+    },
+    {
+      "file": "BareCount.lean",
+      "role": "strict",
+      "sha256": "fdefce4498ccbec931491042f8bea62a582b7f3ac2a8ab5bd6114f658c5f9fe8",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 1,
+      "output": "BareCount.lean:11:2: error: unsolved goals\nα : Type u_1\ninst✝ : BEq α\nxs : Array α\na : α\n⊢ count a (xs.extract 1) = count a xs - if (xs[0]? == some a) = true then 1 else 0\n'_private.BareCount.0.Array.count_drop_one' depends on axioms: [sorryAx]\n",
+      "warnings": 0,
+      "errors": 1
+    },
+    {
+      "file": "UseSplit.lean",
+      "role": "strict",
+      "sha256": "496be375db81df8a6fd04d519405e5577e0712d5d9c5ad4a973e0988de41c7be",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 0,
+      "output": "'_private.UseSplit.0.splitArray_spec_satisfied' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "CoeffOld.lean",
+      "role": "strict",
+      "sha256": "4313c6a281b4d8148ee71fe46f27ae1a09f24f02c81d36fdb896a2d55b843dfc",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true",
+        "-DautoImplicit=true",
+        "-DrelaxedAutoImplicit=false"
+      ],
+      "exit": 0,
+      "output": "'_private.CoeffOld.0.LeviCivita.Core.LC.coeffAtExp_extract' depends on axioms: [propext, Classical.choice, Quot.sound]\n'_private.CoeffOld.0.LeviCivita.Core.LC.coeffAtExp_extract_cons' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "CoeffUse.lean",
+      "role": "strict",
+      "sha256": "fcc7e385b96445148aaf8ed82f59dc19f88f0992895e44b45af33a42409ad07b",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true",
+        "-DautoImplicit=true",
+        "-DrelaxedAutoImplicit=false"
+      ],
+      "exit": 0,
+      "output": "'_private.CoeffUse.0.LeviCivita.Core.LC.coeffAtExp_extract' depends on axioms: [propext, Classical.choice, Quot.sound]\n'_private.CoeffUse.0.LeviCivita.Core.LC.coeffAtExp_extract_cons' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "HumanEval70Use.lean",
+      "role": "strict",
+      "sha256": "7cdfd3403ddd4625d810e3744e9b7721c1b3bebe237d6ef207135f70a455beb4",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 0,
+      "output": "'_private.HumanEval70Use.0.List.Pairwise.toList_arrayTake' depends on axioms: [propext, Classical.choice, Quot.sound]\n'_private.HumanEval70Use.0.List.Pairwise.toList_arrayDrop' depends on axioms: [propext, Classical.choice, Quot.sound]\n'_private.HumanEval70Use.0.Array.count_drop_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n'_private.HumanEval70Use.0.strangeSortArray_of_two_le_size' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    }
+  ]
+}

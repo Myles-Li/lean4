@@ -1,0 +1,142 @@
+{
+  "version": "Lean (version 4.30.0-pre, x86_64-unknown-linux-gnu, commit 035baff73b4071e9dfd7c70810fe85a274ab3080, Release)",
+  "githash": "035baff73b4071e9dfd7c70810fe85a274ab3080",
+  "Issue": {
+    "input_sha256": "b742fae82ced57c99cfa737a5e136ca4fadfd495668fd7f1b04cf263952752d4",
+    "exit": 1,
+    "output": [
+      "<stdin>:2:88: error: unsolved goals",
+      "α✝ : Type u_1",
+      "as : Array α✝",
+      "n : Nat",
+      "⊢ List.drop n as.toList = List.take (as.size - n) (List.drop n as.toList)"
+    ]
+  },
+  "Target": {
+    "input_sha256": "ed66874b6656a2af48b1b3175fc2d70ba238aff5d8a72961c3ae8d2f409c95cf",
+    "exit": 0,
+    "output": []
+  },
+  "totals": {
+    "pilot": 8,
+    "chains": 62,
+    "controls": 7
+  },
+  "runs": {
+    "default": {
+      "input_sha256": "84646cf0eafdc51188b010c97d71e64be968d384a9e00467b05c665ef0ddff9b",
+      "exit": 1,
+      "success_only": {
+        "input_sha256": "71a22e70d259431dcd0bfc85dc6540396620fbf813f536dfc69206e00a187340",
+        "exit": 0,
+        "axioms": {
+          "depends on axioms: [propext, Classical.choice, Quot.sound]": [
+            "test_p1_drop",
+            "test_p2_take",
+            "test_p3_dd",
+            "test_p4_dt",
+            "test_p5_td",
+            "test_D",
+            "test_T",
+            "test_DD",
+            "test_DT",
+            "test_TD",
+            "test_TT",
+            "test_DDD",
+            "test_DDT",
+            "test_DTD",
+            "test_DTT",
+            "test_TDD",
+            "test_TDT",
+            "test_TTD",
+            "test_TTT",
+            "test_DDDD",
+            "test_DDDT",
+            "test_DDTD",
+            "test_DDTT",
+            "test_DTDD",
+            "test_DTDT",
+            "test_DTTD",
+            "test_DTTT",
+            "test_TDDD",
+            "test_TDDT",
+            "test_TDTD",
+            "test_TDTT",
+            "test_TTDD",
+            "test_TTDT",
+            "test_TTTD",
+            "test_TTTT",
+            "test_DDDDD",
+            "test_DDDDT",
+            "test_DDDTD",
+            "test_DDDTT",
+            "test_DDTDD",
+            "test_DDTDT",
+            "test_DDTTD",
+            "test_DDTTT",
+            "test_DTDDD",
+            "test_DTDDT",
+            "test_DTDTD",
+            "test_DTDTT",
+            "test_DTTDD",
+            "test_DTTDT",
+            "test_DTTTD",
+            "test_DTTTT",
+            "test_TDDDD",
+            "test_TDDDT",
+            "test_TDDTD",
+            "test_TDDTT",
+            "test_TDTDD",
+            "test_TDTDT",
+            "test_TDTTD",
+            "test_TDTTT",
+            "test_TTDDD",
+            "test_TTDDT",
+            "test_TTDTD",
+            "test_TTDTT",
+            "test_TTTDD",
+            "test_TTTDT",
+            "test_TTTTD",
+            "test_TTTTT"
+          ],
+          "depends on axioms: [propext]": [
+            "test_p8_size",
+            "test_size_take",
+            "test_round_trip"
+          ]
+        }
+      },
+      "failures": {
+        "p6_old": "e1",
+        "p7_extract": "e2",
+        "extract_drop": "e3",
+        "extract_take": "e3",
+        "suffix": "e2",
+        "round_drop": "e4",
+        "round_take": "e5"
+      },
+      "passed": {
+        "pilot": 6,
+        "chains": 62,
+        "controls": 2
+      },
+      "shape": {
+        "input_sha256": "5279000443a0be03962a5c246ca3a3e12c80c918a638411c3105c1465da70948",
+        "exit": 0,
+        "output": [
+          "[Meta.Tactic.simp.rewrite] Array.toList_drop:1000:",
+          "      (as.drop n).toList",
+          "    ==>",
+          "      List.drop n as.toList"
+        ]
+      }
+    }
+  },
+  "errors": {
+    "e1": "unsolved goals\nα : Type\nxs : Array α\ni j n0 n1 n2 n3 n4 : Nat\n⊢ List.drop i xs.toList = List.take (xs.size - i) (List.drop i xs.toList)",
+    "e2": "unsolved goals\nα : Type\nxs : Array α\ni j n0 n1 n2 n3 n4 : Nat\n⊢ xs.toList.extract i xs.size = List.drop i xs.toList",
+    "e3": "`simp` made no progress",
+    "e4": "unsolved goals\nα : Type\nxs : Array α\ni j n0 n1 n2 n3 n4 : Nat\n⊢ (List.drop i xs.toList).toArray = xs.drop i",
+    "e5": "unsolved goals\nα : Type\nxs : Array α\ni j n0 n1 n2 n3 n4 : Nat\n⊢ (List.take i xs.toList).toArray = xs.take i"
+  }
+}

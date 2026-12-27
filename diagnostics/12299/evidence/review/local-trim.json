@@ -1,0 +1,83 @@
+{
+  "lean": "Lean (version 4.39.0-nightly-2026-12-26, x86_64-unknown-linux-gnu, commit 7ce91483473c10498e939add51e96b26f0008bbb, Release)",
+  "runs": {
+    "post-array": {
+      "source": "aafb39836f1f0f5e029badb4f9ce40971a4cf70dbf5e8bdb963f7d039759a09d",
+      "status": 1,
+      "passed": [],
+      "failed": [
+        "legacy-nested-drop",
+        "legacy-nested-take",
+        "legacy-push",
+        "legacy-list",
+        "legacy-extract",
+        "legacy-map",
+        "legacy-append"
+      ],
+      "diagnostics": "<stdin>:26:99: error: unsolved goals\nα : Type u\nxs : Array α\ni j : Nat\nP : List α → Prop\n⊢ List.drop (i + j) xs.toList = List.take (xs.size - i - j) (List.drop (i + j) xs.toList)\n<stdin>:27:99: error: unsolved goals\nα : Type u\nxs : Array α\ni j : Nat\nP : List α → Prop\n⊢ List.drop j (List.take i xs.toList) = List.take (min i xs.size - j) (List.drop j (List.take i xs.toList))\n<stdin>:28:107: error: unsolved goals\nα : Type u\nxs : Array α\ni j : Nat\nP : List α → Prop\na : α\n⊢ List.drop i (xs.toList ++ [a]) = List.take (xs.size + 1 - i) (List.drop i (xs.toList ++ [a]))\n<stdin>:29:85: error: unsolved goals\nα : Type u\nxs : Array α\ni j : Nat\nP : List α → Prop\nl : List α\n⊢ List.drop i l = List.take (l.length - i) (List.drop i l)\n<stdin>:30:114: error: unsolved goals\nα : Type u\nxs : Array α\ni j : Nat\nP : List α → Prop\n⊢ List.drop j (List.take (j - i) (List.drop i xs.toList)) =\n    List.take (min j xs.size - i - j) (List.drop j (List.take (j - i) (List.drop i xs.toList)))\n<stdin>:31:108: error: unsolved goals\nα : Type u\nxs : Array α\ni j : Nat\nP : List α → Prop\nf : α → α\n⊢ List.drop i (List.map f xs.toList) = List.take (xs.size - i) (List.drop i (List.map f xs.toList))\n<stdin>:32:111: error: unsolved goals\nα : Type u\nxs : Array α\ni j : Nat\nP : List α → Prop\nys : Array α\n⊢ List.drop i (xs.toList ++ ys.toList) = List.take (xs.size + ys.size - i) (List.drop i (xs.toList ++ ys.toList))\n"
+    },
+    "pre-array": {
+      "source": "c77c3bdd872492e69ae152a4d671ea892a8399f9237f4b0c3a9cfd3744e959e3",
+      "status": 1,
+      "passed": [
+        "legacy-nested-drop",
+        "legacy-nested-take",
+        "legacy-push",
+        "legacy-extract",
+        "legacy-map",
+        "legacy-append"
+      ],
+      "failed": [
+        "legacy-list"
+      ],
+      "diagnostics": "<stdin>:29:85: error: unsolved goals\nα : Type u\nxs : Array α\ni j : Nat\nP : List α → Prop\nl : List α\n⊢ List.drop i l = List.take (l.length - i) (List.drop i l)\n"
+    },
+    "pre-list": {
+      "source": "9d2006dc16fbb8e5989971b5e13c774c1b1c91d7b597c84dc820c18de78bb6ed",
+      "status": 1,
+      "passed": [
+        "legacy-list"
+      ],
+      "failed": [
+        "legacy-nested-drop",
+        "legacy-nested-take",
+        "legacy-push",
+        "legacy-extract",
+        "legacy-map",
+        "legacy-append"
+      ],
+      "diagnostics": "<stdin>:26:99: error: unsolved goals\nα : Type u\nxs : Array α\ni j : Nat\nP : List α → Prop\n⊢ List.drop (i + j) xs.toList = List.take (xs.size - i - j) (List.drop (i + j) xs.toList)\n<stdin>:27:99: error: unsolved goals\nα : Type u\nxs : Array α\ni j : Nat\nP : List α → Prop\n⊢ List.drop j (List.take i xs.toList) = List.take (min i xs.size - j) (List.drop j (List.take i xs.toList))\n<stdin>:28:107: error: unsolved goals\nα : Type u\nxs : Array α\ni j : Nat\nP : List α → Prop\na : α\n⊢ List.drop i (xs.toList ++ [a]) = List.take (xs.size + 1 - i) (List.drop i (xs.toList ++ [a]))\n<stdin>:30:114: error: unsolved goals\nα : Type u\nxs : Array α\ni j : Nat\nP : List α → Prop\n⊢ List.drop j (List.take (j - i) (List.drop i xs.toList)) =\n    List.take (min j xs.size - i - j) (List.drop j (List.take (j - i) (List.drop i xs.toList)))\n<stdin>:31:108: error: unsolved goals\nα : Type u\nxs : Array α\ni j : Nat\nP : List α → Prop\nf : α → α\n⊢ List.drop i (List.map f xs.toList) = List.take (xs.size - i) (List.drop i (List.map f xs.toList))\n<stdin>:32:111: error: unsolved goals\nα : Type u\nxs : Array α\ni j : Nat\nP : List α → Prop\nys : Array α\n⊢ List.drop i (xs.toList ++ ys.toList) = List.take (xs.size + ys.size - i) (List.drop i (xs.toList ++ ys.toList))\n"
+    },
+    "pre-both": {
+      "source": "197a7742cb148243c26cb760d8be20c41955db5a5f164912465181407447f812",
+      "status": 0,
+      "passed": [
+        "legacy-nested-drop",
+        "legacy-nested-take",
+        "legacy-push",
+        "legacy-list",
+        "legacy-extract",
+        "legacy-map",
+        "legacy-append"
+      ],
+      "failed": [],
+      "diagnostics": ""
+    },
+    "pre-conditional": {
+      "source": "3a75eef3fdeefaabb2c042a68d140c629cc96b6056e2bddea2cc064c24ae9cc7",
+      "status": 1,
+      "passed": [
+        "legacy-nested-drop",
+        "legacy-nested-take",
+        "legacy-push",
+        "legacy-list",
+        "legacy-map",
+        "legacy-append"
+      ],
+      "failed": [
+        "legacy-extract"
+      ],
+      "diagnostics": "<stdin>:30:114: error: unsolved goals\nα : Type u\nxs : Array α\ni j : Nat\nP : List α → Prop\n⊢ List.drop j (List.take (j - i) (List.drop i xs.toList)) =\n    List.take (min j xs.size - i - j) (List.drop j (List.take (j - i) (List.drop i xs.toList)))\n"
+    }
+  }
+}

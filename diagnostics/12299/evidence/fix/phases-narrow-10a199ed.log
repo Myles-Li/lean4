@@ -1,0 +1,79 @@
+'Array.toList_take_extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Array.toList_drop_eq_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Array.take_size_sub_drop_toList' depends on axioms: [propext]
+[Meta.Tactic.simp.rewrite] ↓ Array.toList_take_extract:1000:
+      ((xs.take i).take j).toList
+    ==>
+      List.take j (xs.extract 0 i).toList
+[Meta.Tactic.simp.rewrite] Array.toList_extract:1000:
+      (xs.extract 0 i).toList
+    ==>
+      xs.toList.extract 0 i
+[Meta.Tactic.simp.rewrite] List.extract_eq_take_drop:1000:
+      xs.toList.extract 0 i
+    ==>
+      List.take (i - 0) (List.drop 0 xs.toList)
+[Meta.Tactic.simp.rewrite] Nat.le_zero_eq:1000:
+      i ≤ 0
+    ==>
+      i = 0
+[Meta.Tactic.simp.rewrite] Nat.sub_zero:1000:
+      i - 0
+    ==>
+      i
+[Meta.Tactic.simp.rewrite] List.drop_zero:1000:
+      List.drop 0 xs.toList
+    ==>
+      xs.toList
+[Meta.Tactic.simp.rewrite] eq_self:1000:
+      List.take j (List.take i xs.toList) = List.take j (List.take i xs.toList)
+    ==>
+      True
+[Meta.Tactic.simp.rewrite] ↓ Array.toList_take_extract:1000:
+      ((xs.drop i).take j).toList
+    ==>
+      List.take j (xs.extract i).toList
+[Meta.Tactic.simp.rewrite] ↓ Array.toList_drop_eq_drop:1000:
+      (xs.extract i).toList
+    ==>
+      List.drop i xs.toList
+[Meta.Tactic.simp.rewrite] eq_self:1000:
+      List.take j (List.drop i xs.toList) = List.take j (List.drop i xs.toList)
+    ==>
+      True
+[Meta.Tactic.simp.rewrite] Array.take_eq_extract:1000:
+      xs.take (xs.size - 1)
+    ==>
+      xs.extract 0 (xs.size - 1)
+[Meta.Tactic.simp.rewrite] eq_self:1000:
+      xs.size - 1 = xs.size - 1
+    ==>
+      True
+[Meta.Tactic.simp.rewrite] Array.extract_eq_pop:1000:
+      xs.extract 0 (xs.size - 1)
+    ==>
+      xs.pop
+[Meta.Tactic.simp.rewrite] Array.toList_pop:1000:
+      xs.pop.toList
+    ==>
+      xs.toList.dropLast
+[Meta.Tactic.simp.rewrite] Array.toList_pop:1000:
+      xs.pop.toList
+    ==>
+      xs.toList.dropLast
+[Meta.Tactic.simp.rewrite] eq_self:1000:
+      xs.toList.dropLast = xs.toList.dropLast
+    ==>
+      True
+[Meta.Tactic.simp.rewrite] ↓ Array.toList_drop_eq_drop:1000:
+      (xs.drop i).toList
+    ==>
+      List.drop i xs.toList
+[Meta.Tactic.simp.rewrite] ↓ Array.take_size_sub_drop_toList:1000:
+      List.take (xs.size - i) (List.drop i xs.toList)
+    ==>
+      List.drop i xs.toList
+[Meta.Tactic.simp.rewrite] eq_self:1000:
+      List.drop i xs.toList = List.drop i xs.toList
+    ==>
+      True

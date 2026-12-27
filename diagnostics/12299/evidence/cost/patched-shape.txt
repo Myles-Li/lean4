@@ -1,0 +1,47 @@
+Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)
+Growth.lean SHA-256 2d0b5ed400dd361c0651013e1845d053fc33f8840b87ba3428481b87d49a0616
+Shape input SHA-256 6d0c80967149ad67398d0d73399858e3df6ddb038537dac7d83faefc929c6fea
+Rejected, exit 1
+'SliceGrowth.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceGrowth.meaning' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:89:42: error: Type mismatch
+  weak
+has type
+  ∀ (k : Nat), SliceGrowth.longNodes k + 39 ≤ 38 * 2 ^ (k + 1)
+but is expected to have type
+  SliceGrowth.CostClaim
+Rejected, exit 1
+'SliceGrowth.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceGrowth.meaning' depends on axioms: [propext, Classical.choice, Quot.sound]
+<stdin>:94:40: error: Type mismatch
+  @restricted
+has type
+  ∀ {α : Type} (xs : Array α) (idx : Nat → Nat) (k : Nat),
+    0 < xs.size →
+      have val := Index.eval idx xs.size;
+      (chain xs idx k).toList = List.drop (val (start k)) xs.toList ∧
+        List.take (val (stop k) - val (start k)) (List.drop (val (start k)) xs.toList) =
+          List.drop (val (start k)) xs.toList
+but is expected to have type
+  MeaningClaim
+Rejected, exit 1
+<stdin>:37:0: error: neither model matched bad
+'SliceGrowth.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceGrowth.meaning' depends on axioms: [propext, Classical.choice, Quot.sound]
+MATCH d1 short
+MATCH d2 short
+MATCH d3 short
+MATCH d4 short
+MATCH d5 short
+MATCH d6 short
+MATCH d7 short
+MATCH d8 short
+MATCH d9 short
+MATCH d10 short
+MATCH d11 short
+MATCH d12 short
+MATCH d13 short
+MATCH d14 short
+MATCH d15 short
+MATCH d16 short
+Accepted, exit 0

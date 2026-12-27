@@ -1,0 +1,21 @@
+12 distinct SHA-256 values found in the corresponding build scripts.
+3424b3f227fd2cd7257cfb26a7f5ad44a6c0a470 325 regular files leanprover/lean4:v4.38.0-rc2
+eeea0b81360cb5a05ee32301845ca71d0144fe0b 325 regular files leanprover/lean4:nightly-2026-12-26
+Changed files:
+  Batteries/Data/Bool.lean
+  Batteries/Data/Char/AsciiCasing.lean
+  Batteries/Data/Fin/Coding.lean
+  Batteries/Data/Float/Bits.lean
+  Batteries/Data/Float/Elementary.lean
+  Batteries/Data/Nat/Lemmas.lean
+  BatteriesTest/def_wanted_transparent.lean
+  lean-toolchain
+Identical 1a4e38a8f5cedb05b52570c29f03436dc3e97d306a03876ee875aa1e57955166 Batteries/Data/Array/Lemmas.lean
+Identical b64b27c8ea6f1b43ba1a6e5b41b16016bc2139c8ba198d386f04f85d1a85f341 Batteries/Data/Array/Scan.lean
+298 Lean files in bump Batteries/ and BatteriesTest/, zero literal scan hits
+Identical e0960949636f704be80a3238c555e00ac1636fed05121c96295f1f48f8df055d Init/Data/Array/Basic.lean
+Identical 5daa6e5f7f48d7e9a37428b846419406ff0fa1dd4eeb8d30251f2974689fa297 Init/Data/Array/Lemmas.lean
+Identical 2a19a7c5e63e6d0ad81d0b7116fb572381e7747f6bc6c69d31299c42a93599d6 Init/Data/List/Basic.lean
+Identical 9efed9c3f05746ce0dd47c5fcd2c414ba9541d6631d6ddf0cb06203d723c7918 Init/Data/List/TakeDrop.lean
+Batteries 3424b3f227fd2cd7257cfb26a7f5ad44a6c0a470 to eeea0b81360cb5a05ee32301845ca71d0144fe0b 15 commits ahead, 0 behind
+Lean 7ce91483473c10498e939add51e96b26f0008bbb to 10a199ed5bdc1a997d2c8f9775cda8db49d1159e 23 commits ahead, 0 behind

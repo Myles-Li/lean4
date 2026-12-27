@@ -1,0 +1,8 @@
+BatteriesClient.lean:13:54: error: unsolved goals
+α : Type u
+xs : Array α
+i j : Nat
+⊢ min j (xs.size - i) = min (min (i + j) xs.size - i) (xs.size - i)
+Array.toList_drop.{u_1} {α : Type u_1} (as : Array α) (n : Nat) : (as.drop n).toList = List.drop n as.toList
+'Array.getElem_scanr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArraySlice.toList_drop_eq_drop' depends on axioms: [propext, Classical.choice, Quot.sound]

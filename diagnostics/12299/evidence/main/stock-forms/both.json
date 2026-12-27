@@ -1,0 +1,56 @@
+{
+ "lean": "Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)",
+ "batteries": false,
+ "runs": {
+  "ArraySlice": {
+   "input": "fc86fd89cc3a049720a39765e4bd01ea24e9a0abec2d3bff85f92b6c75e5c1d4",
+   "exit": 0,
+   "log": ""
+  },
+  "DirectSlices": {
+   "input": "777794e11ae3041bfdad0f74a9a26249f6be25bab5759655aac5a672d52fb836",
+   "exit": 0,
+   "log": ""
+  },
+  "examples": {
+   "input": "c8595ace4115434da3b696db0c3503a99cb084622313ce01132e904a31ad6e38",
+   "exit": 0,
+   "log": ""
+  },
+  "old": {
+   "input": "4bf26e3aa791ba632cd058d2055d6ae41e19156d7a080830daa27134f6be5cae",
+   "exit": 0,
+   "log": ""
+  },
+  "after": {
+   "input": "2bc64abd27130b3576b4665e8722589d1b4681dbc9424aacee52408623a3dda7",
+   "exit": 0,
+   "log": ""
+  },
+  "project": {
+   "input": "f64128cdbbfab2f5cf79ef661cf8c46c653aa2284e952ef67938ad44e46378e5",
+   "exit": 0,
+   "log": ""
+  },
+  "staged": {
+   "input": "77e33ef2806d5f3638ed0b22decf3a284d1bfda9dcf7dfe489967b0d2b408a02",
+   "exit": 0,
+   "log": ""
+  },
+  "combined": {
+   "input": "1a6dc6e1bacf9c731e3a45213ddc13d7b4e1714b9ebe7fb16472ba254379fe89",
+   "exit": 0,
+   "log": ""
+  },
+  "choice": {
+   "input": "da26cdb8277c208df903f0c517edbd60fda2e205fc494db247d25f3a94f261da",
+   "exit": 0,
+   "log": ""
+  },
+  "choice_old": {
+   "input": "50e6a596bb18bb5cd2fbb0bb0c01f50bab053197a0f29bf1de8da01a994402d4",
+   "exit": 0,
+   "log": ""
+  }
+ }
+}

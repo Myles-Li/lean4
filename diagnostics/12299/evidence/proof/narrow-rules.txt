@@ -1,0 +1,24 @@
+$ lean --version
+Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)
+Exit 0
+Mode narrow
+Array.Lemmas.olean SHA-256 8f7b30a558379c1194647c9f4a5af0a894617242cd0f3078c2579f677cd15c0e
+import Init
+universe u
+theorem Audit.take_size_sub_drop_toList {α : Type u} {xs : Array α} {i : Nat} : (xs.toList.drop i).take (xs.size - i) = xs.toList.drop i := Array.take_size_sub_drop_toList
+#print axioms Audit.take_size_sub_drop_toList
+theorem Audit.toList_drop_eq_drop {α : Type u} {xs : Array α} {i : Nat} : (xs.drop i).toList = xs.toList.drop i := Array.toList_drop_eq_drop
+#print axioms Audit.toList_drop_eq_drop
+theorem Audit.toList_take_extract {α : Type u} {xs : Array α} {i j k : Nat} : ((xs.extract i j).take k).toList = (xs.extract i j).toList.take k := Array.toList_take_extract
+#print axioms Audit.toList_take_extract
+$ lean -j1 -o Audit.olean Audit.lean
+'Audit.take_size_sub_drop_toList' depends on axioms: [propext]
+'Audit.toList_drop_eq_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.toList_take_extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0
+$ leanexport Audit -- Audit.take_size_sub_drop_toList Audit.toList_drop_eq_drop Audit.toList_take_extract > rules.ndjson
+Export bytes 6492462 SHA-256 768ed231e930b097613435a4ad4a6eb6c7964a7920a72854201e6026f909c046
+Exit 0
+$ leanchecker --silent --from-export rules.ndjson
+Exit 0
+PASS

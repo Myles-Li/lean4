@@ -1,0 +1,212 @@
+{
+  "lean": "Lean (version 4.39.0-nightly-2026-12-26, x86_64-unknown-linux-gnu, commit 7ce91483473c10498e939add51e96b26f0008bbb, Release)",
+  "files": [
+    {
+      "file": "HumanEval70.lean",
+      "role": "development",
+      "sha256": "85795c289234d3cb7f546f158d520799fa39d37beba3c509956b09aeb10fc10d",
+      "args": [
+        "-j1"
+      ],
+      "exit": 1,
+      "output": "HumanEval70.lean:12:63: error: `native_decide` uses native computation, which requires trusting the Lean compiler\n\nIt proves the goal by evaluating code like `#eval` does, following `@[implemented_by]` and `@[extern]` implementations, and asserting the result as a new axiom, instead of constructing a proof that the kernel can check. Relying on such a proof means trusting the Lean compiler and all `@[implemented_by]` and `@[extern]` implementations involved, including those introduced by `unsafe` terms, in addition to the kernel. `#print axioms` lists the axiom `_example._native.native_decide.ax_1` for this declaration and every declaration depending on it, and `lake comparator` and `lake check` fail on them.\n\nIf this is acceptable, native computation can be allowed for a single declaration using `set_option trustEvalAsAxioms true in`, or for an entire project by setting `trustEvalAsAxioms` to `true` in the `leanOptions` of the Lake package configuration.\nHumanEval70.lean:13:69: error: `native_decide` uses native computation, which requires trusting the Lean compiler\n\nIt proves the goal by evaluating code like `#eval` does, following `@[implemented_by]` and `@[extern]` implementations, and asserting the result as a new axiom, instead of constructing a proof that the kernel can check. Relying on such a proof means trusting the Lean compiler and all `@[implemented_by]` and `@[extern]` implementations involved, including those introduced by `unsafe` terms, in addition to the kernel. `#print axioms` lists the axiom `_example._native.native_decide.ax_1` for this declaration and every declaration depending on it, and `lake comparator` and `lake check` fail on them.\n\nIf this is acceptable, native computation can be allowed for a single declaration using `set_option trustEvalAsAxioms true in`, or for an entire project by setting `trustEvalAsAxioms` to `true` in the `leanOptions` of the Lake package configuration.\nHumanEval70.lean:14:69: error: `native_decide` uses native computation, which requires trusting the Lean compiler\n\nIt proves the goal by evaluating code like `#eval` does, following `@[implemented_by]` and `@[extern]` implementations, and asserting the result as a new axiom, instead of constructing a proof that the kernel can check. Relying on such a proof means trusting the Lean compiler and all `@[implemented_by]` and `@[extern]` implementations involved, including those introduced by `unsafe` terms, in addition to the kernel. `#print axioms` lists the axiom `_example._native.native_decide.ax_1` for this declaration and every declaration depending on it, and `lake comparator` and `lake check` fail on them.\n\nIf this is acceptable, native computation can be allowed for a single declaration using `set_option trustEvalAsAxioms true in`, or for an entire project by setting `trustEvalAsAxioms` to `true` in the `leanOptions` of the Lake package configuration.\nHumanEval70.lean:15:75: error: `native_decide` uses native computation, which requires trusting the Lean compiler\n\nIt proves the goal by evaluating code like `#eval` does, following `@[implemented_by]` and `@[extern]` implementations, and asserting the result as a new axiom, instead of constructing a proof that the kernel can check. Relying on such a proof means trusting the Lean compiler and all `@[implemented_by]` and `@[extern]` implementations involved, including those introduced by `unsafe` terms, in addition to the kernel. `#print axioms` lists the axiom `_example._native.native_decide.ax_1` for this declaration and every declaration depending on it, and `lake comparator` and `lake check` fail on them.\n\nIf this is acceptable, native computation can be allowed for a single declaration using `set_option trustEvalAsAxioms true in`, or for an entire project by setting `trustEvalAsAxioms` to `true` in the `leanOptions` of the Lake package configuration.\nHumanEval70.lean:16:63: error: `native_decide` uses native computation, which requires trusting the Lean compiler\n\nIt proves the goal by evaluating code like `#eval` does, following `@[implemented_by]` and `@[extern]` implementations, and asserting the result as a new axiom, instead of constructing a proof that the kernel can check. Relying on such a proof means trusting the Lean compiler and all `@[implemented_by]` and `@[extern]` implementations involved, including those introduced by `unsafe` terms, in addition to the kernel. `#print axioms` lists the axiom `_example._native.native_decide.ax_1` for this declaration and every declaration depending on it, and `lake comparator` and `lake check` fail on them.\n\nIf this is acceptable, native computation can be allowed for a single declaration using `set_option trustEvalAsAxioms true in`, or for an entire project by setting `trustEvalAsAxioms` to `true` in the `leanOptions` of the Lake package configuration.\nHumanEval70.lean:17:43: error: `native_decide` uses native computation, which requires trusting the Lean compiler\n\nIt proves the goal by evaluating code like `#eval` does, following `@[implemented_by]` and `@[extern]` implementations, and asserting the result as a new axiom, instead of constructing a proof that the kernel can check. Relying on such a proof means trusting the Lean compiler and all `@[implemented_by]` and `@[extern]` implementations involved, including those introduced by `unsafe` terms, in addition to the kernel. `#print axioms` lists the axiom `_example._native.native_decide.ax_1` for this declaration and every declaration depending on it, and `lake comparator` and `lake check` fail on them.\n\nIf this is acceptable, native computation can be allowed for a single declaration using `set_option trustEvalAsAxioms true in`, or for an entire project by setting `trustEvalAsAxioms` to `true` in the `leanOptions` of the Lake package configuration.\nHumanEval70.lean:18:87: error: `native_decide` uses native computation, which requires trusting the Lean compiler\n\nIt proves the goal by evaluating code like `#eval` does, following `@[implemented_by]` and `@[extern]` implementations, and asserting the result as a new axiom, instead of constructing a proof that the kernel can check. Relying on such a proof means trusting the Lean compiler and all `@[implemented_by]` and `@[extern]` implementations involved, including those introduced by `unsafe` terms, in addition to the kernel. `#print axioms` lists the axiom `_example._native.native_decide.ax_1` for this declaration and every declaration depending on it, and `lake comparator` and `lake check` fail on them.\n\nIf this is acceptable, native computation can be allowed for a single declaration using `set_option trustEvalAsAxioms true in`, or for an entire project by setting `trustEvalAsAxioms` to `true` in the `leanOptions` of the Lake package configuration.\nHumanEval70.lean:19:91: error: `native_decide` uses native computation, which requires trusting the Lean compiler\n\nIt proves the goal by evaluating code like `#eval` does, following `@[implemented_by]` and `@[extern]` implementations, and asserting the result as a new axiom, instead of constructing a proof that the kernel can check. Relying on such a proof means trusting the Lean compiler and all `@[implemented_by]` and `@[extern]` implementations involved, including those introduced by `unsafe` terms, in addition to the kernel. `#print axioms` lists the axiom `_example._native.native_decide.ax_1` for this declaration and every declaration depending on it, and `lake comparator` and `lake check` fail on them.\n\nIf this is acceptable, native computation can be allowed for a single declaration using `set_option trustEvalAsAxioms true in`, or for an entire project by setting `trustEvalAsAxioms` to `true` in the `leanOptions` of the Lake package configuration.\nHumanEval70.lean:20:55: error: `native_decide` uses native computation, which requires trusting the Lean compiler\n\nIt proves the goal by evaluating code like `#eval` does, following `@[implemented_by]` and `@[extern]` implementations, and asserting the result as a new axiom, instead of constructing a proof that the kernel can check. Relying on such a proof means trusting the Lean compiler and all `@[implemented_by]` and `@[extern]` implementations involved, including those introduced by `unsafe` terms, in addition to the kernel. `#print axioms` lists the axiom `_example._native.native_decide.ax_1` for this declaration and every declaration depending on it, and `lake comparator` and `lake check` fail on them.\n\nIf this is acceptable, native computation can be allowed for a single declaration using `set_option trustEvalAsAxioms true in`, or for an entire project by setting `trustEvalAsAxioms` to `true` in the `leanOptions` of the Lake package configuration.\nHumanEval70.lean:123:34: warning: `Std.max_eq_if` has been deprecated: Use `Std.max_eq_ite` instead\n\nHint: Replace the deprecated name:\n  max_eq_if̵t̲e̲\nHumanEval70.lean:228:2: error: `grind` has failed, use `+verbose` to obtain diagnostic information\nHumanEval70.lean:306:10: error: No goals to be solved\n",
+      "warnings": 1,
+      "errors": 11
+    },
+    {
+      "file": "ArraySpec.lean",
+      "role": "control",
+      "sha256": "72c0156be6c3e9a73d40da699ad1843a0c4aaf8af9a9e03f9c1ed798c9aff579",
+      "args": [
+        "-j1"
+      ],
+      "exit": 0,
+      "output": "ArraySpec.lean:479:41: warning: This simp argument is unused:\n  fromUTF8_toByteArray\n\nHint: Omit it from the simp argument list.\n  [apply] simp [String.fromUTF8?, s.isValidUTF8]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n",
+      "warnings": 1,
+      "errors": 0
+    },
+    {
+      "file": "ByteArray.lean",
+      "role": "control",
+      "sha256": "9db595a5d3ab1c8934ea006bbd46985562e010a432c7d0fe04ea2dc891923573",
+      "args": [
+        "-j1"
+      ],
+      "exit": 0,
+      "output": "",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "HumanEval70Port.lean",
+      "role": "adaptation",
+      "sha256": "c49625c14dbf545460599925e1214a956123513bea144015e66762235b6c3521",
+      "args": [
+        "-j1"
+      ],
+      "exit": 0,
+      "output": "'_private.HumanEval70Port.0.List.Pairwise.toList_arrayTake' depends on axioms: [propext, Classical.choice, Quot.sound]\n'_private.HumanEval70Port.0.List.Pairwise.toList_arrayDrop' depends on axioms: [propext, Classical.choice, Quot.sound]\n'_private.HumanEval70Port.0.Array.count_drop_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n'_private.HumanEval70Port.0.strangeSortArray_of_two_le_size' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "HumanEval70Short.lean",
+      "role": "adaptation",
+      "sha256": "70240d7b764e826ef6812b2948e27f95af503620cbc85275c68fc52093035273",
+      "args": [
+        "-j1"
+      ],
+      "exit": 1,
+      "output": "HumanEval70Short.lean:241:2: error: Type mismatch: After simplification, term\n  drop h\n has type\n  Pairwise R (List.drop i xs.toList)\nbut is expected to have type\n  Pairwise R (List.take (xs.size - i) (List.drop i xs.toList))\nHumanEval70Short.lean:257:76: error: unsolved goals\nα : Type u_1\ninst✝ : BEq α\nxs : Array α\na : α\nthis : List.count a xs.toList.tail = List.count a xs.toList - if (xs.toList.head? == some a) = true then 1 else 0\n⊢ List.count a (List.take (xs.size - 1) xs.toList.tail) =\n    List.count a xs.toList - if (xs[0]? == some a) = true then 1 else 0\nHumanEval70Short.lean:259:24: warning: This simp argument is unused:\n  this\n\nHint: Omit it from the simp argument list.\n  [apply] simp [← count_toList, head?_toList]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nHumanEval70Short.lean:259:30: warning: This simp argument is unused:\n  head?_toList\n\nHint: Omit it from the simp argument list.\n  [apply] simp [← count_toList, this]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n'_private.HumanEval70Short.0.List.Pairwise.toList_arrayTake' depends on axioms: [propext, Classical.choice, Quot.sound]\n'_private.HumanEval70Short.0.List.Pairwise.toList_arrayDrop' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'_private.HumanEval70Short.0.Array.count_drop_one' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'_private.HumanEval70Short.0.strangeSortArray_of_two_le_size' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n",
+      "warnings": 2,
+      "errors": 2
+    },
+    {
+      "file": "OldTake.lean",
+      "role": "adaptation",
+      "sha256": "0f3afe25c456a6c5a170f1b49386fa9d49cb3dc1b3241f11ec68899de8146a48",
+      "args": [
+        "-j1"
+      ],
+      "exit": 0,
+      "output": "'List.Pairwise.toList_arrayTake' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "OldDrop.lean",
+      "role": "adaptation",
+      "sha256": "9da83616a70f7027ff368ec8f2d158e9a6ffea67074471719b4e7700d4fbc707",
+      "args": [
+        "-j1"
+      ],
+      "exit": 0,
+      "output": "'List.Pairwise.toList_arrayDrop' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "OldCount.lean",
+      "role": "adaptation",
+      "sha256": "375ac2e4c60db9b87431a71e585a595043e41cea9b6ced41a65260b68c5a5582",
+      "args": [
+        "-j1"
+      ],
+      "exit": 0,
+      "output": "'Array.count_drop_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "OldCount.lean",
+      "role": "strict",
+      "sha256": "375ac2e4c60db9b87431a71e585a595043e41cea9b6ced41a65260b68c5a5582",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 0,
+      "output": "'Array.count_drop_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "ShortTake.lean",
+      "role": "adaptation",
+      "sha256": "513e91bda563cd08d2cb39b68f315dcac861524c4ea4a7a536403ae5517b7559",
+      "args": [
+        "-j1"
+      ],
+      "exit": 0,
+      "output": "'List.Pairwise.toList_arrayTake' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "ShortDrop.lean",
+      "role": "adaptation",
+      "sha256": "b312261be40abf99213e4dabff68fb1a98236d65580746f8ce171cbcb7c4e74f",
+      "args": [
+        "-j1"
+      ],
+      "exit": 1,
+      "output": "ShortDrop.lean:3:2: error: Type mismatch: After simplification, term\n  drop h\n has type\n  Pairwise R (List.drop i xs.toList)\nbut is expected to have type\n  Pairwise R (List.take (xs.size - i) (List.drop i xs.toList))\n'List.Pairwise.toList_arrayDrop' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 1
+    },
+    {
+      "file": "ShortCount.lean",
+      "role": "adaptation",
+      "sha256": "25198d2df2a5539090dfd0c1bb09f4445b49689acf4b701dc3fd23c986e0ab00",
+      "args": [
+        "-j1"
+      ],
+      "exit": 1,
+      "output": "ShortCount.lean:7:76: error: unsolved goals\nα : Type u_1\ninst✝ : BEq α\nxs : Array α\na : α\nthis : List.count a xs.toList.tail = List.count a xs.toList - if (xs.toList.head? == some a) = true then 1 else 0\n⊢ List.count a (List.take (xs.size - 1) xs.toList.tail) =\n    List.count a xs.toList - if (xs[0]? == some a) = true then 1 else 0\nShortCount.lean:9:24: warning: This simp argument is unused:\n  this\n\nHint: Omit it from the simp argument list.\n  [apply] simp [← count_toList, head?_toList]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nShortCount.lean:9:30: warning: This simp argument is unused:\n  head?_toList\n\nHint: Omit it from the simp argument list.\n  [apply] simp [← count_toList, this]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n'Array.count_drop_one' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "warnings": 2,
+      "errors": 1
+    },
+    {
+      "file": "ShortCount.lean",
+      "role": "strict",
+      "sha256": "25198d2df2a5539090dfd0c1bb09f4445b49689acf4b701dc3fd23c986e0ab00",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 1,
+      "output": "ShortCount.lean:7:76: error: unsolved goals\nα : Type u_1\ninst✝ : BEq α\nxs : Array α\na : α\nthis : List.count a xs.toList.tail = List.count a xs.toList - if (xs.toList.head? == some a) = true then 1 else 0\n⊢ List.count a (List.take (xs.size - 1) xs.toList.tail) =\n    List.count a xs.toList - if (xs[0]? == some a) = true then 1 else 0\nShortCount.lean:9:24: error: This simp argument is unused:\n  this\n\nHint: Omit it from the simp argument list.\n  [apply] simp [← count_toList, head?_toList]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nShortCount.lean:9:30: error: This simp argument is unused:\n  head?_toList\n\nHint: Omit it from the simp argument list.\n  [apply] simp [← count_toList, this]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n'Array.count_drop_one' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 3
+    },
+    {
+      "file": "StableCount.lean",
+      "role": "adaptation",
+      "sha256": "51718cfd72a2bfac9e966a55772c6cd47a346fa520c85660610fe93b5efbaa8b",
+      "args": [
+        "-j1"
+      ],
+      "exit": 0,
+      "output": "'Array.count_drop_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "StableCount.lean",
+      "role": "strict",
+      "sha256": "51718cfd72a2bfac9e966a55772c6cd47a346fa520c85660610fe93b5efbaa8b",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 0,
+      "output": "'Array.count_drop_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "NameCheck.lean",
+      "role": "adaptation",
+      "sha256": "65e388a4912ba6fb68a65bda2edb94c739b3eb9a6a0c45d3359105dc4bb9b321",
+      "args": [
+        "-j1"
+      ],
+      "exit": 0,
+      "output": "",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "SplitPort.lean",
+      "role": "adaptation",
+      "sha256": "c7a3a95409948c514a6bd974643a9e25ba0f894b4c8d3cb4eba668859ccfb769",
+      "args": [
+        "-j1"
+      ],
+      "exit": 1,
+      "output": "SplitPort.lean:8:45: warning: Variable name `h_precond` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _h_precond\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nSplitPort.lean:14:86: warning: Variable name `h_precond` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _h_precond\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nSplitPort.lean:18:74: error: unsolved goals\nlist : Array Int\nl : Nat\nh_precond : splitArray_precond list l\n⊢ List.take (list.size - l) (List.drop l list.toList) = List.drop l list.toList\n'splitArray_spec_satisfied' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "warnings": 2,
+      "errors": 1
+    }
+  ]
+}

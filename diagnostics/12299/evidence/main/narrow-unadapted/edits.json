@@ -1,0 +1,51 @@
+{
+ "compiler": "7ce91483473c10498e939add51e96b26f0008bbb",
+ "array": "8f7b30a558379c1194647c9f4a5af0a894617242cd0f3078c2579f677cd15c0e",
+ "rows": {
+  "original": {
+   "input": "7c8048465b3dd312245f03c8b021b7fd57df419fe9a477d7e5dd9ba5820dd139",
+   "exit": 1,
+   "log": "<stdin>:187:76: error: unsolved goals\na b : ByteArray\n⊢ List.drop (a.data.size + b.data.size) a.data.toList = []\n"
+  },
+  "noDrop": {
+   "input": "991116f78dedd3c8bd99d2de880829a11b7f20b3f8cd9d961d1585871124ef60",
+   "exit": 1,
+   "log": "<stdin>:187:76: error: unsolved goals\na b : ByteArray\n⊢ List.drop (a.data.size + b.data.size) a.data.toList = []\n"
+  },
+  "noTake": {
+   "input": "77aba8d20605d704bd4f1d68d5f68a53f9b1a1cf1a312bcfb0afadc1c806f1e7",
+   "exit": 1,
+   "log": "<stdin>:187:76: error: unsolved goals\na b : ByteArray\n⊢ List.drop (a.data.size + b.data.size) a.data.toList = []\n"
+  },
+  "noTrim": {
+   "input": "99c2a8cab59a8a399f65e1e1b51e71c05f8ffba4e8da4aa80aaad9d50ddf0f46",
+   "exit": 1,
+   "log": "<stdin>:187:76: error: unsolved goals\na b : ByteArray\n⊢ List.drop (a.data.size + b.data.size) a.data.toList = []\n"
+  },
+  "onlyTake": {
+   "input": "aef0c40782a001f85b5eed1e54fa37fb0307bef591fda3d96ec07969fb8c9f7e",
+   "exit": 0,
+   "log": ""
+  },
+  "onlyTrim": {
+   "input": "14273aad54c8c92d33fe7ff7eee509caf645d77672da70a413ea02cdcf408926",
+   "exit": 1,
+   "log": "<stdin>:187:76: error: unsolved goals\na b : ByteArray\n⊢ List.drop (a.data.size + b.data.size) a.data.toList = []\n"
+  },
+  "onlyDrop": {
+   "input": "34f6f0202f9ba2b1627d4b594ba3138635bcb5f7ddf863ff9b38ede216706d20",
+   "exit": 1,
+   "log": "<stdin>:187:76: error: unsolved goals\na b : ByteArray\n⊢ List.drop (a.data.size + b.data.size) a.data.toList = []\n"
+  },
+  "allOff": {
+   "input": "16c974ccc039fed26058a6b4e7d92aeff29d5a53f7ac5c0dbee270ba1904dd4d",
+   "exit": 0,
+   "log": ""
+  },
+  "dropBound": {
+   "input": "0613434e26b4932aa95ad5aeb2d803dd7a99a0375cbd40ac013ff8748a73e138",
+   "exit": 0,
+   "log": ""
+  }
+ }
+}

@@ -1,0 +1,35 @@
+strategy	checked	rejected
+stock	22	-
+post Phase12299.ds reject Left-hand side simplifies from
+  (xs.drop i).toList
+to
+  List.take (xs.size - i) (List.drop i xs.toList)
+using
+  simp only [*, @Array.drop_eq_extract, @Array.toList_extract, @List.extract_eq_take_drop]
+Try to change the left-hand side to the simplified term!
+post Phase12299.ts reject simp can prove this:
+  by simp only [*,
+ @Array.take_eq_extract,
+ @Array.toList_extract,
+ @List.extract_eq_take_drop,
+ Nat.sub_zero,
+ @List.drop_zero]
+One of the lemmas above could be a duplicate.
+If that's not the case try reordering lemmas or adding @[priority].
+post	24	Phase12299.ds,Phase12299.ts
+conditional List.take_length reject simp can prove this:
+  by simp only [*, @Std.le_refl, @List.take_of_length_le]
+One of the lemmas above could be a duplicate.
+If that's not the case try reordering lemmas or adding @[priority].
+conditional List.take_nil reject simp can prove this:
+  by simp only [*, @List.length_nil, Nat.zero_le, @List.take_of_length_le]
+One of the lemmas above could be a duplicate.
+If that's not the case try reordering lemmas or adding @[priority].
+conditional	23	List.take_length,List.take_nil
+low_conditional	23	-
+pre_trim	25	-
+pre_trim_round	25	-
+narrow	25	-
+narrow_bridge	26	-
+narrow_bound	26	-
+trim	23	-

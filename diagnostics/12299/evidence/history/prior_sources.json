@@ -1,0 +1,51 @@
+[
+  {
+    "repo": "alok/LeviCivita",
+    "commit": "107326874e9fbd12d514c26f72c8cfc9549db94b",
+    "path": "LeviCivita/Core.lean",
+    "lines": "1420-1431",
+    "blob": "4435e8ece86de081ad230479a6a41debac805813"
+  },
+  {
+    "repo": "scidonia/lean-llvm",
+    "commit": "cb362a32a7b4fe73e8d2add3cf358a1c8cafec71",
+    "path": "LeanLLVM/JSON/ByteString.lean",
+    "lines": "430-442",
+    "blob": "14fc31f02026005dd98d0ada0d30e146a39662ee"
+  },
+  {
+    "repo": "githubnext/pdd-kit",
+    "commit": "74543c6415e80b6c2c367ef8100eaeee650cc80d",
+    "path": "packages/core/src/backends/verus/ascii-rules.spec.lean",
+    "lines": "643-644,944",
+    "blob": "4d0e6898932961a06ed071d291b4c5b17e612b12"
+  },
+  {
+    "repo": "drcarney66/ecma-formal",
+    "commit": "ed89848e02778dd4031c978184476b49dfc6fa2b",
+    "path": "lean/Engine/Proofs/Parse/Code.lean",
+    "lines": "47-49,345,2272-2277",
+    "blob": "fcb79352371412951ce1d60dd517a4579660206b"
+  },
+  {
+    "repo": "diffblue/hw-cbmc",
+    "commit": "c1549be7877fa695f8de13b96ef36bf66e5e5b1c",
+    "path": "lean/tla_frontend/TlaFrontend/Proof/Scanner.lean",
+    "lines": "575-579,586",
+    "blob": "6b42d048877f8af203ab47e1cc49997765695cf6"
+  },
+  {
+    "repo": "leanprover/lean4",
+    "commit": "10a199ed5bdc1a997d2c8f9775cda8db49d1159e",
+    "path": "src/Init/BinderNameHint.lean",
+    "lines": "56",
+    "blob": "d8cce404842dae9518ba2c828c56b5e94b2eda87"
+  },
+  {
+    "repo": "leanprover/lean4",
+    "commit": "10a199ed5bdc1a997d2c8f9775cda8db49d1159e",
+    "path": "src/Init/Tactics.lean",
+    "lines": "2653",
+    "blob": "2c134a7aad0148b54e582254ebb5160064fd891b"
+  }
+]

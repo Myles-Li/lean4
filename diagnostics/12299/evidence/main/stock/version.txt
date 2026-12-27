@@ -1,0 +1,14 @@
+Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)
+Lake version 5.0.0-src (Lean version 4.39.0, commit )
+ctest version 3.31.10
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+c3b6191fe68fa3a2d1afd1796c555b5f1410f0d64145016c9a4ebd942a53a5cb  bin/lean
+7afb8d78698380c5bead6a48cd09ba6715b53e94315f5ddd3046b377005a1dd8  lib/lean/libleanshared.so
+58bbd83b552d5da6ea2e205bbf7c7833beacd19980d05e6468681acba7934425  lib/lean/Init/Data/Array/Lemmas.olean
+3c406204388528df96aa26107be0cd83caf435f612b6390846f3166c8ffb0c98  lib/lean/Init/Data/Array/Lemmas.olean.hash
+37a391add19142f93c5b6a2c639f6e58664f16f682c5152d0478305dde484a1f  lib/lean/Init/Data/Array/Lemmas.olean.private
+26753a5dc95a2b0f352c0d2099e9b5ace46e89cf63e4269804602a01d580a273  lib/lean/Init/Data/Array/Lemmas.olean.private.hash
+cd3afdf3e14f6474a028a78eb09eaddf4dc7b4a352845ed5acd6fd5444d90215  lib/lean/Init/Data/Array/Lemmas.olean.server
+831dd3aa40c5f2cee69c3624114c6f2435ff002137ff79526a9f844af45a0fb7  lib/lean/Init/Data/Array/Lemmas.olean.server.hash
+5daa6e5f7f48d7e9a37428b846419406ff0fa1dd4eeb8d30251f2974689fa297  ../../../src/Init/Data/Array/Lemmas.lean

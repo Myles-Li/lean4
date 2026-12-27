@@ -1,0 +1,154 @@
+variant,case,heartbeats_raw,steps,steps_again,input_tree,output_tree,output_dag,proof_dag,stable,printed
+stock,drop_1,27058,42,17,11,37,28,11,true,List.take (xs.size - i0) (List.drop i0 xs.toList)
+stock,drop_2,120058,128,44,17,113,49,168,true,List.take (min (i0 + (xs.size - i0)) xs.size - (i0 + i1)) (List.drop (i0 + i1) xs.toList)
+stock,drop_4,457694,356,94,29,569,65,341,true,List.take (min (i0 + i1 + i2 + (min (i0 + i1 + (min (i0 + (xs.size - i0)) xs.size - (i0 + i1))) (min (i0 + (xs.size - i0)) xs.size) - (i0 + i1 + i2))) (min (i0 + i1 + (min (i0 + (xs.size - i0)) xs.size - (i0 + i1))) (min (i0 + (xs.size - i0)) xs.size)) - (i0 + i1 + i2 + i3)) (List.drop (i0 + i1 + i2 + i3) xs.toList)
+stock,drop_8,1169227,812,194,53,9689,97,677,true,<over 2000 nodes>
+stock,drop_16,2690712,1724,394,101,2490329,161,1349,true,<over 2000 nodes>
+stock,take_1,52838,67,6,11,11,10,56,true,List.take i0 xs.toList
+stock,take_2,278855,299,19,17,19,17,147,true,List.take (min i1 i0) xs.toList
+stock,take_4,1099518,1018,43,29,35,23,254,true,List.take (min i3 (min i2 (min i1 i0))) xs.toList
+stock,take_8,4570898,3788,91,53,67,35,462,true,List.take (min i7 (min i6 (min i5 (min i4 (min i3 (min i2 (min i1 i0))))))) xs.toList
+stock,take_16,19002956,14656,187,101,131,59,878,true,List.take (min i15 (min i14 (min i13 (min i12 (min i11 (min i10 (min i9 (min i8 (min i7 (min i6 (min i5 (min i4 (min i3 (min i2 (min i1 i0))))))))))))))) xs.toList
+stock,mixed_1,26974,42,17,11,37,28,11,true,List.take (xs.size - i0) (List.drop i0 xs.toList)
+stock,mixed_2,171637,178,32,17,61,46,84,true,List.take (min (i0 + i1) xs.size - i0) (List.drop i0 xs.toList)
+stock,mixed_4,601113,477,70,29,201,58,251,true,List.take (min (i0 + i2 + i3) (min (i0 + (min (i0 + i1) xs.size - i0)) (min (i0 + i1) xs.size)) - (i0 + i2)) (List.drop (i0 + i2) xs.toList)
+stock,mixed_8,1662092,1137,146,53,1105,82,505,true,List.take (min (i0 + i2 + i4 + i6 + i7) (min (i0 + i2 + i4 + (min (i0 + i2 + i4 + i5) (min (i0 + i2 + (min (i0 + i2 + i3) (min (i0 + (min (i0 + i1) xs.size - i0)) (min (i0 + i1) xs.size)) - (i0 + i2))) (min (i0 + i2 + i3) (min (i0 + (min (i0 + i1) xs.size - i0)) (min (i0 + i1) xs.size)))) - (i0 + i2 + i4))) (min (i0 + i2 + i4 + i5) (min (i0 + i2 + (min (i0 + i2 + i3) (min (i0 + (min (i0 + i1) xs.size - i0)) (min (i0 + i1) xs.size)) - (i0 + i2))) (min (i0 + i2 + i3) (min (i0 + (min (i0 + i1) xs.size - i0)) (min (i0 + i1) xs.size)))))) - (i0 + i2 + i4 + i6)) (List.drop (i0 + i2 + i4 + i6) xs.toList)
+stock,mixed_16,4320450,2457,298,101,19761,130,1013,true,<over 2000 nodes>
+stock,extract_1,21426,30,17,17,37,28,11,true,List.take (xs.size - i0) (List.drop i0 xs.toList)
+stock,extract_2,85460,92,20,29,69,40,114,true,List.take (xs.size - (i0 + i1)) (List.drop (i0 + i1) xs.toList)
+stock,extract_4,216925,210,24,53,133,46,225,true,List.take (xs.size - (i0 + i1 + i2 + i3)) (List.drop (i0 + i1 + i2 + i3) xs.toList)
+stock,extract_8,483825,446,32,101,261,58,445,true,List.take (xs.size - (i0 + i1 + i2 + i3 + i4 + i5 + i6 + i7)) (List.drop (i0 + i1 + i2 + i3 + i4 + i5 + i6 + i7) xs.toList)
+stock,extract_16,1026913,918,48,197,517,82,885,true,List.take (xs.size - (i0 + i1 + i2 + i3 + i4 + i5 + i6 + i7 + i8 + i9 + i10 + i11 + i12 + i13 + i14 + i15)) (List.drop (i0 + i1 + i2 + i3 + i4 + i5 + i6 + i7 + i8 + i9 + i10 + i11 + i12 + i13 + i14 + i15) xs.toList)
+stock,roundtrip_1,27904,45,19,15,41,31,51,true,(List.take (xs.size - i0) (List.drop i0 xs.toList)).toArray
+stock,roundtrip_2,91721,114,30,29,89,38,202,true,(List.take (xs.size - i0 - i1) (List.drop i1 (List.take (xs.size - i0) (List.drop i0 xs.toList)))).toArray
+stock,roundtrip_4,262726,258,58,57,233,52,435,true,(List.take (xs.size - i0 - i1 - i2 - i3) (List.drop i3 (List.take (xs.size - i0 - i1 - i2) (List.drop i2 (List.take (xs.size - i0 - i1) (List.drop i1 (List.take (xs.size - i0) (List.drop i0 xs.toList)))))))).toArray
+stock,roundtrip_8,860025,618,138,113,713,80,895,true,(List.take (xs.size - i0 - i1 - i2 - i3 - i4 - i5 - i6 - i7) (List.drop i7 (List.take (xs.size - i0 - i1 - i2 - i3 - i4 - i5 - i6) (List.drop i6 (List.take (xs.size - i0 - i1 - i2 - i3 - i4 - i5) (List.drop i5 (List.take (xs.size - i0 - i1 - i2 - i3 - i4) (List.drop i4 (List.take (xs.size - i0 - i1 - i2 - i3) (List.drop i3 (List.take (xs.size - i0 - i1 - i2) (List.drop i2 (List.take (xs.size - i0 - i1) (List.drop i1 (List.take (xs.size - i0) (List.drop i0 xs.toList)))))))))))))))).toArray
+stock,roundtrip_16,3128760,1626,394,225,2441,136,1815,true,<over 2000 nodes>
+stock,size_1,33902,46,11,11,21,17,81,true,xs.size - i0
+stock,size_2,210709,203,26,17,45,35,147,true,min (i0 + i1) xs.size - i0
+stock,size_4,679433,518,64,29,169,47,283,true,min (i0 + i2 + i3) (min (i0 + (min (i0 + i1) xs.size - i0)) (min (i0 + i1) xs.size)) - (i0 + i2)
+stock,size_8,1741276,1178,140,53,1041,71,537,true,min (i0 + i2 + i4 + i6 + i7) (min (i0 + i2 + i4 + (min (i0 + i2 + i4 + i5) (min (i0 + i2 + (min (i0 + i2 + i3) (min (i0 + (min (i0 + i1) xs.size - i0)) (min (i0 + i1) xs.size)) - (i0 + i2))) (min (i0 + i2 + i3) (min (i0 + (min (i0 + i1) xs.size - i0)) (min (i0 + i1) xs.size)))) - (i0 + i2 + i4))) (min (i0 + i2 + i4 + i5) (min (i0 + i2 + (min (i0 + i2 + i3) (min (i0 + (min (i0 + i1) xs.size - i0)) (min (i0 + i1) xs.size)) - (i0 + i2))) (min (i0 + i2 + i3) (min (i0 + (min (i0 + i1) xs.size - i0)) (min (i0 + i1) xs.size)))))) - (i0 + i2 + i4 + i6)
+stock,size_16,4404428,2498,292,101,19633,119,1045,true,<over 2000 nodes>
+stock,list_1,657,4,4,7,7,7,0,true,List.drop i0 ys
+stock,list_2,1122,7,7,13,13,12,0,true,List.take i1 (List.drop i0 ys)
+stock,list_4,2627,11,11,25,25,18,0,true,List.take i3 (List.drop i2 (List.take i1 (List.drop i0 ys)))
+stock,list_8,5568,19,19,49,49,30,0,true,List.take i7 (List.drop i6 (List.take i5 (List.drop i4 (List.take i3 (List.drop i2 (List.take i1 (List.drop i0 ys)))))))
+stock,list_16,11560,35,35,97,97,54,0,true,List.take i15 (List.drop i14 (List.take i13 (List.drop i12 (List.take i11 (List.drop i10 (List.take i9 (List.drop i8 (List.take i7 (List.drop i6 (List.take i5 (List.drop i4 (List.take i3 (List.drop i2 (List.take i1 (List.drop i0 ys)))))))))))))))
+stock,near_1,10719,16,16,33,33,26,0,true,List.take (xs.size - i0) (List.drop i0 ys)
+stock,near_2,20793,25,25,65,65,32,0,true,List.take (xs.size - i1) (List.drop i1 (List.take (xs.size - i0) (List.drop i0 ys)))
+stock,near_4,41127,43,43,129,129,44,0,true,List.take (xs.size - i3) (List.drop i3 (List.take (xs.size - i2) (List.drop i2 (List.take (xs.size - i1) (List.drop i1 (List.take (xs.size - i0) (List.drop i0 ys)))))))
+stock,near_8,82686,79,79,257,257,68,0,true,List.take (xs.size - i7) (List.drop i7 (List.take (xs.size - i6) (List.drop i6 (List.take (xs.size - i5) (List.drop i5 (List.take (xs.size - i4) (List.drop i4 (List.take (xs.size - i3) (List.drop i3 (List.take (xs.size - i2) (List.drop i2 (List.take (xs.size - i1) (List.drop i1 (List.take (xs.size - i0) (List.drop i0 ys)))))))))))))))
+stock,near_16,166963,151,151,513,513,116,0,true,List.take (xs.size - i15) (List.drop i15 (List.take (xs.size - i14) (List.drop i14 (List.take (xs.size - i13) (List.drop i13 (List.take (xs.size - i12) (List.drop i12 (List.take (xs.size - i11) (List.drop i11 (List.take (xs.size - i10) (List.drop i10 (List.take (xs.size - i9) (List.drop i9 (List.take (xs.size - i8) (List.drop i8 (List.take (xs.size - i7) (List.drop i7 (List.take (xs.size - i6) (List.drop i6 (List.take (xs.size - i5) (List.drop i5 (List.take (xs.size - i4) (List.drop i4 (List.take (xs.size - i3) (List.drop i3 (List.take (xs.size - i2) (List.drop i2 (List.take (xs.size - i1) (List.drop i1 (List.take (xs.size - i0) (List.drop i0 ys)))))))))))))))))))))))))))))))
+stock,nat_1,2133,6,3,41,17,13,0,true,i0 + i0
+stock,nat_2,3609,10,5,81,33,16,0,true,i0 + i0 + i1
+stock,nat_4,6574,18,9,161,65,22,0,true,i0 + i0 + i1 + i2 + i3
+stock,nat_8,12556,34,17,321,129,34,0,true,i0 + i0 + i1 + i2 + i3 + i4 + i5 + i6 + i7
+stock,nat_16,24570,66,33,641,257,58,0,true,i0 + i0 + i1 + i2 + i3 + i4 + i5 + i6 + i7 + i8 + i9 + i10 + i11 + i12 + i13 + i14 + i15
+stock,old_rhs,11124,17,17,37,37,28,0,true,List.take (xs.size - i0) (List.drop i0 xs.toList)
+stock,old_nested,102454,113,31,49,51,37,128,true,List.take (min i1 xs.size - i0) (List.drop i0 (List.take i1 xs.toList))
+stock,old_extract,21413,30,17,17,37,28,11,true,List.take (xs.size - i0) (List.drop i0 xs.toList)
+stock,old_length,41565,59,11,15,21,17,112,true,xs.size - i0
+stock,from_list,30512,47,15,15,33,25,92,true,List.take (ys.length - i0) (List.drop i0 ys)
+stock,near_other_index,11162,18,18,37,37,29,0,true,List.take (xs.size - i1) (List.drop i0 xs.toList)
+post,drop_1,28431,42,6,11,11,10,42,true,List.drop i0 xs.toList
+post,drop_2,120100,128,44,17,113,49,168,true,List.take (min (i0 + (xs.size - i0)) xs.size - (i0 + i1)) (List.drop (i0 + i1) xs.toList)
+post,drop_4,457673,356,94,29,569,65,341,true,List.take (min (i0 + i1 + i2 + (min (i0 + i1 + (min (i0 + (xs.size - i0)) xs.size - (i0 + i1))) (min (i0 + (xs.size - i0)) xs.size) - (i0 + i1 + i2))) (min (i0 + i1 + (min (i0 + (xs.size - i0)) xs.size - (i0 + i1))) (min (i0 + (xs.size - i0)) xs.size)) - (i0 + i1 + i2 + i3)) (List.drop (i0 + i1 + i2 + i3) xs.toList)
+post,drop_8,1169517,812,194,53,9689,97,677,true,<over 2000 nodes>
+post,drop_16,2691586,1724,394,101,2490329,161,1349,true,<over 2000 nodes>
+post,take_1,52850,67,6,11,11,10,56,true,List.take i0 xs.toList
+post,take_2,278943,299,19,17,19,17,147,true,List.take (min i1 i0) xs.toList
+post,take_4,1099618,1018,43,29,35,23,254,true,List.take (min i3 (min i2 (min i1 i0))) xs.toList
+post,take_8,4569535,3788,91,53,67,35,462,true,List.take (min i7 (min i6 (min i5 (min i4 (min i3 (min i2 (min i1 i0))))))) xs.toList
+post,take_16,19009867,14656,187,101,131,59,878,true,List.take (min i15 (min i14 (min i13 (min i12 (min i11 (min i10 (min i9 (min i8 (min i7 (min i6 (min i5 (min i4 (min i3 (min i2 (min i1 i0))))))))))))))) xs.toList
+post,mixed_1,28353,42,6,11,11,10,42,true,List.drop i0 xs.toList
+post,mixed_2,171692,178,32,17,61,46,84,true,List.take (min (i0 + i1) xs.size - i0) (List.drop i0 xs.toList)
+post,mixed_4,601049,477,70,29,201,58,251,true,List.take (min (i0 + i2 + i3) (min (i0 + (min (i0 + i1) xs.size - i0)) (min (i0 + i1) xs.size)) - (i0 + i2)) (List.drop (i0 + i2) xs.toList)
+post,mixed_8,1662498,1137,146,53,1105,82,505,true,List.take (min (i0 + i2 + i4 + i6 + i7) (min (i0 + i2 + i4 + (min (i0 + i2 + i4 + i5) (min (i0 + i2 + (min (i0 + i2 + i3) (min (i0 + (min (i0 + i1) xs.size - i0)) (min (i0 + i1) xs.size)) - (i0 + i2))) (min (i0 + i2 + i3) (min (i0 + (min (i0 + i1) xs.size - i0)) (min (i0 + i1) xs.size)))) - (i0 + i2 + i4))) (min (i0 + i2 + i4 + i5) (min (i0 + i2 + (min (i0 + i2 + i3) (min (i0 + (min (i0 + i1) xs.size - i0)) (min (i0 + i1) xs.size)) - (i0 + i2))) (min (i0 + i2 + i3) (min (i0 + (min (i0 + i1) xs.size - i0)) (min (i0 + i1) xs.size)))))) - (i0 + i2 + i4 + i6)) (List.drop (i0 + i2 + i4 + i6) xs.toList)
+post,mixed_16,4320571,2457,298,101,19761,130,1013,true,<over 2000 nodes>
+post,extract_1,22787,30,6,17,11,10,42,true,List.drop i0 xs.toList
+post,extract_2,86771,92,9,29,27,22,126,true,List.drop (i0 + i1) xs.toList
+post,extract_4,218009,210,13,53,59,28,237,true,List.drop (i0 + i1 + i2 + i3) xs.toList
+post,extract_8,485290,446,21,101,123,40,457,true,List.drop (i0 + i1 + i2 + i3 + i4 + i5 + i6 + i7) xs.toList
+post,extract_16,1030226,918,37,197,251,64,897,true,List.drop (i0 + i1 + i2 + i3 + i4 + i5 + i6 + i7 + i8 + i9 + i10 + i11 + i12 + i13 + i14 + i15) xs.toList
+post,roundtrip_1,29246,45,8,15,15,13,58,true,(List.drop i0 xs.toList).toArray
+post,roundtrip_2,83814,102,30,29,73,45,200,true,(List.take (xs.size - i0 - i1) (List.drop (i0 + i1) xs.toList)).toArray
+post,roundtrip_4,350774,287,71,57,305,66,429,true,(List.take (min (xs.size - i0 - i1) (xs.size - (i0 + i1)) - i2 - i3) (List.drop i3 (List.take (min (xs.size - i0 - i1) (xs.size - (i0 + i1)) - i2) (List.drop i2 (List.take (xs.size - i0 - i1) (List.drop (i0 + i1) xs.toList)))))).toArray
+post,roundtrip_8,784903,587,131,113,961,94,889,true,(List.take (min (xs.size - i0 - i1) (xs.size - (i0 + i1)) - i2 - i3 - i4 - i5 - i6 - i7) (List.drop i7 (List.take (min (xs.size - i0 - i1) (xs.size - (i0 + i1)) - i2 - i3 - i4 - i5 - i6) (List.drop i6 (List.take (min (xs.size - i0 - i1) (xs.size - (i0 + i1)) - i2 - i3 - i4 - i5) (List.drop i5 (List.take (min (xs.size - i0 - i1) (xs.size - (i0 + i1)) - i2 - i3 - i4) (List.drop i4 (List.take (min (xs.size - i0 - i1) (xs.size - (i0 + i1)) - i2 - i3) (List.drop i3 (List.take (min (xs.size - i0 - i1) (xs.size - (i0 + i1)) - i2) (List.drop i2 (List.take (xs.size - i0 - i1) (List.drop (i0 + i1) xs.toList)))))))))))))).toArray
+post,roundtrip_16,2711409,1475,347,225,3041,150,1809,true,<over 2000 nodes>
+post,size_1,33959,46,11,11,21,17,81,true,xs.size - i0
+post,size_2,210750,203,26,17,45,35,147,true,min (i0 + i1) xs.size - i0
+post,size_4,679405,518,64,29,169,47,283,true,min (i0 + i2 + i3) (min (i0 + (min (i0 + i1) xs.size - i0)) (min (i0 + i1) xs.size)) - (i0 + i2)
+post,size_8,1741369,1178,140,53,1041,71,537,true,min (i0 + i2 + i4 + i6 + i7) (min (i0 + i2 + i4 + (min (i0 + i2 + i4 + i5) (min (i0 + i2 + (min (i0 + i2 + i3) (min (i0 + (min (i0 + i1) xs.size - i0)) (min (i0 + i1) xs.size)) - (i0 + i2))) (min (i0 + i2 + i3) (min (i0 + (min (i0 + i1) xs.size - i0)) (min (i0 + i1) xs.size)))) - (i0 + i2 + i4))) (min (i0 + i2 + i4 + i5) (min (i0 + i2 + (min (i0 + i2 + i3) (min (i0 + (min (i0 + i1) xs.size - i0)) (min (i0 + i1) xs.size)) - (i0 + i2))) (min (i0 + i2 + i3) (min (i0 + (min (i0 + i1) xs.size - i0)) (min (i0 + i1) xs.size)))))) - (i0 + i2 + i4 + i6)
+post,size_16,4403575,2498,292,101,19633,119,1045,true,<over 2000 nodes>
+post,list_1,657,4,4,7,7,7,0,true,List.drop i0 ys
+post,list_2,1122,7,7,13,13,12,0,true,List.take i1 (List.drop i0 ys)
+post,list_4,2628,11,11,25,25,18,0,true,List.take i3 (List.drop i2 (List.take i1 (List.drop i0 ys)))
+post,list_8,5563,19,19,49,49,30,0,true,List.take i7 (List.drop i6 (List.take i5 (List.drop i4 (List.take i3 (List.drop i2 (List.take i1 (List.drop i0 ys)))))))
+post,list_16,11557,35,35,97,97,54,0,true,List.take i15 (List.drop i14 (List.take i13 (List.drop i12 (List.take i11 (List.drop i10 (List.take i9 (List.drop i8 (List.take i7 (List.drop i6 (List.take i5 (List.drop i4 (List.take i3 (List.drop i2 (List.take i1 (List.drop i0 ys)))))))))))))))
+post,near_1,10757,16,16,33,33,26,0,true,List.take (xs.size - i0) (List.drop i0 ys)
+post,near_2,20916,25,25,65,65,32,0,true,List.take (xs.size - i1) (List.drop i1 (List.take (xs.size - i0) (List.drop i0 ys)))
+post,near_4,41273,43,43,129,129,44,0,true,List.take (xs.size - i3) (List.drop i3 (List.take (xs.size - i2) (List.drop i2 (List.take (xs.size - i1) (List.drop i1 (List.take (xs.size - i0) (List.drop i0 ys)))))))
+post,near_8,82820,79,79,257,257,68,0,true,List.take (xs.size - i7) (List.drop i7 (List.take (xs.size - i6) (List.drop i6 (List.take (xs.size - i5) (List.drop i5 (List.take (xs.size - i4) (List.drop i4 (List.take (xs.size - i3) (List.drop i3 (List.take (xs.size - i2) (List.drop i2 (List.take (xs.size - i1) (List.drop i1 (List.take (xs.size - i0) (List.drop i0 ys)))))))))))))))
+post,near_16,166520,151,151,513,513,116,0,true,List.take (xs.size - i15) (List.drop i15 (List.take (xs.size - i14) (List.drop i14 (List.take (xs.size - i13) (List.drop i13 (List.take (xs.size - i12) (List.drop i12 (List.take (xs.size - i11) (List.drop i11 (List.take (xs.size - i10) (List.drop i10 (List.take (xs.size - i9) (List.drop i9 (List.take (xs.size - i8) (List.drop i8 (List.take (xs.size - i7) (List.drop i7 (List.take (xs.size - i6) (List.drop i6 (List.take (xs.size - i5) (List.drop i5 (List.take (xs.size - i4) (List.drop i4 (List.take (xs.size - i3) (List.drop i3 (List.take (xs.size - i2) (List.drop i2 (List.take (xs.size - i1) (List.drop i1 (List.take (xs.size - i0) (List.drop i0 ys)))))))))))))))))))))))))))))))
+post,nat_1,2135,6,3,41,17,13,0,true,i0 + i0
+post,nat_2,3611,10,5,81,33,16,0,true,i0 + i0 + i1
+post,nat_4,6572,18,9,161,65,22,0,true,i0 + i0 + i1 + i2 + i3
+post,nat_8,12541,34,17,321,129,34,0,true,i0 + i0 + i1 + i2 + i3 + i4 + i5 + i6 + i7
+post,nat_16,24570,66,33,641,257,58,0,true,i0 + i0 + i1 + i2 + i3 + i4 + i5 + i6 + i7 + i8 + i9 + i10 + i11 + i12 + i13 + i14 + i15
+post,old_rhs,12235,17,6,37,11,10,7,true,List.drop i0 xs.toList
+post,old_nested,102646,113,31,49,51,37,128,true,List.take (min i1 xs.size - i0) (List.drop i0 (List.take i1 xs.toList))
+post,old_extract,22790,30,6,17,11,10,42,true,List.drop i0 xs.toList
+post,old_length,37881,51,11,15,21,17,80,true,xs.size - i0
+post,from_list,30570,47,15,15,33,25,92,true,List.take (ys.length - i0) (List.drop i0 ys)
+post,near_other_index,12459,18,18,37,37,29,0,true,List.take (xs.size - i1) (List.drop i0 xs.toList)
+patched,drop_1,2117,7,6,11,11,10,7,true,List.drop i0 xs.toList
+patched,drop_2,5681,13,9,17,27,22,67,true,List.drop (i0 + i1) xs.toList
+patched,drop_4,11658,23,13,29,59,28,127,true,List.drop (i0 + i1 + i2 + i3) xs.toList
+patched,drop_8,23767,43,21,53,123,40,247,true,List.drop (i0 + i1 + i2 + i3 + i4 + i5 + i6 + i7) xs.toList
+patched,drop_16,48132,83,37,101,251,64,487,true,List.drop (i0 + i1 + i2 + i3 + i4 + i5 + i6 + i7 + i8 + i9 + i10 + i11 + i12 + i13 + i14 + i15) xs.toList
+patched,take_1,52995,67,6,11,11,10,56,true,List.take i0 xs.toList
+patched,take_2,47712,61,8,17,17,13,80,true,List.take i1 (List.take i0 xs.toList)
+patched,take_4,52009,69,12,29,29,19,132,true,List.take i3 (List.take i2 (List.take i1 (List.take i0 xs.toList)))
+patched,take_8,60722,85,20,53,53,31,236,true,List.take i7 (List.take i6 (List.take i5 (List.take i4 (List.take i3 (List.take i2 (List.take i1 (List.take i0 xs.toList)))))))
+patched,take_16,78201,117,36,101,101,55,444,true,List.take i15 (List.take i14 (List.take i13 (List.take i12 (List.take i11 (List.take i10 (List.take i9 (List.take i8 (List.take i7 (List.take i6 (List.take i5 (List.take i4 (List.take i3 (List.take i2 (List.take i1 (List.take i0 xs.toList)))))))))))))))
+patched,mixed_1,2080,7,6,11,11,10,7,true,List.drop i0 xs.toList
+patched,mixed_2,4539,12,9,17,17,15,56,true,List.take i1 (List.drop i0 xs.toList)
+patched,mixed_4,10047,20,13,29,29,21,106,true,List.take i3 (List.drop i2 (List.take i1 (List.drop i0 xs.toList)))
+patched,mixed_8,20904,36,21,53,53,33,198,true,List.take i7 (List.drop i6 (List.take i5 (List.drop i4 (List.take i3 (List.drop i2 (List.take i1 (List.drop i0 xs.toList)))))))
+patched,mixed_16,42835,68,37,101,101,57,382,true,List.take i15 (List.drop i14 (List.take i13 (List.drop i12 (List.take i11 (List.drop i10 (List.take i9 (List.drop i8 (List.take i7 (List.drop i6 (List.take i5 (List.drop i4 (List.take i3 (List.drop i2 (List.take i1 (List.drop i0 xs.toList)))))))))))))))
+patched,extract_1,2192,7,6,17,11,10,7,true,List.drop i0 xs.toList
+patched,extract_2,75665,82,9,29,27,22,126,true,List.drop (i0 + i1) xs.toList
+patched,extract_4,205722,200,13,53,59,28,237,true,List.drop (i0 + i1 + i2 + i3) xs.toList
+patched,extract_8,472629,436,21,101,123,40,457,true,List.drop (i0 + i1 + i2 + i3 + i4 + i5 + i6 + i7) xs.toList
+patched,extract_16,1016429,908,37,197,251,64,897,true,List.drop (i0 + i1 + i2 + i3 + i4 + i5 + i6 + i7 + i8 + i9 + i10 + i11 + i12 + i13 + i14 + i15) xs.toList
+patched,roundtrip_1,2964,10,8,15,15,13,32,true,(List.drop i0 xs.toList).toArray
+patched,roundtrip_2,6681,17,11,29,31,25,78,true,(List.drop (i0 + i1) xs.toList).toArray
+patched,roundtrip_4,12997,29,15,57,63,31,142,true,(List.drop (i0 + i1 + i2 + i3) xs.toList).toArray
+patched,roundtrip_8,25800,53,23,113,127,43,270,true,(List.drop (i0 + i1 + i2 + i3 + i4 + i5 + i6 + i7) xs.toList).toArray
+patched,roundtrip_16,51494,101,39,225,255,67,526,true,(List.drop (i0 + i1 + i2 + i3 + i4 + i5 + i6 + i7 + i8 + i9 + i10 + i11 + i12 + i13 + i14 + i15) xs.toList).toArray
+patched,size_1,33917,46,11,11,21,17,81,true,xs.size - i0
+patched,size_2,210820,203,26,17,45,35,147,true,min (i0 + i1) xs.size - i0
+patched,size_4,679253,518,64,29,169,47,283,true,min (i0 + i2 + i3) (min (i0 + (min (i0 + i1) xs.size - i0)) (min (i0 + i1) xs.size)) - (i0 + i2)
+patched,size_8,1741189,1178,140,53,1041,71,537,true,min (i0 + i2 + i4 + i6 + i7) (min (i0 + i2 + i4 + (min (i0 + i2 + i4 + i5) (min (i0 + i2 + (min (i0 + i2 + i3) (min (i0 + (min (i0 + i1) xs.size - i0)) (min (i0 + i1) xs.size)) - (i0 + i2))) (min (i0 + i2 + i3) (min (i0 + (min (i0 + i1) xs.size - i0)) (min (i0 + i1) xs.size)))) - (i0 + i2 + i4))) (min (i0 + i2 + i4 + i5) (min (i0 + i2 + (min (i0 + i2 + i3) (min (i0 + (min (i0 + i1) xs.size - i0)) (min (i0 + i1) xs.size)) - (i0 + i2))) (min (i0 + i2 + i3) (min (i0 + (min (i0 + i1) xs.size - i0)) (min (i0 + i1) xs.size)))))) - (i0 + i2 + i4 + i6)
+patched,size_16,4403247,2498,292,101,19633,119,1045,true,<over 2000 nodes>
+patched,list_1,657,4,4,7,7,7,0,true,List.drop i0 ys
+patched,list_2,1127,7,7,13,13,12,0,true,List.take i1 (List.drop i0 ys)
+patched,list_4,2635,11,11,25,25,18,0,true,List.take i3 (List.drop i2 (List.take i1 (List.drop i0 ys)))
+patched,list_8,5585,19,19,49,49,30,0,true,List.take i7 (List.drop i6 (List.take i5 (List.drop i4 (List.take i3 (List.drop i2 (List.take i1 (List.drop i0 ys)))))))
+patched,list_16,11591,35,35,97,97,54,0,true,List.take i15 (List.drop i14 (List.take i13 (List.drop i12 (List.take i11 (List.drop i10 (List.take i9 (List.drop i8 (List.take i7 (List.drop i6 (List.take i5 (List.drop i4 (List.take i3 (List.drop i2 (List.take i1 (List.drop i0 ys)))))))))))))))
+patched,near_1,10782,16,16,33,33,26,0,true,List.take (xs.size - i0) (List.drop i0 ys)
+patched,near_2,20944,25,25,65,65,32,0,true,List.take (xs.size - i1) (List.drop i1 (List.take (xs.size - i0) (List.drop i0 ys)))
+patched,near_4,41594,43,43,129,129,44,0,true,List.take (xs.size - i3) (List.drop i3 (List.take (xs.size - i2) (List.drop i2 (List.take (xs.size - i1) (List.drop i1 (List.take (xs.size - i0) (List.drop i0 ys)))))))
+patched,near_8,83124,79,79,257,257,68,0,true,List.take (xs.size - i7) (List.drop i7 (List.take (xs.size - i6) (List.drop i6 (List.take (xs.size - i5) (List.drop i5 (List.take (xs.size - i4) (List.drop i4 (List.take (xs.size - i3) (List.drop i3 (List.take (xs.size - i2) (List.drop i2 (List.take (xs.size - i1) (List.drop i1 (List.take (xs.size - i0) (List.drop i0 ys)))))))))))))))
+patched,near_16,167831,151,151,513,513,116,0,true,List.take (xs.size - i15) (List.drop i15 (List.take (xs.size - i14) (List.drop i14 (List.take (xs.size - i13) (List.drop i13 (List.take (xs.size - i12) (List.drop i12 (List.take (xs.size - i11) (List.drop i11 (List.take (xs.size - i10) (List.drop i10 (List.take (xs.size - i9) (List.drop i9 (List.take (xs.size - i8) (List.drop i8 (List.take (xs.size - i7) (List.drop i7 (List.take (xs.size - i6) (List.drop i6 (List.take (xs.size - i5) (List.drop i5 (List.take (xs.size - i4) (List.drop i4 (List.take (xs.size - i3) (List.drop i3 (List.take (xs.size - i2) (List.drop i2 (List.take (xs.size - i1) (List.drop i1 (List.take (xs.size - i0) (List.drop i0 ys)))))))))))))))))))))))))))))))
+patched,nat_1,2130,6,3,41,17,13,0,true,i0 + i0
+patched,nat_2,3608,10,5,81,33,16,0,true,i0 + i0 + i1
+patched,nat_4,6572,18,9,161,65,22,0,true,i0 + i0 + i1 + i2 + i3
+patched,nat_8,12551,34,17,321,129,34,0,true,i0 + i0 + i1 + i2 + i3 + i4 + i5 + i6 + i7
+patched,nat_16,24549,66,33,641,257,58,0,true,i0 + i0 + i1 + i2 + i3 + i4 + i5 + i6 + i7 + i8 + i9 + i10 + i11 + i12 + i13 + i14 + i15
+patched,old_rhs,2370,7,6,37,11,10,7,true,List.drop i0 xs.toList
+patched,old_nested,56661,71,9,49,17,15,94,true,List.drop i0 (List.take i1 xs.toList)
+patched,old_extract,2193,7,6,17,11,10,7,true,List.drop i0 xs.toList
+patched,old_length,19800,25,11,15,21,17,55,true,xs.size - i0
+patched,from_list,2118,7,4,15,7,7,10,true,List.drop i0 ys
+patched,near_other_index,12466,18,18,37,37,29,0,true,List.take (xs.size - i1) (List.drop i0 xs.toList)

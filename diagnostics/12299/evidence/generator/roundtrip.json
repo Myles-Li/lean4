@@ -1,0 +1,172 @@
+{
+ "stock": {
+  "args": [
+   "-j1",
+   "--stdin",
+   "--json"
+  ],
+  "input_sha256": "29811f1bc90cf81cf0879a9f5bc27d70608dda7a2c71edc712e6f1c128b0f433",
+  "exit": 0,
+  "messages": [
+   {
+    "caption": "",
+    "data": "'roundTripDirect' does not depend on any axioms",
+    "endPos": {
+     "column": 6,
+     "line": 10
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 10
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "Nat.succ (n : Nat) : Nat",
+    "endPos": {
+     "column": 6,
+     "line": 15
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 15
+    },
+    "severity": "information"
+   }
+  ],
+  "build": {
+   "bin/lean": "c3b6191fe68fa3a2d1afd1796c555b5f1410f0d64145016c9a4ebd942a53a5cb",
+   "src/lean/Init/Data/Array/Lemmas.lean": "5daa6e5f7f48d7e9a37428b846419406ff0fa1dd4eeb8d30251f2974689fa297",
+   "src/lean/Init/Data/ByteArray/Basic.lean": "7c8048465b3dd312245f03c8b021b7fd57df419fe9a477d7e5dd9ba5820dd139",
+   "lib/lean/Init/Data/Array/Lemmas.olean": "58bbd83b552d5da6ea2e205bbf7c7833beacd19980d05e6468681acba7934425"
+  }
+ },
+ "suffix": {
+  "args": [
+   "-j1",
+   "--stdin",
+   "--json"
+  ],
+  "input_sha256": "29811f1bc90cf81cf0879a9f5bc27d70608dda7a2c71edc712e6f1c128b0f433",
+  "exit": 0,
+  "messages": [
+   {
+    "caption": "",
+    "data": "'roundTripDirect' does not depend on any axioms",
+    "endPos": {
+     "column": 6,
+     "line": 10
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 10
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "Nat.succ (n : Nat) : Nat",
+    "endPos": {
+     "column": 6,
+     "line": 15
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 15
+    },
+    "severity": "information"
+   }
+  ],
+  "build": {
+   "bin/lean": "c3b6191fe68fa3a2d1afd1796c555b5f1410f0d64145016c9a4ebd942a53a5cb",
+   "src/lean/Init/Data/Array/Lemmas.lean": "f6cca70a5a82fb0cd7fadd66b8d7483188fc6944e09f092e2798233356e2bdaf",
+   "src/lean/Init/Data/ByteArray/Basic.lean": "7c8048465b3dd312245f03c8b021b7fd57df419fe9a477d7e5dd9ba5820dd139",
+   "lib/lean/Init/Data/Array/Lemmas.olean": "a1e4ef5edec99b4b166837e990a8421a03b9fdb4b8c9710e884d630a19c124cb"
+  }
+ },
+ "narrow": {
+  "args": [
+   "-j1",
+   "--stdin",
+   "--json"
+  ],
+  "input_sha256": "29811f1bc90cf81cf0879a9f5bc27d70608dda7a2c71edc712e6f1c128b0f433",
+  "exit": 1,
+  "messages": [
+   {
+    "caption": "",
+    "data": "'roundTripDirect' does not depend on any axioms",
+    "endPos": {
+     "column": 6,
+     "line": 10
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 10
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "unsolved goals\nα : Type\na b : Array α\ni : Nat\n⊢ List.drop i (a.toList ++ b.toList) =\n    List.take (a.size + b.size - i) (List.drop i a.toList) ++ List.drop (i - a.size) b.toList",
+    "endPos": {
+     "column": 71,
+     "line": 12
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "Tactic.unsolvedGoals",
+    "pos": {
+     "column": 64,
+     "line": 12
+    },
+    "severity": "error"
+   },
+   {
+    "caption": "",
+    "data": "Nat.succ (n : Nat) : Nat",
+    "endPos": {
+     "column": 6,
+     "line": 15
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 15
+    },
+    "severity": "information"
+   }
+  ],
+  "build": {
+   "bin/lean": "c3b6191fe68fa3a2d1afd1796c555b5f1410f0d64145016c9a4ebd942a53a5cb",
+   "src/lean/Init/Data/Array/Lemmas.lean": "c4a0e80c9ac7e8cb91e33a740a1441e22fbd09d09a6c3d1b22d307a8db9fa75d",
+   "src/lean/Init/Data/ByteArray/Basic.lean": "0613434e26b4932aa95ad5aeb2d803dd7a99a0375cbd40ac013ff8748a73e138",
+   "lib/lean/Init/Data/Array/Lemmas.olean": "8f7b30a558379c1194647c9f4a5af0a894617242cd0f3078c2579f677cd15c0e"
+  }
+ }
+}

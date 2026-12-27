@@ -1,0 +1,6 @@
+simp_via_list exit 0
+seven exit 1
+<stdin>:9:50: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information

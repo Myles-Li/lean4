@@ -1,0 +1,5 @@
+Lean (version 4.30.0-nightly-2026-03-05, x86_64-unknown-linux-gnu, commit 333ab1c6f0ce11f33551d6a736054cb72812cad9, Release)
+Lake version 5.0.0-src (Lean version 4.30.0-nightly-2026-03-05)
+leanprover/lean4:nightly-2026-03-05
+0e9974b2ede0c2aafdc2e8292145af7bd673ac50674a3727c964dfee76ab4d0b  Batteries/Data/Array/Lemmas.lean
+5a627873d97aa788d64dbd8dc7175c014ada708326725415e2c95d053043f2cf  Batteries/Data/Array/Scan.lean

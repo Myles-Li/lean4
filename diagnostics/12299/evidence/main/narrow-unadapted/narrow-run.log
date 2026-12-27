@@ -1,0 +1,42 @@
+c4a0e80c9ac7e8cb91e33a740a1441e22fbd09d09a6c3d1b22d307a8db9fa75d  src/Init/Data/Array/Lemmas.lean
+c3e687e4e8bb2ab87c60196a3d6cd46215a6deab06854d6fcff4558eb8dcfdd3  tests/elab/arraySliceToList.lean
+✔ [3110/8721] Built Init.Data.Iterators (150ms)
+✔ [3113/8721] Built Std.Data.Internal.List.Associative (22s)
+✔ [3119/8721] Built Std.Data.DTreeMap.Internal.Cell (379ms)
+✔ [3374/8721] Built Init.Data.Vector.Lemmas (6.5s)
+✔ [3397/8721] Built Init.Data.Vector.DecidableEq (326ms)
+✔ [3398/8721] Built Std.Data.DHashMap.Internal.AssocList.Lemmas (1.4s)
+✔ [3399/8721] Built Init.Data.Vector.Zip (1.1s)
+✔ [3400/8721] Built Init.Data.Vector.Lex (1.4s)
+✔ [3401/8721] Built Init.Data.Vector.Erase (1.1s)
+✔ [3402/8721] Built Init.Data.Vector.InsertIdx (1.0s)
+✔ [3403/8721] Built Init.Data.Vector.Nat (234ms)
+✔ [3404/8721] Built Init.Data.Vector.Int (194ms)
+✔ [3405/8721] Built Init.Data.Ord.Vector (316ms)
+✔ [3439/8721] Built Init.Data.Vector.Count (771ms)
+✔ [3450/8721] Built Init.Data.Vector.Perm (1.0s)
+✔ [6011/8721] Built Init.Data.Vector.Attach (1.4s)
+✔ [6014/8721] Built Init.Data.Vector.Monadic (844ms)
+✔ [6017/8721] Built Init.Data.Vector.Extract (3.5s)
+✔ [6020/8721] Built Init.Data.Vector.Find (1.3s)
+✔ [7868/8721] Built Init.Data.Vector.MapIdx (1.5s)
+✔ [7871/8721] Built Init.Data.Vector.OfFn (684ms)
+✔ [7874/8721] Built Init.Data.Vector.FinRange (194ms)
+✔ [7877/8721] Built Init.Data.Vector.Range (476ms)
+Some required targets logged failures:
+- Init.Data.ByteArray.Basic
+error: build failed
+make[6]: *** [WORK/main/build/release/stage1/stdlib.make:68: Init] Error 1
+make[6]: Leaving directory 'WORK/main/src'
+make[5]: *** [CMakeFiles/make_stdlib.dir/build.make:70: CMakeFiles/make_stdlib] Error 2
+make[5]: Leaving directory 'WORK/main/build/release/stage1'
+make[4]: *** [CMakeFiles/Makefile2:1463: CMakeFiles/make_stdlib.dir/all] Error 2
+make[4]: Leaving directory 'WORK/main/build/release/stage1'
+make[3]: *** [Makefile:146: all] Error 2
+make[3]: Leaving directory 'WORK/main/build/release/stage1'
+make[2]: *** [CMakeFiles/stage1.dir/build.make:95: stage1-prefix/src/stage1-stamp/stage1-build] Error 2
+make[2]: Leaving directory 'WORK/main/build/release'
+make[1]: *** [CMakeFiles/Makefile2:103: CMakeFiles/stage1.dir/all] Error 2
+make[1]: Leaving directory 'WORK/main/build/release'
+make: *** [Makefile:136: all] Error 2
+make: Leaving directory 'WORK/main/build/release'

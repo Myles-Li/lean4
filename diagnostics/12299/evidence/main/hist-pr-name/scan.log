@@ -1,0 +1,215 @@
+✔ [1/8] Built Batteries.Control.ForInStep.Basic (1.7s)
+✔ [2/8] Built Batteries.CodeAction.Deprecated (2.3s)
+✔ [3/10] Built Batteries.Control.ForInStep.Lemmas (2.5s)
+✔ [4/10] Built Batteries.Tactic.Unreachable (1.7s)
+✔ [5/15] Built Batteries.Tactic.Alias (4.5s)
+✔ [6/15] Built Batteries.Linter.UnreachableTactic (5.6s)
+✔ [7/16] Built Batteries.Lean.TagAttribute (3.6s)
+✔ [8/21] Built Batteries.Data.List.Basic (10s)
+✔ [9/21] Built Batteries.Lean.AttributeExtra (1.4s)
+✔ [11/23] Built Batteries.Tactic.Init (4.8s)
+✔ [12/23] Built Batteries.Tactic.SeqFocus (7.9s)
+✔ [13/23] Built Batteries.Util.ProofWanted (5.3s)
+✔ [14/23] Built Batteries.Linter.UnnecessarySeqFocus (7.1s)
+✔ [15/23] Built Batteries.Linter (522ms)
+✔ [16/23] Built Batteries.Tactic.Basic (513ms)
+✔ [17/23] Built Batteries.Classes.Order (2.1s)
+✔ [18/23] Built Batteries.Data.UInt (1.8s)
+✔ [19/23] Built Batteries.Data.Array.Basic (12s)
+✔ [20/23] Built Batteries.Data.List.Lemmas (37s)
+✔ [21/23] Built Batteries.Data.Array.Lemmas (4.4s)
+✔ [22/23] Built Batteries.Data.List.Scan (4.3s)
+✖ [23/23] Building Batteries.Data.Array.Scan (3.0s)
+trace: .> LEAN_PATH=WORK/work/.lake/build/lib/lean TOOL/bin/lean WORK/work/Batteries/Data/Array/Scan.lean -o WORK/work/.lake/build/lib/lean/Batteries/Data/Array/Scan.olean -i WORK/work/.lake/build/lib/lean/Batteries/Data/Array/Scan.ilean -c WORK/work/.lake/build/ir/Batteries/Data/Array/Scan.c --setup WORK/work/.lake/build/ir/Batteries/Data/Array/Scan.setup.json --json
+error: Batteries/Data/Array/Scan.lean:91:2: `grind` failed
+case grind.1.1.1.1
+m : Type u_1 → Type u_2
+β : Type u_1
+α : Type u_3
+start stop : Nat
+init : β
+inst : Monad m
+inst_1 : LawfulMonad m
+f : β → α → m β
+as : Array α
+h :
+  ¬List.scanlM f init (as.toList.extract start stop) =
+      List.scanlM f init (List.take (min stop as.size - min start as.size) (List.drop (min start as.size) as.toList))
+h_1 : ↑(min start as.size) + -1 * ↑(min stop as.size) ≤ 0
+h_2 : start ≤ as.size
+h_3 : stop ≤ as.size
+h_4 : (if start ≤ as.size then start else as.size) = if stop ≤ as.size then stop else as.size
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] LawfulMonad m
+    [prop] ¬List.scanlM f init (as.toList.extract start stop) =
+            List.scanlM f init
+              (List.take (min stop as.size - min start as.size) (List.drop (min start as.size) as.toList))
+    [prop] ↑(min stop as.size - min start as.size) =
+          if ↑(min start as.size) + -1 * ↑(min stop as.size) ≤ 0 then -1 * ↑(min start as.size) + ↑(min stop as.size)
+          else 0
+    [prop] min start as.size = if start ≤ as.size then start else as.size
+    [prop] min stop as.size = if stop ≤ as.size then stop else as.size
+    [prop] ↑(min start as.size) + -1 * ↑(min stop as.size) ≤ 0
+    [prop] start ≤ as.size
+    [prop] stop ≤ as.size
+    [prop] (if start ≤ as.size then start else as.size) = if stop ≤ as.size then stop else as.size
+  [eqc] True propositions
+    [prop] LawfulMonad m
+    [prop] (if start ≤ as.size then start else as.size) = if stop ≤ as.size then stop else as.size
+    [prop] ↑(min start as.size) + -1 * ↑(min stop as.size) ≤ 0
+    [prop] start ≤ as.size
+    [prop] stop ≤ as.size
+  [eqc] False propositions
+    [prop] List.scanlM f init (as.toList.extract start stop) =
+          List.scanlM f init
+            (List.take (min stop as.size - min start as.size) (List.drop (min start as.size) as.toList))
+  [eqc] Equivalence classes
+    [eqc] {start, stop, min start as.size, min stop as.size}
+      [eqc] {if start ≤ as.size then start else as.size, if stop ≤ as.size then stop else as.size}
+    [eqc] others
+      [eqc] {↑start, ↑stop, ↑(min start as.size), ↑(min stop as.size)}
+      [eqc] {↑0,
+          ↑(min stop as.size - min start as.size),
+          if ↑(min start as.size) + -1 * ↑(min stop as.size) ≤ 0 then -1 * ↑(min start as.size) + ↑(min stop as.size)
+          else 0,
+          -1 * ↑(min start as.size) + ↑(min stop as.size)}
+      [eqc] {-1 * ↑(min start as.size), -1 * ↑(min stop as.size)}
+  [cases] Case analyses
+    [cases] [1/2]: if ↑(min start as.size) + -1 * ↑(min stop as.size) ≤ 0 then
+          -1 * ↑(min start as.size) + ↑(min stop as.size)
+        else 0
+      [cases] source: Initial goal
+    [cases] [1/2]: if start ≤ as.size then start else as.size
+      [cases] source: E-matching `Nat.min_def`
+    [cases] [1/2]: if stop ≤ as.size then stop else as.size
+      [cases] source: E-matching `Nat.min_def`
+    [cases] [1/2]: (if start ≤ as.size then start else as.size) = if stop ≤ as.size then stop else as.size
+      [cases] source: Model-based theory combination at argument #2 of
+            min start as.size
+          and
+            min stop as.size
+  [ematch] E-matching patterns
+    [thm] List.take_eq_take_iff: [@List.take #3 #1 #2, @List.take _ #0 #2]
+    [thm] List.drop_eq_drop_iff: [@List.drop #3 #1 #2, @List.drop _ #0 #2]
+    [thm] List.extract_zero_right: [@List.extract #2 #1 #0 `[0]]
+    [thm] List.extract_extract: [@List.extract #5 (@List.extract _ #4 #3 #2) #1 #0]
+    [thm] List.take_take: [@List.take #3 #2 (@List.take _ #1 #0)]
+    [thm] List.take_zero: [@List.take #1 `[0] #0]
+    [thm] Rat.min_def: [@min `[Rat] `[Rat.instMin] #1 #0]
+    [thm] Int.min_def: [@min `[Int] `[Int.instMin] #1 #0]
+    [thm] Nat.min_def: [@min `[Nat] `[instMinNat] #1 #0]
+    [thm] eq_empty_of_size_eq_zero: [@size #2 #1]
+    [thm] List.drop_take_self: [@List.drop #1 #2 (@List.take _ #2 #0)]
+    [thm] List.drop_zero: [@List.drop #1 `[0] #0]
+    [thm] le_toList: [@LE.le (List #3) _ (@toList _ #1) (@toList _ #0)]
+    [thm] List.take_add: [@List.take #3 (@HAdd.hAdd `[Nat] `[Nat] `[Nat] `[instHAdd] #1 #0) #2]
+  [cutsat] Assignment satisfying linear constraints
+    [assign] start := 0
+    [assign] stop := 0
+    [assign] as.size := 0
+    [assign] min start as.size := 0
+    [assign] min stop as.size := 0
+  [ring] Ring `Int`
+    [basis] Basis
+      [_] ↑(min start as.size) + -1 * ↑start = 0
+      [_] ↑(min stop as.size) + -1 * ↑stop = 0
+      [_] ↑start + -1 * ↑stop = 0
+  [assoc] Operator `min`
+    [basis] Basis
+      [_] start = stop
+      [_] min stop as.size = stop
+    [properties] Properties
+      [_] commutative
+      [_] idempotent
+[grind] Diagnostics
+  [thm] E-Matching instances
+    [thm] Nat.min_def ↦ 2
+    [thm] List.drop_eq_drop_iff ↦ 1
+    [thm] List.take_eq_take_iff ↦ 1
+error: Batteries/Data/Array/Scan.lean:99:2: `grind` failed
+case grind.1.1
+m : Type u_1 → Type u_2
+α : Type u_3
+β : Type u_1
+stop start : Nat
+init : β
+inst : Monad m
+inst_1 : LawfulMonad m
+f : α → β → m β
+as : Array α
+h :
+  ¬List.scanrM f init (as.toList.extract stop start) =
+      List.scanrM f init (List.take (min start as.size - stop) (List.drop stop as.toList))
+h_1 : ↑stop + -1 * ↑(min start as.size) ≤ 0
+h_2 : start ≤ as.size
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] LawfulMonad m
+    [prop] ¬List.scanrM f init (as.toList.extract stop start) =
+            List.scanrM f init (List.take (min start as.size - stop) (List.drop stop as.toList))
+    [prop] ↑(min start as.size - stop) =
+          if ↑stop + -1 * ↑(min start as.size) ≤ 0 then -1 * ↑stop + ↑(min start as.size) else 0
+    [prop] min start as.size = if start ≤ as.size then start else as.size
+    [prop] ↑stop + -1 * ↑(min start as.size) ≤ 0
+    [prop] start ≤ as.size
+  [eqc] True propositions
+    [prop] LawfulMonad m
+    [prop] ↑stop + -1 * ↑(min start as.size) ≤ 0
+    [prop] start ≤ as.size
+  [eqc] False propositions
+    [prop] List.scanrM f init (as.toList.extract stop start) =
+          List.scanrM f init (List.take (min start as.size - stop) (List.drop stop as.toList))
+  [eqc] Equivalence classes
+    [eqc] {start, min start as.size}
+      [eqc] {if start ≤ as.size then start else as.size}
+    [eqc] others
+      [eqc] {↑start, ↑(min start as.size)}
+      [eqc] {↑(min start as.size - stop),
+          if ↑stop + -1 * ↑(min start as.size) ≤ 0 then -1 * ↑stop + ↑(min start as.size) else 0,
+          -1 * ↑stop + ↑(min start as.size)}
+  [cases] Case analyses
+    [cases] [1/2]: if ↑stop + -1 * ↑(min start as.size) ≤ 0 then -1 * ↑stop + ↑(min start as.size) else 0
+      [cases] source: Initial goal
+    [cases] [1/2]: if start ≤ as.size then start else as.size
+      [cases] source: E-matching `Nat.min_def`
+  [ematch] E-matching patterns
+    [thm] List.take_eq_take_iff: [@List.take #3 #1 #2, @List.take _ #0 #2]
+    [thm] List.drop_eq_drop_iff: [@List.drop #3 #1 #2, @List.drop _ #0 #2]
+    [thm] List.extract_zero_right: [@List.extract #2 #1 #0 `[0]]
+    [thm] List.extract_extract: [@List.extract #5 (@List.extract _ #4 #3 #2) #1 #0]
+    [thm] List.take_take: [@List.take #3 #2 (@List.take _ #1 #0)]
+    [thm] List.take_zero: [@List.take #1 `[0] #0]
+    [thm] Rat.min_def: [@min `[Rat] `[Rat.instMin] #1 #0]
+    [thm] Int.min_def: [@min `[Int] `[Int.instMin] #1 #0]
+    [thm] Nat.min_def: [@min `[Nat] `[instMinNat] #1 #0]
+    [thm] eq_empty_of_size_eq_zero: [@size #2 #1]
+    [thm] List.drop_take_self: [@List.drop #1 #2 (@List.take _ #2 #0)]
+    [thm] List.drop_zero: [@List.drop #1 `[0] #0]
+    [thm] le_toList: [@LE.le (List #3) _ (@toList _ #1) (@toList _ #0)]
+    [thm] List.take_add: [@List.take #3 (@HAdd.hAdd `[Nat] `[Nat] `[Nat] `[instHAdd] #1 #0) #2]
+  [cutsat] Assignment satisfying linear constraints
+    [assign] stop := 0
+    [assign] start := 0
+    [assign] as.size := 0
+    [assign] min start as.size := 0
+  [ring] Ring `Int`
+    [basis] Basis
+      [_] ↑(min start as.size) + -1 * ↑start = 0
+  [assoc] Operator `min`
+    [basis] Basis
+      [_] min start as.size = start
+    [properties] Properties
+      [_] commutative
+      [_] idempotent
+[grind] Diagnostics
+  [thm] E-Matching instances
+    [thm] List.drop_eq_drop_iff ↦ 1
+    [thm] List.take_eq_take_iff ↦ 1
+    [thm] Nat.min_def ↦ 1
+error: Lean exited with code 1
+Some required targets logged failures:
+- Batteries.Data.Array.Scan
+error: build failed

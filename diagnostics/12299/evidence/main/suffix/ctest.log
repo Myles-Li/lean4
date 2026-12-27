@@ -1,0 +1,109 @@
+Test project WORK/main/build/release/stage1
+      Start 2512: elab/grind_array_attach.lean
+      Start 2737: elab/grind_lint_array.lean
+ 1/52 Test #2737: elab/grind_lint_array.lean .................   Passed    8.31 sec
+      Start 4133: elab/string_slice.lean
+ 2/52 Test #4133: elab/string_slice.lean .....................   Passed    3.29 sec
+      Start 4061: elab/slice.lean
+ 3/52 Test #2512: elab/grind_array_attach.lean ...............   Passed   11.69 sec
+      Start 1722: elab/bytearray_order.lean
+ 4/52 Test #1722: elab/bytearray_order.lean ..................   Passed    2.22 sec
+      Start 1580: elab/array1.lean
+ 5/52 Test #4061: elab/slice.lean ............................   Passed    2.39 sec
+      Start 1523: elab/PArray_forM.lean
+ 6/52 Test #1580: elab/array1.lean ...........................   Passed    1.13 sec
+      Start 2513: elab/grind_array_set_chain.lean
+ 7/52 Test #1523: elab/PArray_forM.lean ......................   Passed    1.06 sec
+      Start 4062: elab/slice_order.lean
+ 8/52 Test #4062: elab/slice_order.lean ......................   Passed    1.10 sec
+      Start 3970: elab/simpLoopProtection.lean
+ 9/52 Test #2513: elab/grind_array_set_chain.lean ............   Passed    1.33 sec
+      Start 1584: elab/array_isEqvAux.lean
+10/52 Test #3970: elab/simpLoopProtection.lean ...............   Passed    1.42 sec
+      Start 4179: elab/subarray_split.lean
+11/52 Test #1584: elab/array_isEqvAux.lean ...................   Passed    1.29 sec
+      Start 1724: elab/byteslice.lean
+12/52 Test #1724: elab/byteslice.lean ........................   Passed    1.03 sec
+      Start 2250: elab/extract_lets.lean
+13/52 Test #4179: elab/subarray_split.lean ...................   Passed    1.10 sec
+      Start 2945: elab/grind_vector.lean
+14/52 Test #2945: elab/grind_vector.lean .....................   Passed    0.70 sec
+      Start 4026: elab/simple_ground_extraction.lean
+15/52 Test #2250: elab/extract_lets.lean .....................   Passed    0.75 sec
+      Start 1692: elab/bv_extract.lean
+16/52 Test #4026: elab/simple_ground_extraction.lean .........   Passed    0.74 sec
+      Start 3899: elab/sarray.lean
+17/52 Test #1692: elab/bv_extract.lean .......................   Passed    0.74 sec
+      Start 2340: elab/forInPArray.lean
+18/52 Test #3899: elab/sarray.lean ...........................   Passed    0.60 sec
+      Start 1754: elab/cbv_array.lean
+19/52 Test #2340: elab/forInPArray.lean ......................   Passed    0.69 sec
+      Start 4551: elab/vector_mark_linear.lean
+20/52 Test #4551: elab/vector_mark_linear.lean ...............   Passed    0.53 sec
+      Start 3508: elab/matchArrayLit.lean
+21/52 Test #1754: elab/cbv_array.lean ........................   Passed    0.72 sec
+      Start 1719: elab/byteSliceIssue.lean
+22/52 Test #3508: elab/matchArrayLit.lean ....................   Passed    0.58 sec
+      Start 1834: elab/compile_array_exchange.lean
+23/52 Test #1719: elab/byteSliceIssue.lean ...................   Passed    0.66 sec
+      Start 4405: elab/to_array_csimp.lean
+24/52 Test #4405: elab/to_array_csimp.lean ...................   Passed    0.50 sec
+      Start 3646: elab/never_extract.lean
+25/52 Test #1834: elab/compile_array_exchange.lean ...........   Passed    0.64 sec
+      Start 1589: elab/array_simp.lean
+26/52 Test #3646: elab/never_extract.lean ....................   Passed    0.48 sec
+      Start 1723: elab/bytearray_wide_accessors.lean
+27/52 Test #1589: elab/array_simp.lean .......................   Passed    0.57 sec
+      Start 4398: elab/toArrayEq.lean
+28/52 Test #4398: elab/toArrayEq.lean ........................   Passed    0.54 sec
+      Start 3900: elab/sarray_mark_linear.lean
+29/52 Test #1723: elab/bytearray_wide_accessors.lean .........   Passed    0.73 sec
+      Start 2249: elab/extract_array_lit.lean
+30/52 Test #3900: elab/sarray_mark_linear.lean ...............   Passed    0.65 sec
+      Start 3702: elab/parray1.lean
+31/52 Test #2249: elab/extract_array_lit.lean ................   Passed    0.80 sec
+      Start 3757: elab/ppVector.lean
+32/52 Test #3702: elab/parray1.lean ..........................   Passed    0.55 sec
+      Start 1721: elab/bytearray_eq.lean
+33/52 Test #3757: elab/ppVector.lean .........................   Passed    0.39 sec
+      Start 4550: elab/vector_decidable_eq_module.lean
+34/52 Test #4550: elab/vector_decidable_eq_module.lean .......   Passed    0.45 sec
+      Start 3941: elab/simpArrayIdx.lean
+35/52 Test #1721: elab/bytearray_eq.lean .....................   Passed    0.61 sec
+      Start 1586: elab/array_mark_linear.lean
+36/52 Test #3941: elab/simpArrayIdx.lean .....................   Passed    0.50 sec
+      Start 2302: elab/floatarray.lean
+37/52 Test #1586: elab/array_mark_linear.lean ................   Passed    0.54 sec
+      Start 1841: elab/compile_recursive_array_access.lean
+38/52 Test #2302: elab/floatarray.lean .......................   Passed    0.54 sec
+      Start 1720: elab/bytearray.lean
+39/52 Test #1841: elab/compile_recursive_array_access.lean ...   Passed    0.51 sec
+      Start 1581: elab/arrayDecEq.lean
+40/52 Test #1720: elab/bytearray.lean ........................   Passed    0.60 sec
+      Start 1590: elab/array_zipWith_module.lean
+41/52 Test #1581: elab/arrayDecEq.lean .......................   Passed    0.58 sec
+      Start 2229: elab/exposeArrayBack.lean
+42/52 Test #1590: elab/array_zipWith_module.lean .............   Passed    0.47 sec
+      Start 2511: elab/grind_array.lean
+43/52 Test #2229: elab/exposeArrayBack.lean ..................   Passed    0.48 sec
+      Start 3583: elab/missingSizeOfArrayGetThm.lean
+44/52 Test #2511: elab/grind_array.lean ......................   Passed    0.50 sec
+      Start 1582: elab/arrayGetU.lean
+45/52 Test #3583: elab/missingSizeOfArrayGetThm.lean .........   Passed    0.62 sec
+      Start 1585: elab/array_map_module.lean
+46/52 Test #1582: elab/arrayGetU.lean ........................   Passed    0.56 sec
+      Start 1587: elab/array_modify_module.lean
+47/52 Test #1585: elab/array_map_module.lean .................   Passed    0.50 sec
+      Start 2248: elab/extractClosed.lean
+48/52 Test #1587: elab/array_modify_module.lean ..............   Passed    0.51 sec
+      Start 1583: elab/array_decidable_eq_module.lean
+49/52 Test #2248: elab/extractClosed.lean ....................   Passed    0.49 sec
+      Start 3969: elab/simpLoopBug.lean
+50/52 Test #1583: elab/array_decidable_eq_module.lean ........   Passed    0.50 sec
+      Start 1588: elab/array_offn_module.lean
+51/52 Test #3969: elab/simpLoopBug.lean ......................   Passed    0.50 sec
+52/52 Test #1588: elab/array_offn_module.lean ................   Passed    0.47 sec
+
+100% tests passed, 0 tests failed out of 52
+
+Total Test time (real) =  30.47 sec

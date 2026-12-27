@@ -1,0 +1,92 @@
+{
+  "lean": "Lean (version 4.29.0-nightly-2026-02-03, x86_64-unknown-linux-gnu, commit e02a140080b8d7d4b598bffa23fb8bdf6e95e8eb, Release)",
+  "files": [
+    {
+      "file": "HumanEval70.lean",
+      "role": "development",
+      "sha256": "85795c289234d3cb7f546f158d520799fa39d37beba3c509956b09aeb10fc10d",
+      "args": [
+        "-j1"
+      ],
+      "exit": 1,
+      "output": "HumanEval70.lean:6:19: error(lean.invalidField): Invalid field `mergeSort`: The environment does not contain `Array.mergeSort`, so it is not possible to project the field `mergeSort` from an expression\n  xs\nof type `Array Int`\nHumanEval70.lean:7:19: error(lean.invalidField): Invalid field notation: Type of\n  sorted\nis not known; cannot resolve field `size`\n\nHint: Consider replacing the field projection with a call to one of the following:\n  • `Array.size`\n  • `ByteArray.size`\n  • `FloatArray.size`\n  • `ISize.size`\n  • `Int16.size`\n  • `Int32.size`\n  • `Int64.size`\n  • `Int8.size`\n  • `Subarray.size`\n  • `UInt16.size`\n  • `UInt32.size`\n  • `UInt64.size`\n  • `UInt8.size`\n  • `USize.size`\n  • `Vector.size`\n  • `Lean.RArray.size`\n  • `Std.Iter.size`\n  • `Std.IterM.size`\n  • `Std.Rcc.size`\n  • `Std.Rci.size`\n  • `Std.Rco.size`\n  • `Std.Ric.size`\n  • `Std.Rii.size`\n  • `Std.Rio.size`\n  • `Std.Roc.size`\n  • `Std.Roi.size`\n  • `Std.Roo.size`\n  • `Std.Slice.size`\n  • `Std.Iter.Partial.size`\n  • `Std.IterM.Partial.size`\n  • `Std.Legacy.Range.size`\n  • `Std.Rxc.HasSize.size`\n  • `Std.Rxi.HasSize.size`\n  • `Std.Rxo.HasSize.size`\n  • `Std.Slice.SliceSize.size`\nHumanEval70.lean:8:66: error(lean.invalidField): Invalid field notation: Type of\n  sorted\nis not known; cannot resolve field `size`\n\nHint: Consider replacing the field projection with a call to one of the following:\n  • `Array.size`\n  • `ByteArray.size`\n  • `FloatArray.size`\n  • `ISize.size`\n  • `Int16.size`\n  • `Int32.size`\n  • `Int64.size`\n  • `Int8.size`\n  • `Subarray.size`\n  • `UInt16.size`\n  • `UInt32.size`\n  • `UInt64.size`\n  • `UInt8.size`\n  • `USize.size`\n  • `Vector.size`\n  • `Lean.RArray.size`\n  • `Std.Iter.size`\n  • `Std.IterM.size`\n  • `Std.Rcc.size`\n  • `Std.Rci.size`\n  • `Std.Rco.size`\n  • `Std.Ric.size`\n  • `Std.Rii.size`\n  • `Std.Rio.size`\n  • `Std.Roc.size`\n  • `Std.Roi.size`\n  • `Std.Roo.size`\n  • `Std.Slice.size`\n  • `Std.Iter.Partial.size`\n  • `Std.IterM.Partial.size`\n  • `Std.Legacy.Range.size`\n  • `Std.Rxc.HasSize.size`\n  • `Std.Rxi.HasSize.size`\n  • `Std.Rxo.HasSize.size`\n  • `Std.Slice.SliceSize.size`\nHumanEval70.lean:8:36: error: failed to prove index is valid, possible solutions:\n  - Use `have`-expressions to prove the index is valid\n  - Use `a[i]!` notation instead, runtime check is performed, and 'Panic' error message is produced if index is not valid\n  - Use `a[i]?` notation instead, result is an `Option` type\n  - Use `a[i]'h` notation instead, where `h` is a proof that index is valid\nxs : Array Int\nsorted : ?m.1 := sorry\ni : Fin sorry\n⊢ ?m.66 i sorted (↑i / 2)\nHumanEval70.lean:8:59: error: failed to prove index is valid, possible solutions:\n  - Use `have`-expressions to prove the index is valid\n  - Use `a[i]!` notation instead, runtime check is performed, and 'Panic' error message is produced if index is not valid\n  - Use `a[i]?` notation instead, result is an `Option` type\n  - Use `a[i]'h` notation instead, where `h` is a proof that index is valid\nxs : Array Int\nsorted : ?m.1 := sorry\ni : Fin sorry\n⊢ ?m.72 i sorted (sorry - 1 - ↑i / 2)\nHumanEval70.lean:12:63: error: Tactic `native_decide` failed: Could not evaluate decidable instance. Error: cannot evaluate code because '_private.HumanEval70.0.strangeSortArray' uses 'sorry' and/or contains errors\nHumanEval70.lean:13:69: error: Tactic `native_decide` failed: Could not evaluate decidable instance. Error: cannot evaluate code because '_private.HumanEval70.0.strangeSortArray' uses 'sorry' and/or contains errors\nHumanEval70.lean:14:69: error: Tactic `native_decide` failed: Could not evaluate decidable instance. Error: cannot evaluate code because '_private.HumanEval70.0.strangeSortArray' uses 'sorry' and/or contains errors\nHumanEval70.lean:15:75: error: Tactic `native_decide` failed: Could not evaluate decidable instance. Error: cannot evaluate code because '_private.HumanEval70.0.strangeSortArray' uses 'sorry' and/or contains errors\nHumanEval70.lean:16:63: error: Tactic `native_decide` failed: Could not evaluate decidable instance. Error: cannot evaluate code because '_private.HumanEval70.0.strangeSortArray' uses 'sorry' and/or contains errors\nHumanEval70.lean:17:43: error: Tactic `native_decide` failed: Could not evaluate decidable instance. Error: cannot evaluate code because '_private.HumanEval70.0.strangeSortArray' uses 'sorry' and/or contains errors\nHumanEval70.lean:18:87: error: Tactic `native_decide` failed: Could not evaluate decidable instance. Error: cannot evaluate code because '_private.HumanEval70.0.strangeSortArray' uses 'sorry' and/or contains errors\nHumanEval70.lean:19:91: error: Tactic `native_decide` failed: Could not evaluate decidable instance. Error: cannot evaluate code because '_private.HumanEval70.0.strangeSortArray' uses 'sorry' and/or contains errors\nHumanEval70.lean:20:55: error: Tactic `native_decide` failed: Could not evaluate decidable instance. Error: cannot evaluate code because '_private.HumanEval70.0.strangeSortArray' uses 'sorry' and/or contains errors\nHumanEval70.lean:132:7: error(lean.invalidField): Invalid field `mergeSort`: The environment does not contain `Array.mergeSort`, so it is not possible to project the field `mergeSort` from an expression\n  xs\nof type `Array Int`\nHumanEval70.lean:132:42: error(lean.unknownIdentifier): Unknown constant `size_mergeSort`\nHumanEval70.lean:133:13: error(lean.unknownIdentifier): Unknown identifier `mergeSort_eq_toArray_mergeSort_toList`\nHumanEval70.lean:133:2: error: `simp` made no progress\nHumanEval70.lean:144:7: error(lean.invalidField): Invalid field `mergeSort`: The environment does not contain `Array.mergeSort`, so it is not possible to project the field `mergeSort` from an expression\n  xs\nof type `Array Int`\nHumanEval70.lean:144:52: error(lean.unknownIdentifier): Unknown constant `size_mergeSort`\nHumanEval70.lean:145:13: error(lean.unknownIdentifier): Unknown identifier `mergeSort_eq_toArray_mergeSort_toList`\nHumanEval70.lean:145:2: error: `simp` made no progress\nHumanEval70.lean:190:58: error(lean.unknownIdentifier): Unknown identifier `extract_eq_take_drop`\nHumanEval70.lean:190:80: warning: This simp argument is unused:\n  Nat.sub_zero\n\nHint: Omit it from the simp argument list.\n  simp only [Array.take_eq_extract, Array.toList_extract, extract_eq_take_drop, N̵a̵t̵.̵s̵u̵b̵_̵z̵e̵r̵o̵,̵\n  ̵ ̵ ̵ ̵ ̵drop_zero]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nHumanEval70.lean:191:4: warning: This simp argument is unused:\n  drop_zero\n\nHint: Omit it from the simp argument list.\n  simp only [Array.take_eq_extract, Array.toList_extract, extract_eq_take_drop, Nat.sub_zero,̵\n  ̵ ̵ ̵ ̵ ̵d̵r̵o̵p̵_̵z̵e̵r̵o̵]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nHumanEval70.lean:197:58: error(lean.unknownIdentifier): Unknown identifier `extract_eq_drop_take'`\nHumanEval70.lean:198:2: error: Tactic `apply` failed: could not unify the conclusion of `@drop`\n  Pairwise ?R (List.drop ?i ?l)\nwith the goal\n  Pairwise R (xs.toList.extract i xs.size)\n\nNote: The full type of `@drop` is\n  ∀ {α : Type ?u.14534} {R : α → α → Prop} {l : List α} {i : Nat}, Pairwise R l → Pairwise R (List.drop i l)\n\nα : Type u_1\nR : α → α → Prop\ni : Nat\nxs : Array α\nh : Pairwise R xs.toList\n⊢ Pairwise R (xs.toList.extract i xs.size)\nHumanEval70.lean:228:27: error(lean.unknownIdentifier): Unknown constant `Array.mergeSort_empty`\nHumanEval70.lean:228:9: warning: declaration uses `sorry`\nHumanEval70.lean:232:35: error(lean.unknownIdentifier): Unknown constant `Array.mergeSort_singleton`\nHumanEval70.lean:232:35: error(lean.unknownIdentifier): Unknown constant `Array.mergeSort_singleton`\nHumanEval70.lean:235:26: error(lean.invalidField): Invalid field `mergeSort`: The environment does not contain `Array.mergeSort`, so it is not possible to project the field `mergeSort` from an expression\n  xs.erase (xs.max h)\nof type `Array Int`\nHumanEval70.lean:235:41: error(lean.invalidField): Invalid field `mergeSort`: The environment does not contain `Array.mergeSort`, so it is not possible to project the field `mergeSort` from an expression\n  xs\nof type `Array Int`\nHumanEval70.lean:256:26: error(lean.invalidField): Invalid field `mergeSort`: The environment does not contain `Array.mergeSort`, so it is not possible to project the field `mergeSort` from an expression\n  xs.erase (xs.min h)\nof type `Array Int`\nHumanEval70.lean:256:41: error(lean.invalidField): Invalid field `mergeSort`: The environment does not contain `Array.mergeSort`, so it is not possible to project the field `mergeSort` from an expression\n  xs\nof type `Array Int`\nHumanEval70.lean:276:44: error: unsolved goals\nxs : Array Int\n⊢ (sorry xs).size = xs.size\nHumanEval70.lean:277:8: warning: declaration uses `sorry`\nHumanEval70.lean:292:18: error(lean.unknownIdentifier): Unknown constant `Array.getElem_zero_mergeSort`\nHumanEval70.lean:294:12: error(lean.unknownIdentifier): Unknown constant `Array.getElem_size_sub_one_mergeSort`\nHumanEval70.lean:308:27: error(lean.invalidField): Invalid field `mergeSort`: The environment does not contain `Array.mergeSort`, so it is not possible to project the field `mergeSort` from an expression\n  withoutMinMax\nof type `Array Int`\nHumanEval70.lean:308:42: error(lean.invalidField): Invalid field `mergeSort`: The environment does not contain `Array.mergeSort`, so it is not possible to project the field `mergeSort` from an expression\n  xs\nof type `Array Int`\nHumanEval70.lean:287:10: warning: declaration uses `sorry`\n",
+      "warnings": 5,
+      "errors": 37
+    },
+    {
+      "file": "OldCount.lean",
+      "role": "adaptation",
+      "sha256": "375ac2e4c60db9b87431a71e585a595043e41cea9b6ced41a65260b68c5a5582",
+      "args": [
+        "-j1"
+      ],
+      "exit": 0,
+      "output": "'Array.count_drop_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "OldCount.lean",
+      "role": "strict",
+      "sha256": "375ac2e4c60db9b87431a71e585a595043e41cea9b6ced41a65260b68c5a5582",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 0,
+      "output": "'Array.count_drop_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "ShortCount.lean",
+      "role": "adaptation",
+      "sha256": "25198d2df2a5539090dfd0c1bb09f4445b49689acf4b701dc3fd23c986e0ab00",
+      "args": [
+        "-j1"
+      ],
+      "exit": 1,
+      "output": "ShortCount.lean:7:76: error: unsolved goals\nα : Type u_1\ninst✝ : BEq α\nxs : Array α\na : α\nthis : List.count a xs.toList.tail = List.count a xs.toList - if (xs.toList.head? == some a) = true then 1 else 0\n⊢ List.count a (List.take (xs.size - 1) xs.toList.tail) =\n    List.count a xs.toList - if (xs[0]? == some a) = true then 1 else 0\nShortCount.lean:9:24: warning: This simp argument is unused:\n  this\n\nHint: Omit it from the simp argument list.\n  simp [← count_toList, t̵hi̵s̵,̵ ̵h̵ead?_toList]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nShortCount.lean:9:30: warning: This simp argument is unused:\n  head?_toList\n\nHint: Omit it from the simp argument list.\n  simp [← count_toList, this,̵ ̵h̵e̵a̵d̵?̵_̵t̵o̵L̵i̵s̵t̵]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n'Array.count_drop_one' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "warnings": 2,
+      "errors": 1
+    },
+    {
+      "file": "ShortCount.lean",
+      "role": "strict",
+      "sha256": "25198d2df2a5539090dfd0c1bb09f4445b49689acf4b701dc3fd23c986e0ab00",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 1,
+      "output": "ShortCount.lean:7:76: error: unsolved goals\nα : Type u_1\ninst✝ : BEq α\nxs : Array α\na : α\nthis : List.count a xs.toList.tail = List.count a xs.toList - if (xs.toList.head? == some a) = true then 1 else 0\n⊢ List.count a (List.take (xs.size - 1) xs.toList.tail) =\n    List.count a xs.toList - if (xs[0]? == some a) = true then 1 else 0\nShortCount.lean:9:24: error: This simp argument is unused:\n  this\n\nHint: Omit it from the simp argument list.\n  simp [← count_toList, t̵hi̵s̵,̵ ̵h̵ead?_toList]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nShortCount.lean:9:30: error: This simp argument is unused:\n  head?_toList\n\nHint: Omit it from the simp argument list.\n  simp [← count_toList, this,̵ ̵h̵e̵a̵d̵?̵_̵t̵o̵L̵i̵s̵t̵]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n'Array.count_drop_one' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 3
+    },
+    {
+      "file": "StableCount.lean",
+      "role": "adaptation",
+      "sha256": "51718cfd72a2bfac9e966a55772c6cd47a346fa520c85660610fe93b5efbaa8b",
+      "args": [
+        "-j1"
+      ],
+      "exit": 0,
+      "output": "'Array.count_drop_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "StableCount.lean",
+      "role": "strict",
+      "sha256": "51718cfd72a2bfac9e966a55772c6cd47a346fa520c85660610fe93b5efbaa8b",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 0,
+      "output": "'Array.count_drop_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    }
+  ]
+}

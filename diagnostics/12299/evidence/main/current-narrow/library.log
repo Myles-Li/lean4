@@ -1,0 +1,280 @@
+✔ [5/421] Built Batteries.Classes.RatCast (238ms)
+✔ [6/421] Built Batteries.Classes.SatisfiesM (184ms)
+✔ [7/421] Built Batteries.Util.LibraryNote (509ms)
+✔ [8/421] Built Batteries.Lean.Position (418ms)
+✔ [11/421] Built Batteries.CodeAction.Attr (807ms)
+✔ [12/421] Built Batteries.Control.Lemmas (307ms)
+✔ [14/421] Built Batteries.Data.Array.Init.Lemmas (194ms)
+✔ [15/421] Built Batteries.Data.Array.Match (179ms)
+✔ [16/421] Built Batteries.Control.LawfulMonadState (1.3s)
+✔ [17/421] Built Batteries.Data.Array.Monadic (194ms)
+✔ [18/421] Built Batteries.Data.Array.Merge (1.4s)
+✔ [19/421] Built Batteries.Data.Array.Pairwise (434ms)
+✔ [20/421] Built Batteries.Data.AssocList.Basic (1.8s)
+✔ [21/421] Built Batteries.Data.Array.QSort (4.1s)
+✔ [22/421] Built Batteries.Data.BinaryHeap.Basic (2.2s)
+✔ [23/421] Built Batteries.Data.BitVec.Basic (225ms)
+✖ [24/421] Building Batteries.Data.Bool (195ms)
+trace: .> LEAN_PATH=WORK/work/.lake/build/lib/lean TOOL/bin/lean WORK/work/Batteries/Data/Bool.lean -o WORK/work/.lake/build/lib/lean/Batteries/Data/Bool.olean -i WORK/work/.lake/build/lib/lean/Batteries/Data/Bool.ilean -c WORK/work/.lake/build/ir/Batteries/Data/Bool.c --setup WORK/work/.lake/build/ir/Batteries/Data/Bool.setup.json --json
+error: Batteries/Data/Bool.lean:21:2: `rel` is not a field of structure `WellFoundedRelation`
+error: Batteries/Data/Bool.lean:22:2: `wf` is not a field of structure `WellFoundedRelation`
+error: Batteries/Data/Bool.lean:20:45: Fields missing: `Rel`, `wellFounded`
+error: Batteries/Data/Bool.lean:29:2: `rel` is not a field of structure `WellFoundedRelation`
+error: Batteries/Data/Bool.lean:30:2: `wf` is not a field of structure `WellFoundedRelation`
+error: Batteries/Data/Bool.lean:28:45: Fields missing: `Rel`, `wellFounded`
+✔ [26/421] Built Batteries.Data.Nat.Basic (453ms)
+✔ [27/421] Built Batteries.Data.ByteSlice (415ms)
+✔ [28/421] Built Batteries.Data.ByteArray (808ms)
+✔ [29/421] Built Batteries.Data.DList.Basic (384ms)
+✔ [30/421] Built Batteries.Data.Except (446ms)
+✔ [31/421] Built Batteries.Data.Float.Basic (579ms)
+✔ [32/421] Built Batteries.Data.Float.Convert (320ms)
+✖ [33/421] Building Batteries.Data.Float.Bits (670ms)
+trace: .> LEAN_PATH=WORK/work/.lake/build/lib/lean TOOL/bin/lean WORK/work/Batteries/Data/Float/Bits.lean -o WORK/work/.lake/build/lib/lean/Batteries/Data/Float/Bits.olean -i WORK/work/.lake/build/lib/lean/Batteries/Data/Float/Bits.ilean -c WORK/work/.lake/build/ir/Batteries/Data/Float/Bits.c --setup WORK/work/.lake/build/ir/Batteries/Data/Float/Bits.setup.json --json
+error: Batteries/Data/Float/Bits.lean:65:21: `Float.signBit` has already been declared
+error: Batteries/Data/Float/Bits.lean:73:21: `Float.copySign` has already been declared
+error: Batteries/Data/Float/Bits.lean:200:48: `Float32.signBit` has already been declared
+error: Batteries/Data/Float/Bits.lean:203:49: `Float32.copySign` has already been declared
+✔ [35/421] Built Batteries.Data.Float.ErrorFree (229ms)
+✔ [36/421] Built Batteries.Data.Float.Lemmas.Basic (1.8s)
+✔ [37/421] Built Batteries.Data.FloatArray (458ms)
+✔ [38/421] Built Batteries.Lean.HashMap (392ms)
+✔ [39/421] Built Batteries.Data.List.ArrayMap (263ms)
+✔ [40/421] Built Batteries.Data.List.Init.Lemmas (208ms)
+✔ [41/421] Built Batteries.Data.Float.Lemmas.Round (4.2s)
+✔ [42/421] Built Batteries.Data.List.Interleave (1.7s)
+✔ [43/421] Built Batteries.Data.List.Matcher (316ms)
+✔ [44/421] Built Batteries.Data.List.Monadic (259ms)
+✔ [45/421] Built Batteries.Data.NameSet (338ms)
+✔ [46/421] Built Batteries.Data.Nat.Bitwise.Lemmas (393ms)
+✔ [47/421] Built Batteries.Data.RBMap.Alter (324ms)
+✔ [48/421] Built Batteries.Data.RBMap.Basic (195ms)
+✔ [49/421] Built Batteries.Data.RBMap.Depth (235ms)
+✔ [50/421] Built Batteries.Data.RBMap.Lemmas (177ms)
+✔ [51/421] Built Batteries.Data.RBMap.WF (194ms)
+✔ [52/421] Built Batteries.Data.Random.MersenneTwister (196ms)
+✔ [53/421] Built Batteries.Data.Range.Lemmas (180ms)
+✔ [54/421] Built Batteries.Data.RunningStats (295ms)
+✔ [55/421] Built Batteries.Data.String.AsciiCasing (214ms)
+✔ [56/421] Built Batteries.Data.Stream (806ms)
+✔ [57/421] Built Batteries.Data.String.Basic (415ms)
+✔ [58/421] Built Batteries.Data.String.Matcher (188ms)
+✔ [59/421] Built Batteries.Util.Panic (281ms)
+✔ [60/421] Built Batteries.Data.Vector.Monadic (167ms)
+✔ [61/421] Built Batteries.Lean.TagAttribute (278ms)
+✔ [62/421] Built Batteries.Data.String.Legacy (1.3s)
+✔ [63/421] Built Batteries.Lean.EStateM (753ms)
+✔ [64/421] Built Batteries.Lean.Expr (572ms)
+✔ [65/421] Built Batteries.Lean.HashSet (288ms)
+✔ [66/421] Built Batteries.Lean.IO.Process (266ms)
+✔ [67/421] Built Batteries.Lean.LawfulMonad (339ms)
+✔ [68/421] Built Batteries.Lean.Meta.Expr (225ms)
+✔ [69/421] Built Batteries.Lean.LawfulMonadLift (433ms)
+✔ [70/421] Built Batteries.Lean.PersistentHashMap (323ms)
+✔ [71/421] Built Batteries.Lean.Meta.Inaccessible (392ms)
+✔ [72/421] Built Batteries.Lean.MonadBacktrack (209ms)
+✔ [73/421] Built Batteries.Lean.Meta.UnusedNames (449ms)
+✔ [74/421] Built Batteries.Lean.Meta.Simp (684ms)
+✔ [75/421] Built Batteries.Lean.NameMapAttribute (490ms)
+✔ [76/421] Built Batteries.Lean.PersistentHashSet (365ms)
+✔ [77/421] Built Batteries.Lean.SatisfiesM (187ms)
+✔ [78/421] Built Batteries.Lean.Syntax (219ms)
+✔ [79/421] Built Batteries.Lean.System.IO (263ms)
+✔ [80/421] Built Batteries.Tactic.Unreachable (339ms)
+✔ [81/421] Built Batteries.Recycling.MonadSatisfying (171ms)
+✔ [82/421] Built Batteries.Recycling.RBTree (196ms)
+✔ [83/421] Built Batteries.Tactic.Case (1.5s)
+✔ [84/421] Built Batteries.Tactic.Trans (2.2s)
+✔ [85/421] Built Batteries.Util.Incremental (653ms)
+✔ [86/421] Built Batteries.Tactic.Congr (979ms)
+✔ [87/421] Built Batteries.Tactic.Exact (323ms)
+✔ [88/421] Built Batteries.Util.Eval (693ms)
+✔ [89/421] Built Batteries.Tactic.Instances (868ms)
+✔ [90/421] Built Batteries.Tactic.Lemma (908ms)
+✔ [91/421] Built Batteries.Tactic.NoMatch (886ms)
+✔ [92/421] Built Batteries.Tactic.OpenPrivate (1.3s)
+✔ [93/421] Built Batteries.Tactic.PermuteGoals (717ms)
+✔ [94/421] Built Batteries.Tactic.PrintOpaques (664ms)
+✔ [95/421] Built Batteries.Tactic.PrintDependents (929ms)
+✔ [96/421] Built Batteries.Tactic.ShowUnused (817ms)
+✔ [97/421] Built Batteries.Util.Cache (659ms)
+✔ [98/421] Built Batteries.Tactic.SqueezeScope (1.0s)
+✔ [99/421] Built Batteries.Util.ExtendedBinder (697ms)
+✔ [197/421] Built Batteries.Util.Pickle (257ms)
+✔ [198/421] Built Batteries.Util.HexFloat (863ms)
+✔ [200/421] Built Batteries.Data.Nat.Digits (2.2s)
+✔ [201/421] Built Batteries.Data.Nat.Bisect (2.9s)
+✔ [202/421] Built Batteries.Classes.Cast (259ms)
+✔ [205/421] Built Batteries.Data.List.Pairwise (422ms)
+✔ [206/421] Built Batteries.Control.AlternativeMonad (751ms)
+✔ [207/421] Built Batteries.Tactic.HelpCmd (2.9s)
+✔ [208/421] Built Batteries.CodeAction.Basic (660ms)
+✔ [209/421] Built Batteries.Control.OptionT (486ms)
+✔ [210/421] Built Batteries.Data.AssocList.Lemmas (1.5s)
+✔ [211/421] Built Batteries.CodeAction.Misc (3.3s)
+⚠ [212/421] Built Batteries.Data.Nat.Lemmas (1.6s)
+warning: Batteries/Data/Nat/Lemmas.lean:53:21: `WellFoundedRelation.wf` has been deprecated: Use `WellFoundedRelation.wellFounded` instead
+
+Hint: Replace the deprecated name:
+  WellFoundedRelation.wf̵e̲l̲l̲F̲o̲u̲n̲d̲e̲d̲
+✔ [213/421] Built Batteries.Data.DList.Lemmas (362ms)
+✔ [214/421] Built Batteries.Lean.Except (192ms)
+✔ [215/421] Built Batteries.Lean.Json (256ms)
+✔ [216/421] Built Batteries.Lean.Float (318ms)
+✔ [217/421] Built Batteries.Data.Float.Rat (268ms)
+✔ [218/421] Built Batteries.Data.Float.Lemmas.Pack (2.8s)
+✔ [219/421] Built Batteries.Data.BinaryHeap.WF (9.2s)
+✔ [220/421] Built Batteries.Data.Float.Lemmas.Arithmetic (3.2s)
+✔ [221/421] Built Batteries.Data.HashMap.Basic (231ms)
+✔ [222/421] Built Batteries.Data.Nat.Bitwise (260ms)
+✔ [223/421] Built Batteries.Data.RBMap (233ms)
+✔ [224/421] Built Batteries.Data.Random (232ms)
+✔ [225/421] Built Batteries.Data.Range (208ms)
+✔ [226/421] Built Batteries.Lean.AttributeExtra (452ms)
+✔ [227/421] Built Batteries.Lean.Meta.DiscrTree (331ms)
+✔ [228/421] Built Batteries.Linter.UnreachableTactic (837ms)
+✔ [229/421] Built Batteries.Logic.Equiv (670ms)
+✔ [260/421] Built Batteries.Tactic.GeneralizeProofs (3.8s)
+✔ [265/421] Built Batteries.Tactic.DoCommand (2.3s)
+✔ [266/421] Built Batteries.Data.PairingHeap (1.5s)
+✔ [268/421] Built Batteries.Data.Char.Basic (1.1s)
+✔ [269/421] Built Batteries.Logic (407ms)
+✔ [270/421] Built Batteries.Linter.Basic (1.6s)
+✔ [271/421] Built Batteries.Control.ForInStep (271ms)
+✔ [273/421] Built Batteries.Lean.Meta.Basic (607ms)
+✔ [274/421] Built Batteries.Data.MLList.Basic (1.5s)
+✔ [275/421] Built Batteries.Data.AssocList (188ms)
+✔ [276/421] Built Batteries.Data.BinomialHeap.Basic (5.1s)
+✔ [277/421] Built Batteries.Data.Int (340ms)
+✔ [278/421] Built Batteries.CodeAction.Match (1.3s)
+✔ [279/421] Built Batteries.Data.Fin.Basic (760ms)
+✔ [280/421] Built Batteries.Data.Fin.OfBits (234ms)
+✔ [281/421] Built Batteries.Data.DList (204ms)
+✔ [282/421] Built Batteries.Data.HashMap (186ms)
+✔ [283/421] Built Batteries.Data.Rat.Float (178ms)
+✔ [284/421] Built Batteries.Data.Nat (169ms)
+✔ [304/421] Built Batteries.Linter.UnnecessarySeqFocus (3.5s)
+✔ [307/421] Built Batteries.Data.Vector.Basic (3.3s)
+⚠ [308/421] Built Batteries.Data.Char.AsciiCasing (1.3s)
+warning: Batteries/Data/Char/AsciiCasing.lean:154:42: `Equivalence` has been deprecated: Use `Std.Equiv` instead
+
+Hint: Replace the deprecated name:
+  S̲t̲d̲.̲Equiva̵l̵e̵n̵c̵e̵
+✔ [309/421] Built Batteries.Tactic.Lint.Basic (218ms)
+✔ [310/421] Built Batteries.Data.Float.Lemmas.Order (8.8s)
+✔ [311/421] Built Batteries.Linter.TypeClass (583ms)
+✔ [312/421] Built Batteries.Linter.Simp (1.6s)
+✔ [313/421] Built Batteries.Linter.Misc (1.1s)
+✔ [314/421] Built Batteries.Linter.Frontend (2.0s)
+✔ [315/421] Built Batteries.Data.List.Count (1.0s)
+✔ [316/421] Built Batteries.Lean.Meta.SavedState (741ms)
+✔ [317/421] Built Batteries.Lean.Meta.InstantiateMVars (347ms)
+✔ [318/421] Built Batteries.Data.MLList.Heartbeats (257ms)
+✔ [319/421] Built Batteries.Data.MLList.IO (319ms)
+✔ [320/421] Built Batteries.Data.List.Perm (2.2s)
+✔ [321/421] Built Batteries.Data.BinomialHeap.Lemmas (378ms)
+✔ [322/421] Built Batteries.CodeAction (280ms)
+✔ [323/421] Built Batteries.Data.Fin.Lemmas (2.8s)
+✔ [324/421] Built Batteries.Data.Fin.Fold (1.3s)
+✔ [325/421] Built Batteries.Data.BitVec.Lemmas (1.3s)
+✔ [341/421] Built Batteries.Data.Rat (183ms)
+✔ [350/421] Built Batteries.Data.Char (186ms)
+✔ [351/421] Built Batteries.Data.Float.Lemmas.Finite (1.4s)
+✔ [352/421] Built Batteries.Data.OrderedAssocList (8.2s)
+✔ [353/421] Built Batteries.Tactic.Lint.TypeClass (213ms)
+✔ [354/421] Built Batteries.Tactic.Lint.Simp (229ms)
+✔ [355/421] Built Batteries.Tactic.Lint.Misc (345ms)
+✔ [356/421] Built Batteries.Lean.Util.EnvSearch (923ms)
+✔ [357/421] Built Batteries.Data.UnionFind.Basic (4.7s)
+✔ [358/421] Built Batteries.Data.String.Lemmas (6.3s)
+✔ [359/421] Built Batteries.Control.Nondet.Basic (634ms)
+✔ [360/421] Built Batteries.Linter (231ms)
+✔ [361/421] Built Batteries.Tactic.Lint.Frontend (233ms)
+✔ [362/421] Built Batteries.Data.MLList (188ms)
+✔ [363/421] Built Batteries.Data.BinomialHeap (183ms)
+✔ [364/421] Built Batteries.Util.ProofWanted (4.7s)
+✔ [369/421] Built Batteries.Data.BitVec (177ms)
+⚠ [383/421] Built Batteries.Data.Fin.Coding (3.3s)
+warning: Batteries/Data/Fin/Coding.lean:438:52: `Setoid.r` has been deprecated: Use `Setoid.Rel` instead
+
+Hint: Replace the deprecated name:
+  r̵R̲e̲l̲
+warning: Batteries/Data/Fin/Coding.lean:439:34: `Setoid.r` has been deprecated: Use `Setoid.Rel` instead
+
+Hint: Replace the deprecated name:
+  r̵R̲e̲l̲
+warning: Batteries/Data/Fin/Coding.lean:442:33: `Setoid.r` has been deprecated: Use `Setoid.Rel` instead
+
+Hint: Replace the deprecated name:
+  r̵R̲e̲l̲
+warning: Batteries/Data/Fin/Coding.lean:449:67: `Setoid.r` has been deprecated: Use `Setoid.Rel` instead
+
+Hint: Replace the deprecated name:
+  r̵R̲e̲l̲
+warning: Batteries/Data/Fin/Coding.lean:450:6: `Setoid.r` has been deprecated: Use `Setoid.Rel` instead
+
+Hint: Replace the deprecated name:
+  r̵R̲e̲l̲
+warning: Batteries/Data/Fin/Coding.lean:461:67: `Setoid.r` has been deprecated: Use `Setoid.Rel` instead
+
+Hint: Replace the deprecated name:
+  r̵R̲e̲l̲
+warning: Batteries/Data/Fin/Coding.lean:462:6: `Setoid.r` has been deprecated: Use `Setoid.Rel` instead
+
+Hint: Replace the deprecated name:
+  r̵R̲e̲l̲
+warning: Batteries/Data/Fin/Coding.lean:464:73: `Setoid.r` has been deprecated: Use `Setoid.Rel` instead
+
+Hint: Replace the deprecated name:
+  r̵R̲e̲l̲
+warning: Batteries/Data/Fin/Coding.lean:464:83: `Setoid.r` has been deprecated: Use `Setoid.Rel` instead
+
+Hint: Replace the deprecated name:
+  r̵R̲e̲l̲
+warning: Batteries/Data/Fin/Coding.lean:466:28: `Setoid.r` has been deprecated: Use `Setoid.Rel` instead
+
+Hint: Replace the deprecated name:
+  r̵R̲e̲l̲
+warning: Batteries/Data/Fin/Coding.lean:466:50: `Setoid.r` has been deprecated: Use `Setoid.Rel` instead
+
+Hint: Replace the deprecated name:
+  r̵R̲e̲l̲
+warning: Batteries/Data/Fin/Coding.lean:491:69: `Setoid.r` has been deprecated: Use `Setoid.Rel` instead
+
+Hint: Replace the deprecated name:
+  r̵R̲e̲l̲
+warning: Batteries/Data/Fin/Coding.lean:497:56: `Setoid.r` has been deprecated: Use `Setoid.Rel` instead
+
+Hint: Replace the deprecated name:
+  r̵R̲e̲l̲
+warning: Batteries/Data/Fin/Coding.lean:505:56: `Setoid.r` has been deprecated: Use `Setoid.Rel` instead
+
+Hint: Replace the deprecated name:
+  r̵R̲e̲l̲
+warning: Batteries/Data/Fin/Coding.lean:509:83: `Setoid.r` has been deprecated: Use `Setoid.Rel` instead
+
+Hint: Replace the deprecated name:
+  r̵R̲e̲l̲
+warning: Batteries/Data/Fin/Coding.lean:516:83: `Setoid.r` has been deprecated: Use `Setoid.Rel` instead
+
+Hint: Replace the deprecated name:
+  r̵R̲e̲l̲
+✔ [384/421] Built Batteries.Data.Float.Lemmas (182ms)
+✔ [385/421] Built Batteries.Data.UnionFind.Lemmas (989ms)
+✔ [386/421] Built Batteries.Data.String (174ms)
+✔ [387/421] Built Batteries.Tactic.PrintPrefix (1.3s)
+✔ [388/421] Built Batteries.Tactic.Lint (239ms)
+✔ [397/421] Built Batteries.Tactic.Basic (240ms)
+✔ [400/421] Built Batteries.Data.Array (261ms)
+✔ [401/421] Built Batteries.Data.List.Scan (2.1s)
+✔ [402/421] Built Batteries.Data.Fin (329ms)
+✔ [404/421] Built Batteries.Data.Vector.Lemmas (2.4s)
+✔ [408/421] Built Batteries.Data.UnionFind (277ms)
+✔ [411/421] Built Batteries.Data.List (184ms)
+✔ [413/421] Built Batteries.Data.Vector (162ms)
+✔ [415/421] Built Batteries.Data.BinaryHeap.Lemmas (3.9s)
+✔ [417/421] Built Batteries.Data.BinaryHeap (165ms)
+Some required targets logged failures:
+- Batteries.Data.Bool
+- Batteries.Data.Float.Bits
+error: build failed

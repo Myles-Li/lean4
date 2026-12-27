@@ -1,0 +1,7 @@
+Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)
+Lake version 5.0.0-src (Lean version 4.39.0, commit )
+c4a0e80c9ac7e8cb91e33a740a1441e22fbd09d09a6c3d1b22d307a8db9fa75d  src/lean/Init/Data/Array/Lemmas.lean
+8f7b30a558379c1194647c9f4a5af0a894617242cd0f3078c2579f677cd15c0e  lib/lean/Init/Data/Array/Lemmas.olean
+110d3a122d653e2b1e0c9ffc5423b44f8e4a0df387dd92fc37b78e8bc352ef1f  lib/lean/Init/Data/Array/Lemmas.olean.private
+c3b6191fe68fa3a2d1afd1796c555b5f1410f0d64145016c9a4ebd942a53a5cb  bin/lean
+522bd75729528df294ae80c78e784d56c990df8734d49f56122c2d2d5ced7e69  bin/lake

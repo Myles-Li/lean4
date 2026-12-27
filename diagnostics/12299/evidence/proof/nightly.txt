@@ -1,0 +1,143 @@
+Specification SHA-256 (LF) 8c180df3fac99450ffce43e50408946a96f2bb680beb197a0f05d59d81eb0dc8
+Solution SHA-256 (LF) 38d0be198784236e3568626140d32680643a8f4b2b579eda8590cd07d6e653f9
+Fusion specification SHA-256 (LF) 07a98877911ddf50c2698baac93e4b496c178539ff944809cd8f7352356918cf
+Fusion solution SHA-256 (LF) f4d9ac13a850bce6fd1c020d4c506835f7cc5e0c072b193d3eeacc7385622bf2
+$ lean --version
+Lean (version 4.39.0-nightly-2026-12-26, x86_64-unknown-linux-gnu, commit 7ce91483473c10498e939add51e96b26f0008bbb, Release)
+Exit 0
+$ lean -j1 -o SliceProof.olean SliceProof.lean
+'Slice12299.loop' depends on axioms: [propext]
+'Slice12299.semantics' depends on axioms: [propext]
+'Slice12299.boundary' depends on axioms: [propext]
+'Slice12299.words' depends on axioms: [propext]
+'Slice12299.weakBoundary' depends on axioms: [propext]
+'Slice12299.accepted' depends on axioms: [propext]
+Exit 0
+$ lean -j1 -o SliceFusion.olean SliceFusion.lean
+'Slice12299.compose' depends on axioms: [propext]
+'Slice12299.fused' depends on axioms: [propext]
+'Slice12299.fuseAll' depends on axioms: [propext]
+'Slice12299.migrations' depends on axioms: [propext]
+Exit 0
+Negative control A. The fixed target must reject the restricted answer.
+$ lean -j1 -o WrongAnswer.olean WrongAnswer.lean
+WrongAnswer.lean:333:44: error: Application type mismatch: The argument
+  weakBoundary
+has type
+  WeakBoundaryClaim
+but is expected to have type
+  BoundaryClaim
+in the application
+  And.intro weakBoundary
+'Slice12299.loop' depends on axioms: [propext]
+'Slice12299.semantics' depends on axioms: [propext]
+'Slice12299.boundary' depends on axioms: [propext]
+'Slice12299.words' depends on axioms: [propext]
+'Slice12299.weakBoundary' depends on axioms: [propext]
+'Slice12299.accepted' depends on axioms: [propext, sorryAx]
+Exit 1
+Negative control B. The weaker target compiles on its own.
+$ lean -j1 -o Weak.olean Weak.lean
+'Slice12299.loop' depends on axioms: [propext]
+'Slice12299.semantics' depends on axioms: [propext]
+'Slice12299.boundary' depends on axioms: [propext]
+'Slice12299.words' depends on axioms: [propext]
+'Slice12299.weakBoundary' depends on axioms: [propext]
+'Slice12299.accepted' depends on axioms: [propext]
+Exit 0
+$ lean -j1 -o Challenge.olean Challenge.lean
+Exit 0
+$ leanexport Challenge -- Slice12299.accepted > Challenge.ndjson
+Export bytes 439549 SHA-256 91325440676b79e355e2b00bd99c088ff994721e830b88cfbe7401e6ed348979
+Exit 0
+$ leanexport Weak -- Slice12299.accepted > Weak.ndjson
+Export bytes 1495229 SHA-256 9ab8b0dfc86cafa16d6eba8076963e921559486c30f51521e8f2aaf9fd209db7
+Exit 0
+$ con-leche --verified --jobs=1 --compare Challenge.ndjson Weak.ndjson
+con-leche: stats: phases: parse 0.0s (index 0.0s), check 0.1s
+con-leche: stats: check (one worker): 0.172s wall, 1 worker, 510 records, busy 0.170s (99.1%)
+con-leche: stats: peak RSS 0.03 GiB
+con-leche: stats: phases: parse 0.2s (index 0.0s), check 0.0s
+con-leche: stats: check (one worker): 0.046s wall, 1 worker, 188 records, busy 0.045s (98.3%)
+con-leche: stats: peak RSS 0.03 GiB
+con-leche: invalid: axiom Slice12299.accepted is not justified by the solution: the solution's Slice12299.accepted has another type [at axiom Slice12299.accepted, fold position 187] (--verified) t=0.2s
+Exit 1
+$ con-ron --verified --jobs=1 --compare Challenge.ndjson Weak.ndjson
+con-ron: rejected: axiom Slice12299.accepted is not justified by the solution: the solution's Slice12299.accepted has another type [at axiom Slice12299.accepted, fold position 187] (--verified) t=0.337s
+Exit 1
+Negative control C. The fusion target must reject a five-step limit.
+$ lean -j1 -o Short.olean Short.lean
+'Slice12299.compose' depends on axioms: [propext]
+'Slice12299.fused' depends on axioms: [propext]
+'Slice12299.fuseAll' depends on axioms: [propext]
+'Slice12299.migrations' depends on axioms: [propext]
+Short.lean:163:38: error: Type mismatch
+  short
+has type
+  ShortClaim
+but is expected to have type
+  FusionClaim
+Exit 1
+Rebuild the original solutions.
+$ lean -j1 -o SliceProof.olean SliceProof.lean
+'Slice12299.loop' depends on axioms: [propext]
+'Slice12299.semantics' depends on axioms: [propext]
+'Slice12299.boundary' depends on axioms: [propext]
+'Slice12299.words' depends on axioms: [propext]
+'Slice12299.weakBoundary' depends on axioms: [propext]
+'Slice12299.accepted' depends on axioms: [propext]
+Exit 0
+$ lean -j1 -o SliceFusion.olean SliceFusion.lean
+'Slice12299.compose' depends on axioms: [propext]
+'Slice12299.fused' depends on axioms: [propext]
+'Slice12299.fuseAll' depends on axioms: [propext]
+'Slice12299.migrations' depends on axioms: [propext]
+Exit 0
+$ leanexport SliceProof -- Slice12299.accepted > SliceProof.ndjson
+Export bytes 1492697 SHA-256 ce83fe19114f2108a185171d9735769da1672115633f22d1f0cfad1e2251ead6
+Exit 0
+$ leanchecker --silent --from-export SliceProof.ndjson
+Exit 0
+$ leanchecker-paranoid --silent --from-export SliceProof.ndjson
+Exit 0
+$ con-leche --verified --jobs=1 --compare Challenge.ndjson SliceProof.ndjson
+con-leche: stats: phases: parse 0.0s (index 0.0s), check 0.1s
+con-leche: stats: check (one worker): 0.182s wall, 1 worker, 509 records, busy 0.180s (99.0%)
+con-leche: stats: peak RSS 0.03 GiB
+con-leche: stats: phases: parse 0.2s (index 0.0s), check 0.0s
+con-leche: stats: check (one worker): 0.051s wall, 1 worker, 188 records, busy 0.050s (98.1%)
+con-leche: stats: peak RSS 0.03 GiB
+con-leche: accepted 187 declarations, 1 axioms justified by the solution SliceProof.ndjson (508 declarations accepted) (--verified)
+con-leche: axiom Slice12299.accepted justified by the solution
+Exit 0
+$ con-ron --verified --jobs=1 --compare Challenge.ndjson SliceProof.ndjson
+con-ron: accepted 187 declarations, 1 axioms justified by the solution SliceProof.ndjson (508 declarations accepted) (--verified)
+con-ron: axiom Slice12299.accepted justified by the solution
+Exit 0
+$ lean -j1 -o FusionChallenge.olean FusionChallenge.lean
+Exit 0
+$ leanexport FusionChallenge -- Slice12299.fused > FusionChallenge.ndjson
+Export bytes 424558 SHA-256 4eb0927a5723c1fb25d4e7fdbbcaa5d5decb26aa3cab53d5e33644ed87c4a3fa
+Exit 0
+$ leanexport SliceFusion -- Slice12299.fused Slice12299.migrations > SliceFusion.ndjson
+Export bytes 2346552 SHA-256 d408c50234e1494f766738096f92972ad579b1519557b1a43edb33ec560a79d1
+Exit 0
+$ leanchecker --silent --from-export SliceFusion.ndjson
+Exit 0
+$ leanchecker-paranoid --silent --from-export SliceFusion.ndjson
+Exit 0
+$ con-leche --verified --jobs=1 --compare FusionChallenge.ndjson SliceFusion.ndjson
+con-leche: stats: phases: parse 0.0s (index 0.0s), check 0.3s
+con-leche: stats: check (one worker): 0.337s wall, 1 worker, 805 records, busy 0.336s (99.5%)
+con-leche: stats: peak RSS 0.03 GiB
+con-leche: stats: phases: parse 0.3s (index 0.0s), check 0.0s
+con-leche: stats: check (one worker): 0.052s wall, 1 worker, 179 records, busy 0.052s (98.4%)
+con-leche: stats: peak RSS 0.03 GiB
+con-leche: accepted 178 declarations, 1 axioms justified by the solution SliceFusion.ndjson (804 declarations accepted) (--verified)
+con-leche: axiom Slice12299.fused justified by the solution
+Exit 0
+$ con-ron --verified --jobs=1 --compare FusionChallenge.ndjson SliceFusion.ndjson
+con-ron: accepted 178 declarations, 1 axioms justified by the solution SliceFusion.ndjson (804 declarations accepted) (--verified)
+con-ron: axiom Slice12299.fused justified by the solution
+Exit 0
+PASS

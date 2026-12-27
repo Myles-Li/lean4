@@ -1,0 +1,96 @@
+{
+  "version": "Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)",
+  "array_lemmas_olean_sha256": "58bbd83b552d5da6ea2e205bbf7c7833beacd19980d05e6468681acba7934425",
+  "staged_sha256": "fc86fd89cc3a049720a39765e4bd01ea24e9a0abec2d3bff85f92b6c75e5c1d4",
+  "direct_sha256": "777794e11ae3041bfdad0f74a9a26249f6be25bab5759655aac5a672d52fb836",
+  "plain_sha256": "3c9a136678147a7852d7728ad545fd3766df15a90146758f1fb7515ab7346532",
+  "probe_sha256": "eb526b688c78bc74b720f6cd89c1684a6f3b90d0cb1e845c70254dbb7da6de11",
+  "solved": [
+    {
+      "case": "explicit_8",
+      "heartbeats_raw": 24900,
+      "goal_tree": 183,
+      "goal_dag": 65,
+      "proof_tree": 5051,
+      "proof_dag": 280
+    },
+    {
+      "case": "staged_8",
+      "heartbeats_raw": 30070,
+      "goal_tree": 183,
+      "goal_dag": 65,
+      "proof_tree": 5051,
+      "proof_dag": 280
+    },
+    {
+      "case": "direct_8",
+      "heartbeats_raw": 91711,
+      "goal_tree": 183,
+      "goal_dag": 65,
+      "proof_tree": 156919,
+      "proof_dag": 770
+    },
+    {
+      "case": "explicit_16",
+      "heartbeats_raw": 47208,
+      "goal_tree": 359,
+      "goal_dag": 105,
+      "proof_tree": 17171,
+      "proof_dag": 520
+    },
+    {
+      "case": "staged_16",
+      "heartbeats_raw": 52462,
+      "goal_tree": 359,
+      "goal_dag": 105,
+      "proof_tree": 17171,
+      "proof_dag": 520
+    },
+    {
+      "case": "direct_16",
+      "heartbeats_raw": 171657,
+      "goal_tree": 359,
+      "goal_dag": 105,
+      "proof_tree": 39528887,
+      "proof_dag": 1474
+    },
+    {
+      "case": "explicit_32",
+      "heartbeats_raw": 91883,
+      "goal_tree": 711,
+      "goal_dag": 185,
+      "proof_tree": 62531,
+      "proof_dag": 1000
+    },
+    {
+      "case": "staged_32",
+      "heartbeats_raw": 98441,
+      "goal_tree": 711,
+      "goal_dag": 185,
+      "proof_tree": 62531,
+      "proof_dag": 1000
+    },
+    {
+      "case": "direct_32",
+      "heartbeats_raw": 332462,
+      "goal_tree": 711,
+      "goal_dag": 185,
+      "proof_tree": 2589865321015,
+      "proof_dag": 2882
+    }
+  ],
+  "failed_pop": {
+    "sha256": "1d4ca982c19470dd4885fd9fc2af69c9fb8481b11d3012cc86fae252075efedb",
+    "exit_code": 1,
+    "heartbeats_raw": 159640,
+    "log": "FAILED pop 159640\n<stdin>:79:103: error: unsolved goals\nxs : Array Nat\ni : Nat\n⊢ ((xs.take (xs.size - 1)).drop i).toList = List.drop i xs.pop.toList\n"
+  },
+  "false_goal": {
+    "sha256": "1ecf4128c3e8ad6c261b783032e93e626c3204fa630f97e904d390840699f5e2",
+    "exit_code": 1,
+    "heartbeats_raw": 53177,
+    "log": "FAILED falseGoal 53177\n<stdin>:79:71: error: unsolved goals\nxs : Array Nat\ni : Nat\n⊢ (xs.drop i).toList = xs.toList\n"
+  },
+  "witness": "theorem counterexample :\n    ((#[17] : Array Nat).drop 1).toList ≠ (#[17] : Array Nat).toList := by decide\n#print axioms counterexample\n",
+  "axioms": "'counterexample' does not depend on any axioms\n"
+}

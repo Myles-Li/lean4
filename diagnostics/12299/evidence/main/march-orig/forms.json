@@ -1,0 +1,793 @@
+[
+ [
+  "word",
+  "D",
+  "(a.drop i).toList",
+  "List α",
+  "(List.take (a.size - i) (List.drop i a.toList))"
+ ],
+ [
+  "word",
+  "T",
+  "(a.take i).toList",
+  "List α",
+  "(List.take i a.toList)"
+ ],
+ [
+  "word",
+  "DD",
+  "((a.drop i).drop j).toList",
+  "List α",
+  "(List.take (min (i + (a.size - i)) a.size - (i + j)) (List.drop (i + j) a.toList))"
+ ],
+ [
+  "word",
+  "DT",
+  "((a.drop i).take j).toList",
+  "List α",
+  "(List.take (min (i + j) a.size - i) (List.drop i a.toList))"
+ ],
+ [
+  "word",
+  "TD",
+  "((a.take i).drop j).toList",
+  "List α",
+  "(List.take (min i a.size - j) (List.drop j a.toList))"
+ ],
+ [
+  "word",
+  "TT",
+  "((a.take i).take j).toList",
+  "List α",
+  "(List.take (min j i) a.toList)"
+ ],
+ [
+  "word",
+  "DDD",
+  "(((a.drop i).drop j).drop k).toList",
+  "List α",
+  "(List.take (min (i + j + (min (i + (a.size - i)) a.size - (i + j))) (min (i + (a.size - i)) a.size) - (i + j + k)) (List.drop (i + j + k) a.toList))"
+ ],
+ [
+  "word",
+  "DDT",
+  "(((a.drop i).drop j).take k).toList",
+  "List α",
+  "(List.take (min (i + j + k) (min (i + (a.size - i)) a.size) - (i + j)) (List.drop (i + j) a.toList))"
+ ],
+ [
+  "word",
+  "DTD",
+  "(((a.drop i).take j).drop k).toList",
+  "List α",
+  "(List.take (min (i + (min (i + j) a.size - i)) (min (i + j) a.size) - (i + k)) (List.drop (i + k) a.toList))"
+ ],
+ [
+  "word",
+  "DTT",
+  "(((a.drop i).take j).take k).toList",
+  "List α",
+  "(List.take (min (i + k) (min (i + j) a.size) - i) (List.drop i a.toList))"
+ ],
+ [
+  "word",
+  "TDD",
+  "(((a.take i).drop j).drop k).toList",
+  "List α",
+  "(List.take (min (j + (min i a.size - j)) (min i a.size) - (j + k)) (List.drop (j + k) a.toList))"
+ ],
+ [
+  "word",
+  "TDT",
+  "(((a.take i).drop j).take k).toList",
+  "List α",
+  "(List.take (min (j + k) (min i a.size) - j) (List.drop j a.toList))"
+ ],
+ [
+  "word",
+  "TTD",
+  "(((a.take i).take j).drop k).toList",
+  "List α",
+  "(List.take (min j (min i (min a.size (min j i))) - k) (List.drop k a.toList))"
+ ],
+ [
+  "word",
+  "TTT",
+  "(((a.take i).take j).take k).toList",
+  "List α",
+  "(List.take (min k (min j i)) a.toList)"
+ ],
+ [
+  "word",
+  "DDDD",
+  "((((a.drop i).drop j).drop k).drop m).toList",
+  "List α",
+  "(List.take (min (i + j + k + (min (i + j + (min (i + (a.size - i)) a.size - (i + j))) (min (i + (a.size - i)) a.size) - (i + j + k))) (min (i + j + (min (i + (a.size - i)) a.size - (i + j))) (min (i + (a.size - i)) a.size)) - (i + j + k + m)) (List.drop (i + j + k + m) a.toList))"
+ ],
+ [
+  "word",
+  "DDDT",
+  "((((a.drop i).drop j).drop k).take m).toList",
+  "List α",
+  "(List.take (min (i + j + k + m) (min (i + j + (min (i + (a.size - i)) a.size - (i + j))) (min (i + (a.size - i)) a.size)) - (i + j + k)) (List.drop (i + j + k) a.toList))"
+ ],
+ [
+  "word",
+  "DDTD",
+  "((((a.drop i).drop j).take k).drop m).toList",
+  "List α",
+  "(List.take (min (i + j + (min (i + j + k) (min (i + (a.size - i)) a.size) - (i + j))) (min (i + j + k) (min (i + (a.size - i)) a.size)) - (i + j + m)) (List.drop (i + j + m) a.toList))"
+ ],
+ [
+  "word",
+  "DDTT",
+  "((((a.drop i).drop j).take k).take m).toList",
+  "List α",
+  "(List.take (min (i + j + m) (min (i + j + k) (min (i + (a.size - i)) a.size)) - (i + j)) (List.drop (i + j) a.toList))"
+ ],
+ [
+  "word",
+  "DTDD",
+  "((((a.drop i).take j).drop k).drop m).toList",
+  "List α",
+  "(List.take (min (i + k + (min (i + (min (i + j) a.size - i)) (min (i + j) a.size) - (i + k))) (min (i + (min (i + j) a.size - i)) (min (i + j) a.size)) - (i + k + m)) (List.drop (i + k + m) a.toList))"
+ ],
+ [
+  "word",
+  "DTDT",
+  "((((a.drop i).take j).drop k).take m).toList",
+  "List α",
+  "(List.take (min (i + k + m) (min (i + (min (i + j) a.size - i)) (min (i + j) a.size)) - (i + k)) (List.drop (i + k) a.toList))"
+ ],
+ [
+  "word",
+  "DTTD",
+  "((((a.drop i).take j).take k).drop m).toList",
+  "List α",
+  "(List.take (min (i + (min (i + k) (min (i + j) a.size) - i)) (min (i + k) (min (i + j) a.size)) - (i + m)) (List.drop (i + m) a.toList))"
+ ],
+ [
+  "word",
+  "DTTT",
+  "((((a.drop i).take j).take k).take m).toList",
+  "List α",
+  "(List.take (min (i + m) (min (i + k) (min (i + j) a.size)) - i) (List.drop i a.toList))"
+ ],
+ [
+  "word",
+  "TDDD",
+  "((((a.take i).drop j).drop k).drop m).toList",
+  "List α",
+  "(List.take (min (j + k + (min (j + (min i a.size - j)) (min i a.size) - (j + k))) (min (j + (min i a.size - j)) (min i a.size)) - (j + k + m)) (List.drop (j + k + m) a.toList))"
+ ],
+ [
+  "word",
+  "TDDT",
+  "((((a.take i).drop j).drop k).take m).toList",
+  "List α",
+  "(List.take (min (j + k + m) (min (j + (min i a.size - j)) (min i a.size)) - (j + k)) (List.drop (j + k) a.toList))"
+ ],
+ [
+  "word",
+  "TDTD",
+  "((((a.take i).drop j).take k).drop m).toList",
+  "List α",
+  "(List.take (min (j + (min (j + k) (min i a.size) - j)) (min (j + k) (min i a.size)) - (j + m)) (List.drop (j + m) a.toList))"
+ ],
+ [
+  "word",
+  "TDTT",
+  "((((a.take i).drop j).take k).take m).toList",
+  "List α",
+  "(List.take (min (j + m) (min (j + k) (min i a.size)) - j) (List.drop j a.toList))"
+ ],
+ [
+  "word",
+  "TTDD",
+  "((((a.take i).take j).drop k).drop m).toList",
+  "List α",
+  "(List.take (min (k + (min j (min i (min a.size (min j (min i a.size)))) - k)) (min j (min i (min a.size (min j i)))) - (k + m)) (List.drop (k + m) a.toList))"
+ ],
+ [
+  "word",
+  "TTDT",
+  "((((a.take i).take j).drop k).take m).toList",
+  "List α",
+  "(List.take (min (k + m) (min j (min i (min a.size (min j i)))) - k) (List.drop k a.toList))"
+ ],
+ [
+  "word",
+  "TTTD",
+  "((((a.take i).take j).take k).drop m).toList",
+  "List α",
+  "(List.take (min k (min j (min i (min a.size (min k (min j i))))) - m) (List.drop m a.toList))"
+ ],
+ [
+  "word",
+  "TTTT",
+  "((((a.take i).take j).take k).take m).toList",
+  "List α",
+  "(List.take (min m (min k (min j i))) a.toList)"
+ ],
+ [
+  "word",
+  "DDDDD",
+  "(((((a.drop i).drop j).drop k).drop m).drop n).toList",
+  "List α",
+  "(List.take (min (i + j + k + m + (min (i + j + k + (min (i + j + (min (i + (a.size - i)) a.size - (i + j))) (min (i + (a.size - i)) a.size) - (i + j + k))) (min (i + j + (min (i + (a.size - i)) a.size - (i + j))) (min (i + (a.size - i)) a.size)) - (i + j + k + m))) (min (i + j + k + (min (i + j + (min (i + (a.size - i)) a.size - (i + j))) (min (i + (a.size - i)) a.size) - (i + j + k))) (min (i + j + (min (i + (a.size - i)) a.size - (i + j))) (min (i + (a.size - i)) a.size))) - (i + j + k + m + n)) (List.drop (i + j + k + m + n) a.toList))"
+ ],
+ [
+  "word",
+  "DDDDT",
+  "(((((a.drop i).drop j).drop k).drop m).take n).toList",
+  "List α",
+  "(List.take (min (i + j + k + m + n) (min (i + j + k + (min (i + j + (min (i + (a.size - i)) a.size - (i + j))) (min (i + (a.size - i)) a.size) - (i + j + k))) (min (i + j + (min (i + (a.size - i)) a.size - (i + j))) (min (i + (a.size - i)) a.size))) - (i + j + k + m)) (List.drop (i + j + k + m) a.toList))"
+ ],
+ [
+  "word",
+  "DDDTD",
+  "(((((a.drop i).drop j).drop k).take m).drop n).toList",
+  "List α",
+  "(List.take (min (i + j + k + (min (i + j + k + m) (min (i + j + (min (i + (a.size - i)) a.size - (i + j))) (min (i + (a.size - i)) a.size)) - (i + j + k))) (min (i + j + k + m) (min (i + j + (min (i + (a.size - i)) a.size - (i + j))) (min (i + (a.size - i)) a.size))) - (i + j + k + n)) (List.drop (i + j + k + n) a.toList))"
+ ],
+ [
+  "word",
+  "DDDTT",
+  "(((((a.drop i).drop j).drop k).take m).take n).toList",
+  "List α",
+  "(List.take (min (i + j + k + n) (min (i + j + k + m) (min (i + j + (min (i + (a.size - i)) a.size - (i + j))) (min (i + (a.size - i)) a.size))) - (i + j + k)) (List.drop (i + j + k) a.toList))"
+ ],
+ [
+  "word",
+  "DDTDD",
+  "(((((a.drop i).drop j).take k).drop m).drop n).toList",
+  "List α",
+  "(List.take (min (i + j + m + (min (i + j + (min (i + j + k) (min (i + (a.size - i)) a.size) - (i + j))) (min (i + j + k) (min (i + (a.size - i)) a.size)) - (i + j + m))) (min (i + j + (min (i + j + k) (min (i + (a.size - i)) a.size) - (i + j))) (min (i + j + k) (min (i + (a.size - i)) a.size))) - (i + j + m + n)) (List.drop (i + j + m + n) a.toList))"
+ ],
+ [
+  "word",
+  "DDTDT",
+  "(((((a.drop i).drop j).take k).drop m).take n).toList",
+  "List α",
+  "(List.take (min (i + j + m + n) (min (i + j + (min (i + j + k) (min (i + (a.size - i)) a.size) - (i + j))) (min (i + j + k) (min (i + (a.size - i)) a.size))) - (i + j + m)) (List.drop (i + j + m) a.toList))"
+ ],
+ [
+  "word",
+  "DDTTD",
+  "(((((a.drop i).drop j).take k).take m).drop n).toList",
+  "List α",
+  "(List.take (min (i + j + (min (i + j + m) (min (i + j + k) (min (i + (a.size - i)) a.size)) - (i + j))) (min (i + j + m) (min (i + j + k) (min (i + (a.size - i)) a.size))) - (i + j + n)) (List.drop (i + j + n) a.toList))"
+ ],
+ [
+  "word",
+  "DDTTT",
+  "(((((a.drop i).drop j).take k).take m).take n).toList",
+  "List α",
+  "(List.take (min (i + j + n) (min (i + j + m) (min (i + j + k) (min (i + (a.size - i)) a.size))) - (i + j)) (List.drop (i + j) a.toList))"
+ ],
+ [
+  "word",
+  "DTDDD",
+  "(((((a.drop i).take j).drop k).drop m).drop n).toList",
+  "List α",
+  "(List.take (min (i + k + m + (min (i + k + (min (i + (min (i + j) a.size - i)) (min (i + j) a.size) - (i + k))) (min (i + (min (i + j) a.size - i)) (min (i + j) a.size)) - (i + k + m))) (min (i + k + (min (i + (min (i + j) a.size - i)) (min (i + j) a.size) - (i + k))) (min (i + (min (i + j) a.size - i)) (min (i + j) a.size))) - (i + k + m + n)) (List.drop (i + k + m + n) a.toList))"
+ ],
+ [
+  "word",
+  "DTDDT",
+  "(((((a.drop i).take j).drop k).drop m).take n).toList",
+  "List α",
+  "(List.take (min (i + k + m + n) (min (i + k + (min (i + (min (i + j) a.size - i)) (min (i + j) a.size) - (i + k))) (min (i + (min (i + j) a.size - i)) (min (i + j) a.size))) - (i + k + m)) (List.drop (i + k + m) a.toList))"
+ ],
+ [
+  "word",
+  "DTDTD",
+  "(((((a.drop i).take j).drop k).take m).drop n).toList",
+  "List α",
+  "(List.take (min (i + k + (min (i + k + m) (min (i + (min (i + j) a.size - i)) (min (i + j) a.size)) - (i + k))) (min (i + k + m) (min (i + (min (i + j) a.size - i)) (min (i + j) a.size))) - (i + k + n)) (List.drop (i + k + n) a.toList))"
+ ],
+ [
+  "word",
+  "DTDTT",
+  "(((((a.drop i).take j).drop k).take m).take n).toList",
+  "List α",
+  "(List.take (min (i + k + n) (min (i + k + m) (min (i + (min (i + j) a.size - i)) (min (i + j) a.size))) - (i + k)) (List.drop (i + k) a.toList))"
+ ],
+ [
+  "word",
+  "DTTDD",
+  "(((((a.drop i).take j).take k).drop m).drop n).toList",
+  "List α",
+  "(List.take (min (i + m + (min (i + (min (i + k) (min (i + j) a.size) - i)) (min (i + k) (min (i + j) a.size)) - (i + m))) (min (i + (min (i + k) (min (i + j) a.size) - i)) (min (i + k) (min (i + j) a.size))) - (i + m + n)) (List.drop (i + m + n) a.toList))"
+ ],
+ [
+  "word",
+  "DTTDT",
+  "(((((a.drop i).take j).take k).drop m).take n).toList",
+  "List α",
+  "(List.take (min (i + m + n) (min (i + (min (i + k) (min (i + j) a.size) - i)) (min (i + k) (min (i + j) a.size))) - (i + m)) (List.drop (i + m) a.toList))"
+ ],
+ [
+  "word",
+  "DTTTD",
+  "(((((a.drop i).take j).take k).take m).drop n).toList",
+  "List α",
+  "(List.take (min (i + (min (i + m) (min (i + k) (min (i + j) a.size)) - i)) (min (i + m) (min (i + k) (min (i + j) a.size))) - (i + n)) (List.drop (i + n) a.toList))"
+ ],
+ [
+  "word",
+  "DTTTT",
+  "(((((a.drop i).take j).take k).take m).take n).toList",
+  "List α",
+  "(List.take (min (i + n) (min (i + m) (min (i + k) (min (i + j) a.size))) - i) (List.drop i a.toList))"
+ ],
+ [
+  "word",
+  "TDDDD",
+  "(((((a.take i).drop j).drop k).drop m).drop n).toList",
+  "List α",
+  "(List.take (min (j + k + m + (min (j + k + (min (j + (min i a.size - j)) (min i a.size) - (j + k))) (min (j + (min i a.size - j)) (min i a.size)) - (j + k + m))) (min (j + k + (min (j + (min i a.size - j)) (min i a.size) - (j + k))) (min (j + (min i a.size - j)) (min i a.size))) - (j + k + m + n)) (List.drop (j + k + m + n) a.toList))"
+ ],
+ [
+  "word",
+  "TDDDT",
+  "(((((a.take i).drop j).drop k).drop m).take n).toList",
+  "List α",
+  "(List.take (min (j + k + m + n) (min (j + k + (min (j + (min i a.size - j)) (min i a.size) - (j + k))) (min (j + (min i a.size - j)) (min i a.size))) - (j + k + m)) (List.drop (j + k + m) a.toList))"
+ ],
+ [
+  "word",
+  "TDDTD",
+  "(((((a.take i).drop j).drop k).take m).drop n).toList",
+  "List α",
+  "(List.take (min (j + k + (min (j + k + m) (min (j + (min i a.size - j)) (min i a.size)) - (j + k))) (min (j + k + m) (min (j + (min i a.size - j)) (min i a.size))) - (j + k + n)) (List.drop (j + k + n) a.toList))"
+ ],
+ [
+  "word",
+  "TDDTT",
+  "(((((a.take i).drop j).drop k).take m).take n).toList",
+  "List α",
+  "(List.take (min (j + k + n) (min (j + k + m) (min (j + (min i a.size - j)) (min i a.size))) - (j + k)) (List.drop (j + k) a.toList))"
+ ],
+ [
+  "word",
+  "TDTDD",
+  "(((((a.take i).drop j).take k).drop m).drop n).toList",
+  "List α",
+  "(List.take (min (j + m + (min (j + (min (j + k) (min i a.size) - j)) (min (j + k) (min i a.size)) - (j + m))) (min (j + (min (j + k) (min i a.size) - j)) (min (j + k) (min i a.size))) - (j + m + n)) (List.drop (j + m + n) a.toList))"
+ ],
+ [
+  "word",
+  "TDTDT",
+  "(((((a.take i).drop j).take k).drop m).take n).toList",
+  "List α",
+  "(List.take (min (j + m + n) (min (j + (min (j + k) (min i a.size) - j)) (min (j + k) (min i a.size))) - (j + m)) (List.drop (j + m) a.toList))"
+ ],
+ [
+  "word",
+  "TDTTD",
+  "(((((a.take i).drop j).take k).take m).drop n).toList",
+  "List α",
+  "(List.take (min (j + (min (j + m) (min (j + k) (min i a.size)) - j)) (min (j + m) (min (j + k) (min i a.size))) - (j + n)) (List.drop (j + n) a.toList))"
+ ],
+ [
+  "word",
+  "TDTTT",
+  "(((((a.take i).drop j).take k).take m).take n).toList",
+  "List α",
+  "(List.take (min (j + n) (min (j + m) (min (j + k) (min i a.size))) - j) (List.drop j a.toList))"
+ ],
+ [
+  "word",
+  "TTDDD",
+  "(((((a.take i).take j).drop k).drop m).drop n).toList",
+  "List α",
+  "(List.take (min (k + m + (min (k + (min j (min i (min a.size (min j (min i a.size)))) - k)) (min j (min i (min a.size (min j (min i a.size))))) - (k + m))) (min (k + (min j (min i (min a.size (min j (min i a.size)))) - k)) (min j (min i (min a.size (min j i))))) - (k + m + n)) (List.drop (k + m + n) a.toList))"
+ ],
+ [
+  "word",
+  "TTDDT",
+  "(((((a.take i).take j).drop k).drop m).take n).toList",
+  "List α",
+  "(List.take (min (k + m + n) (min (k + (min j (min i (min a.size (min j (min i a.size)))) - k)) (min j (min i (min a.size (min j i))))) - (k + m)) (List.drop (k + m) a.toList))"
+ ],
+ [
+  "word",
+  "TTDTD",
+  "(((((a.take i).take j).drop k).take m).drop n).toList",
+  "List α",
+  "(List.take (min (k + (min (k + m) (min j (min i (min a.size (min j (min i a.size))))) - k)) (min (k + m) (min j (min i (min a.size (min j i))))) - (k + n)) (List.drop (k + n) a.toList))"
+ ],
+ [
+  "word",
+  "TTDTT",
+  "(((((a.take i).take j).drop k).take m).take n).toList",
+  "List α",
+  "(List.take (min (k + n) (min (k + m) (min j (min i (min a.size (min j i))))) - k) (List.drop k a.toList))"
+ ],
+ [
+  "word",
+  "TTTDD",
+  "(((((a.take i).take j).take k).drop m).drop n).toList",
+  "List α",
+  "(List.take (min (m + (min k (min j (min i (min a.size (min k (min j (min i a.size)))))) - m)) (min k (min j (min i (min a.size (min k (min j i)))))) - (m + n)) (List.drop (m + n) a.toList))"
+ ],
+ [
+  "word",
+  "TTTDT",
+  "(((((a.take i).take j).take k).drop m).take n).toList",
+  "List α",
+  "(List.take (min (m + n) (min k (min j (min i (min a.size (min k (min j i)))))) - m) (List.drop m a.toList))"
+ ],
+ [
+  "word",
+  "TTTTD",
+  "(((((a.take i).take j).take k).take m).drop n).toList",
+  "List α",
+  "(List.take (min m (min k (min j (min i (min a.size (min m (min k (min j i))))))) - n) (List.drop n a.toList))"
+ ],
+ [
+  "word",
+  "TTTTT",
+  "(((((a.take i).take j).take k).take m).take n).toList",
+  "List α",
+  "(List.take (min n (min m (min k (min j i)))) a.toList)"
+ ],
+ [
+  "base",
+  "push-drop",
+  "((a.push x).drop i).toList",
+  "List α",
+  "(List.take (a.size + 1 - i) (List.drop i (a.toList ++ [x])))"
+ ],
+ [
+  "base",
+  "push-take",
+  "((a.push x).take i).toList",
+  "List α",
+  "(List.take i (a.toList ++ [x]))"
+ ],
+ [
+  "base",
+  "push-extract",
+  "((a.push x).extract i j).toList",
+  "List α",
+  "(List.take (j - i) (List.drop i (a.toList ++ [x])))"
+ ],
+ [
+  "base",
+  "mapped-drop",
+  "((a.map f).drop i).toList",
+  "List α",
+  "(List.take (a.size - i) (List.drop i (List.map f a.toList)))"
+ ],
+ [
+  "base",
+  "mapped-take",
+  "((a.map f).take i).toList",
+  "List α",
+  "(List.take i (List.map f a.toList))"
+ ],
+ [
+  "base",
+  "mapped-extract",
+  "((a.map f).extract i j).toList",
+  "List α",
+  "(List.take (j - i) (List.drop i (List.map f a.toList)))"
+ ],
+ [
+  "base",
+  "rev-drop",
+  "(a.reverse.drop i).toList",
+  "List α",
+  "(List.take (a.size - i) (List.drop i a.toList.reverse))"
+ ],
+ [
+  "base",
+  "rev-take",
+  "(a.reverse.take i).toList",
+  "List α",
+  "(List.take i a.toList.reverse)"
+ ],
+ [
+  "base",
+  "rev-extract",
+  "(a.reverse.extract i j).toList",
+  "List α",
+  "(List.take (j - i) (List.drop i a.toList.reverse))"
+ ],
+ [
+  "base",
+  "append-drop",
+  "((a ++ b).drop i).toList",
+  "List α",
+  "(List.take (a.size + b.size - i) (List.drop i a.toList) ++ List.take (b.size - (i - a.size)) (List.drop (i - a.size) b.toList))"
+ ],
+ [
+  "base",
+  "append-take",
+  "((a ++ b).take i).toList",
+  "List α",
+  "(List.take i a.toList ++ List.take (i - a.size) b.toList)"
+ ],
+ [
+  "base",
+  "append-extract",
+  "((a ++ b).extract i j).toList",
+  "List α",
+  "(List.take (j - i) (List.drop i a.toList) ++ List.take (j - a.size - (i - a.size)) (List.drop (i - a.size) b.toList))"
+ ],
+ [
+  "base",
+  "converted-drop",
+  "(l.toArray.drop i).toList",
+  "List α",
+  "(List.take (l.length - i) (List.drop i l))"
+ ],
+ [
+  "base",
+  "converted-take",
+  "(l.toArray.take i).toList",
+  "List α",
+  "(List.take i l)"
+ ],
+ [
+  "base",
+  "converted-extract",
+  "(l.toArray.extract i j).toList",
+  "List α",
+  "(List.take (j - i) (List.drop i l))"
+ ],
+ [
+  "base",
+  "popped-drop",
+  "(a.pop.drop i).toList",
+  "List α",
+  "(List.take (a.size - 1 - i) (List.drop i a.toList.dropLast))"
+ ],
+ [
+  "base",
+  "popped-take",
+  "(a.pop.take i).toList",
+  "List α",
+  "(List.take i a.toList.dropLast)"
+ ],
+ [
+  "base",
+  "popped-extract",
+  "(a.pop.extract i j).toList",
+  "List α",
+  "(List.take (j - i) (List.drop i a.toList.dropLast))"
+ ],
+ [
+  "base",
+  "extracted-drop",
+  "((a.extract j k).drop i).toList",
+  "List α",
+  "(List.take (min (j + (min k a.size - j)) k - (j + i)) (List.drop (j + i) a.toList))"
+ ],
+ [
+  "base",
+  "extracted-take",
+  "((a.extract j k).take i).toList",
+  "List α",
+  "(List.take (min (j + i) k - j) (List.drop j a.toList))"
+ ],
+ [
+  "base",
+  "extracted-extract",
+  "((a.extract j k).extract i j).toList",
+  "List α",
+  "(List.take (min (j + j) k - (j + i)) (List.drop (j + i) a.toList))"
+ ],
+ [
+  "context",
+  "DD-size",
+  "((a.drop i).drop j).size",
+  "Nat",
+  "(min (i + (a.size - i)) a.size - (i + j))"
+ ],
+ [
+  "context",
+  "DD-back?",
+  "((a.drop i).drop j).back?",
+  "Option α",
+  "(a.extract (i + j) (min (i + (a.size - i)) a.size)).back?"
+ ],
+ [
+  "context",
+  "DD-toList.length",
+  "((a.drop i).drop j).toList.length",
+  "Nat",
+  "(min (min (i + (a.size - i)) a.size - (i + j)) (a.size - (i + j)))"
+ ],
+ [
+  "context",
+  "DD-toList.toArray",
+  "((a.drop i).drop j).toList.toArray",
+  "Array α",
+  "(List.take (min (i + (a.size - i)) a.size - (i + j)) (List.drop (i + j) a.toList)).toArray"
+ ],
+ [
+  "context",
+  "DD-toList.reverse",
+  "((a.drop i).drop j).toList.reverse",
+  "List α",
+  "(List.take (min (i + (a.size - i)) a.size - (i + j)) (List.drop (i + j) a.toList)).reverse"
+ ],
+ [
+  "context",
+  "DT-size",
+  "((a.drop i).take j).size",
+  "Nat",
+  "(min (i + j) a.size - i)"
+ ],
+ [
+  "context",
+  "DT-back?",
+  "((a.drop i).take j).back?",
+  "Option α",
+  "(a.extract i (min (i + j) a.size)).back?"
+ ],
+ [
+  "context",
+  "DT-toList.length",
+  "((a.drop i).take j).toList.length",
+  "Nat",
+  "(min (min (i + j) a.size - i) (a.size - i))"
+ ],
+ [
+  "context",
+  "DT-toList.toArray",
+  "((a.drop i).take j).toList.toArray",
+  "Array α",
+  "(List.take (min (i + j) a.size - i) (List.drop i a.toList)).toArray"
+ ],
+ [
+  "context",
+  "DT-toList.reverse",
+  "((a.drop i).take j).toList.reverse",
+  "List α",
+  "(List.take (min (i + j) a.size - i) (List.drop i a.toList)).reverse"
+ ],
+ [
+  "context",
+  "TD-size",
+  "((a.take i).drop j).size",
+  "Nat",
+  "(min i a.size - j)"
+ ],
+ [
+  "context",
+  "TD-back?",
+  "((a.take i).drop j).back?",
+  "Option α",
+  "(a.extract j (min i a.size)).back?"
+ ],
+ [
+  "context",
+  "TD-toList.length",
+  "((a.take i).drop j).toList.length",
+  "Nat",
+  "(min (min i a.size - j) (a.size - j))"
+ ],
+ [
+  "context",
+  "TD-toList.toArray",
+  "((a.take i).drop j).toList.toArray",
+  "Array α",
+  "(List.take (min i a.size - j) (List.drop j a.toList)).toArray"
+ ],
+ [
+  "context",
+  "TD-toList.reverse",
+  "((a.take i).drop j).toList.reverse",
+  "List α",
+  "(List.take (min i a.size - j) (List.drop j a.toList)).reverse"
+ ],
+ [
+  "context",
+  "TT-size",
+  "((a.take i).take j).size",
+  "Nat",
+  "(min j (min i a.size))"
+ ],
+ [
+  "context",
+  "TT-back?",
+  "((a.take i).take j).back?",
+  "Option α",
+  "(a.extract 0 (min j i)).back?"
+ ],
+ [
+  "context",
+  "TT-toList.length",
+  "((a.take i).take j).toList.length",
+  "Nat",
+  "(min j (min i a.size))"
+ ],
+ [
+  "context",
+  "TT-toList.toArray",
+  "((a.take i).take j).toList.toArray",
+  "Array α",
+  "(List.take (min j i) a.toList).toArray"
+ ],
+ [
+  "context",
+  "TT-toList.reverse",
+  "((a.take i).take j).toList.reverse",
+  "List α",
+  "(List.take (min j i) a.toList).reverse"
+ ],
+ [
+  "bound",
+  "drop-zero",
+  "(a.drop 0).toList",
+  "List α",
+  "a.toList"
+ ],
+ [
+  "bound",
+  "drop-size",
+  "(a.drop a.size).toList",
+  "List α",
+  "[]"
+ ],
+ [
+  "bound",
+  "drop-over",
+  "(a.drop (a.size + 1)).toList",
+  "List α",
+  "[]"
+ ],
+ [
+  "bound",
+  "drop-pred",
+  "(a.drop (a.size - 1)).toList",
+  "List α",
+  "(List.take (a.size - (a.size - 1)) (List.drop (a.size - 1) a.toList))"
+ ],
+ [
+  "bound",
+  "drop-min",
+  "(a.drop (min a.size i)).toList",
+  "List α",
+  "(List.take (a.size - min a.size i) (List.drop (min a.size i) a.toList))"
+ ],
+ [
+  "bound",
+  "take-zero",
+  "(a.take 0).toList",
+  "List α",
+  "[]"
+ ],
+ [
+  "bound",
+  "take-size",
+  "(a.take a.size).toList",
+  "List α",
+  "a.toList"
+ ],
+ [
+  "bound",
+  "take-over",
+  "(a.take (a.size + 1)).toList",
+  "List α",
+  "a.toList"
+ ],
+ [
+  "bound",
+  "take-pred",
+  "(a.take (a.size - 1)).toList",
+  "List α",
+  "a.toList.dropLast"
+ ],
+ [
+  "bound",
+  "take-min",
+  "(a.take (min a.size i)).toList",
+  "List α",
+  "(List.take (min a.size i) a.toList)"
+ ]
+]

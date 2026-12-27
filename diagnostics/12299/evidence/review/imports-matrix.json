@@ -1,0 +1,352 @@
+{
+  "lean": "Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)",
+  "variant": "matrix",
+  "lemmas_sha256": "58bbd83b552d5da6ea2e205bbf7c7833beacd19980d05e6468681acba7934425",
+  "checks": {
+    "plain": {
+      "status": 0,
+      "log": "",
+      "source": "87b456daf15a7db24c823caec2f769c8dd94b06c0e1c377d8d160e689d6e30a2",
+      "failed": []
+    },
+    "000-small": {
+      "status": 0,
+      "log": "",
+      "source": "d33c49e52fba9c67cef3001dba7b695e92bfe5ed5c80b751df2a43713a103c58",
+      "failed": []
+    },
+    "000-small-list": {
+      "status": 0,
+      "log": "",
+      "source": "772088cacff2c21edf6908d855236d28d221457dd43603cb0595d4a2419684f7",
+      "failed": []
+    },
+    "000-append": {
+      "status": 0,
+      "log": "",
+      "source": "f8f4d47937d9c99af7b6c9d6ce4eb0dd5c3a5fd062ce2b83e5f19f4f702d1d98",
+      "failed": []
+    },
+    "000-append-list": {
+      "status": 0,
+      "log": "",
+      "source": "a0b2fc3e77458d9969612a46c8603216066dbe354408c8c5acf269f8b92dfbef",
+      "failed": []
+    },
+    "000-trace-minimal": {
+      "status": 0,
+      "log": "[Meta.Tactic.simp.rewrite] Array.toList_extract:1000:\n      (xs.extract (xs.size + n)).toList\n    ==>\n      xs.toList.extract (xs.size + n) xs.size\n[Meta.Tactic.simp.rewrite] List.extract_eq_take_drop:1000:\n      xs.toList.extract (xs.size + n) xs.size\n    ==>\n      List.take (xs.size - (xs.size + n)) (List.drop (xs.size + n) xs.toList)\n[Meta.Tactic.simp.rewrite] Nat.le_add_right:1000:\n      xs.size ≤ xs.size + n\n    ==>\n      True\n[Meta.Tactic.simp.rewrite] Nat.sub_eq_zero_of_le:1000:\n      xs.size - (xs.size + n)\n    ==>\n      0\n[Meta.Tactic.simp.rewrite] List.take_zero:1000:\n      List.take 0 (List.drop (xs.size + n) xs.toList)\n    ==>\n      []\n[Meta.Tactic.simp.rewrite] eq_self:1000:\n      [] = []\n    ==>\n      True\n",
+      "source": "82966ca6f175138f2b95143ebed9e8754fd6cf8ab00f59f9e1f410552dab5707",
+      "failed": []
+    },
+    "000-trace-with-list": {
+      "status": 0,
+      "log": "[Meta.Tactic.simp.rewrite] Array.toList_extract:1000:\n      (xs.extract (xs.size + n)).toList\n    ==>\n      xs.toList.extract (xs.size + n) xs.size\n[Meta.Tactic.simp.rewrite] List.extract_eq_take_drop:1000:\n      xs.toList.extract (xs.size + n) xs.size\n    ==>\n      List.take (xs.size - (xs.size + n)) (List.drop (xs.size + n) xs.toList)\n[Meta.Tactic.simp.rewrite] Nat.le_add_right:1000:\n      xs.size ≤ xs.size + n\n    ==>\n      True\n[Meta.Tactic.simp.rewrite] Nat.sub_eq_zero_of_le:1000:\n      xs.size - (xs.size + n)\n    ==>\n      0\n[Meta.Tactic.simp.rewrite] List.take_zero:1000:\n      List.take 0 (List.drop (xs.size + n) xs.toList)\n    ==>\n      []\n[Meta.Tactic.simp.rewrite] eq_self:1000:\n      [] = []\n    ==>\n      True\n",
+      "source": "8d80d33cc47ba0024c0b8d80abd8d40fd57f890b38a132e058a03260e1460d7b",
+      "failed": []
+    },
+    "000-trace-disabled": {
+      "status": 0,
+      "log": "[Meta.Tactic.simp.rewrite] Array.toList_extract:1000:\n      (xs.extract (xs.size + n)).toList\n    ==>\n      xs.toList.extract (xs.size + n) xs.size\n[Meta.Tactic.simp.rewrite] List.extract_eq_take_drop:1000:\n      xs.toList.extract (xs.size + n) xs.size\n    ==>\n      List.take (xs.size - (xs.size + n)) (List.drop (xs.size + n) xs.toList)\n[Meta.Tactic.simp.rewrite] Nat.le_add_right:1000:\n      xs.size ≤ xs.size + n\n    ==>\n      True\n[Meta.Tactic.simp.rewrite] Nat.sub_eq_zero_of_le:1000:\n      xs.size - (xs.size + n)\n    ==>\n      0\n[Meta.Tactic.simp.rewrite] List.take_zero:1000:\n      List.take 0 (List.drop (xs.size + n) xs.toList)\n    ==>\n      []\n[Meta.Tactic.simp.rewrite] eq_self:1000:\n      [] = []\n    ==>\n      True\n",
+      "source": "5ae7fdf758ee8ffb9b87cad7825c26364a33ad3d50f522caa1af451eda8e03bf",
+      "failed": []
+    },
+    "001-small": {
+      "status": 1,
+      "log": "<stdin>:10:54: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\n⊢ List.drop xs.size xs.toList = []\n<stdin>:11:60: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\n⊢ List.drop (xs.size + n) xs.toList = []\n<stdin>:12:49: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\n⊢ List.drop (xs.size + n) xs.toList = []\n<stdin>:13:80: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\n⊢ List.drop (xs.size + n) xs.toList = []\n",
+      "source": "6abd4b79613dcf69638c56f80f8ef75a6ef0d38e2468c5f2b057ac6342ac9675",
+      "failed": [
+        "drop",
+        "endpoint",
+        "past",
+        "take"
+      ]
+    },
+    "001-small-list": {
+      "status": 0,
+      "log": "",
+      "source": "7178561ea93568e1af5b06c0d23396da5dd3a3d703288e4bdd5a208af68a0770",
+      "failed": []
+    },
+    "001-append": {
+      "status": 1,
+      "log": "<stdin>:14:54: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\n⊢ List.drop xs.size xs.toList = []\n<stdin>:15:60: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\n⊢ List.drop (xs.size + n) xs.toList = []\n<stdin>:16:49: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\n⊢ List.drop (xs.size + n) xs.toList = []\n<stdin>:17:80: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\n⊢ List.drop (xs.size + n) xs.toList = []\n<stdin>:20:73: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\nys : Array α\n⊢ List.drop (xs.size + ys.size) xs.toList = []\n",
+      "source": "8120784b9fc5dca9c73560e3bb4ed592c114c2d51d5c01ee5c84f58e5e624734",
+      "failed": [
+        "append",
+        "drop",
+        "endpoint",
+        "past",
+        "take"
+      ]
+    },
+    "001-append-list": {
+      "status": 0,
+      "log": "",
+      "source": "5cb63377c779d4016717ad490728996ac377f5970c07bdfbeb0d81683f98903e",
+      "failed": []
+    },
+    "001-trace-minimal": {
+      "status": 1,
+      "log": "<stdin>:11:60: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\n⊢ List.drop (xs.size + n) xs.toList = []\n[Meta.Tactic.simp.rewrite] Array.toList_extract:1000:\n      (xs.extract (xs.size + n)).toList\n    ==>\n      xs.toList.extract (xs.size + n) xs.size\n[Meta.Tactic.simp.rewrite] ↓ Boundary.trim:1000:\n      xs.toList.extract (xs.size + n) xs.size\n    ==>\n      List.drop (xs.size + n) xs.toList\n",
+      "source": "16e8d815f5bd851c080cbbc04ec33888b2999b174ef5378779947c3325812d72",
+      "failed": [
+        "past"
+      ]
+    },
+    "001-trace-with-list": {
+      "status": 0,
+      "log": "[Meta.Tactic.simp.rewrite] Array.toList_extract:1000:\n      (xs.extract (xs.size + n)).toList\n    ==>\n      xs.toList.extract (xs.size + n) xs.size\n[Meta.Tactic.simp.rewrite] ↓ Boundary.trim:1000:\n      xs.toList.extract (xs.size + n) xs.size\n    ==>\n      List.drop (xs.size + n) xs.toList\n[Meta.Tactic.simp.rewrite] List.drop_eq_nil_iff:1000:\n      List.drop (xs.size + n) xs.toList = []\n    ==>\n      xs.toList.length ≤ xs.size + n\n[Meta.Tactic.simp.rewrite] Array.length_toList:1000:\n      xs.toList.length\n    ==>\n      xs.size\n[Meta.Tactic.simp.rewrite] Nat.le_add_right:1000:\n      xs.size ≤ xs.size + n\n    ==>\n      True\n",
+      "source": "1ff570a12ab08199f94050754c7fe4f360b1bef07be883b38ee9c6424d51f11f",
+      "failed": []
+    },
+    "001-trace-disabled": {
+      "status": 1,
+      "log": "<stdin>:12:60: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\n⊢ List.drop (xs.size + n) xs.toList = []\n[Meta.Tactic.simp.rewrite] Array.toList_extract:1000:\n      (xs.extract (xs.size + n)).toList\n    ==>\n      xs.toList.extract (xs.size + n) xs.size\n[Meta.Tactic.simp.rewrite] ↓ Boundary.trim:1000:\n      xs.toList.extract (xs.size + n) xs.size\n    ==>\n      List.drop (xs.size + n) xs.toList\n",
+      "source": "5fffc181e02d2cd47c1540bff3a07829c01adedd5db5bb6b996a46f903eaad04",
+      "failed": [
+        "past"
+      ]
+    },
+    "010-small": {
+      "status": 1,
+      "log": "<stdin>:10:54: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\n⊢ List.drop xs.size xs.toList = []\n<stdin>:11:60: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\n⊢ List.drop (xs.size + n) xs.toList = []\n<stdin>:12:49: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\n⊢ List.drop (xs.size + n) xs.toList = []\n",
+      "source": "443f2ad63084d9901bd7c68745168f9f8c572546cbdb557e0ee711c4a278832b",
+      "failed": [
+        "drop",
+        "endpoint",
+        "past"
+      ]
+    },
+    "010-small-list": {
+      "status": 0,
+      "log": "",
+      "source": "4bae91fe8741fc6cc9f1950966eafca0b88576acc88a0f4e08ff004f63915b5c",
+      "failed": []
+    },
+    "010-append": {
+      "status": 1,
+      "log": "<stdin>:14:54: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\n⊢ List.drop xs.size xs.toList = []\n<stdin>:15:60: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\n⊢ List.drop (xs.size + n) xs.toList = []\n<stdin>:16:49: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\n⊢ List.drop (xs.size + n) xs.toList = []\n<stdin>:20:73: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\nys : Array α\n⊢ List.drop (xs.size + ys.size) xs.toList = []\n",
+      "source": "d4fc30e94e28b7ae2ca9b478f760d2a3b550ecc970cc2ca9d24fc5c49d876e38",
+      "failed": [
+        "append",
+        "drop",
+        "endpoint",
+        "past"
+      ]
+    },
+    "010-append-list": {
+      "status": 0,
+      "log": "",
+      "source": "35e99775447ccd441c4e679db3d416c30681e6ac55f08716898ededd226ca865",
+      "failed": []
+    },
+    "010-trace-minimal": {
+      "status": 1,
+      "log": "<stdin>:11:60: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\n⊢ List.drop (xs.size + n) xs.toList = []\n[Meta.Tactic.simp.rewrite] ↓ Boundary.suffix:1000:\n      (xs.extract (xs.size + n)).toList\n    ==>\n      List.drop (xs.size + n) xs.toList\n",
+      "source": "4c18c22981179984262316657a72288fad774a15e4a95be011395d0b0afcbde7",
+      "failed": [
+        "past"
+      ]
+    },
+    "010-trace-with-list": {
+      "status": 0,
+      "log": "[Meta.Tactic.simp.rewrite] ↓ Boundary.suffix:1000:\n      (xs.extract (xs.size + n)).toList\n    ==>\n      List.drop (xs.size + n) xs.toList\n[Meta.Tactic.simp.rewrite] List.drop_eq_nil_iff:1000:\n      List.drop (xs.size + n) xs.toList = []\n    ==>\n      xs.toList.length ≤ xs.size + n\n[Meta.Tactic.simp.rewrite] Array.length_toList:1000:\n      xs.toList.length\n    ==>\n      xs.size\n[Meta.Tactic.simp.rewrite] Nat.le_add_right:1000:\n      xs.size ≤ xs.size + n\n    ==>\n      True\n",
+      "source": "36d77fe5fd6b9ff09bb6d90f878647da194dc66d56e2d63065147b5fd2e21e0d",
+      "failed": []
+    },
+    "010-trace-disabled": {
+      "status": 1,
+      "log": "<stdin>:12:60: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\n⊢ List.drop (xs.size + n) xs.toList = []\n[Meta.Tactic.simp.rewrite] ↓ Boundary.suffix:1000:\n      (xs.extract (xs.size + n)).toList\n    ==>\n      List.drop (xs.size + n) xs.toList\n",
+      "source": "0b46be3f0ca69b3fe25aef5b93142f4514a286330419407b7b195b0a43cd111a",
+      "failed": [
+        "past"
+      ]
+    },
+    "011-small": {
+      "status": 1,
+      "log": "<stdin>:10:54: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\n⊢ List.drop xs.size xs.toList = []\n<stdin>:11:60: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\n⊢ List.drop (xs.size + n) xs.toList = []\n<stdin>:12:49: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\n⊢ List.drop (xs.size + n) xs.toList = []\n<stdin>:13:80: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\n⊢ List.drop (xs.size + n) xs.toList = []\n",
+      "source": "7d5dae0b0cb1dfb56781fa2894fbb6ffd997eca4c4073b34ab3e91bf21c2de10",
+      "failed": [
+        "drop",
+        "endpoint",
+        "past",
+        "take"
+      ]
+    },
+    "011-small-list": {
+      "status": 0,
+      "log": "",
+      "source": "ad0e999a4f57e956c972fa2c011304c2a08ff1e41bb49b04f891b56d65624832",
+      "failed": []
+    },
+    "011-append": {
+      "status": 1,
+      "log": "<stdin>:14:54: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\n⊢ List.drop xs.size xs.toList = []\n<stdin>:15:60: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\n⊢ List.drop (xs.size + n) xs.toList = []\n<stdin>:16:49: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\n⊢ List.drop (xs.size + n) xs.toList = []\n<stdin>:17:80: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\n⊢ List.drop (xs.size + n) xs.toList = []\n<stdin>:20:73: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\nys : Array α\n⊢ List.drop (xs.size + ys.size) xs.toList = []\n",
+      "source": "3bc977766e9abac21107a487a09bc4a45903a9add0b4c3cffb603a0d7ffac6d1",
+      "failed": [
+        "append",
+        "drop",
+        "endpoint",
+        "past",
+        "take"
+      ]
+    },
+    "011-append-list": {
+      "status": 0,
+      "log": "",
+      "source": "a097e0658a18d939d708d733aece9692b7fc405316ba83d23260c84cc3ef1940",
+      "failed": []
+    },
+    "100-small": {
+      "status": 0,
+      "log": "",
+      "source": "bc547e3dddc1d9fe6eea3c59aae6786f5856b415e82dcfe90f1ae5ce6fafa46f",
+      "failed": []
+    },
+    "100-small-list": {
+      "status": 0,
+      "log": "",
+      "source": "6f2e2438bbc3d841578b3e1a60245a8ba16c140ad2868e97feac2ed77b9d9ae0",
+      "failed": []
+    },
+    "100-append": {
+      "status": 0,
+      "log": "",
+      "source": "f20004603189a2133d15e109ff3c1489d53e8ae902254c5bd4f65fa6c53d5e71",
+      "failed": []
+    },
+    "100-append-list": {
+      "status": 0,
+      "log": "",
+      "source": "d1390d2a8a122030087fa79a3b7a9fd220c89ca4e6782164c34532c916481731",
+      "failed": []
+    },
+    "101-small": {
+      "status": 1,
+      "log": "<stdin>:10:54: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\n⊢ List.drop xs.size xs.toList = []\n<stdin>:11:60: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\n⊢ List.drop (xs.size + n) xs.toList = []\n<stdin>:12:49: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\n⊢ List.drop (xs.size + n) xs.toList = []\n<stdin>:13:80: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\n⊢ List.drop (xs.size + n) xs.toList = []\n",
+      "source": "2385264a68605601f14b718f70de2e3c08bafa7ee1aa1911a617835a057a7ec2",
+      "failed": [
+        "drop",
+        "endpoint",
+        "past",
+        "take"
+      ]
+    },
+    "101-small-list": {
+      "status": 0,
+      "log": "",
+      "source": "7ea1267eaf02942bafaf5b53fbbe66e652e29d722da1e7f5ed3ee4e6fce2d237",
+      "failed": []
+    },
+    "101-append": {
+      "status": 1,
+      "log": "<stdin>:14:54: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\n⊢ List.drop xs.size xs.toList = []\n<stdin>:15:60: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\n⊢ List.drop (xs.size + n) xs.toList = []\n<stdin>:16:49: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\n⊢ List.drop (xs.size + n) xs.toList = []\n<stdin>:17:80: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\n⊢ List.drop (xs.size + n) xs.toList = []\n<stdin>:20:73: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\nys : Array α\n⊢ List.drop (xs.size + ys.size) xs.toList = []\n",
+      "source": "f8879853d4829c7fe861722b35ec8c1a870108840534cd7e4251d83aa8040267",
+      "failed": [
+        "append",
+        "drop",
+        "endpoint",
+        "past",
+        "take"
+      ]
+    },
+    "101-append-list": {
+      "status": 0,
+      "log": "",
+      "source": "6c959b2e98461d1fe06cced4edeee603897f8e1a473c6a5887520008af5947f5",
+      "failed": []
+    },
+    "110-small": {
+      "status": 1,
+      "log": "<stdin>:10:54: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\n⊢ List.drop xs.size xs.toList = []\n<stdin>:11:60: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\n⊢ List.drop (xs.size + n) xs.toList = []\n<stdin>:12:49: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\n⊢ List.drop (xs.size + n) xs.toList = []\n",
+      "source": "306eb3212aa03f47cba16ca11d10e21c649f1ff3c2bb117c2f26de429e7aaa93",
+      "failed": [
+        "drop",
+        "endpoint",
+        "past"
+      ]
+    },
+    "110-small-list": {
+      "status": 0,
+      "log": "",
+      "source": "2e75f75efade6af77af4144ad6cf312e060dfea0e5e4ce81ed265d2507ae0b90",
+      "failed": []
+    },
+    "110-append": {
+      "status": 1,
+      "log": "<stdin>:14:54: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\n⊢ List.drop xs.size xs.toList = []\n<stdin>:15:60: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\n⊢ List.drop (xs.size + n) xs.toList = []\n<stdin>:16:49: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\n⊢ List.drop (xs.size + n) xs.toList = []\n<stdin>:20:73: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\nys : Array α\n⊢ List.drop (xs.size + ys.size) xs.toList = []\n",
+      "source": "0534782b81090d793f64053e1f27baf4c1b5bbf268c9fa0075bbb68c160bb606",
+      "failed": [
+        "append",
+        "drop",
+        "endpoint",
+        "past"
+      ]
+    },
+    "110-append-list": {
+      "status": 0,
+      "log": "",
+      "source": "ed2f4165251cc06dbba5142951473ee04065b56976c95d3231a42a9182a5fe1b",
+      "failed": []
+    },
+    "111-small": {
+      "status": 1,
+      "log": "<stdin>:10:54: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\n⊢ List.drop xs.size xs.toList = []\n<stdin>:11:60: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\n⊢ List.drop (xs.size + n) xs.toList = []\n<stdin>:12:49: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\n⊢ List.drop (xs.size + n) xs.toList = []\n<stdin>:13:80: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\n⊢ List.drop (xs.size + n) xs.toList = []\n",
+      "source": "9c324a87805a3adf34d2cf4daf9b482cf1a09c9ff0c4a0dc1e787fbb29a80ac5",
+      "failed": [
+        "drop",
+        "endpoint",
+        "past",
+        "take"
+      ]
+    },
+    "111-small-list": {
+      "status": 0,
+      "log": "",
+      "source": "7365de78eb86837653ab89577750ec862d6e657f85f764970febc7f86d45b235",
+      "failed": []
+    },
+    "111-append": {
+      "status": 1,
+      "log": "<stdin>:14:54: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\n⊢ List.drop xs.size xs.toList = []\n<stdin>:15:60: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\n⊢ List.drop (xs.size + n) xs.toList = []\n<stdin>:16:49: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\n⊢ List.drop (xs.size + n) xs.toList = []\n<stdin>:17:80: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\n⊢ List.drop (xs.size + n) xs.toList = []\n<stdin>:20:73: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\nys : Array α\n⊢ List.drop (xs.size + ys.size) xs.toList = []\n",
+      "source": "a28823326a9761ebb429515a8937b720e41369373e384ce6d1299c3753f9ecba",
+      "failed": [
+        "append",
+        "drop",
+        "endpoint",
+        "past",
+        "take"
+      ]
+    },
+    "111-append-list": {
+      "status": 0,
+      "log": "",
+      "source": "ab158d1bbb9a16af74015f71219401f3c20b6659a1de0b209b28bb0ed6a0c3bd",
+      "failed": []
+    },
+    "111-trace-minimal": {
+      "status": 1,
+      "log": "<stdin>:11:60: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\n⊢ List.drop (xs.size + n) xs.toList = []\n[Meta.Tactic.simp.rewrite] ↓ Boundary.suffix:1000:\n      (xs.extract (xs.size + n)).toList\n    ==>\n      List.drop (xs.size + n) xs.toList\n",
+      "source": "8cfa3016cadbb665bb2c31f38cd8c12f652d27874a87ffb738c29e311c6c225a",
+      "failed": [
+        "past"
+      ]
+    },
+    "111-trace-with-list": {
+      "status": 0,
+      "log": "[Meta.Tactic.simp.rewrite] ↓ Boundary.suffix:1000:\n      (xs.extract (xs.size + n)).toList\n    ==>\n      List.drop (xs.size + n) xs.toList\n[Meta.Tactic.simp.rewrite] List.drop_eq_nil_iff:1000:\n      List.drop (xs.size + n) xs.toList = []\n    ==>\n      xs.toList.length ≤ xs.size + n\n[Meta.Tactic.simp.rewrite] Array.length_toList:1000:\n      xs.toList.length\n    ==>\n      xs.size\n[Meta.Tactic.simp.rewrite] Nat.le_add_right:1000:\n      xs.size ≤ xs.size + n\n    ==>\n      True\n",
+      "source": "102fe9c379c2f376f1692ff5255bffa632ebe805cb65b1bb2162f295bcb6fa7e",
+      "failed": []
+    },
+    "111-trace-disabled": {
+      "status": 1,
+      "log": "<stdin>:12:60: error: unsolved goals\nα : Type u\nxs : Array α\nn : Nat\n⊢ List.drop (xs.size + n) xs.toList = []\n[Meta.Tactic.simp.rewrite] ↓ Boundary.suffix:1000:\n      (xs.extract (xs.size + n)).toList\n    ==>\n      List.drop (xs.size + n) xs.toList\n",
+      "source": "81d7c9578e6c2cfb51e7315defa13c75efa6a3aca80ee79dd1c49aeb4834706f",
+      "failed": [
+        "past"
+      ]
+    }
+  },
+  "provider": "fd96dbc14bdb5e6f758b3f183883b45b546121620c1c6cb2e997ae1c3dd1642d"
+}

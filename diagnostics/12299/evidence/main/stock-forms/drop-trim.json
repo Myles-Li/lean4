@@ -1,0 +1,590 @@
+{
+ "input_sha256": "58b555c06b2d26aebf3a30214dd4508a8f18d980beffc652c13ef51733bdd0a8",
+ "exit": 1,
+ "counts": {
+  "base": [
+   14,
+   21
+  ],
+  "bound": [
+   10,
+   10
+  ],
+  "context": [
+   14,
+   20
+  ],
+  "word": [
+   32,
+   62
+  ]
+ },
+ "lean": "Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)",
+ "rows": [
+  {
+   "family": "word",
+   "name": "D",
+   "passed": true
+  },
+  {
+   "family": "word",
+   "name": "T",
+   "passed": true
+  },
+  {
+   "family": "word",
+   "name": "DD",
+   "passed": false
+  },
+  {
+   "family": "word",
+   "name": "DT",
+   "passed": true
+  },
+  {
+   "family": "word",
+   "name": "TD",
+   "passed": false
+  },
+  {
+   "family": "word",
+   "name": "TT",
+   "passed": true
+  },
+  {
+   "family": "word",
+   "name": "DDD",
+   "passed": false
+  },
+  {
+   "family": "word",
+   "name": "DDT",
+   "passed": true
+  },
+  {
+   "family": "word",
+   "name": "DTD",
+   "passed": false
+  },
+  {
+   "family": "word",
+   "name": "DTT",
+   "passed": true
+  },
+  {
+   "family": "word",
+   "name": "TDD",
+   "passed": false
+  },
+  {
+   "family": "word",
+   "name": "TDT",
+   "passed": true
+  },
+  {
+   "family": "word",
+   "name": "TTD",
+   "passed": false
+  },
+  {
+   "family": "word",
+   "name": "TTT",
+   "passed": true
+  },
+  {
+   "family": "word",
+   "name": "DDDD",
+   "passed": false
+  },
+  {
+   "family": "word",
+   "name": "DDDT",
+   "passed": true
+  },
+  {
+   "family": "word",
+   "name": "DDTD",
+   "passed": false
+  },
+  {
+   "family": "word",
+   "name": "DDTT",
+   "passed": true
+  },
+  {
+   "family": "word",
+   "name": "DTDD",
+   "passed": false
+  },
+  {
+   "family": "word",
+   "name": "DTDT",
+   "passed": true
+  },
+  {
+   "family": "word",
+   "name": "DTTD",
+   "passed": false
+  },
+  {
+   "family": "word",
+   "name": "DTTT",
+   "passed": true
+  },
+  {
+   "family": "word",
+   "name": "TDDD",
+   "passed": false
+  },
+  {
+   "family": "word",
+   "name": "TDDT",
+   "passed": true
+  },
+  {
+   "family": "word",
+   "name": "TDTD",
+   "passed": false
+  },
+  {
+   "family": "word",
+   "name": "TDTT",
+   "passed": true
+  },
+  {
+   "family": "word",
+   "name": "TTDD",
+   "passed": false
+  },
+  {
+   "family": "word",
+   "name": "TTDT",
+   "passed": true
+  },
+  {
+   "family": "word",
+   "name": "TTTD",
+   "passed": false
+  },
+  {
+   "family": "word",
+   "name": "TTTT",
+   "passed": true
+  },
+  {
+   "family": "word",
+   "name": "DDDDD",
+   "passed": false
+  },
+  {
+   "family": "word",
+   "name": "DDDDT",
+   "passed": true
+  },
+  {
+   "family": "word",
+   "name": "DDDTD",
+   "passed": false
+  },
+  {
+   "family": "word",
+   "name": "DDDTT",
+   "passed": true
+  },
+  {
+   "family": "word",
+   "name": "DDTDD",
+   "passed": false
+  },
+  {
+   "family": "word",
+   "name": "DDTDT",
+   "passed": true
+  },
+  {
+   "family": "word",
+   "name": "DDTTD",
+   "passed": false
+  },
+  {
+   "family": "word",
+   "name": "DDTTT",
+   "passed": true
+  },
+  {
+   "family": "word",
+   "name": "DTDDD",
+   "passed": false
+  },
+  {
+   "family": "word",
+   "name": "DTDDT",
+   "passed": true
+  },
+  {
+   "family": "word",
+   "name": "DTDTD",
+   "passed": false
+  },
+  {
+   "family": "word",
+   "name": "DTDTT",
+   "passed": true
+  },
+  {
+   "family": "word",
+   "name": "DTTDD",
+   "passed": false
+  },
+  {
+   "family": "word",
+   "name": "DTTDT",
+   "passed": true
+  },
+  {
+   "family": "word",
+   "name": "DTTTD",
+   "passed": false
+  },
+  {
+   "family": "word",
+   "name": "DTTTT",
+   "passed": true
+  },
+  {
+   "family": "word",
+   "name": "TDDDD",
+   "passed": false
+  },
+  {
+   "family": "word",
+   "name": "TDDDT",
+   "passed": true
+  },
+  {
+   "family": "word",
+   "name": "TDDTD",
+   "passed": false
+  },
+  {
+   "family": "word",
+   "name": "TDDTT",
+   "passed": true
+  },
+  {
+   "family": "word",
+   "name": "TDTDD",
+   "passed": false
+  },
+  {
+   "family": "word",
+   "name": "TDTDT",
+   "passed": true
+  },
+  {
+   "family": "word",
+   "name": "TDTTD",
+   "passed": false
+  },
+  {
+   "family": "word",
+   "name": "TDTTT",
+   "passed": true
+  },
+  {
+   "family": "word",
+   "name": "TTDDD",
+   "passed": false
+  },
+  {
+   "family": "word",
+   "name": "TTDDT",
+   "passed": true
+  },
+  {
+   "family": "word",
+   "name": "TTDTD",
+   "passed": false
+  },
+  {
+   "family": "word",
+   "name": "TTDTT",
+   "passed": true
+  },
+  {
+   "family": "word",
+   "name": "TTTDD",
+   "passed": false
+  },
+  {
+   "family": "word",
+   "name": "TTTDT",
+   "passed": true
+  },
+  {
+   "family": "word",
+   "name": "TTTTD",
+   "passed": false
+  },
+  {
+   "family": "word",
+   "name": "TTTTT",
+   "passed": true
+  },
+  {
+   "family": "base",
+   "name": "push-drop",
+   "passed": false
+  },
+  {
+   "family": "base",
+   "name": "push-take",
+   "passed": true
+  },
+  {
+   "family": "base",
+   "name": "push-extract",
+   "passed": true
+  },
+  {
+   "family": "base",
+   "name": "mapped-drop",
+   "passed": false
+  },
+  {
+   "family": "base",
+   "name": "mapped-take",
+   "passed": true
+  },
+  {
+   "family": "base",
+   "name": "mapped-extract",
+   "passed": true
+  },
+  {
+   "family": "base",
+   "name": "rev-drop",
+   "passed": false
+  },
+  {
+   "family": "base",
+   "name": "rev-take",
+   "passed": true
+  },
+  {
+   "family": "base",
+   "name": "rev-extract",
+   "passed": true
+  },
+  {
+   "family": "base",
+   "name": "append-drop",
+   "passed": false
+  },
+  {
+   "family": "base",
+   "name": "append-take",
+   "passed": true
+  },
+  {
+   "family": "base",
+   "name": "append-extract",
+   "passed": true
+  },
+  {
+   "family": "base",
+   "name": "converted-drop",
+   "passed": false
+  },
+  {
+   "family": "base",
+   "name": "converted-take",
+   "passed": true
+  },
+  {
+   "family": "base",
+   "name": "converted-extract",
+   "passed": true
+  },
+  {
+   "family": "base",
+   "name": "popped-drop",
+   "passed": false
+  },
+  {
+   "family": "base",
+   "name": "popped-take",
+   "passed": true
+  },
+  {
+   "family": "base",
+   "name": "popped-extract",
+   "passed": true
+  },
+  {
+   "family": "base",
+   "name": "extracted-drop",
+   "passed": false
+  },
+  {
+   "family": "base",
+   "name": "extracted-take",
+   "passed": true
+  },
+  {
+   "family": "base",
+   "name": "extracted-extract",
+   "passed": true
+  },
+  {
+   "family": "context",
+   "name": "DD-size",
+   "passed": true
+  },
+  {
+   "family": "context",
+   "name": "DD-back?",
+   "passed": true
+  },
+  {
+   "family": "context",
+   "name": "DD-toList.length",
+   "passed": false
+  },
+  {
+   "family": "context",
+   "name": "DD-toList.toArray",
+   "passed": false
+  },
+  {
+   "family": "context",
+   "name": "DD-toList.reverse",
+   "passed": false
+  },
+  {
+   "family": "context",
+   "name": "DT-size",
+   "passed": true
+  },
+  {
+   "family": "context",
+   "name": "DT-back?",
+   "passed": true
+  },
+  {
+   "family": "context",
+   "name": "DT-toList.length",
+   "passed": true
+  },
+  {
+   "family": "context",
+   "name": "DT-toList.toArray",
+   "passed": true
+  },
+  {
+   "family": "context",
+   "name": "DT-toList.reverse",
+   "passed": true
+  },
+  {
+   "family": "context",
+   "name": "TD-size",
+   "passed": true
+  },
+  {
+   "family": "context",
+   "name": "TD-back?",
+   "passed": true
+  },
+  {
+   "family": "context",
+   "name": "TD-toList.length",
+   "passed": false
+  },
+  {
+   "family": "context",
+   "name": "TD-toList.toArray",
+   "passed": false
+  },
+  {
+   "family": "context",
+   "name": "TD-toList.reverse",
+   "passed": false
+  },
+  {
+   "family": "context",
+   "name": "TT-size",
+   "passed": true
+  },
+  {
+   "family": "context",
+   "name": "TT-back?",
+   "passed": true
+  },
+  {
+   "family": "context",
+   "name": "TT-toList.length",
+   "passed": true
+  },
+  {
+   "family": "context",
+   "name": "TT-toList.toArray",
+   "passed": true
+  },
+  {
+   "family": "context",
+   "name": "TT-toList.reverse",
+   "passed": true
+  },
+  {
+   "family": "bound",
+   "name": "drop-zero",
+   "passed": true
+  },
+  {
+   "family": "bound",
+   "name": "drop-size",
+   "passed": true
+  },
+  {
+   "family": "bound",
+   "name": "drop-over",
+   "passed": true
+  },
+  {
+   "family": "bound",
+   "name": "drop-pred",
+   "passed": true
+  },
+  {
+   "family": "bound",
+   "name": "drop-min",
+   "passed": true
+  },
+  {
+   "family": "bound",
+   "name": "take-zero",
+   "passed": true
+  },
+  {
+   "family": "bound",
+   "name": "take-size",
+   "passed": true
+  },
+  {
+   "family": "bound",
+   "name": "take-over",
+   "passed": true
+  },
+  {
+   "family": "bound",
+   "name": "take-pred",
+   "passed": true
+  },
+  {
+   "family": "bound",
+   "name": "take-min",
+   "passed": true
+  }
+ ]
+}

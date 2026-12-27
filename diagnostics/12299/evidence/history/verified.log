@@ -1,0 +1,113 @@
+UTC start 2026-12-27T15:31:32.6823356Z
+python -B -X utf8 check_sources.py --refresh --lineage
+Checking mathlib at 7add7c3c0f9542cc0b7111ba43b5473e48a228aa
+OK 7d1d91a45a24145a453586016a252694969bac8b Mathlib/Data/List/TakeDrop.lean
+Checking before_6860 at 21e8a99eff0f555723e3f59d896efe5d073193de
+OK 0bfbc138dca6f9055d96520dec2589a31535faab src/Init/Data/Array/Basic.lean
+OK 581b95340aa0c0726e72aacab50d8eb5d228318e src/Init/Data/Array/Lemmas.lean
+Checking merged_6860 at 5b1c6b558af3f78128ac2ea09c2d531f32c0d98a
+OK 1a30761a29523dbea0da83929dbd09f095cabb33 src/Init/Data/Array/Basic.lean
+OK 30ef78c2bc46d3a02586cb3de1ca8024ee9549c6 src/Init/Data/Array/Lemmas.lean
+OK ab59af0fa4dbce4b978e105b1dd374d0c7a46f96 src/Init/Data/List/Basic.lean
+Checking report at e02a140080b8d7d4b598bffa23fb8bdf6e95e8eb
+OK 2d5baf7b89cb185fb6edf9c2d16401b8a8e47546 src/Init/Data/Array/Basic.lean
+OK 663a9c3261a24e532d58704803095b42495b0550 src/Init/Data/Array/Lemmas.lean
+OK 1f380c4130745558bbf26c8c11e48da7e62ff44b src/Init/Data/List/Basic.lean
+OK 8ff5a9295f5c1bf394e25c8748788eac439c9611 src/Init/Data/List/TakeDrop.lean
+Checking lean at 10a199ed5bdc1a997d2c8f9775cda8db49d1159e
+OK ef70f05f006203b4b143c329270b8082e83b65aa src/Init/Data/Array/Basic.lean
+OK adfc0f44d2bf68b4590f209d24f56c743fcf6530 src/Init/Data/Array/Lemmas.lean
+OK 91c11bbb7c4476d3546a005cfebb532409956385 src/Init/Data/List/Basic.lean
+OK d4af7853dcae53e60111036a09259cbdf5aece86 src/Init/Data/List/TakeDrop.lean
+OK d17b78f383a47ce33b8159f5137387f01f31c967 src/Init/Data/Vector/Lemmas.lean
+OK d02dcc8e0b5b78a89b2d900fa83b5ed8c925a18b src/Init/Data/Slice/Array/Lemmas.lean
+OK d19e5b11faa7027325c9c9dd732143adb32d911d CONTRIBUTING.md
+OK 813da297567374691eaae7a88739dbbefd2afdfd LICENSE
+Checking batteries at 3424b3f227fd2cd7257cfb26a7f5ad44a6c0a470
+OK 9f751c807fbafc92e656468fc3b9bb3c123740ad Batteries/Data/Array/Lemmas.lean
+OK 0eabc4578d55dabc2c3c662e910e3aa49180c54c Batteries/Data/Array/Scan.lean
+OK 9ba688c9b3a1edc3a40901371f8149ec12c36f88 lean-toolchain
+OK 261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64 LICENSE
+Checking draft_12703 at 035baff73b4071e9dfd7c70810fe85a274ab3080
+OK 643c5df4fc0d2b137250976d910d6cdaa7cb243e src/Init/Data/Array/Basic.lean
+OK 83ad80ebcb14ca8257c3637f6c37ecd46f969dd4 src/Init/Data/Array/Lemmas.lean
+OK e33969570a0b5a868d60b6b8eb4655b6a94ff53d src/Init/Data/List/Basic.lean
+OK 9c8d01dfa4c6138af3c32628fa7a49c815e306bd src/Init/Data/List/Extract.lean
+OK 502f00c1b8143bce8c2ace35e9f9c066f254ebb9 src/Init/Data/Array/TakeDrop.lean
+Checking batteries_before_adaptation at 3d3d15b3de473ab621c0aa88585d75239be7755c
+OK 060a7db05d9f8100060fb65bf1b18d128ddfa90a Batteries/Data/Array/Lemmas.lean
+OK a3d7910788b06d3655aabfb95bea371d0e109fb5 Batteries/Data/Array/Scan.lean
+OK 4de3810e04e7817681a33652e783167571e67e64 lean-toolchain
+Checking batteries_for_draft at f5a814eb5689959d7cab58b7bf8f51955bd401aa
+OK e65879bcb66c15253f652f861b381fcd4b359d89 Batteries/Data/Array/Lemmas.lean
+OK 562b65ab9ef6853cda779e68a6ea47d89e60f84a Batteries/Data/Array/Scan.lean
+OK 8cacdb0e0b07996dccfeb6c3670b926bd6441d63 lean-toolchain
+Checking archive at 4a4a212bfcfdc1bd0bc5c675224bb8476fc6a5b7
+OK 01b08d5017e6254bc12bb7e60ed0e51fd42e861e zulip_json/113488-general/Over.20eager.20simplification.20of.20Array.2Edrop.json
+Checking vericoding at b265a3b2bce31e09d264306f419e810d02f98f44
+OK 6ddd84e9907a69ae905ecb04e73da9e1a799eea9 vericoded/lean/verified-cogen/claude-sonnet-4/LJ0077.lean
+Checking verso at 95df61b455b669bba319f2b0600dfbae8c47fe79
+OK af6cc0531c2437a71b2702b8ee7cfa62a0dc1584 src/verso-gen/VersoGen/Edit/Basic.lean
+Checking march at 333ab1c6f0ce11f33551d6a736054cb72812cad9
+OK 7f7887b7bfd1b00ff42cfc1c8fac59177c99f515 src/Init/Data/Array/Basic.lean
+OK 0f1ef6d3df90c3dd0ecd4477ae6f0ece12f3a82a src/Init/Data/Array/Lemmas.lean
+OK d4deb9493ee02312b9e6c939dc2d30a2153c2daf src/Init/Data/List/Basic.lean
+Checking draft_previous at 8dae7f3705f9aec5f955dbb080e97bfe15f4ec32
+OK 827adee72a85907d6ecc92a11f89496804088226 src/Init/Data/Array/TakeDrop.lean
+Checking batteries_march at 62d8b462f0a9e25728779c692286e4e2ff287f21
+OK fd315255c53152e42fd7e58c7962a6768d4accc5 lean-toolchain
+OK 060a7db05d9f8100060fb65bf1b18d128ddfa90a Batteries/Data/Array/Lemmas.lean
+OK a3d7910788b06d3655aabfb95bea371d0e109fb5 Batteries/Data/Array/Scan.lean
+Checking batteries_adaptation at 41fed52f6d4aedca9a491a6c407ffd5bb19b786d
+OK 4de3810e04e7817681a33652e783167571e67e64 lean-toolchain
+OK e65879bcb66c15253f652f861b381fcd4b359d89 Batteries/Data/Array/Lemmas.lean
+OK 562b65ab9ef6853cda779e68a6ea47d89e60f84a Batteries/Data/Array/Scan.lean
+Checking mathlib_before at 299d0a4af8930fecfab5fed3d84c4303ff3eb260
+OK 4de3810e04e7817681a33652e783167571e67e64 lean-toolchain
+OK 8f5b5f1dbc017c26ca4a7c06bcb44195c0d3efec lake-manifest.json
+Checking mathlib_after at 66c60e25f3930222e491bf821234551b3c0b7885
+OK 8cacdb0e0b07996dccfeb6c3670b926bd6441d63 lean-toolchain
+OK 34a7b24ce7960b6c79277422dd9d3d6125d887ae lake-manifest.json
+50 verified blobs, 0 errors
+UNCHANGED report e02a140080b8d7d4b598bffa23fb8bdf6e95e8eb
+UNCHANGED lean 10a199ed5bdc1a997d2c8f9775cda8db49d1159e
+UNCHANGED batteries 3424b3f227fd2cd7257cfb26a7f5ad44a6c0a470
+UNCHANGED march 333ab1c6f0ce11f33551d6a736054cb72812cad9
+UNCHANGED issue state open
+UNCHANGED issue comments 0
+UNCHANGED issue updated 2026-02-20T10:50:51Z
+UNCHANGED issue labels ['P-high', 'bug']
+UNCHANGED PR state open
+UNCHANGED PR merged False
+UNCHANGED PR draft True
+UNCHANGED PR review_comments 0
+UNCHANGED PR comments 4
+UNCHANGED PR updated 2026-03-10T10:33:03Z
+UNCHANGED PR head 035baff73b4071e9dfd7c70810fe85a274ab3080
+UNCHANGED PR release commit 035baff73b4071e9dfd7c70810fe85a274ab3080
+UNCHANGED earlier PR release 8dae7f3705f9aec5f955dbb080e97bfe15f4ec32
+UNCHANGED nightly-2026-02-03 size 519260875
+UNCHANGED nightly-2026-02-03 digest sha256:6a0de69748f899ab8a694c6f7391e0a58d0c229dce249dc60d3af39a043cbb0b
+UNCHANGED nightly-2026-03-05 size 523919614
+UNCHANGED nightly-2026-03-05 digest sha256:1a0942f5943b31d6567cbdd393bb4bb051492614f1aa0ccf482bc2feee18340e
+UNCHANGED pr-release-12703-8dae7f3 size 680256423
+UNCHANGED pr-release-12703-8dae7f3 digest sha256:1a935248eac63d8bc0ba2e84a760e05c77374cc76606db504cef10d7de6cb147
+UNCHANGED pr-release-12703-035baff size 680278193
+UNCHANGED pr-release-12703-035baff digest sha256:1d07d10f0fc76e5d8c65eaa855e012178b6f524fd1c1033286f7e8b8eba19935
+UNCHANGED common ancestor 333ab1c6f0ce11f33551d6a736054cb72812cad9
+UNCHANGED first PR commit 26a06e86e19725cc24b9018345a30d8212b8693c
+UNCHANGED first parent 333ab1c6f0ce11f33551d6a736054cb72812cad9
+UNCHANGED commits ahead 15
+UNCHANGED commits behind 0
+UNCHANGED draft_12703 parents ['8dae7f3705f9aec5f955dbb080e97bfe15f4ec32']
+UNCHANGED draft_12703 paths ['src/Init/Data/Array/TakeDrop.lean']
+UNCHANGED batteries_before_adaptation parents ['62d8b462f0a9e25728779c692286e4e2ff287f21']
+UNCHANGED batteries_before_adaptation paths ['lean-toolchain']
+UNCHANGED batteries_adaptation parents ['3d3d15b3de473ab621c0aa88585d75239be7755c']
+UNCHANGED batteries_adaptation paths ['Batteries/Data/Array/Lemmas.lean', 'Batteries/Data/Array/Scan.lean']
+UNCHANGED batteries_for_draft parents ['41fed52f6d4aedca9a491a6c407ffd5bb19b786d']
+UNCHANGED batteries_for_draft paths ['lean-toolchain']
+UNCHANGED mathlib_after parents ['299d0a4af8930fecfab5fed3d84c4303ff3eb260']
+UNCHANGED mathlib_after paths ['lake-manifest.json', 'lean-toolchain']
+UTC end 2026-12-27T15:31:50.7210872Z
+Exit 0

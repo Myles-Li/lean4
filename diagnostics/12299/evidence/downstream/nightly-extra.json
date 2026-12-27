@@ -1,0 +1,174 @@
+{
+  "lean": "Lean (version 4.39.0-nightly-2026-12-26, x86_64-unknown-linux-gnu, commit 7ce91483473c10498e939add51e96b26f0008bbb, Release)",
+  "files": [
+    {
+      "file": "LeviCivita/Core.lean",
+      "role": "original",
+      "sha256": "f3503e4937c6067f90eae95a74c1db964f04d96606bbd70333b5e797b0efd50e",
+      "args": [
+        "-j1",
+        "-DautoImplicit=true",
+        "-DrelaxedAutoImplicit=false"
+      ],
+      "exit": 1,
+      "output": "LeviCivita/Core.lean:391:8: warning: declaration uses `sorry`\nLeviCivita/Core.lean:489:17: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead\n\nHint: Replace the deprecated name:\n  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲\nLeviCivita/Core.lean:499:17: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead\n\nHint: Replace the deprecated name:\n  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲\nLeviCivita/Core.lean:501:17: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead\n\nHint: Replace the deprecated name:\n  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲\nLeviCivita/Core.lean:510:17: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead\n\nHint: Replace the deprecated name:\n  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲\nLeviCivita/Core.lean:510:29: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead\n\nHint: Replace the deprecated name:\n  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲\nLeviCivita/Core.lean:896:48: warning: Variable name `hm` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hm\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nLeviCivita/Core.lean:897:48: warning: Variable name `hm` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hm\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nLeviCivita/Core.lean:1123:10: warning: `Array.push_eq_append_singleton` has been deprecated: Use `Array.push_eq_append` instead\n\nNote: The updated constant has a different type:\n  ∀ {α : Type u_1} {a : α} {as : Array α}, as.push a = as ++ #[a]\ninstead of\n  ∀ {α : Type u_1} {as : Array α} {x : α}, as.push x = as ++ #[x]\nLeviCivita/Core.lean:1172:10: warning: `Array.push_eq_append_singleton` has been deprecated: Use `Array.push_eq_append` instead\n\nNote: The updated constant has a different type:\n  ∀ {α : Type u_1} {a : α} {as : Array α}, as.push a = as ++ #[a]\ninstead of\n  ∀ {α : Type u_1} {as : Array α} {x : α}, as.push x = as ++ #[x]\nTry these:\n  [apply] [grind =] for pattern: [add #1 `[zero]]\n  [apply] [grind →] for pattern: [WF #1]\nTry these:\n  [apply] [grind =] for pattern: [add `[zero] #1]\n  [apply] [grind →] for pattern: [WF #1]\nTry this:\n  [apply] [grind =] for pattern: [add #0 `[zero]]\nLeviCivita/Core.lean:1219:17: warning: declaration uses `sorry`\nTry this:\n  [apply] [grind =] for pattern: [add `[zero] #0]\nLeviCivita/Core.lean:1224:17: warning: declaration uses `sorry`\nTry these:\n  [apply] [grind =] for pattern: [neg (neg #0)]\n  [apply] [grind! .] for pattern: [neg #0]\nLeviCivita/Core.lean:1266:17: warning: This simp argument is unused:\n  hvalid''\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [↓reduceDIte, Array.getElem_map]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nLeviCivita/Core.lean:1266:27: warning: This simp argument is unused:\n  ↓reduceDIte\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [hvalid'', Array.getElem_map]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nLeviCivita/Core.lean:1299:44: warning: This simp argument is unused:\n  hlt\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [hgt, ↓reduceIte, hnotgt]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nLeviCivita/Core.lean:1308:38: warning: This simp argument is unused:\n  hgt'\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [hlt, ↓reduceIte, hnotlt]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nLeviCivita/Core.lean:1308:44: warning: This simp argument is unused:\n  hnotlt\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [hlt, ↓reduceIte, hgt']\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nLeviCivita/Core.lean:1319:21: warning: This simp argument is unused:\n  hnotgt'\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [↓reduceIte, hnotlt', heq, hcoeff]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nLeviCivita/Core.lean:1319:30: warning: This simp argument is unused:\n  ↓reduceIte\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [hnotgt', hnotlt', heq, hcoeff]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nLeviCivita/Core.lean:1319:42: warning: This simp argument is unused:\n  hnotlt'\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [hnotgt', ↓reduceIte, heq, hcoeff]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nLeviCivita/Core.lean:1349:32: warning: This simp argument is unused:\n  decide_eq_true_eq\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [bne_iff_ne, ne_eq]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nLeviCivita/Core.lean:1475:29: warning: This simp argument is unused:\n  ↓reduceIte\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [hcoeff]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nLeviCivita/Core.lean:1513:32: warning: This simp argument is unused:\n  ↓reduceIte\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [hcoeff']\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nLeviCivita/Core.lean:1546:25: warning: This simp argument is unused:\n  hneqe\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [↓reduceIte, Rat.zero_add, Rat.add_assoc]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nLeviCivita/Core.lean:1546:32: warning: This simp argument is unused:\n  ↓reduceIte\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [hneqe, Rat.zero_add, Rat.add_assoc]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nLeviCivita/Core.lean:1547:33: warning: This simp argument is unused:\n  ↓reduceIte\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [hcoeff'']\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nLeviCivita/Core.lean:1567:25: warning: This simp argument is unused:\n  hneqe\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [↓reduceIte, Rat.zero_add, Rat.add_assoc]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nLeviCivita/Core.lean:1567:32: warning: This simp argument is unused:\n  ↓reduceIte\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [hneqe, Rat.zero_add, Rat.add_assoc]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nLeviCivita/Core.lean:1576:34: warning: This simp argument is unused:\n  Array.toList_empty\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [List.take_nil]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nLeviCivita/Core.lean:1601:34: warning: This simp argument is unused:\n  Array.toList_empty\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [List.take_nil]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nLeviCivita/Core.lean:1602:54: warning: This simp argument is unused:\n  Rat.zero_add\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [hxe, coeffAtExp_empty, Rat.add_zero]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nLeviCivita/Core.lean:1608:56: warning: This simp argument is unused:\n  Rat.zero_add\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [hxe, coeffAtExp_empty, Rat.add_zero, Rat.add_assoc]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nLeviCivita/Core.lean:1623:41: warning: This simp argument is unused:\n  Array.toList_empty\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Array.toList_extract]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nLeviCivita/Core.lean:1629:41: warning: This simp argument is unused:\n  Array.toList_empty\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Array.toList_extract]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nTry these:\n  [apply] [grind =] for pattern: [add #1 #0]\n  [apply] [grind =_] for pattern: [add #0 #1]\nLeviCivita/Core.lean:1972:45: error(lean.unknownIdentifier): Unknown constant `Array.mem_toList.mp`\nLeviCivita/Core.lean:1992:63: error: `native_decide` uses native computation, which requires trusting the Lean compiler\n\nIt proves the goal by evaluating code like `#eval` does, following `@[implemented_by]` and `@[extern]` implementations, and asserting the result as a new axiom, instead of constructing a proof that the kernel can check. Relying on such a proof means trusting the Lean compiler and all `@[implemented_by]` and `@[extern]` implementations involved, including those introduced by `unsafe` terms, in addition to the kernel. `#print axioms` lists the axiom `one_mul'_wf._native.native_decide.ax_1_2` for this declaration and every declaration depending on it, and `lake comparator` and `lake check` fail on them.\n\nIf this is acceptable, native computation can be allowed for a single declaration using `set_option trustEvalAsAxioms true in`, or for an entire project by setting `trustEvalAsAxioms` to `true` in the `leanOptions` of the Lake package configuration.\nLeviCivita/Core.lean:1993:21: warning: This simp argument is unused:\n  ↓reduceIte\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [hone]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nTry this:\n  [apply] [grind =] for pattern: [mul #0 `[one]]\nLeviCivita/Core.lean:2014:63: error: `native_decide` uses native computation, which requires trusting the Lean compiler\n\nIt proves the goal by evaluating code like `#eval` does, following `@[implemented_by]` and `@[extern]` implementations, and asserting the result as a new axiom, instead of constructing a proof that the kernel can check. Relying on such a proof means trusting the Lean compiler and all `@[implemented_by]` and `@[extern]` implementations involved, including those introduced by `unsafe` terms, in addition to the kernel. `#print axioms` lists the axiom `mul_one._native.native_decide.ax_1_2` for this declaration and every declaration depending on it, and `lake comparator` and `lake check` fail on them.\n\nIf this is acceptable, native computation can be allowed for a single declaration using `set_option trustEvalAsAxioms true in`, or for an entire project by setting `trustEvalAsAxioms` to `true` in the `leanOptions` of the Lake package configuration.\nTry this:\n  [apply] [grind =] for pattern: [mul `[one] #0]\nLeviCivita/Core.lean:2027:17: warning: declaration uses `sorry`\nLeviCivita/Core.lean:2038:63: error: `native_decide` uses native computation, which requires trusting the Lean compiler\n\nIt proves the goal by evaluating code like `#eval` does, following `@[implemented_by]` and `@[extern]` implementations, and asserting the result as a new axiom, instead of constructing a proof that the kernel can check. Relying on such a proof means trusting the Lean compiler and all `@[implemented_by]` and `@[extern]` implementations involved, including those introduced by `unsafe` terms, in addition to the kernel. `#print axioms` lists the axiom `one_mul._native.native_decide.ax_1_2` for this declaration and every declaration depending on it, and `lake comparator` and `lake check` fail on them.\n\nIf this is acceptable, native computation can be allowed for a single declaration using `set_option trustEvalAsAxioms true in`, or for an entire project by setting `trustEvalAsAxioms` to `true` in the `leanOptions` of the Lake package configuration.\nTry this:\n  [apply] [grind =] for pattern: [mul #0 `[zero]]\nTry this:\n  [apply] [grind =] for pattern: [mul `[zero] #0]\nTry this:\n  [apply] [grind =] for pattern: [sub #0 #0]\nTry these:\n  [apply] [grind =] for pattern: [signum `[zero]]\n  [apply] [grind =_] for pattern: [@OfNat.ofNat `[Int] `[0] `[_root_.instOfNat]]\nTry these:\n  [apply] [grind =] for pattern: [signum (neg #1)]\n  [apply] [grind =_] for pattern: [@HMul.hMul `[Int] `[Int] `[Int] `[instHMul] `[-1] (signum #1)]\n  [apply] [grind .] for pattern: [signum #1]\n  [apply] [grind →] for pattern: [WF #1]\nLeviCivita/Core.lean:2086:35: error: Application type mismatch: The argument\n  hx\nhas type\n  Eq.{1} none (some t)\nbut is expected to have type\n  Eq.{?u.37 + 2} ?m.118 ?m.120\nin the application\n  Option.noConfusion hx\nLeviCivita/Core.lean:2158:2: error: `smul` is not a field of structure `SMul`\nLeviCivita/Core.lean:2157:23: error: Fields missing: `sMul`\nLeviCivita/Core.lean:2161:2: error: `smul` is not a field of structure `SMul`\nLeviCivita/Core.lean:2160:23: error: Fields missing: `sMul`\nTry this:\n  [apply] [grind =] for pattern: [@HAdd.hAdd `[LC] `[LC] `[LC] `[instHAdd] #0 `[0]]\nTry these:\n  [apply] [grind =] for pattern: [@HAdd.hAdd `[LC] `[LC] `[LC] `[instHAdd] #1 #0]\n  [apply] [grind =_] for pattern: [@HAdd.hAdd `[LC] `[LC] `[LC] `[instHAdd] #0 #1]\nTry these:\n  [apply] [grind\n    =] for pattern: [@HAdd.hAdd `[LC] `[LC] `[LC] `[instHAdd] (@HAdd.hAdd `[LC] `[LC] `[LC] `[instHAdd] #2 #1) #0]\n  [apply] [grind\n    =_] for pattern: [@HAdd.hAdd `[LC] `[LC] `[LC] `[instHAdd] #2 (@HAdd.hAdd `[LC] `[LC] `[LC] `[instHAdd] #1 #0)]\nLeviCivita/Core.lean:2167:17: warning: declaration uses `sorry`\nTry these:\n  [apply] [grind\n    =] for pattern: [@HMul.hMul `[LC] `[LC] `[LC] `[instHMul] (@HMul.hMul `[LC] `[LC] `[LC] `[instHMul] #2 #1) #0]\n  [apply] [grind\n    =_] for pattern: [@HMul.hMul `[LC] `[LC] `[LC] `[instHMul] #2 (@HMul.hMul `[LC] `[LC] `[LC] `[instHMul] #1 #0)]\nLeviCivita/Core.lean:2190:17: warning: declaration uses `sorry`\nTry this:\n  [apply] [grind =] for pattern: [@HMul.hMul `[LC] `[LC] `[LC] `[instHMul] #0 `[1]]\nTry this:\n  [apply] [grind =] for pattern: [@HMul.hMul `[LC] `[LC] `[LC] `[instHMul] `[1] #0]\nTry these:\n  [apply] [grind\n    =] for pattern: [@HMul.hMul `[LC] `[LC] `[LC] `[instHMul] #2 (@HAdd.hAdd `[LC] `[LC] `[LC] `[instHAdd] #1 #0)]\n  [apply] [grind\n    =_] for pattern: [@HAdd.hAdd `[LC] `[LC] `[LC] `[instHAdd] (@HMul.hMul `[LC] `[LC] `[LC] `[instHMul] #2 #1) (@HMul.hMul `[LC] `[LC] `[LC] `[instHMul] #2 #0)]\nLeviCivita/Core.lean:2198:17: warning: declaration uses `sorry`\nTry these:\n  [apply] [grind\n    =] for pattern: [@HMul.hMul `[LC] `[LC] `[LC] `[instHMul] (@HAdd.hAdd `[LC] `[LC] `[LC] `[instHAdd] #2 #1) #0]\n  [apply] [grind\n    =_] for pattern: [@HAdd.hAdd `[LC] `[LC] `[LC] `[instHAdd] (@HMul.hMul `[LC] `[LC] `[LC] `[instHMul] #2 #0) (@HMul.hMul `[LC] `[LC] `[LC] `[instHMul] #1 #0)]\nLeviCivita/Core.lean:2204:17: warning: declaration uses `sorry`\nTry this:\n  [apply] [grind =] for pattern: [@HMul.hMul `[LC] `[LC] `[LC] `[instHMul] `[0] #0]\nTry this:\n  [apply] [grind =] for pattern: [@HMul.hMul `[LC] `[LC] `[LC] `[instHMul] #0 `[0]]\nTry this:\n  [apply] [grind =] for pattern: [@HPow.hPow `[LC] `[Nat] `[LC] `[instHPowNat] #0 `[0]]\nTry these:\n  [apply] [grind =] for pattern: [@HPow.hPow `[LC] `[Nat] `[LC] `[instHPowNat] #1 (#0 + 1)]\n  [apply] [grind\n    =_] for pattern: [@HMul.hMul `[LC] `[LC] `[LC] `[instHMul] (@HPow.hPow `[LC] `[Nat] `[LC] `[instHPowNat] #1 #0) #1]\nLeviCivita/Core.lean:2215:17: warning: declaration uses `sorry`\nLeviCivita/Core.lean:2216:24: warning: This simp argument is unused:\n  npow\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [HPow.hPow]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nTry these:\n  [apply] [grind =] for pattern: [@HAdd.hAdd `[LC] `[LC] `[LC] `[instHAdd] (@Neg.neg `[LC] `[instNeg] #0) #0]\n  [apply] [grind .] for pattern: [@Neg.neg `[LC] `[instNeg] #0]\nLeviCivita/Core.lean:2224:52: warning: This simp argument is unused:\n  Zero.zero\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [HAdd.hAdd, Add.add, Neg.neg, neg, add, zero]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nLeviCivita/Core.lean:2224:63: warning: This simp argument is unused:\n  zero\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [HAdd.hAdd, Add.add, Neg.neg, neg, add, Zero.zero]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nTry these:\n  [apply] [grind =] for pattern: [@HSub.hSub `[LC] `[LC] `[LC] `[instHSub] #1 #0]\n  [apply] [grind =_] for pattern: [@HAdd.hAdd `[LC] `[LC] `[LC] `[instHAdd] #1 (@Neg.neg `[LC] `[instNeg] #0)]\nTry these:\n  [apply] [grind =] for pattern: [@HMul.hMul `[LC] `[LC] `[LC] `[instHMul] #1 #0]\n  [apply] [grind =_] for pattern: [@HMul.hMul `[LC] `[LC] `[LC] `[instHMul] #0 #1]\nLeviCivita/Core.lean:2236:17: warning: declaration uses `sorry`\nTry these:\n  [apply] [grind =] for pattern: [@OfNat.ofNat `[LC] (#0 + 1) _]\n  [apply] [grind =_] for pattern: [@HAdd.hAdd `[LC] `[LC] `[LC] `[instHAdd] (@OfNat.ofNat `[LC] #0 _) `[1]]\nLeviCivita/Core.lean:2244:17: warning: declaration uses `sorry`\nLeviCivita/Core.lean:2245:43: warning: This simp argument is unused:\n  one\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [OfNat.ofNat, ofCoeff, ofTerm, HAdd.hAdd, Add.add, add]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nTry these:\n  [apply] [grind =] for pattern: [@HSMul.hSMul `[Nat] `[LC] `[LC] `[instHSMul] #1 #0]\n  [apply] [grind\n    =_] for pattern: [@HMul.hMul `[LC] `[LC] `[LC] `[instHMul] (@NatCast.natCast `[LC] `[instNatCastLC] #1) #0]\nLeviCivita/Core.lean:2251:26: error(lean.unknownIdentifier): Unknown constant `SMul.smul`\nLeviCivita/Core.lean:2251:37: warning: This simp argument is unused:\n  smul\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [HSMul.hSMul, SMul.smul, NatCast.natCast, ofCoeff, HMul.hMul, Mul.mul, mul]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nLeviCivita/Core.lean:2251:43: warning: This simp argument is unused:\n  NatCast.natCast\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [HSMul.hSMul, SMul.smul, smul, ofCoeff, HMul.hMul, Mul.mul, mul]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nLeviCivita/Core.lean:2251:60: warning: This simp argument is unused:\n  ofCoeff\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [HSMul.hSMul, SMul.smul, smul, NatCast.natCast, HMul.hMul, Mul.mul, mul]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nTry these:\n  [apply] [grind\n    =] for pattern: [@HSMul.hSMul `[Int] `[LC] `[LC] `[instHSMul] (@HMul.hMul `[Int] `[Int] `[Int] `[instHMul] `[-1] #1) #0]\n  [apply] [grind =_] for pattern: [@Neg.neg `[LC] `[instNeg] (@HSMul.hSMul `[Int] `[LC] `[LC] `[instHSMul] #1 #0)]\nLeviCivita/Core.lean:2256:26: error(lean.unknownIdentifier): Unknown constant `SMul.smul`\nLeviCivita/Core.lean:2256:37: warning: This simp argument is unused:\n  smul\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [HSMul.hSMul, SMul.smul, Neg.neg, neg]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nTry these:\n  [apply] [grind\n    =] for pattern: [@IntCast.intCast `[LC] `[instIntCastLC] (@HMul.hMul `[Int] `[Int] `[Int] `[instHMul] `[-1] #0)]\n  [apply] [grind =_] for pattern: [@Neg.neg `[LC] `[instNeg] (@IntCast.intCast `[LC] `[instIntCastLC] #0)]\nLeviCivita/Core.lean:2303:19: error: could not synthesize default value for field 'zsmul_natCast_eq_nsmul' of 'Lean.Grind.Ring' using tactics\nLeviCivita/Core.lean:2303:19: error: Tactic `rfl` failed: The left-hand side\n  ↑n✝ • a✝\nis not definitionally equal to the right-hand side\n  n✝ • a✝\n\nn✝ : Nat\na✝ : LC\n⊢ ↑n✝ • a✝ = n✝ • a✝\n",
+      "warnings": 51,
+      "errors": 13
+    },
+    {
+      "file": "HintDrop.lean",
+      "role": "strict",
+      "sha256": "3a50f173062e741165956620d7ee215fdd00df4b4f94ae031879cccc8a3756d6",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 0,
+      "output": "'_private.HintDrop.0.List.Pairwise.toList_arrayDrop' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "HintCount.lean",
+      "role": "strict",
+      "sha256": "536601d5255895869f68bcfd5525b64d7fcaa94c3ead5a833a544146d047ae57",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 0,
+      "output": "'_private.HintCount.0.Array.count_drop_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "HintSplit.lean",
+      "role": "strict",
+      "sha256": "ba4a84ef5242e16c62db4ef3f85d5749a942a1d3fdfc55dbb400a889df695ebb",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 0,
+      "output": "'_private.HintSplit.0.splitArray_spec_satisfied' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "PlainCount.lean",
+      "role": "strict",
+      "sha256": "98688f1037eda762e2ed0c2b124120be7d7567f8554502bf6398f3190dbbfa2d",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 1,
+      "output": "PlainCount.lean:8:76: error: unsolved goals\nα : Type u_1\ninst✝ : BEq α\nxs : Array α\na : α\n⊢ List.count a (List.take (xs.size - 1) xs.toList.tail) =\n    List.count a xs.toList - if (xs[0]? == some a) = true then 1 else 0\nPlainCount.lean:9:24: error: This simp argument is unused:\n  List.count_tail\n\nHint: Omit it from the simp argument list.\n  [apply] simp [← count_toList, head?_toList]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nPlainCount.lean:9:41: error: This simp argument is unused:\n  head?_toList\n\nHint: Omit it from the simp argument list.\n  [apply] simp [← count_toList, List.count_tail]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n'_private.PlainCount.0.Array.count_drop_one' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 3
+    },
+    {
+      "file": "PlainSplit.lean",
+      "role": "strict",
+      "sha256": "98a10a420b13a2505d3d4c58340089f80a5b38a10d16a886d37b689512718955",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 1,
+      "output": "PlainSplit.lean:19:74: error: unsolved goals\nlist : Array Int\nl : Nat\nh_precond : splitArray_precond list l\n⊢ List.take (list.size - l) (List.drop l list.toList) = List.drop l list.toList\n'_private.PlainSplit.0.splitArray_spec_satisfied' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 1
+    },
+    {
+      "file": "CoeffOld.lean",
+      "role": "strict",
+      "sha256": "3f5ee8e684cdc45f764cbd706d314d04c67022603e9724114f8be132d0fa2a91",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true",
+        "-DautoImplicit=true",
+        "-DrelaxedAutoImplicit=false"
+      ],
+      "exit": 0,
+      "output": "'_private.CoeffOld.0.LeviCivita.Core.LC.coeffAtExp_extract' depends on axioms: [propext, Classical.choice, Quot.sound]\n'_private.CoeffOld.0.LeviCivita.Core.LC.coeffAtExp_extract_cons' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "CoeffPlain.lean",
+      "role": "strict",
+      "sha256": "83065ae63618c21206c2de370760b2b78afa7e5cffcabb8df3b0e2693dba888f",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true",
+        "-DautoImplicit=true",
+        "-DrelaxedAutoImplicit=false"
+      ],
+      "exit": 1,
+      "output": "CoeffPlain.lean:46:90: error: unsolved goals\nxs : Array Term\ni : Nat\ne : Exp\n⊢ List.foldl (fun acc t => if t.exp = e then acc + t.coeff else acc) 0\n      (List.take (xs.size - i) (List.drop i xs.toList)) =\n    List.foldl (fun acc t => if t.exp = e then acc + t.coeff else acc) 0 (List.drop i xs.toList)\n'_private.CoeffPlain.0.LeviCivita.Core.LC.coeffAtExp_extract' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'_private.CoeffPlain.0.LeviCivita.Core.LC.coeffAtExp_extract_cons' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n",
+      "warnings": 0,
+      "errors": 1
+    },
+    {
+      "file": "CoeffHint.lean",
+      "role": "strict",
+      "sha256": "194825690d40b758ec4310519aec705ce4083014b2b55b6e1686b9bcad9bcf68",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true",
+        "-DautoImplicit=true",
+        "-DrelaxedAutoImplicit=false"
+      ],
+      "exit": 0,
+      "output": "'_private.CoeffHint.0.LeviCivita.Core.LC.coeffAtExp_extract' depends on axioms: [propext, Classical.choice, Quot.sound]\n'_private.CoeffHint.0.LeviCivita.Core.LC.coeffAtExp_extract_cons' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "CoeffPre.lean",
+      "role": "strict",
+      "sha256": "7137b339f74ba595b53f64398069958f93152e4601fe9c30c3d75e6bcef05e8e",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true",
+        "-DautoImplicit=true",
+        "-DrelaxedAutoImplicit=false"
+      ],
+      "exit": 0,
+      "output": "'_private.CoeffPre.0.LeviCivita.Core.LC.coeffAtExp_extract' depends on axioms: [propext, Classical.choice, Quot.sound]\n'_private.CoeffPre.0.LeviCivita.Core.LC.coeffAtExp_extract_cons' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "CoeffPost.lean",
+      "role": "strict",
+      "sha256": "c23db7fe0d635ea2d2c5ea46927ba7940f1b163f8b0a696481b2ba3908edae80",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true",
+        "-DautoImplicit=true",
+        "-DrelaxedAutoImplicit=false"
+      ],
+      "exit": 1,
+      "output": "CoeffPost.lean:46:90: error: unsolved goals\nxs : Array Term\ni : Nat\ne : Exp\n⊢ Array.foldl (fun acc t => if t.exp = e then acc + t.coeff else acc) 0 (xs.extract i) 0 (xs.size - i) =\n    List.foldl (fun acc t => if t.exp = e then acc + t.coeff else acc) 0 (List.drop i xs.toList)\nCoeffPost.lean:47:20: error: This simp argument is unused:\n  ← Array.foldl_toList\n\nHint: Omit it from the simp argument list.\n  [apply] simp [coeffAtExp, List.take_of_length_le]\n\nNote: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nCoeffPost.lean:47:42: error: This simp argument is unused:\n  List.take_of_length_le\n\nHint: Omit it from the simp argument list.\n  [apply] simp [coeffAtExp, ← Array.foldl_toList]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n'_private.CoeffPost.0.LeviCivita.Core.LC.coeffAtExp_extract' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'_private.CoeffPost.0.LeviCivita.Core.LC.coeffAtExp_extract_cons' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n",
+      "warnings": 0,
+      "errors": 3
+    },
+    {
+      "file": "CoeffStable.lean",
+      "role": "strict",
+      "sha256": "3c9e6b32e8368a6b3f29bdee6f64de2b994dd6b809d5fed4be1619dd91742be5",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true",
+        "-DautoImplicit=true",
+        "-DrelaxedAutoImplicit=false"
+      ],
+      "exit": 0,
+      "output": "'_private.CoeffStable.0.LeviCivita.Core.LC.coeffAtExp_extract' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'_private.CoeffStable.0.LeviCivita.Core.LC.coeffAtExp_extract_cons' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    }
+  ]
+}

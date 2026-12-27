@@ -1,0 +1,19 @@
+✔ [1262/8721] Built Init.Data.Array.Lemmas (4.8s)
+error: Init/Data/ByteArray/Basic.lean:187:76: unsolved goals
+⊢ List.drop (a.data.size + b.data.size) a.data.toList = []
+c4a0e80c9ac7e8cb91e33a740a1441e22fbd09d09a6c3d1b22d307a8db9fa75d  src/Init/Data/Array/Lemmas.lean
+0613434e26b4932aa95ad5aeb2d803dd7a99a0375cbd40ac013ff8748a73e138  src/Init/Data/ByteArray/Basic.lean
+c3e687e4e8bb2ab87c60196a3d6cd46215a6deab06854d6fcff4558eb8dcfdd3  tests/elab/arraySliceToList.lean
+✔ [1509/3609] Built Init.Data.ByteArray.Basic (728ms)
+Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)
+WORK/narrow
+49/52 Test #3757: elab/ppVector.lean .........................   Passed    0.58 sec
+      Start 3969: elab/simpLoopBug.lean
+50/52 Test #3969: elab/simpLoopBug.lean ......................   Passed    0.57 sec
+      Start 1588: elab/array_offn_module.lean
+51/52 Test #1583: elab/array_decidable_eq_module.lean ........   Passed    0.61 sec
+52/52 Test #1588: elab/array_offn_module.lean ................   Passed    0.55 sec
+
+100% tests passed, 0 tests failed out of 52
+
+Total Test time (real) =  33.85 sec

@@ -1,0 +1,23 @@
+{
+  "version": "Lean (version 4.30.0-pre, x86_64-unknown-linux-gnu, commit 035baff73b4071e9dfd7c70810fe85a274ab3080, Release)",
+  "profile": "pr",
+  "local": false,
+  "failed": [
+    11,
+    14,
+    16,
+    18,
+    21,
+    25
+  ],
+  "full": {
+    "source": "a40055c5e541fe6b7decd3d06b823a319dcd82de1784a2d12e3c4c49de47f82e",
+    "status": 1,
+    "log": "<stdin>:11:72: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j k : Nat\nP : List α → Prop\n⊢ List.drop i xs.toList = List.take (xs.size - i) (List.drop i xs.toList)\n<stdin>:14:51: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j k : Nat\nP : List α → Prop\n⊢ List.take j (List.drop i xs.toList) = xs.toList.extract i (min (i + j) xs.size)\n<stdin>:16:57: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j k : Nat\nP : List α → Prop\n⊢ min j (xs.size - i) = min (min (i + j) xs.size - i) (xs.size - i)\n<stdin>:18:72: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j k : Nat\nP : List α → Prop\n⊢ List.drop i l = List.take (l.length - i) (List.drop i l)\n<stdin>:21:56: error: `simp` made no progress\n<stdin>:25:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  List.take ?m.8 ?m.9\nin the target expression\n  P (List.drop i xs.toList)\n\nα : Type u\nxs : Array α\nl : List α\ni j k : Nat\nP : List α → Prop\nh : P (List.drop i xs.toList)\n⊢ P (List.drop i xs.toList)\nBool.true : Bool\n"
+  },
+  "clean": {
+    "source": "98e372c5e984e4b41afa3228ae110ed1b744d6984f0cb3b8c20f8e239e07f390",
+    "status": 0,
+    "log": "Bool.true : Bool\n"
+  }
+}

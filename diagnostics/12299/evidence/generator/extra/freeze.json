@@ -1,0 +1,15 @@
+{
+  "attempts_sha256": "874ef3a2665cf3ce4b8147a6d9b11e96ceb76490e7963a47fee142bed60e97cb",
+  "checked_earlier_rows": 269,
+  "groups": {
+    "consumers": 6,
+    "empty": 6,
+    "extract": 6,
+    "lists": 6,
+    "negative": 4,
+    "predicate": 6,
+    "reverse": 6
+  },
+  "overlap": [],
+  "validity_sha256": "e3202b1aff4130a57a6b64b10fe54bb7f28a2c70ce205ca3e5463e0c03bc5f53"
+}

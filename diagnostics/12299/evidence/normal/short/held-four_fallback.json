@@ -1,0 +1,2296 @@
+{
+ "version": "Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)",
+ "split": "held",
+ "attrs": [
+  "Array.toList_extract",
+  "Array.size_eq_length_toList",
+  "List.extract",
+  "← List.drop_eq_extract"
+ ],
+ "fallback": true,
+ "base_sha256": "fc0062b6d260daf2b79461cdbd0253ab83cdcea176e75dbdba270b132a9664ec",
+ "groups": {
+  "bounds": {
+   "total": 8,
+   "stock": 4,
+   "after": 7,
+   "gained": [
+    "held_001",
+    "held_003",
+    "held_006"
+   ],
+   "lost": [],
+   "with_unused": [
+    "held_005",
+    "held_008"
+   ]
+  },
+  "getElem?": {
+   "total": 8,
+   "stock": 0,
+   "after": 8,
+   "gained": [
+    "held_012",
+    "held_023",
+    "held_034",
+    "held_045",
+    "held_056",
+    "held_067",
+    "held_078",
+    "held_089"
+   ],
+   "lost": [],
+   "with_unused": []
+  },
+  "legacy_extract": {
+   "total": 8,
+   "stock": 8,
+   "after": 8,
+   "gained": [],
+   "lost": [],
+   "with_unused": []
+  },
+  "legacy_partial": {
+   "total": 8,
+   "stock": 8,
+   "after": 8,
+   "gained": [],
+   "lost": [],
+   "with_unused": []
+  },
+  "legacy_take": {
+   "total": 8,
+   "stock": 3,
+   "after": 8,
+   "gained": [
+    "held_011",
+    "held_022",
+    "held_033",
+    "held_066",
+    "held_088"
+   ],
+   "lost": [],
+   "with_unused": []
+  },
+  "mixed_extract": {
+   "total": 8,
+   "stock": 0,
+   "after": 8,
+   "gained": [
+    "held_016",
+    "held_027",
+    "held_038",
+    "held_049",
+    "held_060",
+    "held_071",
+    "held_082",
+    "held_093"
+   ],
+   "lost": [],
+   "with_unused": []
+  },
+  "negative": {
+   "total": 4,
+   "stock": 0,
+   "after": 0,
+   "gained": [],
+   "lost": [],
+   "with_unused": []
+  },
+  "roundtrip": {
+   "total": 8,
+   "stock": 8,
+   "after": 8,
+   "gained": [],
+   "lost": [],
+   "with_unused": []
+  },
+  "shape_drop": {
+   "total": 8,
+   "stock": 0,
+   "after": 8,
+   "gained": [
+    "held_018",
+    "held_029",
+    "held_040",
+    "held_051",
+    "held_062",
+    "held_073",
+    "held_084",
+    "held_095"
+   ],
+   "lost": [],
+   "with_unused": []
+  },
+  "shape_old": {
+   "total": 8,
+   "stock": 8,
+   "after": 0,
+   "gained": [],
+   "lost": [
+    "held_019",
+    "held_030",
+    "held_041",
+    "held_052",
+    "held_063",
+    "held_074",
+    "held_085",
+    "held_096"
+   ],
+   "with_unused": []
+  },
+  "size": {
+   "total": 8,
+   "stock": 0,
+   "after": 8,
+   "gained": [
+    "held_013",
+    "held_024",
+    "held_035",
+    "held_046",
+    "held_057",
+    "held_068",
+    "held_079",
+    "held_090"
+   ],
+   "lost": [],
+   "with_unused": []
+  },
+  "source": {
+   "total": 8,
+   "stock": 0,
+   "after": 8,
+   "gained": [
+    "held_009",
+    "held_020",
+    "held_031",
+    "held_042",
+    "held_053",
+    "held_064",
+    "held_075",
+    "held_086"
+   ],
+   "lost": [],
+   "with_unused": []
+  },
+  "vector": {
+   "total": 8,
+   "stock": 0,
+   "after": 1,
+   "gained": [
+    "held_015"
+   ],
+   "lost": [],
+   "with_unused": []
+  },
+  "all_true_equations": {
+   "total": 80,
+   "stock": 31,
+   "after": 72,
+   "gained": [
+    "held_001",
+    "held_003",
+    "held_006",
+    "held_009",
+    "held_011",
+    "held_012",
+    "held_013",
+    "held_015",
+    "held_016",
+    "held_020",
+    "held_022",
+    "held_023",
+    "held_024",
+    "held_027",
+    "held_031",
+    "held_033",
+    "held_034",
+    "held_035",
+    "held_038",
+    "held_042",
+    "held_045",
+    "held_046",
+    "held_049",
+    "held_053",
+    "held_056",
+    "held_057",
+    "held_060",
+    "held_064",
+    "held_066",
+    "held_067",
+    "held_068",
+    "held_071",
+    "held_075",
+    "held_078",
+    "held_079",
+    "held_082",
+    "held_086",
+    "held_088",
+    "held_089",
+    "held_090",
+    "held_093"
+   ],
+   "lost": [],
+   "with_unused": [
+    "held_005",
+    "held_008"
+   ]
+  }
+ },
+ "statuses": {
+  "held_001": "closed",
+  "held_002": "closed",
+  "held_003": "closed",
+  "held_004": "closed",
+  "held_005": "closed",
+  "held_006": "closed",
+  "held_007": "open",
+  "held_008": "closed",
+  "held_009": "closed",
+  "held_010": "closed",
+  "held_011": "closed",
+  "held_012": "closed",
+  "held_013": "closed",
+  "held_014": "closed",
+  "held_015": "closed",
+  "held_016": "closed",
+  "held_017": "closed",
+  "held_018": "closed",
+  "held_019": "other_shape",
+  "held_020": "closed",
+  "held_021": "closed",
+  "held_022": "closed",
+  "held_023": "closed",
+  "held_024": "closed",
+  "held_025": "closed",
+  "held_026": "open",
+  "held_027": "closed",
+  "held_028": "closed",
+  "held_029": "closed",
+  "held_030": "other_shape",
+  "held_031": "closed",
+  "held_032": "closed",
+  "held_033": "closed",
+  "held_034": "closed",
+  "held_035": "closed",
+  "held_036": "closed",
+  "held_037": "open",
+  "held_038": "closed",
+  "held_039": "closed",
+  "held_040": "closed",
+  "held_041": "other_shape",
+  "held_042": "closed",
+  "held_043": "closed",
+  "held_044": "closed",
+  "held_045": "closed",
+  "held_046": "closed",
+  "held_047": "closed",
+  "held_048": "open",
+  "held_049": "closed",
+  "held_050": "closed",
+  "held_051": "closed",
+  "held_052": "other_shape",
+  "held_053": "closed",
+  "held_054": "closed",
+  "held_055": "closed",
+  "held_056": "closed",
+  "held_057": "closed",
+  "held_058": "closed",
+  "held_059": "open",
+  "held_060": "closed",
+  "held_061": "closed",
+  "held_062": "closed",
+  "held_063": "other_shape",
+  "held_064": "closed",
+  "held_065": "closed",
+  "held_066": "closed",
+  "held_067": "closed",
+  "held_068": "closed",
+  "held_069": "closed",
+  "held_070": "open",
+  "held_071": "closed",
+  "held_072": "closed",
+  "held_073": "closed",
+  "held_074": "other_shape",
+  "held_075": "closed",
+  "held_076": "closed",
+  "held_077": "closed",
+  "held_078": "closed",
+  "held_079": "closed",
+  "held_080": "closed",
+  "held_081": "open",
+  "held_082": "closed",
+  "held_083": "closed",
+  "held_084": "closed",
+  "held_085": "other_shape",
+  "held_086": "closed",
+  "held_087": "closed",
+  "held_088": "closed",
+  "held_089": "closed",
+  "held_090": "closed",
+  "held_091": "closed",
+  "held_092": "open",
+  "held_093": "closed",
+  "held_094": "closed",
+  "held_095": "closed",
+  "held_096": "other_shape",
+  "held_097": "open",
+  "held_098": "open",
+  "held_099": "open",
+  "held_100": "open"
+ },
+ "unused": {
+  "held_005": 2,
+  "held_007": 1,
+  "held_008": 2,
+  "held_098": 2
+ },
+ "attempts": {
+  "args": [
+   "-j1",
+   "--stdin",
+   "--json"
+  ],
+  "input_sha256": "70594b50d5d895d36f8b5357d628982963df859d5f3f7d3e96431b92f5f7dc36",
+  "exit": 1,
+  "messages": [
+   {
+    "caption": "",
+    "data": "This simp argument is unused:\n  Array.size_eq_length_toList\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Array.toList_extract, List.extract, ← List.drop_eq_extract]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+    "endPos": {
+     "column": 123,
+     "line": 11
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "linter.unusedSimpArgs",
+    "pos": {
+     "column": 96,
+     "line": 11
+    },
+    "severity": "warning"
+   },
+   {
+    "caption": "",
+    "data": "This simp argument is unused:\n  ← List.drop_eq_extract\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Array.toList_extract, Array.size_eq_length_toList, List.extract]\n\nNote: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+    "endPos": {
+     "column": 161,
+     "line": 11
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "linter.unusedSimpArgs",
+    "pos": {
+     "column": 139,
+     "line": 11
+    },
+    "severity": "warning"
+   },
+   {
+    "caption": "",
+    "data": "unsolved goals\nα : Type\na b : Array α\ni : Nat\ng : Nat → Nat\n⊢ List.take (a.size + b.size + g i) a.toList ++ List.take (a.size + b.size + g i - a.size) b.toList =\n    a.toList ++ b.toList",
+    "endPos": {
+     "column": 211,
+     "line": 13
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "Tactic.unsolvedGoals",
+    "pos": {
+     "column": 88,
+     "line": 13
+    },
+    "severity": "error"
+   },
+   {
+    "caption": "",
+    "data": "This simp argument is unused:\n  ← List.drop_eq_extract\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Array.toList_extract, Array.size_eq_length_toList, List.extract]\n\nNote: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+    "endPos": {
+     "column": 194,
+     "line": 13
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "linter.unusedSimpArgs",
+    "pos": {
+     "column": 172,
+     "line": 13
+    },
+    "severity": "warning"
+   },
+   {
+    "caption": "",
+    "data": "This simp argument is unused:\n  Array.size_eq_length_toList\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Array.toList_extract, List.extract, ← List.drop_eq_extract]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+    "endPos": {
+     "column": 134,
+     "line": 14
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "linter.unusedSimpArgs",
+    "pos": {
+     "column": 107,
+     "line": 14
+    },
+    "severity": "warning"
+   },
+   {
+    "caption": "",
+    "data": "This simp argument is unused:\n  ← List.drop_eq_extract\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Array.toList_extract, Array.size_eq_length_toList, List.extract]\n\nNote: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+    "endPos": {
+     "column": 172,
+     "line": 14
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "linter.unusedSimpArgs",
+    "pos": {
+     "column": 150,
+     "line": 14
+    },
+    "severity": "warning"
+   },
+   {
+    "caption": "",
+    "data": "Type mismatch\n  h\nhas type\n  P (List.drop (i + g k) a.toList)\nbut is expected to have type\n  P (List.take (a.size - (i + g k)) (List.drop (i + g k) a.toList))",
+    "endPos": {
+     "column": 243,
+     "line": 25
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 236,
+     "line": 25
+    },
+    "severity": "error"
+   },
+   {
+    "caption": "",
+    "data": "unsolved goals\nα : Type\nn : Nat\nv : Vector α n\ni j k : Nat\ng : Nat → Nat\n⊢ List.take (min (min i j + (min (min i j + max i j) n - min i j)) (min (min i j + max i j) n) - (min i j + g k))\n      (List.drop (min i j + g k) v.toArray.toList) =\n    List.drop (g k) (List.take (max i j) (List.drop (min i j) v.toList))",
+    "endPos": {
+     "column": 270,
+     "line": 32
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "Tactic.unsolvedGoals",
+    "pos": {
+     "column": 147,
+     "line": 32
+    },
+    "severity": "error"
+   },
+   {
+    "caption": "",
+    "data": "Type mismatch\n  h\nhas type\n  P (List.drop (j * k) a.toList)\nbut is expected to have type\n  P (List.take (a.size - j * k) (List.drop (j * k) a.toList))",
+    "endPos": {
+     "column": 237,
+     "line": 36
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 230,
+     "line": 36
+    },
+    "severity": "error"
+   },
+   {
+    "caption": "",
+    "data": "unsolved goals\nα : Type\nn : Nat\nv : Vector α n\ni j k : Nat\n⊢ List.take (min (j + (min k n - j)) (min k n) - (j + (i - k))) (List.drop (j + (i - k)) v.toArray.toList) =\n    List.drop (j + (i - k)) (List.take k v.toList)",
+    "endPos": {
+     "column": 242,
+     "line": 43
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "Tactic.unsolvedGoals",
+    "pos": {
+     "column": 119,
+     "line": 43
+    },
+    "severity": "error"
+   },
+   {
+    "caption": "",
+    "data": "Type mismatch\n  h\nhas type\n  P (List.drop (max i k) a.toList)\nbut is expected to have type\n  P (List.take (a.size - max i k) (List.drop (max i k) a.toList))",
+    "endPos": {
+     "column": 243,
+     "line": 47
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 236,
+     "line": 47
+    },
+    "severity": "error"
+   },
+   {
+    "caption": "",
+    "data": "unsolved goals\nα : Type\nn : Nat\nv : Vector α n\ni j k : Nat\ng : Nat → Nat\n⊢ List.take (min (k + g j) (min (k + (i + k)) n) - k) (List.drop k v.toArray.toList) =\n    List.take (g j) (List.take (i + k) (List.drop k v.toList))",
+    "endPos": {
+     "column": 250,
+     "line": 54
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "Tactic.unsolvedGoals",
+    "pos": {
+     "column": 127,
+     "line": 54
+    },
+    "severity": "error"
+   },
+   {
+    "caption": "",
+    "data": "Type mismatch\n  h\nhas type\n  P (List.drop (g (g j)) a.toList)\nbut is expected to have type\n  P (List.take (a.size - g (g j)) (List.drop (g (g j)) a.toList))",
+    "endPos": {
+     "column": 243,
+     "line": 58
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 236,
+     "line": 58
+    },
+    "severity": "error"
+   },
+   {
+    "caption": "",
+    "data": "unsolved goals\nα : Type\nn : Nat\nv : Vector α n\ni j k : Nat\ng : Nat → Nat\n⊢ List.take (min (j + (min (j + k) (min (i - k) n) - j)) (min (j + k) (min (i - k) n)) - (j + g i))\n      (List.drop (j + g i) v.toArray.toList) =\n    List.drop (g i) (List.take k (List.drop j (List.take (i - k) v.toList)))",
+    "endPos": {
+     "column": 268,
+     "line": 65
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "Tactic.unsolvedGoals",
+    "pos": {
+     "column": 145,
+     "line": 65
+    },
+    "severity": "error"
+   },
+   {
+    "caption": "",
+    "data": "Type mismatch\n  h\nhas type\n  P (List.drop (g i - k) a.toList)\nbut is expected to have type\n  P (List.take (a.size - (g i - k)) (List.drop (g i - k) a.toList))",
+    "endPos": {
+     "column": 243,
+     "line": 69
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 236,
+     "line": 69
+    },
+    "severity": "error"
+   },
+   {
+    "caption": "",
+    "data": "unsolved goals\nα : Type\nn : Nat\nv : Vector α n\ni j k : Nat\ng : Nat → Nat\n⊢ List.take (min (g j + (j + i) + k) (min (g j + (min (g j + i * k) n - g j)) (min (g j + i * k) n)) - (g j + (j + i)))\n      (List.drop (g j + (j + i)) v.toArray.toList) =\n    List.take k (List.drop (j + i) (List.take (i * k) (List.drop (g j) v.toList)))",
+    "endPos": {
+     "column": 280,
+     "line": 76
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "Tactic.unsolvedGoals",
+    "pos": {
+     "column": 157,
+     "line": 76
+    },
+    "severity": "error"
+   },
+   {
+    "caption": "",
+    "data": "Type mismatch\n  h\nhas type\n  P (List.drop (g (min i j)) a.toList)\nbut is expected to have type\n  P (List.take (a.size - g (min i j)) (List.drop (g (min i j)) a.toList))",
+    "endPos": {
+     "column": 255,
+     "line": 80
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 248,
+     "line": 80
+    },
+    "severity": "error"
+   },
+   {
+    "caption": "",
+    "data": "unsolved goals\nα : Type\nn : Nat\nv : Vector α n\ni j k : Nat\ng : Nat → Nat\n⊢ List.take (min (g i + k + j) (min (g i + (min (g i + j) (min i n) - g i)) (min (g i + j) (min i n))) - (g i + k))\n      (List.drop (g i + k) v.toArray.toList) =\n    List.take j (List.drop k (List.take j (List.drop (g i) (List.take i v.toList))))",
+    "endPos": {
+     "column": 274,
+     "line": 87
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "Tactic.unsolvedGoals",
+    "pos": {
+     "column": 151,
+     "line": 87
+    },
+    "severity": "error"
+   },
+   {
+    "caption": "",
+    "data": "Type mismatch\n  h\nhas type\n  P (List.drop (i + j + k) a.toList)\nbut is expected to have type\n  P (List.take (a.size - (i + j + k)) (List.drop (i + j + k) a.toList))",
+    "endPos": {
+     "column": 249,
+     "line": 91
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 242,
+     "line": 91
+    },
+    "severity": "error"
+   },
+   {
+    "caption": "",
+    "data": "unsolved goals\nα : Type\nn : Nat\nv : Vector α n\ni j k : Nat\ng : Nat → Nat\n⊢ List.take\n      (min (i + g k + j + k)\n          (min (i + g k + (min (i + g k + i) (min (i + (min (i + j) n - i)) (min (i + j) n)) - (i + g k)))\n            (min (i + g k + i) (min (i + (min (i + j) n - i)) (min (i + j) n)))) -\n        (i + g k + j))\n      (List.drop (i + g k + j) v.toArray.toList) =\n    List.take k (List.drop j (List.take i (List.drop (g k) (List.take j (List.drop i v.toList)))))",
+    "endPos": {
+     "column": 292,
+     "line": 98
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "Tactic.unsolvedGoals",
+    "pos": {
+     "column": 169,
+     "line": 98
+    },
+    "severity": "error"
+   },
+   {
+    "caption": "",
+    "data": "Type mismatch\n  h\nhas type\n  P (List.drop (g j + g i) a.toList)\nbut is expected to have type\n  P (List.take (a.size - (g j + g i)) (List.drop (g j + g i) a.toList))",
+    "endPos": {
+     "column": 249,
+     "line": 102
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 242,
+     "line": 102
+    },
+    "severity": "error"
+   },
+   {
+    "caption": "",
+    "data": "unsolved goals\n⊢ False",
+    "endPos": {
+     "column": 194,
+     "line": 103
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "Tactic.unsolvedGoals",
+    "pos": {
+     "column": 71,
+     "line": 103
+    },
+    "severity": "error"
+   },
+   {
+    "caption": "",
+    "data": "unsolved goals\n⊢ False",
+    "endPos": {
+     "column": 195,
+     "line": 104
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "Tactic.unsolvedGoals",
+    "pos": {
+     "column": 72,
+     "line": 104
+    },
+    "severity": "error"
+   },
+   {
+    "caption": "",
+    "data": "This simp argument is unused:\n  Array.size_eq_length_toList\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Array.toList_extract, List.extract, ← List.drop_eq_extract]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+    "endPos": {
+     "column": 140,
+     "line": 104
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "linter.unusedSimpArgs",
+    "pos": {
+     "column": 113,
+     "line": 104
+    },
+    "severity": "warning"
+   },
+   {
+    "caption": "",
+    "data": "This simp argument is unused:\n  ← List.drop_eq_extract\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Array.toList_extract, Array.size_eq_length_toList, List.extract]\n\nNote: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+    "endPos": {
+     "column": 178,
+     "line": 104
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "linter.unusedSimpArgs",
+    "pos": {
+     "column": 156,
+     "line": 104
+    },
+    "severity": "warning"
+   },
+   {
+    "caption": "",
+    "data": "unsolved goals\n⊢ False",
+    "endPos": {
+     "column": 202,
+     "line": 105
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "Tactic.unsolvedGoals",
+    "pos": {
+     "column": 79,
+     "line": 105
+    },
+    "severity": "error"
+   },
+   {
+    "caption": "",
+    "data": "unsolved goals\n⊢ False",
+    "endPos": {
+     "column": 200,
+     "line": 106
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "Tactic.unsolvedGoals",
+    "pos": {
+     "column": 77,
+     "line": 106
+    },
+    "severity": "error"
+   },
+   {
+    "caption": "",
+    "data": "Nat.succ (n : Nat) : Nat",
+    "endPos": {
+     "column": 6,
+     "line": 107
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 107
+    },
+    "severity": "information"
+   }
+  ]
+ },
+ "replay": {
+  "args": [
+   "-j1",
+   "--stdin",
+   "--json"
+  ],
+  "input_sha256": "adbb7cd1e190ca8df0913636bbf29a7d6d70a023503b1f926032aa41b77a1ef2",
+  "exit": 0,
+  "messages": [
+   {
+    "caption": "",
+    "data": "This simp argument is unused:\n  Array.size_eq_length_toList\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Array.toList_extract, List.extract, ← List.drop_eq_extract]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+    "endPos": {
+     "column": 123,
+     "line": 11
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "linter.unusedSimpArgs",
+    "pos": {
+     "column": 96,
+     "line": 11
+    },
+    "severity": "warning"
+   },
+   {
+    "caption": "",
+    "data": "This simp argument is unused:\n  ← List.drop_eq_extract\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Array.toList_extract, Array.size_eq_length_toList, List.extract]\n\nNote: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+    "endPos": {
+     "column": 161,
+     "line": 11
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "linter.unusedSimpArgs",
+    "pos": {
+     "column": 139,
+     "line": 11
+    },
+    "severity": "warning"
+   },
+   {
+    "caption": "",
+    "data": "This simp argument is unused:\n  Array.size_eq_length_toList\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Array.toList_extract, List.extract, ← List.drop_eq_extract]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+    "endPos": {
+     "column": 134,
+     "line": 13
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "linter.unusedSimpArgs",
+    "pos": {
+     "column": 107,
+     "line": 13
+    },
+    "severity": "warning"
+   },
+   {
+    "caption": "",
+    "data": "This simp argument is unused:\n  ← List.drop_eq_extract\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Array.toList_extract, Array.size_eq_length_toList, List.extract]\n\nNote: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+    "endPos": {
+     "column": 172,
+     "line": 13
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "linter.unusedSimpArgs",
+    "pos": {
+     "column": 150,
+     "line": 13
+    },
+    "severity": "warning"
+   },
+   {
+    "caption": "",
+    "data": "'held_001' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 87
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 87
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_002' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 88
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 88
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_003' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 89
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 89
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_004' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 90
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 90
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_005' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 91
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 91
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_006' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 92
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 92
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_008' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 93
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 93
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_009' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 94
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 94
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_010' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 95
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 95
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_011' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 96
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 96
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_012' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 97
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 97
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_013' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 98
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 98
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_014' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 99
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 99
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_015' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 100
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 100
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_016' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 101
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 101
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_017' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 102
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 102
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_018' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 103
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 103
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_020' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 104
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 104
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_021' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 105
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 105
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_022' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 106
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 106
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_023' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 107
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 107
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_024' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 108
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 108
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_025' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 109
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 109
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_027' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 110
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 110
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_028' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 111
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 111
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_029' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 112
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 112
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_031' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 113
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 113
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_032' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 114
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 114
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_033' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 115
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 115
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_034' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 116
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 116
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_035' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 117
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 117
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_036' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 118
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 118
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_038' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 119
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 119
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_039' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 120
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 120
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_040' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 121
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 121
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_042' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 122
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 122
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_043' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 123
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 123
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_044' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 124
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 124
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_045' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 125
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 125
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_046' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 126
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 126
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_047' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 127
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 127
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_049' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 128
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 128
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_050' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 129
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 129
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_051' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 130
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 130
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_053' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 131
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 131
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_054' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 132
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 132
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_055' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 133
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 133
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_056' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 134
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 134
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_057' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 135
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 135
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_058' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 136
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 136
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_060' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 137
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 137
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_061' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 138
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 138
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_062' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 139
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 139
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_064' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 140
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 140
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_065' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 141
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 141
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_066' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 142
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 142
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_067' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 143
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 143
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_068' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 144
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 144
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_069' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 145
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 145
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_071' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 146
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 146
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_072' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 147
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 147
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_073' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 148
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 148
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_075' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 149
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 149
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_076' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 150
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 150
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_077' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 151
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 151
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_078' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 152
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 152
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_079' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 153
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 153
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_080' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 154
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 154
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_082' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 155
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 155
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_083' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 156
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 156
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_084' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 157
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 157
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_086' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 158
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 158
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_087' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 159
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 159
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_088' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 160
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 160
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_089' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 161
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 161
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_090' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 162
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 162
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_091' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 163
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 163
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_093' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 164
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 164
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_094' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 165
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 165
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "'held_095' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "endPos": {
+     "column": 6,
+     "line": 166
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 166
+    },
+    "severity": "information"
+   },
+   {
+    "caption": "",
+    "data": "Nat.succ (n : Nat) : Nat",
+    "endPos": {
+     "column": 6,
+     "line": 167
+    },
+    "fileName": "<stdin>",
+    "isSilent": false,
+    "keepFullRange": false,
+    "kind": "[anonymous]",
+    "pos": {
+     "column": 0,
+     "line": 167
+    },
+    "severity": "information"
+   }
+  ],
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ }
+}

@@ -1,0 +1,42 @@
+$ lean --version
+Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)
+Exit 0
+SliceTermination SHA-256 (LF) 3e49392b3612b0be65ed0ff354351c5fdaa7902659483ee618e4e04d91e4a593
+$ lean -j1 -o SliceTermination.olean SliceTermination.lean
+'SlicePhase.accepted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlicePhase.rejected' does not depend on any axioms
+'SlicePhase.twoTerminalForms' does not depend on any axioms
+Exit 0
+Growth SHA-256 (LF) 2d0b5ed400dd361c0651013e1845d053fc33f8840b87ba3428481b87d49a0616
+$ lean -j1 -o Growth.olean Growth.lean
+'SliceGrowth.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SliceGrowth.meaning' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0
+ModelAudit SHA-256 (LF) 9172d78b6ef025169b214f9195b26a3bfd1a0f221e195a4130447a49a6bb6060
+$ lean -j1 -o ModelAudit.olean ModelAudit.lean
+'ModelAudit.collapse' does not depend on any axioms
+'ModelAudit.accepted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0
+FirstOnly SHA-256 (LF) 87e39aaa730e53eed66622ba4eabf65439dfd7a3749c37ef860478cf419ac15f
+$ lean -j1 -o FirstOnly.olean FirstOnly.lean
+FirstOnly.lean:47:28: error: Type mismatch
+  oneDepth
+has type
+  AtDepth 0
+but is expected to have type
+  Claim
+'ModelAudit.collapse' does not depend on any axioms
+'ModelAudit.accepted' depends on axioms: [sorryAx]
+Exit 1
+ModelAudit SHA-256 (LF) 9172d78b6ef025169b214f9195b26a3bfd1a0f221e195a4130447a49a6bb6060
+$ lean -j1 -o ModelAudit.olean ModelAudit.lean
+'ModelAudit.collapse' does not depend on any axioms
+'ModelAudit.accepted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0
+Array.Lemmas.olean SHA-256 8f7b30a558379c1194647c9f4a5af0a894617242cd0f3078c2579f677cd15c0e
+$ leanexport ModelAudit -- SlicePhase.accepted SlicePhase.rejected SlicePhase.twoTerminalForms SliceGrowth.sizes SliceGrowth.meaning ModelAudit.accepted > models.ndjson
+Exit 0
+Export bytes 8314388 SHA-256 72eae31c63bc25bf86f4703705edbe94f3b13f800c4a1f8b0b7efb0a31a56171
+$ leanchecker --silent --from-export models.ndjson
+Exit 0
+PASS

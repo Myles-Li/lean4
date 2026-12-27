@@ -1,0 +1,55 @@
+diff --git a/src/Init/Data/Array/Lemmas.lean b/src/Init/Data/Array/Lemmas.lean
+--- a/src/Init/Data/Array/Lemmas.lean
++++ b/src/Init/Data/Array/Lemmas.lean
+@@ -2901,6 +2901,21 @@
+     (l.drop k).toArray = l.toArray.extract k := by
+   rw [List.drop_eq_extract, List.extract_toArray, List.size_toArray]
+ 
++-- Rewrite before the inner extracts fuse. Leave a single `take` to the array rules,
++-- which can also recognize a full slice or a `pop`.
++@[simp ↓] theorem toList_take_extract {xs : Array α} {i j k : Nat} :
++    ((xs.extract i j).take k).toList = (xs.extract i j).toList.take k :=
++  toList_extract
++
++@[simp ↓] theorem toList_drop_eq_drop {xs : Array α} {i : Nat} :
++    (xs.drop i).toList = xs.toList.drop i :=
++  toList_extract.trans List.drop_eq_extract.symm
++
++-- Match the full suffix before `size` and `toList` simplify independently.
++@[simp ↓] theorem take_size_sub_drop_toList {xs : Array α} {i : Nat} :
++    (xs.toList.drop i).take (xs.size - i) = xs.toList.drop i :=
++  List.take_of_length_le (by simp)
++
+ /-! ### shrink -/
+ 
+ @[simp] private theorem size_shrink_loop {xs : Array α} {n : Nat} : (shrink.loop n xs).size = xs.size - n := by
+diff --git a/tests/elab/arraySliceToList.lean b/tests/elab/arraySliceToList.lean
+new file mode 100644
+--- /dev/null
++++ b/tests/elab/arraySliceToList.lean
+@@ -0,0 +1,25 @@
++module
++
++/-! Regression tests for `simp` on array slices converted to lists (#12299). -/
++
++variable {α : Type u} (xs : Array α) (i j k : Nat)
++
++example (P : List α → Prop) (h : P (xs.drop i).toList) : P (xs.toList.drop i) := by
++  simp at h
++  guard_hyp h :ₛ P (xs.toList.drop i)
++  exact h
++
++example : ((xs.drop i).drop j).toList = xs.toList.drop (i + j) := by simp
++example : ((xs.drop i).take j).toList = (xs.toList.drop i).take j := by simp
++example : ((xs.take i).take j).toList = (xs.toList.take i).take j := by simp
++example : ((xs.take i).drop j).toList = (xs.toList.take i).drop j := by simp
++example : (((xs.drop i).take j).drop k).toList = ((xs.toList.drop i).take j).drop k := by simp
++
++example : (xs.drop i).toList = (xs.toList.drop i).take (xs.size - i) := by simp
++example : (xs.extract i xs.size).toList = xs.toList.drop i := by simp
++example (x : α) : ((xs.push x).drop i).toList =
++    ((xs.push x).toList.drop i).take ((xs.push x).size - i) := by simp
++
++example : (xs.take (xs.size - 1)).toList = xs.pop.toList := by simp
++example : (xs.take (xs.size + 1)).toList = xs.toList := by simp
++example (l : List α) : ((l.drop i).take (l.length - i)).drop (l.length - i) = [] := by simp

@@ -1,0 +1,23 @@
+{
+  "version": "Lean (version 4.29.0-nightly-2026-02-03, x86_64-unknown-linux-gnu, commit e02a140080b8d7d4b598bffa23fb8bdf6e95e8eb, Release)",
+  "profile": "B",
+  "local": true,
+  "failed": [
+    14,
+    16,
+    18,
+    19,
+    20,
+    25
+  ],
+  "full": {
+    "source": "a5df294d4daf3571699d81a9644d3e27ebc7d0b654e314b663bac99342839fe2",
+    "status": 1,
+    "log": "<stdin>:25:51: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j k : Nat\nP : List α → Prop\n⊢ min j (xs.size - i) = min (min (i + j) xs.size - i) (xs.size - i)\n<stdin>:27:57: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j k : Nat\nP : List α → Prop\n⊢ min j (xs.size - i) = min (min (i + j) xs.size - i) (xs.size - i)\n<stdin>:29:72: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j k : Nat\nP : List α → Prop\n⊢ List.drop i l = List.take (l.length - i) (List.drop i l)\n<stdin>:30:77: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j k : Nat\nP : List α → Prop\n⊢ xs.size ≤ i + (xs.size - i)\n<stdin>:31:58: error: unsolved goals\nα : Type u\nxs : Array α\nl : List α\ni j k : Nat\nP : List α → Prop\n⊢ List.drop k (List.take (j - i) (List.drop i l)) = List.take (j - (i + k)) (List.drop (i + k) l)\n<stdin>:36:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  List.take ?m.8 ?m.9\nin the target expression\n  P (List.drop i xs.toList)\n\nα : Type u\nxs : Array α\nl : List α\ni j k : Nat\nP : List α → Prop\nh : P (List.drop i xs.toList)\n⊢ P (List.drop i xs.toList)\nBool.true : Bool\n"
+  },
+  "clean": {
+    "source": "6f679816d03d0756e5d21719298b7c65d7b2d5275486a896b260d5abc73c4c23",
+    "status": 0,
+    "log": "Bool.true : Bool\n"
+  }
+}

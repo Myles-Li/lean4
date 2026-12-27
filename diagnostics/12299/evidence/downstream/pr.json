@@ -1,0 +1,152 @@
+{
+  "lean": "Lean (version 4.30.0-pre, x86_64-unknown-linux-gnu, commit 035baff73b4071e9dfd7c70810fe85a274ab3080, Release)",
+  "files": [
+    {
+      "file": "OldTake.lean",
+      "role": "adaptation",
+      "sha256": "0f3afe25c456a6c5a170f1b49386fa9d49cb3dc1b3241f11ec68899de8146a48",
+      "args": [
+        "-j1"
+      ],
+      "exit": 0,
+      "output": "'List.Pairwise.toList_arrayTake' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "OldDrop.lean",
+      "role": "adaptation",
+      "sha256": "9da83616a70f7027ff368ec8f2d158e9a6ffea67074471719b4e7700d4fbc707",
+      "args": [
+        "-j1"
+      ],
+      "exit": 0,
+      "output": "'List.Pairwise.toList_arrayDrop' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "OldCount.lean",
+      "role": "adaptation",
+      "sha256": "375ac2e4c60db9b87431a71e585a595043e41cea9b6ced41a65260b68c5a5582",
+      "args": [
+        "-j1"
+      ],
+      "exit": 0,
+      "output": "OldCount.lean:9:24: warning: This simp argument is unused:\n  List.take_of_length_le\n\nHint: Omit it from the simp argument list.\n  simp [← count_toList, L̵i̵s̵t̵.̵t̵a̵k̵e̵_̵o̵f̵_̵l̵e̵n̵g̵t̵h̵_̵l̵e̵,̵ ̵this, head?_toList]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n'Array.count_drop_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "warnings": 1,
+      "errors": 0
+    },
+    {
+      "file": "OldCount.lean",
+      "role": "strict",
+      "sha256": "375ac2e4c60db9b87431a71e585a595043e41cea9b6ced41a65260b68c5a5582",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 1,
+      "output": "OldCount.lean:9:24: error: This simp argument is unused:\n  List.take_of_length_le\n\nHint: Omit it from the simp argument list.\n  simp [← count_toList, L̵i̵s̵t̵.̵t̵a̵k̵e̵_̵o̵f̵_̵l̵e̵n̵g̵t̵h̵_̵l̵e̵,̵ ̵this, head?_toList]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n'Array.count_drop_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 1
+    },
+    {
+      "file": "ShortTake.lean",
+      "role": "adaptation",
+      "sha256": "513e91bda563cd08d2cb39b68f315dcac861524c4ea4a7a536403ae5517b7559",
+      "args": [
+        "-j1"
+      ],
+      "exit": 0,
+      "output": "'List.Pairwise.toList_arrayTake' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "ShortDrop.lean",
+      "role": "adaptation",
+      "sha256": "b312261be40abf99213e4dabff68fb1a98236d65580746f8ce171cbcb7c4e74f",
+      "args": [
+        "-j1"
+      ],
+      "exit": 0,
+      "output": "'List.Pairwise.toList_arrayDrop' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "ShortCount.lean",
+      "role": "adaptation",
+      "sha256": "25198d2df2a5539090dfd0c1bb09f4445b49689acf4b701dc3fd23c986e0ab00",
+      "args": [
+        "-j1"
+      ],
+      "exit": 0,
+      "output": "'Array.count_drop_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "ShortCount.lean",
+      "role": "strict",
+      "sha256": "25198d2df2a5539090dfd0c1bb09f4445b49689acf4b701dc3fd23c986e0ab00",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 0,
+      "output": "'Array.count_drop_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "StableCount.lean",
+      "role": "adaptation",
+      "sha256": "51718cfd72a2bfac9e966a55772c6cd47a346fa520c85660610fe93b5efbaa8b",
+      "args": [
+        "-j1"
+      ],
+      "exit": 0,
+      "output": "'Array.count_drop_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "StableCount.lean",
+      "role": "strict",
+      "sha256": "51718cfd72a2bfac9e966a55772c6cd47a346fa520c85660610fe93b5efbaa8b",
+      "args": [
+        "-j1",
+        "-DwarningAsError=true"
+      ],
+      "exit": 0,
+      "output": "'Array.count_drop_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "file": "NameCheck.lean",
+      "role": "adaptation",
+      "sha256": "65e388a4912ba6fb68a65bda2edb94c739b3eb9a6a0c45d3359105dc4bb9b321",
+      "args": [
+        "-j1"
+      ],
+      "exit": 1,
+      "output": "NameCheck.lean:1:8: error: `Array.toList_take` has already been declared\nNameCheck.lean:3:8: error: `Array.toList_drop` has already been declared\n",
+      "warnings": 0,
+      "errors": 2
+    },
+    {
+      "file": "SplitPort.lean",
+      "role": "adaptation",
+      "sha256": "c7a3a95409948c514a6bd974643a9e25ba0f894b4c8d3cb4eba668859ccfb769",
+      "args": [
+        "-j1"
+      ],
+      "exit": 0,
+      "output": "SplitPort.lean:8:45: warning: unused variable `h_precond`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nSplitPort.lean:14:86: warning: unused variable `h_precond`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n'splitArray_spec_satisfied' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "warnings": 2,
+      "errors": 0
+    }
+  ]
+}

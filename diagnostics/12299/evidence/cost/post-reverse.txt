@@ -1,0 +1,10 @@
+Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, Release)
+Expected behavior for post
+plain f200da3b0359b35e7d3c19235ceb78775f0a4543dfc196da6fe1e0830fdb2868 exit 1
+<stdin>:12:63: error: unsolved goals
+xs : Array Nat
+i : Nat
+⊢ min i (xs.size - i) = min (min (i + i) xs.size - i) (xs.size - i)
+explicit cad8f3c00f3cd661e208f2fab0aa52feb69725b266829dc765014c4edd7e7215 exit 0
+local b5835090d66d8c8a692ec0e644704b940ad3cce0145afcb52c7e24d29dd95e09 exit 0
+only f6cf7e85b7e4d6b6841ae7aaece86c5264c936ac12cb661fc6678dd87e37ad23 exit 0
