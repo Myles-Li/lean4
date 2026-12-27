@@ -1,0 +1,16 @@
+# Attribution and reuse
+
+[jsmorph](https://github.com/leanprover/lean4/issues/16777) documented the unrelated-target failure and identified the empty target list passed to Lake. The sibling fixture in [stock.py](stock.py) reconstructs that example with different declarations. Credit for the original scenario stays with jsmorph. The upstream issue text and exact source files are not included. See [earlier work](Prior-work.md) for previous discussions and workarounds.
+
+## File scope
+
+- [shake.patch](shake.patch) changes the module selection and error hint in [Lake/CLI/Main.lean](https://github.com/leanprover/lean4/blob/10a199ed5bdc1a997d2c8f9775cda8db49d1159e/src/lake/Lake/CLI/Main.lean), copyright 2021 Mac Malone. [regression.patch](regression.patch) adds two checks to [the Lean project’s Shake integration test](https://github.com/leanprover/lean4/blob/10a199ed5bdc1a997d2c8f9775cda8db49d1159e/tests/lake/tests/shake/test.sh). The patches include upstream context and are provided under Lean's [Apache 2.0 license](Lean-LICENSE). Preserve the upstream notices. The driver reads the unchanged [LakeMain.lean](https://github.com/leanprover/lean4/blob/10a199ed5bdc1a997d2c8f9775cda8db49d1159e/src/lake/LakeMain.lean), copyright 2017 Microsoft Corporation, authors Gabriel Ebner, Sebastian Ullrich and Mac Malone, from the official source archive.
+- Original Python and shell scripts, the new disposable examples and original runnable snippets are covered by the [MIT license](LICENSE-MIT) to the extent the contributors hold rights. Retain its notice. That grant excludes the patches and any underlying third-party material.
+- Original Markdown prose is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit *When lake shake removes a required import*, Lake Shake reproduction contributors, 2026-12-27, with the source location and changes. Links to upstream sources credit their authors individually.
+- Logs are records of runs. They include diagnostics, command output, source fragments and diffs. Third-party content retains its existing terms. No additional license for the original report, third-party material or external dependencies is asserted. No compiler, library archive, credential or privately maintained working tree is distributed.
+
+## Status
+
+Codex generated the new examples, scripts, candidate and prose, operated the tools and ran the checks. Five additional AI agents assisted with prior work, version comparisons, code review, regression design and independent reproduction. The user set the research and review requirements. No human code review, independent human execution or maintainer approval has been recorded. The candidate and regression are included as experimental diffs for reproduction.
+
+The [contributing guidelines checked for this study](https://github.com/leanprover/lean4/blob/10a199ed5bdc1a997d2c8f9775cda8db49d1159e/CONTRIBUTING.md) restrict PR intake to the Lean FRO team and a small group of regular contributors. They require PR authors to disclose generative AI assistance and manually check those contributions before opening a PR. This package documents an experiment. The [standalone example](Issue-comment.md) preserves the text whose shell block produced the [recorded transcript](logs/draft.log).

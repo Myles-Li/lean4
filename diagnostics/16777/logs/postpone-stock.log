@@ -1,0 +1,274 @@
+Expected behavior: stock
+LEAN_NUM_THREADS='1'
+LAKE_CACHE_DIR=''
+LAKE_ARTIFACT_CACHE='false'
+$ lean --version
+Lean (version 4.39.0-nightly-2026-12-27, x86_64-unknown-linux-gnu, commit c2d55cda014646dd97e790743207ee6cdfb0f106, Release)
+[exit 0]
+$ lake --version
+Lake version 5.0.0-src (Lean version 4.39.0-nightly-2026-12-27)
+[exit 0]
+$ lake build +B.Target:olean
+info: deferred: no previous manifest, creating one from scratch
+info: toolchain not updated; no toolchain information found
+✔ [3/6] Built B.Base (1.1s)
+✔ [4/6] Built B.Leaf (1.2s)
+✔ [5/6] Built B.Middle (838ms)
+✔ [6/6] Built B.Target (388ms)
+Build completed successfully (6 jobs).
+[exit 0]
+
+=== Only +B.Target:olean built ===
+[B .olean/.ir/.sig files] Base.olean Leaf.olean Middle.olean Target.olean
+$ lake build --no-build +B.Target:olean
+All targets up-to-date (6 jobs).
+[exit 0]
+$ lake build --no-build +B.Target:elabArts
+All targets up-to-date (6 jobs).
+[exit 0]
+$ lake build --no-build +B.Target
+✖ [4/10] Building B.Base:irArts
+error: target is out-of-date and needs to be rebuilt
+Some required targets logged failures:
+- B.Base:irArts
+[exit 3]
+$ lake shake --force B.Target
+<project>/B/Leaf.lean:
+  remove #[import B.Base]
+[exit 1]
+$ lake shake --force --explain B.Target
+<project>/B/Base.lean:
+  note: `public import Init` required
+    (no traced reason)
+  note: `public meta import Init` required
+    (no traced reason)
+<project>/B/Leaf.lean:
+  remove #[import B.Base]
+  note: `public import Init` required
+    (no traced reason)
+  note: `public meta import Init` required
+    (no traced reason)
+<project>/B/Middle.lean:
+  note: `public import Init` required
+    (no traced reason)
+  note: `public meta import Init` required
+    (no traced reason)
+  note: `import B.Leaf` required
+    because `middle` refers to `leaf`
+<project>/B/Target.lean:
+  note: `public import Init` required
+    (no traced reason)
+  note: `public meta import Init` required
+    (no traced reason)
+  note: `import B.Middle` required
+    because `target` refers to `middle`
+[exit 1]
+$ lake shake B.Target
+✖ [3/5] Building A
+error: target is out-of-date and needs to be rebuilt
+error: there are out of date oleans; run `lake build` or fetch them from a cache first
+[exit 1]
+[B .olean/.ir/.sig files] Base.olean Leaf.olean Middle.olean Target.olean
+$ lake build A
+✔ [3/5] Built A (367ms)
+✔ [4/5] Built A:irArts (152ms)
+Build completed successfully (5 jobs).
+[exit 0]
+$ lake shake B.Target
+<project>/B/Leaf.lean:
+  remove #[import B.Base]
+[exit 1]
+
+=== A current, only B.Leaf changed from 1 to base ===
+[B .olean/.ir/.sig files] Base.olean Leaf.olean Middle.olean Target.olean
+$ lake build --no-build +B.Target:olean
+✖ [4/6] Building B.Leaf
+error: target is out-of-date and needs to be rebuilt
+Some required targets logged failures:
+- B.Leaf
+[exit 3]
+$ lake build --no-build +B.Target:elabArts
+✖ [4/6] Building B.Leaf
+error: target is out-of-date and needs to be rebuilt
+Some required targets logged failures:
+- B.Leaf
+[exit 3]
+$ lake build --no-build +B.Target
+✖ [4/10] Building B.Leaf
+error: target is out-of-date and needs to be rebuilt
+✖ [7/10] Building B.Base:irArts
+error: target is out-of-date and needs to be rebuilt
+Some required targets logged failures:
+- B.Leaf
+- B.Base:irArts
+[exit 3]
+$ lake shake --force B.Target
+<project>/B/Leaf.lean:
+  remove #[import B.Base]
+[exit 1]
+$ lake shake --force --explain B.Target
+<project>/B/Base.lean:
+  note: `public import Init` required
+    (no traced reason)
+  note: `public meta import Init` required
+    (no traced reason)
+<project>/B/Leaf.lean:
+  remove #[import B.Base]
+  note: `public import Init` required
+    (no traced reason)
+  note: `public meta import Init` required
+    (no traced reason)
+<project>/B/Middle.lean:
+  note: `public import Init` required
+    (no traced reason)
+  note: `public meta import Init` required
+    (no traced reason)
+  note: `import B.Leaf` required
+    because `middle` refers to `leaf`
+<project>/B/Target.lean:
+  note: `public import Init` required
+    (no traced reason)
+  note: `public meta import Init` required
+    (no traced reason)
+  note: `import B.Middle` required
+    because `target` refers to `middle`
+[exit 1]
+$ lake shake B.Target
+<project>/B/Leaf.lean:
+  remove #[import B.Base]
+[exit 1]
+[B .olean/.ir/.sig files] Base.olean Leaf.olean Middle.olean Target.olean
+$ lake build +B.Target:olean
+✔ [4/6] Built B.Leaf (493ms)
+Build completed successfully (6 jobs).
+[exit 0]
+
+=== Rebuilt +B.Target:olean, leaf now uses base ===
+[B .olean/.ir/.sig files] Base.olean Leaf.olean Middle.olean Target.olean
+$ lake build --no-build +B.Target:olean
+All targets up-to-date (6 jobs).
+[exit 0]
+$ lake build --no-build +B.Target:elabArts
+All targets up-to-date (6 jobs).
+[exit 0]
+$ lake build --no-build +B.Target
+✖ [4/10] Building B.Base:irArts
+error: target is out-of-date and needs to be rebuilt
+Some required targets logged failures:
+- B.Base:irArts
+[exit 3]
+$ lake shake --force B.Target
+[exit 0]
+$ lake shake --force --explain B.Target
+<project>/B/Base.lean:
+  note: `public import Init` required
+    (no traced reason)
+  note: `public meta import Init` required
+    (no traced reason)
+<project>/B/Leaf.lean:
+  note: `public import Init` required
+    (no traced reason)
+  note: `public meta import Init` required
+    (no traced reason)
+  note: `import B.Base` required
+    because `leaf` refers to `base`
+<project>/B/Middle.lean:
+  note: `public import Init` required
+    (no traced reason)
+  note: `public meta import Init` required
+    (no traced reason)
+  note: `import B.Leaf` required
+    because `middle` refers to `leaf`
+<project>/B/Target.lean:
+  note: `public import Init` required
+    (no traced reason)
+  note: `public meta import Init` required
+    (no traced reason)
+  note: `import B.Middle` required
+    because `target` refers to `middle`
+[exit 0]
+$ lake shake B.Target
+[exit 0]
+[B .olean/.ir/.sig files] Base.olean Leaf.olean Middle.olean Target.olean
+$ lake build +B.Target
+✔ [4/10] Built B.Base:irArts (280ms)
+✔ [5/10] Built B.Leaf (481ms)
+✔ [6/10] Built B.Leaf:irArts (293ms)
+✔ [9/10] Built B.Middle:irArts (275ms)
+✔ [10/10] Built B.Target:irArts (292ms)
+Build completed successfully (10 jobs).
+[exit 0]
+
+=== Original leaf, built +B.Target with IR ===
+[B .olean/.ir/.sig files] Base.ir Base.ir.sig Base.olean Leaf.ir Leaf.ir.sig Leaf.olean Middle.ir Middle.ir.sig Middle.olean Target.ir Target.ir.sig Target.olean
+$ lake build --no-build +B.Target:olean
+All targets up-to-date (6 jobs).
+[exit 0]
+$ lake build --no-build +B.Target:elabArts
+All targets up-to-date (6 jobs).
+[exit 0]
+$ lake build --no-build +B.Target
+All targets up-to-date (10 jobs).
+[exit 0]
+$ lake shake --force B.Target
+<project>/B/Leaf.lean:
+  remove #[import B.Base]
+[exit 1]
+$ lake shake B.Target
+<project>/B/Leaf.lean:
+  remove #[import B.Base]
+[exit 1]
+[B .olean/.ir/.sig files] Base.ir Base.ir.sig Base.olean Leaf.ir Leaf.ir.sig Leaf.olean Middle.ir Middle.ir.sig Middle.olean Target.ir Target.ir.sig Target.olean
+
+=== Only B.Leaf changed after full build ===
+[B .olean/.ir/.sig files] Base.ir Base.ir.sig Base.olean Leaf.ir Leaf.ir.sig Leaf.olean Middle.ir Middle.ir.sig Middle.olean Target.ir Target.ir.sig Target.olean
+$ lake build --no-build +B.Target:olean
+✖ [4/6] Building B.Leaf
+error: target is out-of-date and needs to be rebuilt
+Some required targets logged failures:
+- B.Leaf
+[exit 3]
+$ lake build --no-build +B.Target:elabArts
+✖ [4/6] Building B.Leaf
+error: target is out-of-date and needs to be rebuilt
+Some required targets logged failures:
+- B.Leaf
+[exit 3]
+$ lake build --no-build +B.Target
+✖ [5/10] Building B.Leaf
+error: target is out-of-date and needs to be rebuilt
+Some required targets logged failures:
+- B.Leaf
+[exit 3]
+$ lake shake --force B.Target
+<project>/B/Leaf.lean:
+  remove #[import B.Base]
+[exit 1]
+$ lake shake B.Target
+<project>/B/Leaf.lean:
+  remove #[import B.Base]
+[exit 1]
+[B .olean/.ir/.sig files] Base.ir Base.ir.sig Base.olean Leaf.ir Leaf.ir.sig Leaf.olean Middle.ir Middle.ir.sig Middle.olean Target.ir Target.ir.sig Target.olean
+$ lake build +B.Target
+✔ [5/10] Built B.Leaf (594ms)
+✔ [7/10] Built B.Leaf:irArts (224ms)
+Build completed successfully (10 jobs).
+[exit 0]
+
+=== Rebuilt +B.Target with IR ===
+[B .olean/.ir/.sig files] Base.ir Base.ir.sig Base.olean Leaf.ir Leaf.ir.sig Leaf.olean Middle.ir Middle.ir.sig Middle.olean Target.ir Target.ir.sig Target.olean
+$ lake build --no-build +B.Target:olean
+All targets up-to-date (6 jobs).
+[exit 0]
+$ lake build --no-build +B.Target:elabArts
+All targets up-to-date (6 jobs).
+[exit 0]
+$ lake build --no-build +B.Target
+All targets up-to-date (10 jobs).
+[exit 0]
+$ lake shake --force B.Target
+[exit 0]
+$ lake shake B.Target
+[exit 0]
+[B .olean/.ir/.sig files] Base.ir Base.ir.sig Base.olean Leaf.ir Leaf.ir.sig Leaf.olean Middle.ir Middle.ir.sig Middle.olean Target.ir Target.ir.sig Target.olean
+PASS: stock Lake matched the expected diagnostics and facet checks.

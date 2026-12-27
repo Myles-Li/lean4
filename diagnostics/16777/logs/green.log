@@ -1,0 +1,110 @@
+Lean #16777, regression test with the candidate executable
+Upstream tests from 10a199ed5bdc1a997d2c8f9775cda8db49d1159e
+Regression patch: full.
+Patch SHA-256: abbd4a6b9ba82737e07e0f118edc6edf672dab6c1cd57566472b0c6d198ffc09
+Paths: <tip> denotes the extracted nightly toolchain and <case> the test copy.
+$ taskset -c 20 env LEAN_NUM_THREADS=1 <tip>/bin/lean --version
+Lean (version 4.39.0-nightly-2026-12-27, x86_64-unknown-linux-gnu, commit c2d55cda014646dd97e790743207ee6cdfb0f106, Release)
+[exit 0]
+$ taskset -c 20 env LEAN_NUM_THREADS=1 <tip>/bin/lake-test16777 --version
+Lake version 5.0.0-src (Lean version 4.39.0-nightly-2026-12-27)
+[exit 0]
+Patch supplied on standard input.
+$ git apply -
+
+[exit 0]
+$ cd tests/lake/tests/shake
+$ taskset -c 20 env LEAN_NUM_THREADS=1 LAKE=<tip>/bin/lake-test16777 bash test.sh
+ELAN=elan
+LAKE=<tip>/bin/lake-test16777
+OS=
+UNAME=Linux
+$ lake build +Main
+info: test: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+✔ [3/5] Built Lib.A (943ms)
+✔ [5/13] Built Lib.B (987ms)
+✔ [8/13] Built Lib.C (996ms)
+✔ [10/13] Built Lib.CSimp (795ms)
+✔ [12/13] Built Main (666ms)
+Build completed successfully (13 jobs).
+$ lake shake Main
+<case>/tests/lake/tests/shake/work/Main.lean:
+  remove #[public import Lib.A, public import Lib.B, public import Lib.CSimp]
+  add #[import Lib.CSimp, import Lib.A]
+Lake exited with code 1
+? grep -F "  remove "
+  remove #[public import Lib.A, public import Lib.B, public import Lib.CSimp]
+? grep -E "remove.*Lib.B"
+  remove #[public import Lib.A, public import Lib.B, public import Lib.CSimp]
+$ lake shake
+✖ [14/16] Building DepMain
+error: target is out-of-date and needs to be rebuilt
+error: there are out of date oleans; run `lake build` or fetch them from a cache first
+Lake exited with code 1
+? grep -F "out of date oleans"
+error: there are out of date oleans; run `lake build` or fetch them from a cache first
+$ test ! -f .lake/build/lib/lean/DepMain.olean
+$ lake build
+✔ [14/16] Built DepMain (701ms)
+Build completed successfully (16 jobs).
+$ lake shake Main
+<case>/tests/lake/tests/shake/work/Main.lean:
+  remove #[public import Lib.A, public import Lib.B, public import Lib.CSimp]
+  add #[import Lib.CSimp, import Lib.A]
+Lake exited with code 1
+? grep -E "remove.*Lib.B"
+  remove #[public import Lib.A, public import Lib.B, public import Lib.CSimp]
+$ lake shake --only DepMain
+$ lake build Lib.Probe
+✔ [5/6] Built Lib.Probe (666ms)
+Build completed successfully (6 jobs).
+$ lake shake Lib.Probe
+<case>/tests/lake/tests/shake/work/Lib/Probe.lean:
+  remove #[import Lib.B]
+Lake exited with code 1
+? grep -F "remove #[import Lib.B]"
+  remove #[import Lib.B]
+$ lake shake --fix Lib.Probe
+✖ [5/5] Building Lib.Probe
+error: target is out-of-date and needs to be rebuilt
+error: there are out of date oleans; run `lake build +<module>` or fetch them from a cache first
+Lake exited with code 1
+? grep -F "out of date oleans"
+error: there are out of date oleans; run `lake build +<module>` or fetch them from a cache first
+$ cmp before Lib/Probe.lean
+$ lake build Lib.Probe
+✔ [5/6] Built Lib.Probe (824ms)
+Build completed successfully (6 jobs).
+$ lake shake Lib.Probe
+$ lake build
+info: test: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+✔ [3/5] Built Lib.A (818ms)
+✔ [5/16] Built Lib.B (862ms)
+✔ [8/16] Built Lib.C (827ms)
+✔ [10/16] Built Lib.CSimp (769ms)
+✔ [12/16] Built Main (735ms)
+✔ [14/16] Built DepMain (766ms)
+Build completed successfully (16 jobs).
+$ lake shake --fix Main
+The following changes will be made automatically:
+<case>/tests/lake/tests/shake/work/Main.lean:
+  remove #[public import Lib.A, public import Lib.B, public import Lib.CSimp]
+  add #[import Lib.CSimp, import Lib.A]
+Successfully applied 1 suggestions.
+$ lake build
+✔ [10/14] Built Main (727ms)
+✔ [12/14] Built DepMain (715ms)
+Build completed successfully (14 jobs).
+module
+
+import Lib.A
+import Lib.CSimp
+
+def myValue : Nat := valueA
+def myCSimpedValue : Nat := valueC
+
+public def mainVal := 0
+Output matched expectations
+[exit 0]

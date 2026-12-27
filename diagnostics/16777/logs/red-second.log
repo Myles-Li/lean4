@@ -1,0 +1,73 @@
+Lean #16777, regression test on the unmodified nightly
+Upstream tests from 10a199ed5bdc1a997d2c8f9775cda8db49d1159e
+Regression patch: second hunk only (new line number adjusted).
+Patch SHA-256: e1e1a989f8355f4690e567d06aef7c25ce0fe036200603dba171fc4acc8fea72
+Paths: <tip> denotes the extracted nightly toolchain and <case> the test copy.
+$ taskset -c 20 env LEAN_NUM_THREADS=1 <tip>/bin/lean --version
+Lean (version 4.39.0-nightly-2026-12-27, x86_64-unknown-linux-gnu, commit c2d55cda014646dd97e790743207ee6cdfb0f106, Release)
+[exit 0]
+$ taskset -c 20 env LEAN_NUM_THREADS=1 <tip>/bin/lake --version
+Lake version 5.0.0-src (Lean version 4.39.0-nightly-2026-12-27)
+[exit 0]
+Patch supplied on standard input.
+$ git apply -
+
+[exit 0]
+$ cd tests/lake/tests/shake
+$ taskset -c 20 env LEAN_NUM_THREADS=1 LAKE=<tip>/bin/lake bash test.sh
+ELAN=elan
+LAKE=<tip>/bin/lake
+OS=
+UNAME=Linux
+$ lake build
+info: test: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+✔ [3/5] Built Lib.A (1.0s)
+✔ [5/16] Built Lib.B (975ms)
+✔ [8/16] Built Lib.C (929ms)
+✔ [10/16] Built Lib.CSimp (905ms)
+✔ [12/16] Built Main (847ms)
+✔ [14/16] Built DepMain (878ms)
+Build completed successfully (16 jobs).
+$ lake shake Main
+<case>/tests/lake/tests/shake/work/Main.lean:
+  remove #[public import Lib.A, public import Lib.B, public import Lib.CSimp]
+  add #[import Lib.CSimp, import Lib.A]
+Lake exited with code 1
+? grep -E "remove.*Lib.B"
+  remove #[public import Lib.A, public import Lib.B, public import Lib.CSimp]
+$ lake shake --only DepMain
+$ lake build Lib.Probe
+✔ [5/6] Built Lib.Probe (818ms)
+Build completed successfully (6 jobs).
+$ lake shake Lib.Probe
+<case>/tests/lake/tests/shake/work/Lib/Probe.lean:
+  remove #[import Lib.B]
+Lake exited with code 1
+? grep -F "remove #[import Lib.B]"
+  remove #[import Lib.B]
+$ lake shake --fix Lib.Probe
+The following changes will be made automatically:
+<case>/tests/lake/tests/shake/work/Lib/Probe.lean:
+  remove #[import Lib.B]
+Successfully applied 1 suggestions.
+? grep -F "out of date oleans"
+No match found
+[exit 1]
+$ cd work
+$ diff -u before Lib/Probe.lean
+--- before	2026-12-27 21:27:07.615509700 +0900
++++ Lib/Probe.lean	2026-12-27 21:27:13.047609800 +0900
+@@ -1,3 +1,2 @@
+ module
+-import Lib.B
+ public def probe : Nat := valueB
+[exit 1]
+$ taskset -c 20 env LEAN_NUM_THREADS=1 <tip>/bin/lake build Lib.Probe
+✖ [3/4] Building Lib.Probe (307ms)
+trace: .> LEAN_PATH=<case>/tests/lake/tests/shake/work/.lake/build/lib/lean <tip>/bin/lean <case>/tests/lake/tests/shake/work/Lib/Probe.lean -o <case>/tests/lake/tests/shake/work/.lake/build/lib/lean/Lib/Probe.olean -i <case>/tests/lake/tests/shake/work/.lake/build/lib/lean/Lib/Probe.ilean -c <case>/tests/lake/tests/shake/work/.lake/build/ir/Lib/Probe.c --setup <case>/tests/lake/tests/shake/work/.lake/build/ir/Lib/Probe.setup.json --json
+error: Lib/Probe.lean:2:26: Unknown identifier `valueB`
+Some required targets logged failures:
+- Lib.Probe
+error: build failed
+[exit 1]

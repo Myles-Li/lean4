@@ -1,0 +1,74 @@
+Issue-comment.md, sole shell block passed directly to /bin/sh -ex
+Draft SHA-256 607e8676f903d162a87c175d360afe643233826ccef316737a5342b0c9c879ff
+Code SHA-256 94f6dfcabb27473fd8b7414d3fed4f52647c1c46a1c2cf7bf28eb0a1580e85f7
+Taskset CPU 21, LEAN_NUM_THREADS=1. Disposable paths replaced with <tmp>.
+$ lean --version
+Lean (version 4.39.0-nightly-2026-12-27, x86_64-unknown-linux-gnu, commit c2d55cda014646dd97e790743207ee6cdfb0f106, Release)
+[exit 0]
+$ lake --version
+Lake version 5.0.0-src (Lean version 4.39.0-nightly-2026-12-27)
+[exit 0]
+$ /bin/sh -ex
++ set -eu
++ mktemp -d
++ tmp=<tmp>/tmp.f788oYaAgF
++ CDPATH= cd <tmp>/tmp.f788oYaAgF
++ cat
++ mkdir B
++ printf %s\n module public def mainA : Nat := 2
++ printf %s\n module public def leaf : Nat := 7
++ printf %s\n module import B.Leaf public def valB : Nat := 1
++ lake build A +B.Target
+info: slice: no previous manifest, creating one from scratch
+info: toolchain not updated; no toolchain information found
+✔ [4/10] Built A (722ms)
+✔ [7/10] Built B.Leaf (697ms)
+✔ [9/10] Built B.Target (630ms)
+Build completed successfully (10 jobs).
++ sed s/:= 1/:= leaf/ B/Target.lean
++ cp saved B/Target.lean
++ lake env lean B/Target.lean
++ lake build --no-build
+All targets up-to-date (5 jobs).
++ lake build --no-build +B.Target
+✖ [5/6] Building B.Target
+error: target is out-of-date and needs to be rebuilt
+Some required targets logged failures:
+- B.Target
++ echo selected check exited 3
+selected check exited 3
++ lake shake B.Target
+<tmp>/tmp.f788oYaAgF/B/Target.lean:
+  remove #[import B.Leaf]
++ echo preview exited 1
+preview exited 1
++ lake shake --fix B.Target
+The following changes will be made automatically:
+<tmp>/tmp.f788oYaAgF/B/Target.lean:
+  remove #[import B.Leaf]
+Successfully applied 1 suggestions.
++ cat B/Target.lean
+module
+public def valB : Nat := leaf
++ lake env lean B/Target.lean
+B/Target.lean:2:25: error(lean.unknownIdentifier): Unknown identifier `leaf`
++ echo compiler exited 1
+compiler exited 1
++ cp saved B/Target.lean
++ lake build +B.Target
+✔ [5/6] Built B.Target (922ms)
+Build completed successfully (6 jobs).
++ lake shake --explain B.Target
+<tmp>/tmp.f788oYaAgF/B/Leaf.lean:
+  note: `public import Init` required
+    (no traced reason)
+  note: `public meta import Init` required
+    (no traced reason)
+<tmp>/tmp.f788oYaAgF/B/Target.lean:
+  note: `public import Init` required
+    (no traced reason)
+  note: `public meta import Init` required
+    (no traced reason)
+  note: `import B.Leaf` required
+    because `valB` refers to `leaf`
+[exit 0]

@@ -1,0 +1,94 @@
+Negative control: unmodified Lake in both roles
+Lake version 5.0.0-src (Lean version 4.39.0-nightly-2026-12-27)
+$ stock build +Check.First +Check.Last
+info: probe: no previous manifest, creating one from scratch
+info: toolchain not updated; no toolchain information found
+✔ [3/10] Built Check.First (876ms)
+✔ [5/10] Built Check.Seed (972ms)
+✔ [7/10] Built Check.Bridge (897ms)
+✔ [9/10] Built Check.Last (858ms)
+Build completed successfully (10 jobs).
+[exit 0]
+$ stock shake Check.First Check.Last
+✖ [3/5] Building Idle
+error: target is out-of-date and needs to be rebuilt
+error: there are out of date oleans; run `lake build` or fetch them from a cache first
+[exit 1]
+$ stock build
+✔ [3/5] Built Idle (964ms)
+Build completed successfully (5 jobs).
+[exit 0]
+$ stock shake Check.First Check.Last
+<dir>/Check/Bridge.lean:
+  remove #[import Check.Seed]
+[exit 1]
+$ stock env lean Check/Bridge.lean
+[exit 0]
+$ stock shake Check.First Check.Last
+<dir>/Check/Bridge.lean:
+  remove #[import Check.Seed]
+[exit 1]
+$ stock shake --fix Check.First Check.Last
+The following changes will be made automatically:
+<dir>/Check/Bridge.lean:
+  remove #[import Check.Seed]
+Successfully applied 1 suggestions.
+[exit 0]
+$ stock env lean Check/Bridge.lean
+Check/Bridge.lean:2:32: error(lean.unknownIdentifier): Unknown identifier `seedNeeded`
+[exit 1]
+$ stock build +Check.First +Check.Last
+✔ [7/10] Built Check.Bridge (1.1s)
+Build completed successfully (10 jobs).
+[exit 0]
+$ stock shake --explain Check.First Check.Last
+<dir>/Check/First.lean:
+  note: `public import Init` required
+    (no traced reason)
+  note: `public meta import Init` required
+    (no traced reason)
+<dir>/Check/Seed.lean:
+  note: `public import Init` required
+    (no traced reason)
+  note: `public meta import Init` required
+    (no traced reason)
+<dir>/Check/Bridge.lean:
+  note: `public import Init` required
+    (no traced reason)
+  note: `public meta import Init` required
+    (no traced reason)
+  note: `import Check.Seed` required
+    because `bridgeValue` refers to `seedNeeded`
+<dir>/Check/Last.lean:
+  note: `public import Init` required
+    (no traced reason)
+  note: `public meta import Init` required
+    (no traced reason)
+  note: `import Check.Bridge` required
+    because `lastProbe` refers to `bridgeValue`
+[exit 0]
+$ stock build +Check.First +Check.Last
+info: probe: no previous manifest, creating one from scratch
+info: toolchain not updated; no toolchain information found
+✔ [3/10] Built Check.First (977ms)
+✔ [5/10] Built Check.Seed (1.0s)
+✔ [7/10] Built Check.Bridge (954ms)
+✔ [9/10] Built Check.Last (680ms)
+Build completed successfully (10 jobs).
+[exit 0]
+$ candidate shake Check.First Check.Last
+✖ [3/5] Building Idle
+error: target is out-of-date and needs to be rebuilt
+error: there are out of date oleans; run `lake build` or fetch them from a cache first
+[exit 1]
+Traceback (most recent call last):
+  File "independent.py", line 86, in <module>
+    exercise(exe, patched, Path(directory))
+  File "independent.py", line 56, in exercise
+    run(lake, ["shake", *roots], False, remove if patched else stale)
+  File "independent.py", line 37, in run
+    check(part in out, f"Missing diagnostic: {part}")
+  File "independent.py", line 21, in check
+    raise AssertionError(message)
+AssertionError: Missing diagnostic: remove #[import Check.Seed]
+[runner exit 1]

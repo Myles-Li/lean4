@@ -1,0 +1,39 @@
+diff --git a/tests/lake/tests/shake/test.sh b/tests/lake/tests/shake/test.sh
+--- a/tests/lake/tests/shake/test.sh
++++ b/tests/lake/tests/shake/test.sh
+@@ -7,6 +7,13 @@
+ 
+ # `shake --fix` rewrites the sources it is given, so work on a copy
+ copy_to_work input/*
++
++# The default Main library also includes DepMain. Only the Main module is built (#16777).
++test_run build +Main
++test_status_out 1 '  remove ' shake Main
++match_pat 'remove.*Lib.B' produced.out
++test_err 'out of date oleans' shake
++test_exp ! -f .lake/build/lib/lean/DepMain.olean
+ 
+ # Build the project first (shake needs .olean files)
+ test_run build
+@@ -19,6 +26,21 @@
+ # This should succeed
+ lake_out shake --only DepMain
+ 
++# A stale non-default module must be checked before --fix can remove a newly used import.
++cat > Lib/Probe.lean <<'EOF'
++module
++import Lib.B
++public def probe : Nat := 1
++EOF
++test_run build Lib.Probe
++test_status_out 1 'remove #[import Lib.B]' shake Lib.Probe
++sed_i 's/:= 1/:= valueB/' Lib/Probe.lean
++cp Lib/Probe.lean before
++test_err 'out of date oleans' shake --fix Lib.Probe
++test_cmd cmp before Lib/Probe.lean
++test_run build Lib.Probe
++test_run shake Lib.Probe
++
+ # Test --fix mode: apply the fixes and verify the result
+ cd ..
+ ./clean.sh

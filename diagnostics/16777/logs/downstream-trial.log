@@ -1,0 +1,134 @@
+Lean #16777, unmodified shakeAddDownstream test with trial executable
+Upstream tests from 10a199ed5bdc1a997d2c8f9775cda8db49d1159e
+SHA-256 tests/lake/tests/common.sh e4d4bf5a279dc1ac7ecf09d159b088cc31c4a9359ad998db720a7686c275e7d3
+SHA-256 tests/lake/tests/shakeAddDownstream/test.sh 9d6f1a83ec5d2b75cd2311a493258324b919367eafc82bd91795e92888a3c657
+Paths: <tip> denotes the extracted nightly toolchain and <case> the test copy.
+$ taskset -c 20 env LEAN_NUM_THREADS=1 <tip>/bin/lean --version
+Lean (version 4.39.0-nightly-2026-12-27, x86_64-unknown-linux-gnu, commit c2d55cda014646dd97e790743207ee6cdfb0f106, Release)
+[exit 0]
+$ taskset -c 20 env LEAN_NUM_THREADS=1 <tip>/bin/lake-test16777 --version
+Lake version 5.0.0-src (Lean version 4.39.0-nightly-2026-12-27)
+[exit 0]
+$ cd tests/lake/tests/shakeAddDownstream
+$ taskset -c 20 env LEAN_NUM_THREADS=1 LAKE=<tip>/bin/lake-test16777 bash test.sh
+ELAN=elan
+LAKE=<tip>/bin/lake-test16777
+OS=
+UNAME=Linux
+$ lake build
+info: test: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+✔ [3/21] Built Lib.Leaf (801ms)
+✔ [5/21] Built Lib.Linter (940ms)
+✔ [7/21] Built Lib.PrivUser (927ms)
+✔ [8/21] Built Lib.PubUser (710ms)
+✔ [11/21] Built Lib.UsesLinter (672ms)
+✔ [13/21] Built Lib.Init (734ms)
+✔ [15/21] Built Lib.HasPriv (828ms)
+✔ [17/21] Built Lib.Downstream (942ms)
+✔ [19/21] Built Lib (866ms)
+Build completed successfully (21 jobs).
+$ lake shake
+<case>/tests/lake/tests/shakeAddDownstream/work/Lib/HasPriv.lean:
+  remove #[import Lib.Init]
+Lake exited with code 1
+? grep -E "remove.*import Lib.Init"
+  remove #[import Lib.Init]
+! grep -F "  add "
+$ lake shake --add-public-downstream Lib.Init
+<case>/tests/lake/tests/shakeAddDownstream/work/Lib/Leaf.lean:
+  add #[public import Lib.Init]
+<case>/tests/lake/tests/shakeAddDownstream/work/Lib/PrivUser.lean:
+  add #[public import Lib.Init]
+<case>/tests/lake/tests/shakeAddDownstream/work/Lib/HasPriv.lean:
+  remove #[import Lib.Init]
+  add #[public import Lib.Init]
+<case>/tests/lake/tests/shakeAddDownstream/work/Lib/UsesLinter.lean:
+  remove #[import Lib.Linter]
+  add #[public import Lib.Init]
+Lake exited with code 1
+? grep -F "add #[public import Lib.Init]"
+  add #[public import Lib.Init]
+  add #[public import Lib.Init]
+  add #[public import Lib.Init]
+  add #[public import Lib.Init]
+! grep -F "/Linter.lean"
+$ lake shake --add-public-downstream Lib.Init --fix
+The following changes will be made automatically:
+<case>/tests/lake/tests/shakeAddDownstream/work/Lib/Leaf.lean:
+  add #[public import Lib.Init]
+<case>/tests/lake/tests/shakeAddDownstream/work/Lib/PrivUser.lean:
+  add #[public import Lib.Init]
+<case>/tests/lake/tests/shakeAddDownstream/work/Lib/HasPriv.lean:
+  remove #[import Lib.Init]
+  add #[public import Lib.Init]
+<case>/tests/lake/tests/shakeAddDownstream/work/Lib/UsesLinter.lean:
+  remove #[import Lib.Linter]
+  add #[public import Lib.Init]
+Successfully applied 4 suggestions.
+$ diff -u --strip-trailing-cr ../expected-public/Lib.lean Lib.lean
+$ diff -ru --strip-trailing-cr ../expected-public/Lib Lib
+$ lake build
+✔ [7/21] Built Lib.UsesLinter (712ms)
+✔ [8/21] Built Lib.HasPriv (607ms)
+✔ [9/21] Built Lib.Leaf (507ms)
+✔ [13/21] Built Lib.Downstream (656ms)
+✔ [14/21] Built Lib.PrivUser (633ms)
+✔ [17/21] Built Lib.PubUser (715ms)
+✔ [19/21] Built Lib (720ms)
+Build completed successfully (21 jobs).
+$ lake shake --add-public-downstream Lib.Init
+$ lake shake --add-downstream Lib.Init --add-public-downstream Lib.Init
+error: at most one of `--add-downstream` and `--add-public-downstream` can be used, and only once
+Lake exited with code 1
+? grep -F "at most one of"
+error: at most one of `--add-downstream` and `--add-public-downstream` can be used, and only once
+$ lake shake --add-downstream Lib.Init --add-downstream Lib.Linter
+error: at most one of `--add-downstream` and `--add-public-downstream` can be used, and only once
+Lake exited with code 1
+? grep -F "at most one of"
+error: at most one of `--add-downstream` and `--add-public-downstream` can be used, and only once
+$ lake build
+info: test: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+✔ [3/21] Built Lib.Leaf (596ms)
+✔ [5/21] Built Lib.Linter (499ms)
+✔ [6/21] Built Lib.PrivUser (467ms)
+✔ [9/21] Built Lib.PubUser (493ms)
+✔ [10/21] Built Lib.UsesLinter (498ms)
+✔ [12/21] Built Lib.Init (526ms)
+✔ [15/21] Built Lib.HasPriv (745ms)
+✔ [17/21] Built Lib.Downstream (590ms)
+✔ [19/21] Built Lib (692ms)
+Build completed successfully (21 jobs).
+$ lake shake --add-downstream Lib.Init --fix
+The following changes will be made automatically:
+<case>/tests/lake/tests/shakeAddDownstream/work/Lib/Leaf.lean:
+  add #[import Lib.Init]
+<case>/tests/lake/tests/shakeAddDownstream/work/Lib/PubUser.lean:
+  add #[import Lib.Init]
+<case>/tests/lake/tests/shakeAddDownstream/work/Lib/PrivUser.lean:
+  add #[import Lib.Init]
+<case>/tests/lake/tests/shakeAddDownstream/work/Lib/Downstream.lean:
+  add #[import Lib.Init]
+<case>/tests/lake/tests/shakeAddDownstream/work/Lib/UsesLinter.lean:
+  remove #[import Lib.Linter]
+  add #[import Lib.Init]
+Successfully applied 5 suggestions.
+$ diff -u --strip-trailing-cr ../expected-private/Lib.lean Lib.lean
+$ diff -ru --strip-trailing-cr ../expected-private/Lib Lib
+$ lake build
+✔ [8/21] Built Lib.UsesLinter (624ms)
+✔ [11/21] Built Lib.Leaf (745ms)
+✔ [13/21] Built Lib.Downstream (718ms)
+✔ [15/21] Built Lib.PrivUser (714ms)
+✔ [17/21] Built Lib.PubUser (795ms)
+✔ [19/21] Built Lib (674ms)
+Build completed successfully (21 jobs).
+$ lake shake --add-downstream Lib.Init
+$ lake shake --add-downstream Extra.Tool
+error: cannot add `Extra.Tool` downstream, it is not imported by any of the checked modules
+Lake exited with code 1
+? grep -F "is not imported by any of the checked modules"
+error: cannot add `Extra.Tool` downstream, it is not imported by any of the checked modules
+[exit 0]

@@ -1,0 +1,32 @@
+diff --git a/src/lake/Lake/CLI/Main.lean b/src/lake/Lake/CLI/Main.lean
+--- a/src/lake/Lake/CLI/Main.lean
++++ b/src/lake/Lake/CLI/Main.lean
+@@ -1403,17 +1403,24 @@
+   let config ← mkLoadConfig opts
+   let ws ← loadWorkspace config
+   -- Get remaining arguments as module names
+-  let mods := (← takeArgs).toArray.map (·.toName)
++  let specifiedMods := (← takeArgs).toArray.map (·.toName)
+   -- Get default target modules from workspace if no modules specified
+-  let mods := if mods.isEmpty then ws.defaultTargetRoots else mods
++  let mods := if specifiedMods.isEmpty then ws.defaultTargetRoots else specifiedMods
+   if mods.isEmpty then
+     error "no modules specified and there are no applicable default targets"
+   let args := {opts.shake with mods}
+   unless args.force do
+-    let specs ← parseTargetSpecs ws []
++    -- Check exactly the requested modules, even when a library has the same name.
++    let specs ← if specifiedMods.isEmpty then
++      parseTargetSpecs ws []
++    else
++      specifiedMods.mapM fun name => do
++        let some mod := ws.findTargetModule? name | throw <| CliError.unknownModule name
++        return { info := mod.olean : BuildSpec }
+     let upToDate ← ws.checkNoBuild (buildSpecs specs)
+     unless upToDate do
+-      error "there are out of date oleans; run `lake build` or fetch them from a cache first"
++      let build := if specifiedMods.isEmpty then "lake build" else "lake build +<module>"
++      error s!"there are out of date oleans; run `{build}` or fetch them from a cache first"
+   -- Run shake with workspace search paths
+   Lean.searchPathRef.set ws.augmentedLeanPath
+   let exitCode ← Shake.run args ws.augmentedLeanSrcPath

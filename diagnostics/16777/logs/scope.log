@@ -1,0 +1,591 @@
+--- lakefile.toml
+name = "edge"
+defaultTargets = ["A"]
+[[lean_lib]]
+name = "A"
+[[lean_lib]]
+name = "B"
+[[lean_exe]]
+name = "runner"
+root = "Runner"
+--- A.lean
+module
+public def mainA : Nat := 2
+--- B/Leaf.lean
+module
+public def leaf : Nat := 7
+--- B/Target.lean
+module
+import B.Leaf
+public def valB : Nat := 1
+--- Read.lean
+import B.Target
+#eval valB
+
+[1] $ base --version
+Lake version 5.0.0-src (Lean version 4.39.0-nightly-2026-12-27)
+[exit 0, 0.0543 s]
+
+[2] $ trial --version
+Lake version 5.0.0-src (Lean version 4.39.0-nightly-2026-12-27)
+[exit 0, 0.0453 s]
+
+[3] $ base build B.Target
+info: edge: no previous manifest, creating one from scratch
+info: toolchain not updated; no toolchain information found
+✔ [3/6] Built B.Leaf (665ms)
+✔ [5/6] Built B.Target (718ms)
+Build completed successfully (6 jobs).
+[exit 0, 1.5628 s]
+
+[4] $ base build --no-build
+✖ [3/5] Building A
+error: target is out-of-date and needs to be rebuilt
+Some required targets logged failures:
+- A
+[exit 3, 0.1598 s]
+
+[5] $ base build --no-build +B.Target:olean
+All targets up-to-date (5 jobs).
+[exit 0, 0.4697 s]
+
+[6] $ base shake B.Target
+✖ [3/5] Building A
+error: target is out-of-date and needs to be rebuilt
+error: there are out of date oleans; run `lake build` or fetch them from a cache first
+[exit 1, 0.1722 s]
+
+[7] $ trial shake B.Target
+<dir>/B/Target.lean:
+  remove #[import B.Leaf]
+[exit 1, 4.6081 s]
+
+[8] $ base shake
+✖ [3/5] Building A
+error: target is out-of-date and needs to be rebuilt
+error: there are out of date oleans; run `lake build` or fetch them from a cache first
+[exit 1, 0.1746 s]
+
+[9] $ trial shake
+✖ [3/5] Building A
+error: target is out-of-date and needs to be rebuilt
+error: there are out of date oleans; run `lake build` or fetch them from a cache first
+[exit 1, 0.1743 s]
+
+[10] $ base shake --only B.Target
+✖ [3/5] Building A
+error: target is out-of-date and needs to be rebuilt
+error: there are out of date oleans; run `lake build` or fetch them from a cache first
+[exit 1, 0.1709 s]
+
+[11] $ trial shake --only B.Target
+✖ [3/5] Building A
+error: target is out-of-date and needs to be rebuilt
+error: there are out of date oleans; run `lake build` or fetch them from a cache first
+[exit 1, 0.1695 s]
+
+[12] $ base shake --force B.Target
+<dir>/B/Target.lean:
+  remove #[import B.Leaf]
+[exit 1, 3.5930 s]
+
+[13] $ trial shake --force B.Target
+<dir>/B/Target.lean:
+  remove #[import B.Leaf]
+[exit 1, 3.6151 s]
+
+[14] $ trial shake --only B.Target B.Target
+<dir>/B/Target.lean:
+  remove #[import B.Leaf]
+[exit 1, 4.1169 s]
+
+[15] $ base build A
+✔ [3/5] Built A (466ms)
+Build completed successfully (5 jobs).
+[exit 0, 0.5622 s]
+
+[16] $ base shake B.Target
+<dir>/B/Target.lean:
+  remove #[import B.Leaf]
+[exit 1, 3.9460 s]
+
+[17] $ trial shake B.Target
+<dir>/B/Target.lean:
+  remove #[import B.Leaf]
+[exit 1, 4.2049 s]
+
+[18] $ base shake --only B.Leaf B.Target
+[exit 0, 3.7810 s]
+
+[19] $ trial shake --only B.Leaf B.Target
+[exit 0, 4.3364 s]
+
+[20] $ base shake --only B.Target
+[exit 0, 3.7133 s]
+
+[21] $ trial shake --only B.Target
+[exit 0, 3.8898 s]
+
+[22] $ base shake
+[exit 0, 3.8603 s]
+
+[23] $ trial shake
+[exit 0, 3.8077 s]
+
+[24] $ base env lean Read.lean
+1
+[exit 0, 0.3783 s]
+9397f66290ae885c683538ab6508b2a695188caa8498b56cf0a61fe7d3407a38  Target.olean
+d6e0411514b9b2c5b8449fe0d9db76005fa89d9f843566cd5948ce85e9a26e26  Target.olean.private
+a0c68a06f50269aa32d52aa500c8c936728048a9224d1dbc8c1ff59535575713  Target.olean.server
+2fcdf37e93f52ca3727315a8e011d5f577fc55ad6bdac5b3deced021e35a756b  Target.ir
+aba019440e8e21d90a8f227886cb57ac4da13b067360e414ea2cbfc1624ffd70  Target.ir.sig
+926974fd8bb1436c44e58fc330622e3de2fc3e225a49941599200708f108ba30  Target.ilean
+52dd1cf2dbcaa934bfb6baeb2a1f2f911193a81ccb51b15a47108a9b5d2daafe  Target.trace
+5f8547e80038ef9bb39661293aa5432245978b65df05a4f998c527132ad980b1  Target.c
+--- B/Target.lean
+module
+import B.Leaf
+public def valB : Nat := leaf
+--- Fresh.lean
+module
+import B.Leaf
+public def valB : Nat := leaf
+--- Probe.lean
+import Fresh
+#eval valB
+
+[25] $ base env lean B/Target.lean
+[exit 0, 0.4455 s]
+
+[26] $ base env lean -o .lake/build/lib/lean/Fresh.olean Fresh.lean
+[exit 0, 0.3027 s]
+
+[27] $ base env lean Probe.lean
+7
+[exit 0, 0.3626 s]
+
+[28] $ base env lean Read.lean
+1
+[exit 0, 0.3601 s]
+
+[29] $ base build --no-build
+All targets up-to-date (5 jobs).
+[exit 0, 0.3773 s]
+
+[30] $ base build --no-build +B.Target:olean
+✖ [5/5] Building B.Target
+error: target is out-of-date and needs to be rebuilt
+Some required targets logged failures:
+- B.Target
+[exit 3, 0.3654 s]
+
+[31] $ base shake B.Target
+<dir>/B/Target.lean:
+  remove #[import B.Leaf]
+[exit 1, 3.9970 s]
+
+[32] $ trial shake B.Target
+✖ [5/5] Building B.Target
+error: target is out-of-date and needs to be rebuilt
+error: there are out of date oleans; run `lake build +<module>` or fetch them from a cache first
+[exit 1, 0.4732 s]
+
+[33] $ base shake --explain B.Target
+<dir>/B/Leaf.lean:
+  note: `public import Init` required
+    (no traced reason)
+  note: `public meta import Init` required
+    (no traced reason)
+<dir>/B/Target.lean:
+  remove #[import B.Leaf]
+  note: `public import Init` required
+    (no traced reason)
+  note: `public meta import Init` required
+    (no traced reason)
+[exit 1, 3.9559 s]
+
+[34] $ trial shake --explain B.Target
+✖ [5/5] Building B.Target
+error: target is out-of-date and needs to be rebuilt
+error: there are out of date oleans; run `lake build +<module>` or fetch them from a cache first
+[exit 1, 0.2586 s]
+
+[35] $ base shake --only B.Target B.Target
+<dir>/B/Target.lean:
+  remove #[import B.Leaf]
+[exit 1, 3.9950 s]
+
+[36] $ trial shake --only B.Target B.Target
+✖ [5/5] Building B.Target
+error: target is out-of-date and needs to be rebuilt
+error: there are out of date oleans; run `lake build +<module>` or fetch them from a cache first
+[exit 1, 0.2588 s]
+
+[37] $ base shake --force B.Target
+<dir>/B/Target.lean:
+  remove #[import B.Leaf]
+[exit 1, 3.5846 s]
+
+[38] $ trial shake --force B.Target
+<dir>/B/Target.lean:
+  remove #[import B.Leaf]
+[exit 1, 3.6131 s]
+
+[39] $ trial shake --only B.Leaf B.Target
+✖ [5/5] Building B.Target
+error: target is out-of-date and needs to be rebuilt
+error: there are out of date oleans; run `lake build +<module>` or fetch them from a cache first
+[exit 1, 0.3621 s]
+
+[40] $ trial shake --fix B.Target
+✖ [5/5] Building B.Target
+error: target is out-of-date and needs to be rebuilt
+error: there are out of date oleans; run `lake build +<module>` or fetch them from a cache first
+[exit 1, 0.2587 s]
+9397f66290ae885c683538ab6508b2a695188caa8498b56cf0a61fe7d3407a38  Target.olean
+d6e0411514b9b2c5b8449fe0d9db76005fa89d9f843566cd5948ce85e9a26e26  Target.olean.private
+a0c68a06f50269aa32d52aa500c8c936728048a9224d1dbc8c1ff59535575713  Target.olean.server
+2fcdf37e93f52ca3727315a8e011d5f577fc55ad6bdac5b3deced021e35a756b  Target.ir
+aba019440e8e21d90a8f227886cb57ac4da13b067360e414ea2cbfc1624ffd70  Target.ir.sig
+926974fd8bb1436c44e58fc330622e3de2fc3e225a49941599200708f108ba30  Target.ilean
+52dd1cf2dbcaa934bfb6baeb2a1f2f911193a81ccb51b15a47108a9b5d2daafe  Target.trace
+5f8547e80038ef9bb39661293aa5432245978b65df05a4f998c527132ad980b1  Target.c
+PASS all sources and eight selected outputs unchanged
+
+[41] $ base shake --fix B.Target
+The following changes will be made automatically:
+<dir>/B/Target.lean:
+  remove #[import B.Leaf]
+Successfully applied 1 suggestions.
+[exit 0, 3.8871 s]
+
+[42] $ base env lean B/Target.lean
+B/Target.lean:2:25: error(lean.unknownIdentifier): Unknown identifier `leaf`
+[exit 1, 0.3144 s]
+--- B/Target.lean
+module
+import B.Leaf
+public def valB : Nat := leaf
+
+[43] $ base build +B.Target
+✔ [5/6] Built B.Target (850ms)
+Build completed successfully (6 jobs).
+[exit 0, 1.3848 s]
+9397f66290ae885c683538ab6508b2a695188caa8498b56cf0a61fe7d3407a38  Target.olean
+870c62aa5cee0d4534925ffce8bb9f841599d93ffdc2fdab389f511bd501a3bb  Target.olean.private
+9a51dcef637e96963f2477d205c0b030319e353831d9e257a4cb6d24426f50aa  Target.olean.server
+d0f6b5c9ce9653f822cd081075c7ca78723de6ce3726046cfaa2a0eee6cecfa6  Target.ir
+aba019440e8e21d90a8f227886cb57ac4da13b067360e414ea2cbfc1624ffd70  Target.ir.sig
+234297cd73cb202e3834b40b1eccb5b9315f356c60bcddaa0b58066a7611327f  Target.ilean
+7075020403ae68db2bb45e991f8a1ef9039d3e240370a4f3440fb8745e7a47e9  Target.trace
+2eb8a66798e2835851001894e5173e084c63d581a1fc75ce79dc524edb6444f7  Target.c
+Changed outputs: ['olean.private', 'olean.server', 'ir', 'ilean', 'trace', 'c']
+
+[44] $ base build --no-build +B.Target:olean
+All targets up-to-date (5 jobs).
+[exit 0, 0.6800 s]
+
+[45] $ base env lean Read.lean
+7
+[exit 0, 0.3584 s]
+
+[46] $ base shake --explain B.Target
+<dir>/B/Leaf.lean:
+  note: `public import Init` required
+    (no traced reason)
+  note: `public meta import Init` required
+    (no traced reason)
+<dir>/B/Target.lean:
+  note: `public import Init` required
+    (no traced reason)
+  note: `public meta import Init` required
+    (no traced reason)
+  note: `import B.Leaf` required
+    because `valB` refers to `leaf`
+[exit 0, 3.9717 s]
+
+[47] $ trial shake --explain B.Target
+<dir>/B/Leaf.lean:
+  note: `public import Init` required
+    (no traced reason)
+  note: `public meta import Init` required
+    (no traced reason)
+<dir>/B/Target.lean:
+  note: `public import Init` required
+    (no traced reason)
+  note: `public meta import Init` required
+    (no traced reason)
+  note: `import B.Leaf` required
+    because `valB` refers to `leaf`
+[exit 0, 3.9814 s]
+
+[48] $ base shake B.Target B.Target
+[exit 0, 4.0919 s]
+
+[49] $ trial shake B.Target B.Target
+[exit 0, 4.0838 s]
+
+[50] $ base shake --fix B.Target
+The following changes will be made automatically:
+No edits required.
+[exit 0, 3.9686 s]
+
+[51] $ trial shake --fix B.Target
+The following changes will be made automatically:
+No edits required.
+[exit 0, 4.0454 s]
+
+[52] $ base shake B.Target
+[exit 0, 3.9464 s]
+
+[53] $ trial shake B.Target
+[exit 0, 4.4382 s]
+
+[54] $ trial shake B.Target
+[exit 0, 4.2961 s]
+
+[55] $ base shake B.Target
+[exit 0, 3.9573 s]
+
+[56] $ base shake B.Target
+[exit 0, 4.1721 s]
+
+[57] $ trial shake B.Target
+[exit 0, 4.2383 s]
+
+[58] $ trial shake B.Target
+[exit 0, 4.3903 s]
+
+[59] $ base shake B.Target
+[exit 0, 3.9226 s]
+base warm preview n=4 median 3.9518 s range [3.9226, 4.1721]
+trial warm preview n=4 median 4.3432 s range [4.2383, 4.4382]
+
+[60] $ base shake B
+error: object file '<dir>/.lake/build/lib/lean/B.olean' of module B does not exist
+[exit 1, 0.3793 s]
+
+[61] $ trial shake B
+✖ [3/3] Running B
+error: no such file or directory (error code: 2)
+  file: <dir>/B.lean
+error: there are out of date oleans; run `lake build +<module>` or fetch them from a cache first
+[exit 1, 0.1665 s]
+
+[62] $ base shake --force B
+error: object file '<dir>/.lake/build/lib/lean/B.olean' of module B does not exist
+[exit 1, 0.0795 s]
+
+[63] $ trial shake --force B
+error: object file '<dir>/.lake/build/lib/lean/B.olean' of module B does not exist
+[exit 1, 0.0781 s]
+
+[64] $ base shake B.Missing
+error: object file '<dir>/.lake/build/lib/lean/B/Missing.olean' of module B.Missing does not exist
+[exit 1, 0.3803 s]
+
+[65] $ trial shake B.Missing
+✖ [3/3] Running B.Missing
+error: no such file or directory (error code: 2)
+  file: <dir>/B/Missing.lean
+error: there are out of date oleans; run `lake build +<module>` or fetch them from a cache first
+[exit 1, 0.1697 s]
+
+[66] $ base shake --force B.Missing
+error: object file '<dir>/.lake/build/lib/lean/B/Missing.olean' of module B.Missing does not exist
+[exit 1, 0.0778 s]
+
+[67] $ trial shake --force B.Missing
+error: object file '<dir>/.lake/build/lib/lean/B/Missing.olean' of module B.Missing does not exist
+[exit 1, 0.0766 s]
+
+[68] $ base shake Unknown.Nope
+error: unknown module prefix 'Unknown'
+
+No directory 'Unknown' or file 'Unknown.olean' in the search path entries:
+<dir>/.lake/build/lib/lean
+<dir>/lib/lean
+[exit 1, 0.3790 s]
+
+[69] $ trial shake Unknown.Nope
+error: unknown module `Unknown.Nope`
+[exit 1, 0.0689 s]
+
+[70] $ trial shake --fix B.Target Unknown.Nope
+error: unknown module `Unknown.Nope`
+[exit 1, 0.0636 s]
+
+[71] $ base shake Init.Prelude
+[exit 0, 0.4149 s]
+
+[72] $ trial shake Init.Prelude
+error: unknown module `Init.Prelude`
+[exit 1, 0.0673 s]
+
+[73] $ base shake --force Init.Prelude
+[exit 0, 0.1168 s]
+
+[74] $ trial shake --force Init.Prelude
+[exit 0, 0.1123 s]
+--- B.lean
+module
+public def parent : Nat := 9
+
+[75] $ base build +B
+✔ [3/4] Built B (665ms)
+Build completed successfully (4 jobs).
+[exit 0, 0.7716 s]
+--- B/Target.lean
+module
+import B.Leaf
+public def valB : Nat := missingValue
+
+[76] $ base shake B
+[exit 0, 4.2548 s]
+
+[77] $ trial shake B
+[exit 0, 4.1260 s]
+
+[78] $ trial shake B.Target
+✖ [5/5] Building B.Target
+error: target is out-of-date and needs to be rebuilt
+error: there are out of date oleans; run `lake build +<module>` or fetch them from a cache first
+[exit 1, 0.4671 s]
+
+[79] $ base build +B.Target
+✖ [5/6] Building B.Target (298ms)
+trace: .> LEAN_PATH=<dir>/.lake/build/lib/lean <dir>/bin/lean <dir>/B/Target.lean -o <dir>/.lake/build/lib/lean/B/Target.olean -i <dir>/.lake/build/lib/lean/B/Target.ilean -c <dir>/.lake/build/ir/B/Target.c --setup <dir>/.lake/build/ir/B/Target.setup.json --json
+error: B/Target.lean:3:25: Unknown identifier `missingValue`
+Some required targets logged failures:
+- B.Target
+error: build failed
+[exit 1, 0.7714 s]
+
+[80] $ trial shake --fix B.Target
+✖ [5/5] Building B.Target
+error: target is out-of-date and needs to be rebuilt
+error: there are out of date oleans; run `lake build +<module>` or fetch them from a cache first
+[exit 1, 0.4696 s]
+--- B/Target.lean
+module
+import B.Leaf
+public def valB : Nat := leaf
+
+[81] $ base build +B.Target
+✔ [5/6] Built B.Target (597ms)
+Build completed successfully (6 jobs).
+[exit 0, 1.0691 s]
+--- B.lean
+module
+public def parent : Nat := 10
+
+[82] $ trial shake B
+✖ [3/3] Building B
+error: target is out-of-date and needs to be rebuilt
+error: there are out of date oleans; run `lake build +<module>` or fetch them from a cache first
+[exit 1, 0.1705 s]
+
+[83] $ base shake B.Target
+[exit 0, 4.1241 s]
+
+[84] $ trial shake B.Target
+[exit 0, 4.4938 s]
+--- Runner.lean
+module
+public def main : IO Unit := pure ()
+
+[85] $ base build +Runner
+✔ [3/4] Built Runner (711ms)
+Build completed successfully (4 jobs).
+[exit 0, 0.8730 s]
+--- A.lean
+module
+public def mainA : Nat := 3
+
+[86] $ base shake Runner
+✖ [3/5] Building A
+error: target is out-of-date and needs to be rebuilt
+error: there are out of date oleans; run `lake build` or fetch them from a cache first
+[exit 1, 0.1708 s]
+
+[87] $ trial shake Runner
+[exit 0, 3.9131 s]
+
+[88] $ base shake B.Target
+✖ [3/5] Building A
+error: target is out-of-date and needs to be rebuilt
+error: there are out of date oleans; run `lake build` or fetch them from a cache first
+[exit 1, 0.1679 s]
+
+[89] $ trial shake B.Target
+[exit 0, 4.2554 s]
+
+[90] $ base shake
+✖ [3/5] Building A
+error: target is out-of-date and needs to be rebuilt
+error: there are out of date oleans; run `lake build` or fetch them from a cache first
+[exit 1, 0.1726 s]
+
+[91] $ trial shake
+✖ [3/5] Building A
+error: target is out-of-date and needs to be rebuilt
+error: there are out of date oleans; run `lake build` or fetch them from a cache first
+[exit 1, 0.1660 s]
+--- B/Target.lean
+module
+import B.Leaf
+public def valB : Nat := 1
+
+[92] $ base build +B.Target
+✔ [5/6] Built B.Target (623ms)
+Build completed successfully (6 jobs).
+[exit 0, 1.0679 s]
+
+[93] $ trial shake --fix B.Target Unknown.Nope
+error: unknown module `Unknown.Nope`
+[exit 1, 0.0626 s]
+
+[94] $ trial shake --fix B.Target
+The following changes will be made automatically:
+<dir>/B/Target.lean:
+  remove #[import B.Leaf]
+Successfully applied 1 suggestions.
+[exit 0, 4.2299 s]
+
+[95] $ base build +B.Target
+✔ [3/4] Built B.Target (782ms)
+Build completed successfully (4 jobs).
+[exit 0, 0.9752 s]
+
+[96] $ trial shake B.Target
+[exit 0, 3.9659 s]
+--- lakefile.toml
+name = "edge"
+defaultTargets = []
+[[lean_lib]]
+name = "A"
+[[lean_lib]]
+name = "B"
+[[lean_exe]]
+name = "runner"
+root = "Runner"
+
+[97] $ base shake
+error: no modules specified and there are no applicable default targets
+[exit 1, 0.0764 s]
+
+[98] $ trial shake
+error: no modules specified and there are no applicable default targets
+[exit 1, 0.0725 s]
+
+[99] $ base build +B.Target
+Build completed successfully (4 jobs).
+[exit 0, 0.3749 s]
+
+[100] $ base shake B.Target
+[exit 0, 3.9547 s]
+
+[101] $ trial shake B.Target
+[exit 0, 3.9503 s]
+PASS scope, 101 invocations

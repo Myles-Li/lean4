@@ -1,0 +1,175 @@
+Linux x86_64
+
+[version] $ lake --version
+Lake version 5.0.0-src (Lean version 4.39.0-nightly-2026-12-27)
+[exit 0]
+[ok] Lake starts
+--- siblings/lakefile.toml
+name = "siblings"
+defaultTargets = ["S"]
+
+[[lean_lib]]
+name = "S"
+--- siblings/S.lean
+module
+
+public import S.B
+public import S.C
+--- siblings/S/A.lean
+module
+
+public section
+namespace X
+def input : Nat := 10
+end X
+--- siblings/S/B.lean
+module
+
+import S.A
+
+open X
+
+public def output : Nat := 20
+--- siblings/S/C.lean
+module
+
+public def sibling : Nat := 30
+
+[siblings] $ lake build S.B
+info: siblings: no previous manifest, creating one from scratch
+info: toolchain not updated; no toolchain information found
+✔ [3/6] Built S.A (939ms)
+✔ [5/6] Built S.B (984ms)
+Build completed successfully (6 jobs).
+[exit 0]
+[ok] S.B builds
+
+[siblings] $ lake shake S.B
+✖ [5/11] Building S.C
+error: target is out-of-date and needs to be rebuilt
+error: there are out of date oleans; run `lake build` or fetch them from a cache first
+[exit 1]
+[ok] unbuilt sibling S.C blocks S.B
+
+[siblings] $ lake build
+✔ [7/11] Built S.C (782ms)
+✔ [9/11] Built S (679ms)
+Build completed successfully (11 jobs).
+[exit 0]
+[ok] default S builds
+
+[siblings] $ lake shake S.B
+<tmp>/siblings/S/B.lean:
+  remove #[import S.A]
+[exit 1]
+[ok] S.B reaches analysis after the default build
+--- slice/lakefile.toml
+name = "slice"
+defaultTargets = ["A"]
+
+[[lean_lib]]
+name = "A"
+
+[[lean_lib]]
+name = "B"
+--- slice/A.lean
+module
+
+public def mainA : Nat := 2
+--- slice/B/Leaf.lean
+module
+
+public def leaf : Nat := 7
+--- slice/B/Target.lean
+module
+
+import B.Leaf
+
+public def valB : Nat := 1
+
+[slice] $ lake build B.Target
+info: slice: no previous manifest, creating one from scratch
+info: toolchain not updated; no toolchain information found
+✔ [3/6] Built B.Leaf (995ms)
+✔ [5/6] Built B.Target (704ms)
+Build completed successfully (6 jobs).
+[exit 0]
+[ok] B.Target builds
+
+[slice] $ lake shake B.Target
+✖ [3/5] Building A
+error: target is out-of-date and needs to be rebuilt
+error: there are out of date oleans; run `lake build` or fetch them from a cache first
+[exit 1]
+[ok] unbuilt default blocks B.Target
+
+[slice] $ lake build A
+✔ [3/5] Built A (862ms)
+Build completed successfully (5 jobs).
+[exit 0]
+[ok] default A builds
+
+[slice] $ lake shake B.Target
+<tmp>/slice/B/Target.lean:
+  remove #[import B.Leaf]
+[exit 1]
+[ok] unused import is correctly reported
+--- replace source without rebuilding
+module
+
+import B.Leaf
+
+public def valB : Nat := leaf
+
+[slice] $ lake build --no-build B.Target
+✖ [5/6] Building B.Target
+error: target is out-of-date and needs to be rebuilt
+Some required targets logged failures:
+- B.Target
+[exit 3]
+[ok] explicit build check detects the stale module
+
+[slice] $ lake shake B.Target
+<tmp>/slice/B/Target.lean:
+  remove #[import B.Leaf]
+[exit 1]
+[ok] stale recommendation still removes the now-required import
+[ok] preview leaves the source intact
+
+[slice] $ lake shake --fix B.Target
+The following changes will be made automatically:
+<tmp>/slice/B/Target.lean:
+  remove #[import B.Leaf]
+Successfully applied 1 suggestions.
+[exit 0]
+--- before/B/Target.lean
++++ after/B/Target.lean
+@@ -1,5 +1,4 @@
+ module
+ 
+-import B.Leaf
+ 
+ public def valB : Nat := leaf
+[ok] --fix removes the import while preserving its use
+
+[slice] $ lake build B.Target
+✖ [3/4] Building B.Target (421ms)
+trace: .> LEAN_PATH=<tmp>/slice/.lake/build/lib/lean <toolchain>/bin/lean <tmp>/slice/B/Target.lean -o <tmp>/slice/.lake/build/lib/lean/B/Target.olean -i <tmp>/slice/.lake/build/lib/lean/B/Target.ilean -c <tmp>/slice/.lake/build/ir/B/Target.c --setup <tmp>/slice/.lake/build/ir/B/Target.setup.json --json
+error: B/Target.lean:4:25: Unknown identifier `leaf`
+Some required targets logged failures:
+- B.Target
+error: build failed
+[exit 1]
+[ok] rebuilding after --fix fails on leaf
+--- restore needed import
+
+[slice] $ lake build B.Target
+✔ [5/6] Built B.Target (886ms)
+Build completed successfully (6 jobs).
+[exit 0]
+[ok] restored source builds
+
+[slice] $ lake shake B.Target
+[exit 0]
+[ok] recommendation disappears after rebuilding
+PASS: both stock behaviors reproduced

@@ -1,0 +1,15 @@
+Lean (version 4.39.0-nightly-2026-12-27, x86_64-unknown-linux-gnu, commit c2d55cda014646dd97e790743207ee6cdfb0f106, Release)
+Lake version 5.0.0-src (Lean version 4.39.0-nightly-2026-12-27)
+<work>/master.tar.gz: OK
+Lean CLI and regression patches applied to 10a199ed5bdc1a997d2c8f9775cda8db49d1159e
+Building original
+2292f0031a39a0de2d4b616c5dc5dfa06e84ba5943d6e86e73c877850eb86fb5  Lake/CLI/Main.lean
+ef0cbdf88cbfb0f510c105d77116736cbe3963155101344a15a1517953889c64  LakeMain.lean
+Lake version 5.0.0-src (Lean version 4.39.0-nightly-2026-12-27)
+6f0e6c4c4ed97db2432aabaca88f347502fd22b0bb22f08bb0c524735e48bd4e  <work>/matched/original/bin/lake
+Building patched
+52a97e35eb86bfc84fc420ef96f144c1a1e61edc7fe2b50f088e353b5f6e1d68  Lake/CLI/Main.lean
+ef0cbdf88cbfb0f510c105d77116736cbe3963155101344a15a1517953889c64  LakeMain.lean
+Lake version 5.0.0-src (Lean version 4.39.0-nightly-2026-12-27)
+4aceca64661639f82b264735619129a51f05c7f7fc50723a06bb29c241a413e8  <work>/matched/patched/bin/lake
+PASS native build

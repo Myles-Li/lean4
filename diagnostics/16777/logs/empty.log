@@ -1,0 +1,94 @@
+$ stock build +B
+info: empty: no previous manifest, creating one from scratch
+info: toolchain not updated; no toolchain information found
+✔ [3/6] Built B.Leaf (720ms)
+✔ [5/6] Built B (644ms)
+Build completed successfully (6 jobs).
+[exit 0]
+$ stock shake B
+[exit 0]
+$ candidate shake B
+[exit 0]
+$ stock build +B.Target
+✔ [5/6] Built B.Target (653ms)
+Build completed successfully (6 jobs).
+[exit 0]
+$ stock shake
+error: no modules specified and there are no applicable default targets
+[exit 1]
+$ stock shake B.Target
+<project>/B/Target.lean:
+  remove #[import B.Leaf]
+[exit 1]
+$ candidate shake
+error: no modules specified and there are no applicable default targets
+[exit 1]
+$ candidate shake B.Target
+<project>/B/Target.lean:
+  remove #[import B.Leaf]
+[exit 1]
+$ stock env lean B/Target.lean
+[exit 0]
+$ stock build --no-build
+warning: no targets specified and no default targets configured
+  Note: This will be an error in a future version of Lake.
+  Hint: This warning (or error) can be suppressed with '--allow-empty'.
+Nothing to build.
+[exit 0]
+$ stock build --no-build +B.Target:olean
+✖ [5/5] Building B.Target
+error: target is out-of-date and needs to be rebuilt
+Some required targets logged failures:
+- B.Target
+[exit 3]
+$ stock shake B.Target
+<project>/B/Target.lean:
+  remove #[import B.Leaf]
+[exit 1]
+$ candidate shake --fix B.Target
+✖ [5/5] Building B.Target
+error: target is out-of-date and needs to be rebuilt
+error: there are out of date oleans; run `lake build +<module>` or fetch them from a cache first
+[exit 1]
+$ stock shake --fix B.Target
+The following changes will be made automatically:
+<project>/B/Target.lean:
+  remove #[import B.Leaf]
+Successfully applied 1 suggestions.
+[exit 0]
+$ stock env lean B/Target.lean
+B/Target.lean:2:22: error(lean.unknownIdentifier): Unknown identifier `leaf`
+[exit 1]
+$ stock build +B.Target:olean
+✔ [5/5] Built B.Target (918ms)
+Build completed successfully (5 jobs).
+[exit 0]
+$ stock shake --explain B.Target
+<project>/B/Leaf.lean:
+  note: `public import Init` required
+    (no traced reason)
+  note: `public meta import Init` required
+    (no traced reason)
+<project>/B/Target.lean:
+  note: `public import Init` required
+    (no traced reason)
+  note: `public meta import Init` required
+    (no traced reason)
+  note: `import B.Leaf` required
+    because `b` refers to `leaf`
+[exit 0]
+$ candidate shake --explain B.Target
+<project>/B/Leaf.lean:
+  note: `public import Init` required
+    (no traced reason)
+  note: `public meta import Init` required
+    (no traced reason)
+<project>/B/Target.lean:
+  note: `public import Init` required
+    (no traced reason)
+  note: `public meta import Init` required
+    (no traced reason)
+  note: `import B.Leaf` required
+    because `b` refers to `leaf`
+[exit 0]
+PASS empty default target list
