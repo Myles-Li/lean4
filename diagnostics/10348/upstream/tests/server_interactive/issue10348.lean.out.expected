@@ -1,0 +1,34 @@
+{"version": 1,
+ "uri": "file:///issue10348.lean",
+ "isIncremental": false,
+ "diagnostics": []}
+{"version": 2,
+ "uri": "file:///issue10348.lean",
+ "isIncremental": false,
+ "diagnostics":
+ [{"source": "Lean 4",
+   "severity": 1,
+   "range":
+   {"start": {"line": 6, "character": 10}, "end": {"line": 6, "character": 16}},
+   "message":
+   "Unknown identifier `LocalT`\n\nNote: A private declaration `LocalT` (from the current module) exists but would need to be public to access here.",
+   "fullRange":
+   {"start": {"line": 6, "character": 10}, "end": {"line": 6, "character": 16}},
+   "code": "lean.unknownIdentifier"}]}
+{"version": 1,
+ "uri": "file:///issue10348.lean",
+ "isIncremental": false,
+ "diagnostics":
+ [{"source": "Lean 4",
+   "severity": 1,
+   "range":
+   {"start": {"line": 6, "character": 10}, "end": {"line": 6, "character": 16}},
+   "message":
+   "Unknown identifier `LocalT`\n\nNote: A private declaration `LocalT` (from the current module) exists but would need to be public to access here.",
+   "fullRange":
+   {"start": {"line": 6, "character": 10}, "end": {"line": 6, "character": 16}},
+   "code": "lean.unknownIdentifier"}]}
+{"version": 2,
+ "uri": "file:///issue10348.lean",
+ "isIncremental": false,
+ "diagnostics": []}

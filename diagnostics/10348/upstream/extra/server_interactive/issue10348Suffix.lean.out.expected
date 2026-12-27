@@ -1,0 +1,33 @@
+{"version": 2,
+ "uri": "file:///issue10348Suffix.lean",
+ "isIncremental": false,
+ "diagnostics":
+ [{"source": "Lean 4",
+   "severity": 1,
+   "range":
+   {"start": {"line": 7, "character": 17}, "end": {"line": 7, "character": 23}},
+   "message":
+   "Unknown identifier `LocalT`\n\nNote: A private declaration `LocalT` (from the current module) exists but would need to be public to access here.",
+   "fullRange":
+   {"start": {"line": 7, "character": 17}, "end": {"line": 7, "character": 23}},
+   "code": "lean.unknownIdentifier"},
+  {"source": "Lean 4",
+   "severity": 3,
+   "range":
+   {"start": {"line": 12, "character": 0}, "end": {"line": 12, "character": 6}},
+   "message": "LocalT : Type",
+   "fullRange":
+   {"start": {"line": 12, "character": 0},
+    "end": {"line": 12, "character": 6}}}]}
+{"version": 2,
+ "uri": "file:///issue10348Suffix.lean",
+ "isIncremental": false,
+ "diagnostics":
+ [{"source": "Lean 4",
+   "severity": 3,
+   "range":
+   {"start": {"line": 12, "character": 0}, "end": {"line": 12, "character": 6}},
+   "message": "LocalT : Type",
+   "fullRange":
+   {"start": {"line": 12, "character": 0},
+    "end": {"line": 12, "character": 6}}}]}

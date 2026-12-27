@@ -1,0 +1,63 @@
+diff --git a/src/Lean/Elab/MutualDef.lean b/src/Lean/Elab/MutualDef.lean
+--- a/src/Lean/Elab/MutualDef.lean
++++ b/src/Lean/Elab/MutualDef.lean
+@@ -1589,8 +1589,8 @@
+   let opts ← getOptions
+   let headerPromises ← ds.mapM fun _ => IO.Promise.new
+   let snap? := (← read).snap?
+-  let mut views := #[]
+-  let mut defs := #[]
++  let mut views : Array DefView := #[]
++  let mut defs : Array DefParsed := #[]
+   let mut reusedAllHeaders := true
+   for h : i in *...ds.size, headerPromise in headerPromises do
+     let d := ds[i]
+@@ -1602,25 +1602,28 @@
+         mkDefView modifiers d[1]
+     if view.kind != .example && view.value matches `(declVal| := rfl) then
+       view := view.markDefEq
+-    let fullHeaderRef := mkNullNode #[d[0], view.headerRef]
+     if let some snap := snap? then
++      -- Keep the inputs shared by all headers separate from the local signature.
++      -- Use the view's declaration ID to include generated instance names.
++      let sharedRef := if ds.size == 1 then d[0] else
++        mkNullNode #[d[0], mkIdent d[1].getKind, view.declId]
++      let fullHeaderRef := mkNullNode #[sharedRef, view.headerRef]
+       view := { view with headerSnap? := some {
+         old? := do
+-          -- transitioning from `Context.snap?` to `DefView.headerSnap?` invariant: if the
+-          -- elaboration context and state are unchanged, and the syntax of this as well as all
+-          -- previous headers is unchanged, then the elaboration result for this header (which
+-          -- includes state from elaboration of previous headers!) should be unchanged.
++          -- Tentatively reuse a matching prefix, subject to the block-wide check below.
+           guard reusedAllHeaders
+           let old ← snap.old?
+           -- blocking wait, `HeadersParsedSnapshot` (and hopefully others) should be quick
+           let old ← old.val.get.toTyped? DefsParsedSnapshot
++          guard <| old.defs.size == ds.size
+           let oldParsed ← old.defs[i]?
+           guard <| fullHeaderRef.eqWithInfoAndTraceReuse opts oldParsed.fullHeaderRef
+           -- no syntax guard to store, we already did the necessary checks
+           return ⟨.missing, oldParsed.headerProcessedSnap⟩
+         new := headerPromise
+       } }
+-      if snap.old?.isSome && (view.headerSnap?.bind (·.old?)).isNone then
++      -- Cancel the old tree once, at the first mismatch.
++      if reusedAllHeaders && snap.old?.isSome && (view.headerSnap?.bind (·.old?)).isNone then
+         snap.old?.forM (·.val.cancelRec)
+       let cancelTk? := (← read).cancelTk?
+       defs := defs.push {
+@@ -1636,6 +1639,13 @@
+     if let some old := snap.old? then
+       if let some old := old.val.get.toTyped? DefsParsedSnapshot then
+         old.postBodySnap.cancelRec
++        -- A later declaration can change the exporting mode, environment tags or names
++        -- forbidden as auto implicits for earlier headers. Ignore source positions only
++        -- for this shared context, never for the headers we actually reuse.
++        if !reusedAllHeaders && views[0]?.any (·.headerSnap?.any (·.old?.isSome)) then
++          unless defs.isEqv old.defs (fun a b => a.fullHeaderRef[0] == b.fullHeaderRef[0]) do
++            views := views.map fun v =>
++              { v with headerSnap? := v.headerSnap?.map fun s => { s with old? := none } }
+     let postBodyPromise ← IO.Promise.new
+     postBodyPromise? := some postBodyPromise
+     postBodySnap := {

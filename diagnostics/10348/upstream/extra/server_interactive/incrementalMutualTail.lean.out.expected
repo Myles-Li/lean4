@@ -1,0 +1,16 @@
+{"version": 2,
+ "uri": "file:///incrementalMutualTail.lean",
+ "isIncremental": false,
+ "diagnostics": []}
+{"version": 2,
+ "uri": "file:///incrementalMutualTail.lean",
+ "isIncremental": false,
+ "diagnostics":
+ [{"source": "Lean 4",
+   "severity": 1,
+   "range":
+   {"start": {"line": 5, "character": 17}, "end": {"line": 5, "character": 18}},
+   "message": "Unknown identifier `h`",
+   "fullRange":
+   {"start": {"line": 5, "character": 17}, "end": {"line": 5, "character": 18}},
+   "code": "lean.unknownIdentifier"}]}
