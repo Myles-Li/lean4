@@ -1,0 +1,16 @@
++ lean --version
+Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, commit c2d55cda014646dd97e790743207ee6cdfb0f106, Release)
++ lean -j1 -c Frontend.c Frontend.lean
++ leanc -O3 -c Frontend.c -o Frontend.o
++ lean -j1 -c handler.c -o Lean/Elab/SyntheticMVars.olean Lean/Elab/SyntheticMVars.lean
++ leanc -O3 -DLEAN_EXPORTING -c handler.c -o handler.o
++ leanc -rdynamic -Wl,--threads=1 ../Frontend.o handler.o -o driver
+stock Lean/Elab/SyntheticMVars.lean 7dabf1eb1732decd39dd8436129e9e738fc488eb5357b8ab3ec760e07bc22fcc
+stock handler.o 8996fccd39096ebade77c27042e1e4e59d083c82f14a75f388d64238b6c63791
+stock driver 94cac94fc18e2e6e416ac602d852089658ff8be852e44a1e22a9552efaa084e3
++ lean -j1 -c handler.c -o Lean/Elab/SyntheticMVars.olean Lean/Elab/SyntheticMVars.lean
++ leanc -O3 -DLEAN_EXPORTING -c handler.c -o handler.o
++ leanc -rdynamic -Wl,--threads=1 ../Frontend.o handler.o -o driver
+fast Lean/Elab/SyntheticMVars.lean e51ec0f6d2ef69522c6d781a2f3e09128bb5197a795cb4aa628540411b497968
+fast handler.o e52ad66da1460970dbdc904d1f8f85e524a7e58992a3cbbd4f613a36f858c29a
+fast driver e23e253da83be12819821b4f266c147dcd124922f9b677aa892bfba889aed1dc

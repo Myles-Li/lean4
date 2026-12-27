@@ -1,0 +1,39 @@
+Lean (version 4.39.0-pre, x86_64-unknown-linux-gnu, commit c2d55cda014646dd97e790743207ee6cdfb0f106, Release)
+
+Issue17527.lean
+ids=501 collect=1013435 samples=[3994, 1994, 6]
+ids=1001 collect=4027888 samples=[7994, 3994, 6]
+
+MechanismPermutation.lean
+n=16 round=1 skew=false count=17 raw=453 ns=89197 onceRaw=127 onceNs=52374
+n=16 round=1 skew=true count=17 raw=453 ns=55341 onceRaw=127 onceNs=24239
+n=16 round=2 skew=true count=17 raw=453 ns=45379 onceRaw=127 onceNs=22974
+n=16 round=2 skew=false count=17 raw=453 ns=43066 onceRaw=127 onceNs=21995
+n=128 round=1 skew=false count=129 raw=10660 ns=1984746 onceRaw=1023 onceNs=279116
+n=128 round=1 skew=true count=129 raw=54564 ns=12510907 onceRaw=1023 onceNs=274683
+n=128 round=2 skew=true count=129 raw=54564 ns=12358468 onceRaw=1023 onceNs=300383
+n=128 round=2 skew=false count=129 raw=10660 ns=1913656 onceRaw=1023 onceNs=264157
+n=128 round=3 skew=false count=129 raw=10660 ns=1960363 onceRaw=1023 onceNs=281945
+n=128 round=3 skew=true count=129 raw=54564 ns=12055191 onceRaw=1023 onceNs=304882
+n=128 round=4 skew=true count=129 raw=54564 ns=12860646 onceRaw=1023 onceNs=310747
+n=128 round=4 skew=false count=129 raw=10660 ns=2040778 onceRaw=1023 onceNs=435532
+n=256 round=1 skew=false count=257 raw=37673 ns=8211768 onceRaw=2047 onceNs=604710
+n=256 round=1 skew=true count=257 raw=239273 ns=59766680 onceRaw=2047 onceNs=659109
+n=256 round=2 skew=true count=257 raw=239273 ns=59661180 onceRaw=2047 onceNs=568022
+n=256 round=2 skew=false count=257 raw=37673 ns=8179183 onceRaw=2047 onceNs=595659
+n=256 round=3 skew=false count=257 raw=37673 ns=8219797 onceRaw=2047 onceNs=569901
+n=256 round=3 skew=true count=257 raw=239273 ns=60550575 onceRaw=2047 onceNs=571370
+n=256 round=4 skew=true count=257 raw=239273 ns=62134606 onceRaw=2047 onceNs=565357
+n=256 round=4 skew=false count=257 raw=37673 ns=7622923 onceRaw=2047 onceNs=632586
+n=512 round=1 skew=false count=513 raw=140875 ns=35453034 onceRaw=4095 onceNs=1477001
+n=512 round=1 skew=true count=513 raw=1001931 ns=299715643 onceRaw=4095 onceNs=1242691
+n=512 round=2 skew=true count=513 raw=1001931 ns=290588812 onceRaw=4095 onceNs=1302260
+n=512 round=2 skew=false count=513 raw=140875 ns=33193354 onceRaw=4095 onceNs=1270401
+n=512 round=3 skew=false count=513 raw=140875 ns=35610120 onceRaw=4095 onceNs=1293782
+n=512 round=3 skew=true count=513 raw=1001931 ns=295090116 onceRaw=4095 onceNs=1292026
+n=512 round=4 skew=true count=513 raw=1001931 ns=286965115 onceRaw=4095 onceNs=1274697
+n=512 round=4 skew=false count=513 raw=140875 ns=33693339 onceRaw=4095 onceNs=1313344
+
+Mechanism.lean
+drop=true stock=1 shortcut=2 match=false
+drop=false stock=3 shortcut=3 match=true
