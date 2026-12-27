@@ -1,0 +1,39 @@
+--- a/src/Lean/Meta/Tactic/FunInd.lean
++++ b/src/Lean/Meta/Tactic/FunInd.lean
+@@ -1229,19 +1229,17 @@
+       let .str indName _ := brecOnName | unreachable!
+       let indInfo ← getConstInfoInduct indName
+ 
+-      -- we have a `.brecOn` application, so now figure out the length of the fixed prefix
+-      -- we can use the recInfo for `.rec`, since `.brecOn` has a similar structure
++      -- The motives and minors are shared, but a nested .brecOn_i can have a
++      -- different number of indices from the main recursor. Read its own arity.
+       let recInfo ← getConstInfoRec (mkRecName indName)
+-      if args.size < recInfo.numParams + recInfo.numMotives + recInfo.numIndices + 1 + recInfo.numMotives then
++      let arity := (← inferType f).getForallArity
++      if args.size < arity then
+         throwError "insufficient arguments to .brecOn:{indentExpr body}"
++      let minorStart := arity - recInfo.numMotives
+       let brecOnArgs    : Array Expr := args[*...recInfo.numParams]
+-      let _brecOnMotives : Array Expr := args[recInfo.numParams...(recInfo.numParams + recInfo.numMotives)]
+-      let brecOnTargets : Array Expr := args[(recInfo.numParams + recInfo.numMotives)...
+-        (recInfo.numParams + recInfo.numMotives + recInfo.numIndices + 1)]
+-      let brecOnMinors  : Array Expr := args[(recInfo.numParams + recInfo.numMotives + recInfo.numIndices + 1)...
+-        (recInfo.numParams + recInfo.numMotives + recInfo.numIndices + 1 + recInfo.numMotives)]
+-      let brecOnExtras  : Array Expr := args[(recInfo.numParams + recInfo.numMotives + recInfo.numIndices + 1 +
+-        recInfo.numMotives)...*]
++      let brecOnTargets : Array Expr := args[(recInfo.numParams + recInfo.numMotives)...minorStart]
++      let brecOnMinors  : Array Expr := args[minorStart...arity]
++      let brecOnExtras  : Array Expr := args[arity...*]
+       unless brecOnTargets.all (·.isFVar) do
+         throwError "the indices and major argument of the brecOn application are not variables:{indentExpr body}"
+       unless brecOnExtras.all (·.isFVar) do
+@@ -1332,7 +1330,7 @@
+ 
+           -- Now we can calculate the expected types of the minor arguments
+           let minorTypes ← inferArgumentTypesN recInfo.numMotives <|
+-            mkAppN (group.brecOn 0 0) (packedMotives ++ brecOnTargets)
++            mkAppN (group.brecOn 0 recArgInfos[0]!.indIdx) (packedMotives ++ brecOnTargets)
+           trace[Meta.FunInd] m!"minorTypes: {minorTypes}"
+           -- So that we can transform them
+           let (minors', mvars) ← M2.run do

@@ -1,0 +1,11 @@
+--- a/src/Lean/Meta/Tactic/FunInd.lean
++++ b/src/Lean/Meta/Tactic/FunInd.lean
+@@ -1332,7 +1332,7 @@
+ 
+           -- Now we can calculate the expected types of the minor arguments
+           let minorTypes ← inferArgumentTypesN recInfo.numMotives <|
+-            mkAppN (group.brecOn 0 0) (packedMotives ++ brecOnTargets)
++            mkAppN (group.brecOn 0 recArgInfos[0]!.indIdx) (packedMotives ++ brecOnTargets)
+           trace[Meta.FunInd] m!"minorTypes: {minorTypes}"
+           -- So that we can transform them
+           let (minors', mvars) ← M2.run do
