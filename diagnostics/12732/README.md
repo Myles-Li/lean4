@@ -4,6 +4,8 @@ An editor can run code that the build never initializes. **The option registry r
 
 [Six-file reproduction](Stock.md) · [Exact issue blocks](review/original.md) · [Build and verification](Reproduce.md) · [Experimental patch](fix/lean-12732.patch) · [Regression](upstream/README.md) · [Costs](Costs.md)
 
+From `diagnostics/12732` in a checkout of this branch, run `bash verify.sh` on Linux to check the saved results offline. Run `python3 -B package.py` to create the small replay and full review ZIPs. See the [reproduction guide](Reproduce.md) for live tests.
+
 ## What changed in the experiment
 
 The main comparison used [10a199ed5bdc](https://github.com/leanprover/lean4/commit/10a199ed5bdc1a997d2c8f9775cda8db49d1159e) on Linux x86-64. We built the same tree at stage1 before and after the change. The [inputs](lake/cases.py) are 27 consumers with and without Lake module precompilation. Each pair uses one real `lake build` result and a new `lake serve` session for identical bytes in a separate project. We compare acceptance, plus the position and first line of each error. The checker also validates multiline type errors and selected positive output. No GUI extension was involved.
@@ -42,7 +44,9 @@ The [design](fix/DESIGN.md) preserves the original forward order. A preliminary 
 | Additional upstream incremental programs passed | 3/3 | 3/3 |
 | New [package regression](upstream/README.md), matching server publications | 2/4 | 4/4 |
 
-Each row has its own denominator. Do not sum overlapping cases. The setting-level loading matrix kept all 135 build successes and correctly rejected the 65 remaining settings. The mixed-library tests motivated a [smaller regression](lake/hybrid.py). In the separate preservation controls, two false acceptances and seven false rejections were corrected. The eight evaluation controls preserved intended interactive behavior. The UI checks with module plugins retained zero differences. Eight further [mixed-mode reloads](fix/hybrid-snapshots-patched.json) agreed with fresh candidate runs.
+Each row has its own denominator. Do not sum overlapping cases. Lake accepted 135 of the 200 individual settings and rejected 65. The candidate server matched each decision. The mixed-library tests motivated a [smaller regression](lake/hybrid.py). In the separate preservation controls, two false acceptances and seven false rejections were corrected. The eight evaluation controls preserved intended interactive behavior. The UI checks with module plugins retained zero differences. Eight further [mixed-mode reloads](fix/hybrid-snapshots-patched.json) agreed with fresh candidate runs.
+
+The 54 main pairs include shared-library hashes for both builds. The separate 200-setting and six-file order reports record version strings without library hashes. Those reports alone cannot distinguish the stock and candidate binaries.
 
 * The [module probe](imports/README.md) checks two keys per file in 25 files under four loading modes. It records markers written during initialization, module data and IR phase flags. The hybrid case, with an interpreted bridge and a native provider, caught an [incompatible C++ return type](imports/abi.md) missed by the main comparison. We discarded that build and added a [compiled symbol check](build/abi.sh).
 * [Settings and tooling](options/README.md) compare error kind, option-specific hover and completion eligibility. A valid hover and a generic command hover count differently. [Additional controls](controls/README.md) target duplicate keys, false rejections and runtime evaluation. In particular, simply emptying the extra registry breaks late lookups. Moving the extra initialization to the end can break initializers that check earlier state.

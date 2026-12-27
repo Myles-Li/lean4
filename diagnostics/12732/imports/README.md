@@ -25,6 +25,10 @@ The [revised candidate](patched.json) agrees with Lake on **200 of 200 settings*
 
 In the original matrix the 42 pairs that differ on at least one key also differ on file success. The [discarded candidate](abi.md) shows why these two counts can differ. The [separate order test](base-order.json) also finds a case accepted only by Lake. Its keys depend on earlier registrations. The revised candidate leaves this discrepancy in place. See the last section for details.
 
+### Identifying the builds
+
+The matrix and order JSON files record Lean versions. Both stage1 builds print the same version. The matrix hashes identify generated inputs. Neither experiment recorded a shared-library hash in its own reports. The two order reports are byte-identical, so they show the counterexample but cannot independently establish which binary produced each copy. The [main 54-pair comparison](../README.md) has separate [library hashes](../Costs.md). For a new run, record the SHA-256 of `$(lean --print-prefix)/lib/lean/libleanshared.so` after each toolchain switch.
+
 ## Reproduce on Linux
 
 Use Python 3.10 or later and matching `lake`, `lean` and a working C toolchain on `PATH`. Run from this directory in a clean Lean environment. Set `TMPDIR` to a writable scratch directory if needed. Each mode creates and releases an isolated temporary Lake package. Only the output JSON persists. The scripts use the Python standard library.
