@@ -1,0 +1,15 @@
+source 6be762c4573d467cf3159beda61a8e74cc269a36 dfbd9c2e6ba49a1471191b9ec752931e97e303588968931bb48a1d787fc071f1
++ $SDK/bin/clang --version
+clang version 23.1.3 (https://github.com/llvm/llvm-project 0d261d1ca552c95a8f007e061c787ac7132fbcbc)
+Target: x86_64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: $SDK/bin
++ $SDK/bin/clang -std=c++20 -nostdinc++ -isystem $LIBCXX -isystem $SDK/include/clang -I$SDK/include -I$SRC -I. -O3 -DNDEBUG -DLEAN_USE_GMP -DLEAN_EXPORTING -DLEAN_MULTI_THREAD -DLEAN_BUILD_TYPE="Release" -fPIC -ffunction-sections -fdata-sections -c $SRC/shell/lean.cpp -o lean.o
++ $SDK/bin/clang -std=c++20 -nostdinc++ -isystem $LIBCXX -isystem $SDK/include/clang -I$SDK/include -I$SRC -I. -O3 -DNDEBUG -DLEAN_USE_GMP -DLEAN_EXPORTING -DLEAN_MULTI_THREAD -DLEAN_BUILD_TYPE="Release" -fPIC -ffunction-sections -fdata-sections -c $SRC/util/shell.cpp -o shell.o
++ $SDK/bin/clang -std=c++20 -nostdinc++ -isystem $LIBCXX -isystem $SDK/include/clang -I$SDK/include -I$SRC -I. -O3 -DNDEBUG -DLEAN_USE_GMP -DLEAN_EXPORTING -DLEAN_MULTI_THREAD -DLEAN_BUILD_TYPE="Release" -fPIC -ffunction-sections -fdata-sections -c focus.cpp -o focus.o
++ $SDK/bin/leanc -rdynamic -Wl,--threads=1 lean.o shell.o focus.o -o focus
++ $BUILD/focus --version
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+focus.cpp 540cb9dde1b3bc12e532775b1ded55542cf649ad6c43ca96cfec1e1d8f9d2434
+focus.o 2e43cd1e7d2c79df3d8fbf1d92e3b9326b01c5b273ec254a737151140ed92e42
+focus 0b05ecbefaa05bbd055df28b5631e885bab80b5c6ecf2cfbd9aca528690c57e4

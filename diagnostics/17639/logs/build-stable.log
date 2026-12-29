@@ -1,0 +1,81 @@
+source 6be762c4573d467cf3159beda61a8e74cc269a36 dfbd9c2e6ba49a1471191b9ec752931e97e303588968931bb48a1d787fc071f1
++ $SDK/bin/clang --version
+clang version 23.1.3 (https://github.com/llvm/llvm-project 0d261d1ca552c95a8f007e061c787ac7132fbcbc)
+Target: x86_64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: $SDK/bin
++ $SDK/bin/clang -std=c++20 -nostdinc++ -isystem $LIBCXX -isystem $SDK/include/clang -I$SDK/include -I$SRC -I. -O3 -DNDEBUG -DLEAN_USE_GMP -DLEAN_EXPORTING -DLEAN_MULTI_THREAD -DLEAN_BUILD_TYPE="Release" -fPIC -ffunction-sections -fdata-sections -c $SRC/shell/lean.cpp -o lean.o
++ $SDK/bin/clang -std=c++20 -nostdinc++ -isystem $LIBCXX -isystem $SDK/include/clang -I$SDK/include -I$SRC -I. -O3 -DNDEBUG -DLEAN_USE_GMP -DLEAN_EXPORTING -DLEAN_MULTI_THREAD -DLEAN_BUILD_TYPE="Release" -fPIC -ffunction-sections -fdata-sections -c $SRC/util/shell.cpp -o shell.o
++ $SDK/bin/clang -std=c++20 -nostdinc++ -isystem $LIBCXX -isystem $SDK/include/clang -I$SDK/include -I$SRC -I. -O3 -DNDEBUG -DLEAN_USE_GMP -DLEAN_EXPORTING -DLEAN_MULTI_THREAD -DLEAN_BUILD_TYPE="Release" -fPIC -ffunction-sections -fdata-sections -c base.cpp -o base.o
++ $SDK/bin/leanc -rdynamic -Wl,--threads=1 lean.o shell.o base.o -o base
++ $BUILD/base --version
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+base.cpp dfbd9c2e6ba49a1471191b9ec752931e97e303588968931bb48a1d787fc071f1
+base.o 01496f0aefe51a79e64ea344cdba59d2d380b55fcf2d915ac2fd1a5150afcb42
+base b450757d749e9e5a4ff5ca4007484f796aa3a5de010265f18171d68ac978c9c1
++ $SDK/bin/clang -std=c++20 -nostdinc++ -isystem $LIBCXX -isystem $SDK/include/clang -I$SDK/include -I$SRC -I. -O3 -DNDEBUG -DLEAN_USE_GMP -DLEAN_EXPORTING -DLEAN_MULTI_THREAD -DLEAN_BUILD_TYPE="Release" -fPIC -ffunction-sections -fdata-sections -c entry.cpp -o entry.o
++ $SDK/bin/clang -std=c++20 -nostdinc++ -isystem $LIBCXX -isystem $SDK/include/clang -I$SDK/include -I$SRC -I. -O3 -DNDEBUG -DLEAN_USE_GMP -DLEAN_EXPORTING -DLEAN_MULTI_THREAD -DLEAN_BUILD_TYPE="Release" -fPIC -ffunction-sections -fdata-sections -c trace-base.cpp -o trace-base.o
++ $SDK/bin/leanc -rdynamic -Wl,--threads=1 lean.o shell.o entry.o trace-base.o -o trace-base
++ $BUILD/trace-base --version
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+trace-base.cpp 0c79d375ad44b1d7f2a903a6fa5ec97e7e7efde775b4d3d70e1c1298f5e60011
+trace-base.o 56f280d18a5865a3a8501b37d462ba0bf5ce8207665ad9655441fab8c23b7fad
+trace-base 15ace5b009c63f02042930cf460ca3aff8d5738b456cb00ed9190aa3d8d953aa
++ $SDK/bin/clang -std=c++20 -nostdinc++ -isystem $LIBCXX -isystem $SDK/include/clang -I$SDK/include -I$SRC -I. -O3 -DNDEBUG -DLEAN_USE_GMP -DLEAN_EXPORTING -DLEAN_MULTI_THREAD -DLEAN_BUILD_TYPE="Release" -fPIC -ffunction-sections -fdata-sections -c report.cpp -o report.o
++ $SDK/bin/leanc -rdynamic -Wl,--threads=1 lean.o shell.o report.o -o report
++ $BUILD/report --version
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+report.cpp 71360be3114e849fdbf53180d5d3dfccbbf122962b94014e4ba459b9a43d3198
+report.o b999a8a30ea0b6d001935bd2ce8412d6cd4e5a2230e88a76bd2adaeb5d2cb0dc
+report b4b67c5e5b3a1e96e21a5b3b6522b5ecef273ce0ef61d865d89206c382289714
++ $SDK/bin/clang -std=c++20 -nostdinc++ -isystem $LIBCXX -isystem $SDK/include/clang -I$SDK/include -I$SRC -I. -O3 -DNDEBUG -DLEAN_USE_GMP -DLEAN_EXPORTING -DLEAN_MULTI_THREAD -DLEAN_BUILD_TYPE="Release" -fPIC -ffunction-sections -fdata-sections -c retry.cpp -o retry.o
++ $SDK/bin/leanc -rdynamic -Wl,--threads=1 lean.o shell.o retry.o -o retry
++ $BUILD/retry --version
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+retry.cpp 3fa99be8cd3530c945baf5f7f56794e27adce33a5bee5a2539f5e70b52ce914d
+retry.o f9ef337bc6c3e20d6e670455fb2a1e697977b458ddac3231ba23dc31a45638ea
+retry 3d4a2ec4a5b5d0cca9bbd7f5fac519310eaaf2866cce4272761884487afd1a65
++ $SDK/bin/clang -std=c++20 -nostdinc++ -isystem $LIBCXX -isystem $SDK/include/clang -I$SDK/include -I$SRC -I. -O3 -DNDEBUG -DLEAN_USE_GMP -DLEAN_EXPORTING -DLEAN_MULTI_THREAD -DLEAN_BUILD_TYPE="Release" -fPIC -ffunction-sections -fdata-sections -c select.cpp -o select.o
++ $SDK/bin/leanc -rdynamic -Wl,--threads=1 lean.o shell.o select.o -o select
++ $BUILD/select --version
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+select.cpp ec7ed068cb502f0913959d0bbe79a957b0c045d196e53739b14d18bccbb2a44d
+select.o 123438095c5cdf8878bfeebc407bdc5ddafeb9a0521ca7219419ea86287f4594
+select 9760e52c4eb72dc4a7f65ef65404b7fff2a37dec6142128707896705df54dfd1
++ $SDK/bin/clang -std=c++20 -nostdinc++ -isystem $LIBCXX -isystem $SDK/include/clang -I$SDK/include -I$SRC -I. -O3 -DNDEBUG -DLEAN_USE_GMP -DLEAN_EXPORTING -DLEAN_MULTI_THREAD -DLEAN_BUILD_TYPE="Release" -fPIC -ffunction-sections -fdata-sections -c early.cpp -o early.o
++ $SDK/bin/leanc -rdynamic -Wl,--threads=1 lean.o shell.o early.o -o early
++ $BUILD/early --version
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+early.cpp 96a139397c7e56c430840cc322a1ad32c41114fd8718075ff97fe3d1c6354426
+early.o 5607094eab97e22ac01cedb2dea1bac6a9c1508cdc0a3e297e88e75e1a011582
+early 989bd596a4600c81d4b47fb148ea7a461d1b0c9df5c724e7b15f7dc838b3719f
++ $SDK/bin/clang -std=c++20 -nostdinc++ -isystem $LIBCXX -isystem $SDK/include/clang -I$SDK/include -I$SRC -I. -O3 -DNDEBUG -DLEAN_USE_GMP -DLEAN_EXPORTING -DLEAN_MULTI_THREAD -DLEAN_BUILD_TYPE="Release" -fPIC -ffunction-sections -fdata-sections -c eager.cpp -o eager.o
++ $SDK/bin/leanc -rdynamic -Wl,--threads=1 lean.o shell.o eager.o -o eager
++ $BUILD/eager --version
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+eager.cpp 304c3d2bc8fd8842146ca8a461d0660b607d11b11bd3e405c8b47801259a5b4c
+eager.o f86d02041c1166fdf31418dbccfbb61349481310d5ed6037e984f0bda59b6240
+eager 8d09bfef923c42facb567f80f2288699303c4a88248cb2beef08a9f3c121b32e
++ $SDK/bin/clang -std=c++20 -nostdinc++ -isystem $LIBCXX -isystem $SDK/include/clang -I$SDK/include -I$SRC -I. -O3 -DNDEBUG -DLEAN_USE_GMP -DLEAN_EXPORTING -DLEAN_MULTI_THREAD -DLEAN_BUILD_TYPE="Release" -fPIC -ffunction-sections -fdata-sections -c asym.cpp -o asym.o
++ $SDK/bin/leanc -rdynamic -Wl,--threads=1 lean.o shell.o asym.o -o asym
++ $BUILD/asym --version
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+asym.cpp 2eae05f9926c2297d625a9e6542ee48141d82b683e45772de8c3e466b5f3c730
+asym.o 04cf163ac27ed3db69685d610a100bdf241a75ce7a051f2b0902257ddcefe54b
+asym c1e02be6e40e94d258176735b5d6c5e2ac71ebcfc2ace7755c34499020f91250
++ $SDK/bin/clang -std=c++20 -nostdinc++ -isystem $LIBCXX -isystem $SDK/include/clang -I$SDK/include -I$SRC -I. -O3 -DNDEBUG -DLEAN_USE_GMP -DLEAN_EXPORTING -DLEAN_MULTI_THREAD -DLEAN_BUILD_TYPE="Release" -fPIC -ffunction-sections -fdata-sections -c entry.cpp -o entry.o
++ $SDK/bin/clang -std=c++20 -nostdinc++ -isystem $LIBCXX -isystem $SDK/include/clang -I$SDK/include -I$SRC -I. -O3 -DNDEBUG -DLEAN_USE_GMP -DLEAN_EXPORTING -DLEAN_MULTI_THREAD -DLEAN_BUILD_TYPE="Release" -fPIC -ffunction-sections -fdata-sections -c trace-retry.cpp -o trace-retry.o
++ $SDK/bin/leanc -rdynamic -Wl,--threads=1 lean.o shell.o entry.o trace-retry.o -o trace-retry
++ $BUILD/trace-retry --version
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+trace-retry.cpp 42a2b6564a72e0f9f8d6ae13954327434ff13d57087039245ff96e85a5c66b1a
+trace-retry.o 3db867bffbfc1e56a2e5e916a5e03ef6dbe98bddc1084efb9b0d0b9bf91ec668
+trace-retry df6d469b0118a9edbbcac0a81ad2fd97a97e7f4c7e09a3871329b56f2747c2cf
++ $SDK/bin/clang -std=c++20 -nostdinc++ -isystem $LIBCXX -isystem $SDK/include/clang -I$SDK/include -I$SRC -I. -O3 -DNDEBUG -DLEAN_USE_GMP -DLEAN_EXPORTING -DLEAN_MULTI_THREAD -DLEAN_BUILD_TYPE="Release" -fPIC -ffunction-sections -fdata-sections -c entry.cpp -o entry.o
++ $SDK/bin/clang -std=c++20 -nostdinc++ -isystem $LIBCXX -isystem $SDK/include/clang -I$SDK/include -I$SRC -I. -O3 -DNDEBUG -DLEAN_USE_GMP -DLEAN_EXPORTING -DLEAN_MULTI_THREAD -DLEAN_BUILD_TYPE="Release" -fPIC -ffunction-sections -fdata-sections -c trace-select.cpp -o trace-select.o
++ $SDK/bin/leanc -rdynamic -Wl,--threads=1 lean.o shell.o entry.o trace-select.o -o trace-select
++ $BUILD/trace-select --version
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+trace-select.cpp 4e63b39eaba491e0ae7a65c1f39f28407f2e828ea25b05b83226e4b22b246c96
+trace-select.o dcfaffef545d25b9303d22a1ecd7bc92e578660d1a91c6851f3e9b8c023fcce7
+trace-select 5eb04f0acd0d5026089d51d18312e0cd454da45d7808411e39a1deae980b4f94

@@ -1,0 +1,10 @@
+# Substitution model for the stronger experiment
+
+[FieldSubst.lean](FieldSubst.lean) models a field as a small expression tree in a constructor argument list. A prefix contains the parameters and earlier fields. The selected expression, its position, the definition and universe instantiation are fixed. Lists of arguments are supplied in de Bruijn order. A simultaneous substitution replaces external slots at the current binder depth. This syntax has atoms, variables, applications and lambdas. Out-of-range slots are left untouched by definition. Substitution is intended for closed arguments, with no capture-avoiding shift modeled for open arguments.
+
+* `FieldSubst.claim` proves that projecting the substituted list returns the same expression on two sides when the selected field is closed or is exactly a slot with the same successful lookup in the two lists. Its induction under lambdas proves the closed case. The prefix and suffix are arbitrary.
+* `FieldSubst.byPosition` derives the slot rule for equal arities with an in-bounds index counted from the right. `FieldSubst.wrongOrder` shows why taking the argument from the other end fails. `FieldSubst.loose` shows that the body of a lambda can refer to an external slot.
+
+Run `lean formal/FieldSubst.lean` from the package root. The clean default-mode outputs are in [stable](../logs/fresh-stable.txt) and [nightly](../logs/fresh-night.txt). On 4.37.1 all four queries reported `propext` and `Classical.choice`. On the December 28 nightly the first two reported `propext` and the counterexamples reported no axioms. No extra axioms were declared. These dependencies differ from the eight axiom-free results of [Selection](Selection.lean).
+
+This model concerns only the syntactic sufficient condition in `focus`. It does not prove a correspondence with Lean's opaque expression substitution functions, universe handling, type inference, definitional equality, structural hashing, caches, termination or C++ execution. The smaller `retry` candidate does not use the new slot test. A machine-checked refinement of the entire C++ checker and its operational resource management is well beyond this study.

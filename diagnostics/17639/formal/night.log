@@ -1,0 +1,73 @@
+Lean (version 4.39.0-nightly-2026-12-28, x86_64-unknown-linux-gnu, commit 06736177e9d43ae9f1e5669e3cafe737ab182569, Release)
+Claim prefix SHA256 3f7ec8411f0b1ab7f7e2a4fc25492cc642cedf667fabdb44314102a4291b49e1
+
+[original] source SHA256 ebc40e6ecf3f27f9da9dc8f252e52bfe98bfdb93cf14d5ab77a314eb2c06ec1f
+exit 0
+stdout
+'Selection.accepted' does not depend on any axioms
+'Selection.sameLog' does not depend on any axioms
+'Selection.fstLet' does not depend on any axioms
+'Selection.throughRedex' does not depend on any axioms
+'Selection.witness' does not depend on any axioms
+'Selection.sameOther' does not depend on any axioms
+'Selection.differentSelection' does not depend on any axioms
+'Selection.differentKeys' does not depend on any axioms
+stderr
+
+
+[extra-premise] source SHA256 a67f5fa41d518ed05906e2be6d0a255cd8e9006c8160b5fdf108d6a86a47c8b7
+exit 1
+stdout
+<stdin>:164:34: error: Type mismatch
+  sameLog
+has type
+  (∀ (i : I) (x : A i) (y : B i x) (t t' : C i x y) (l l' : List Bool) (p q : Form),
+      l = l' →
+        let a := { log := l, i := i, x := x, selected := y, tail := t };
+        let b := { log := l', i := i, x := x, selected := y, tail := t' };
+        a.selected = y ∧
+          ((fun s => s) ⟨b, true⟩).fst.selected = y ∧ view (wrap p a) = view (wrap q b) ∧ (l ≠ l' → a ≠ b)) ∧
+    ∀ (a b : Row A B C), view a = view b ↔ Exists fun e => Eq.ndrec a.selected e = b.selected
+but is expected to have type
+  Claim A B C
+stderr
+
+
+[wrong-field] source SHA256 1efde5d25805d2ee374e807d8e34a5efd2ec46ac034301ca13e7e403f51223bb
+exit 1
+stdout
+<stdin>:164:70: error: Type mismatch
+  sameOther
+has type
+  (flat 1 2 0).x = (flat 1 2 1).x
+but is expected to have type
+  (flat 1 2 0).selected = (flat 1 2 1).selected
+stderr
+
+
+[untransported] source SHA256 8fa520080630a72435a19d2e97935ad1f6700dfd57069cbb55f53f4ca8232936
+exit 1
+stdout
+<stdin>:164:52: error: Type mismatch
+  b.selected
+has type
+  B b.i b.x
+but is expected to have type
+  B a.i a.x
+stderr
+
+
+[restored] source SHA256 ebc40e6ecf3f27f9da9dc8f252e52bfe98bfdb93cf14d5ab77a314eb2c06ec1f
+exit 0
+stdout
+'Selection.accepted' does not depend on any axioms
+'Selection.sameLog' does not depend on any axioms
+'Selection.fstLet' does not depend on any axioms
+'Selection.throughRedex' does not depend on any axioms
+'Selection.witness' does not depend on any axioms
+'Selection.sameOther' does not depend on any axioms
+'Selection.differentSelection' does not depend on any axioms
+'Selection.differentKeys' does not depend on any axioms
+stderr
+
+PASS

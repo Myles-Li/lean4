@@ -1,0 +1,12 @@
+stable 6be762c4573d467cf3159beda61a8e74cc269a36 14 generated checker units match the recorded SHA256 values
+night 06736177e9d43ae9f1e5669e3cafe737ab182569 14 generated checker units match the recorded SHA256 values
+master 59ff962f3afae4d1db1993e2fab02d43a2f5c349 source only
+lazy_delta_proj_reduction stable == night True night == master True ea42b7193e8ec97bed5d911602da33cccf13de0ed3f78ef73800b88c0358a061
+lazy_delta_reduction_step stable == night False night == master True fa32c244a1c75687a8858a8e45adbe200bb9787bdf3c10c4585eab2fc6559851
+reduce_proj_core stable == night False night == master True 61d2a99e11eee4425dfff8521e84a413a5051e45be7d7fe66443627fb263f7d8
+is_def_eq_args stable == night True night == master True be00e4f57d4bf6d1f68d3b4962d5c775cba3d512b82dbf6a60468293484cf231
+is_def_eq_app stable == night True night == master True 4316d5f1a9b089ee7bcc5f4f380cd0f24b015dbaf771ef9f18b2e4a748950acb
+applies to master source retry
+applies to master source focus
+applies to master source select
+PASS

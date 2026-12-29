@@ -1,0 +1,56 @@
+--- a/src/kernel/type_checker.cpp
++++ b/src/kernel/type_checker.cpp
+@@ -1169,6 +1169,34 @@
+ */
+ bool type_checker::lazy_delta_proj_reduction(expr & t_n, expr & s_n, name const & sname, nat const & idx) {
+     while (true) {
++        // For two saturated applications of the very same definition (levels
++        // included), look for a constructor field independent of the arguments,
++        // or a field supplied verbatim by a common argument. Never normalize
++        // the constructor body or visit its other fields to try this shortcut.
++        if (is_app(t_n) && is_app(s_n) && get_app_fn(t_n) == get_app_fn(s_n)) {
++            auto same_field = [&]() {
++                auto d = is_delta(t_n);
++                if (!d) return false;
++                expr body = d->get_value();
++                size_t n = get_app_num_args(t_n);
++                if (n != get_app_num_args(s_n)) return false;
++                for (size_t j = 0; j < n; ++j) {
++                    if (!is_lambda(body)) return false;
++                    body = binding_body(body);
++                }
++                size_t i;
++                if (!is_app(body) || !to_proj_idx(idx, i)) return false;
++                auto field = reduce_proj_core(body, sname, i);
++                if (!field) return false;
++                if (!has_loose_bvars(*field)) return true;
++                if (!is_bvar(*field)) return false;
++                buffer<expr> a, b;
++                get_app_rev_args(t_n, a);
++                get_app_rev_args(s_n, b);
++                return instantiate(*field, n, a.data()) == instantiate(*field, n, b.data());
++            };
++            if (same_field()) return true;
++        }
+         switch (lazy_delta_reduction_step(t_n, s_n)) {
+         case reduction_status::Continue:   break;
+         case reduction_status::DefEqual:   return true;
+@@ -1180,6 +1208,18 @@
+                 if (auto s = reduce_proj_core(s_n, sname, i)) {
+                     return is_def_eq_core(*t, *s);
+                 }}
++            }
++            // Retry once the cheap head reductions hidden by a stuck projection
++            // expose a new major. Do not force an inner projection or a definition.
++            {
++                expr a = whnf_core(t_n, false, true);
++                expr b = whnf_core(s_n, false, true);
++                if (a != t_n || b != s_n) {
++                    t_n = a;
++                    s_n = b;
++                    if (quick_is_def_eq(t_n, s_n) == l_true) return true;
++                    continue;
++                }
+             }
+             return is_def_eq_core(t_n, s_n);
+         }

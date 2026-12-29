@@ -1,0 +1,32 @@
+--- a/src/kernel/type_checker.cpp
++++ b/src/kernel/type_checker.cpp
+@@ -1168,6 +1168,29 @@
+ The approach used here is more complicated, but it is also more powerful.
+ */
+ bool type_checker::lazy_delta_proj_reduction(expr & t_n, expr & s_n, name const & sname, nat const & idx) {
++    // Try one constructor-returning definition per major. A match is only a
++    // shortcut for identical projected expressions. Keep lazy delta on a miss.
++    size_t i;
++    if (to_proj_idx(idx, i)) {
++        auto field = [&](expr const & e) -> optional<expr> {
++            expr c = whnf_core(e, false, true);
++            if (auto d = is_delta(c)) {
++                expr b = d->get_value();
++                for (size_t n = get_app_num_args(c); n > 0; --n) {
++                    if (!is_lambda(b)) return none_expr();
++                    b = binding_body(b);
++                }
++                // Do not force a recursor to discover a constructor.
++                if (!is_app(b) || !reduce_proj_core(b, sname, i)) return none_expr();
++                c = whnf_core(*unfold_definition(c), false, true);
++            }
++            return reduce_proj_core(c, sname, i);
++        };
++        if (auto a = field(t_n))
++        if (auto b = field(s_n))
++            if (*a == *b) return true;
++    }
++
+     while (true) {
+         switch (lazy_delta_reduction_step(t_n, s_n)) {
+         case reduction_status::Continue:   break;
